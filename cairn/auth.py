@@ -120,8 +120,12 @@ class AuthStore:
             raise AuthError("not_steam", "not an OpenID response")
         if params.get("openid.op_endpoint") != STEAM_OPENID:
             raise AuthError("not_steam", "wrong OP endpoint")
-        if not state or params.get("state") != state:
-            raise AuthError("state_mismatch", "sign-in was not started in this browser")
+        if not state:
+            raise AuthError("state_mismatch", "no state cookie: sign-in was started at a different address, "
+                                              "in another browser, or the cookie was dropped on the way")
+        if params.get("state") != state:
+            raise AuthError("state_mismatch", "state cookie does not match: the callback was reused or "
+                                              "came from another sign-in")
         if params.get("openid.return_to") != return_to(public_url, state):
             raise AuthError("wrong_address", "return_to does not match CAIRN_PUBLIC_URL")
         match = CLAIMED_ID_RE.fullmatch(params.get("openid.claimed_id", ""))

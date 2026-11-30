@@ -24,6 +24,15 @@ from .auth import (
     SESSION_DAYS, STATE_MINUTES, AuthError, AuthStore, Verifier, ask_steam, login_url, new_state, normalise_origin,
     profile_for,
 )
+
+
+def host_of(value: str) -> str:
+    """Lower-case host[:port] without default ports, from 'host[:port]' or a URL."""
+    netloc = urlsplit(value if "//" in value else "//" + value).netloc.lower()
+    for default in (":443", ":80"):
+        if netloc.endswith(default):
+            netloc = netloc[: -len(default)]
+    return netloc
 from .steam import STEAM_ID_RE, Fetcher, SteamError, can_sync, fetch_summary, fetch_unlocked, sync_mode
 
 log = logging.getLogger("cairn")
@@ -188,6 +197,19 @@ def create_app(
     OPEN_PATHS = {"/api/health", "/api/config"}
 
     @app.middleware("http")
+    async def cache_headers(request: Request, call_next):
+        # Make browsers and CDNs (e.g. Cloudflare caches .js by default) revalidate
+        # the UI on every load, and never store API or sign-in responses: a stale
+        # app.js after an upgrade breaks the page.
+        response = await call_next(request)
+        path = get_route_path(request.scope)
+        if path.startswith(("/api/", "/auth/")):
+            response.headers["Cache-Control"] = "no-store"
+        elif "cache-control" not in response.headers:
+            response.headers["Cache-Control"] = "no-cache"
+        return response
+
+    @app.middleware("http")
     async def guard(request: Request, call_next):
         request.state.user = None
         if auth == "steam":
@@ -219,9 +241,17 @@ def create_app(
         return resp
 
     @app.get("/auth/steam/login")
-    def steam_login() -> RedirectResponse:
+    def steam_login(request: Request) -> RedirectResponse:
         if auth != "steam":
             raise HTTPException(404, "sign-in is not enabled")
+        # The state cookie must be set on the host Steam will return to. If this
+        # was opened on another one (LAN IP, different name), go there first.
+        # Only the host is compared (TLS usually ends at the proxy, so the scheme
+        # seen here is http), and only one hop is made, so a proxy that rewrites
+        # Host can't cause a loop.
+        seen = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
+        if host_of(seen) != host_of(public_url) and request.query_params.get("hop") != "1":
+            return RedirectResponse(public_url + "/auth/steam/login?hop=1", status_code=302)
         state = new_state()
         resp = RedirectResponse(login_url(public_url, state), status_code=302)
         resp.set_cookie(STATE_COOKIE, state, max_age=STATE_MINUTES * 60, httponly=True, secure=secure_cookie,
