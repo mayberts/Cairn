@@ -17,6 +17,8 @@ See docs/pack-format.md.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import re
 import shutil
@@ -634,23 +636,118 @@ def set_aside_legacy_packs(root: Path) -> list[Path]:
     return moved
 
 
-def seed_packs(target: Path, seed: Path) -> list[str]:
-    """Copy each game pack in `seed` that `target` does not have yet. Returns the ids copied.
+BUNDLE_MANIFEST = ".cairn-bundle.json"
 
-    The Docker image ships its packs in a read-only location and seeds them into
-    the data volume on start, so markers placed in the app persist across
-    upgrades. Packs already in the volume are never overwritten.
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _is_marker_file(rel: Path) -> bool:
+    return len(rel.parts) == 3 and rel.parts[1] == "markers" and rel.suffix == ".yaml"
+
+
+def _marker_ids(path: Path) -> list[str]:
+    try:
+        data = _read_yaml(path) or []
+    except yaml.YAMLError:
+        return []
+    return [m["id"] for m in data if isinstance(m, dict) and isinstance(m.get("id"), str)]
+
+
+def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
+    """Install and update the game packs bundled with this build into `target`.
+
+    The Docker image ships packs in a read-only location; the data volume holds
+    the live copy, which edit mode writes to. On every start:
+
+    - a game not in the volume is copied in whole;
+    - a new bundled file is copied in;
+    - other files (game.yaml, mode.yaml, checklists, assets) are replaced with the
+      bundled version, unless the user changed them since the last install, in
+      which case the user's file is kept;
+    - marker files are merged: the user's markers are kept as they are, and
+      markers the bundle has added since the last install are appended. A
+      bundled marker the user deleted is not brought back.
+
+    What was installed is recorded in <target>/.cairn-bundle.json. Volumes
+    from before that record existed are treated as unchanged by the user,
+    except that a replaced file is first saved as <name>.bak.
+
+    Returns {"installed": [...], "updated": [...], "kept": [...]} as paths.
     """
+    report: dict[str, list[str]] = {"installed": [], "updated": [], "kept": []}
     target.mkdir(parents=True, exist_ok=True)
-    copied: list[str] = []
     if not seed.is_dir() or seed.resolve() == target.resolve():
-        return copied
-    for src in sorted(p for p in seed.iterdir() if p.is_dir() and not p.name.startswith(".")):
-        dest = target / src.name
-        if not dest.exists():
-            shutil.copytree(src, dest)
-            copied.append(src.name)
-    return copied
+        return report
+
+    manifest_path = target / BUNDLE_MANIFEST
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    files: dict[str, str] = manifest.get("files", {})
+    marker_ids: dict[str, list[str]] = manifest.get("markers", {})
+    new_files: dict[str, str] = {}
+    new_marker_ids: dict[str, list[str]] = {}
+
+    for game_dir in sorted(p for p in seed.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        if not (target / game_dir.name).exists():
+            shutil.copytree(game_dir, target / game_dir.name)
+            report["installed"].append(game_dir.name)
+        for src in sorted(p for p in game_dir.rglob("*") if p.is_file()):
+            rel = src.relative_to(game_dir)
+            key = f"{game_dir.name}/{rel.as_posix()}"
+            dest = target / key
+            new_files[key] = _sha256(src)
+            if _is_marker_file(rel):
+                new_marker_ids[key] = _marker_ids(src)
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dest)
+                if game_dir.name not in report["installed"]:
+                    report["installed"].append(key)
+                continue
+            if _sha256(dest) == new_files[key]:
+                continue
+
+            if _is_marker_file(rel):
+                previously = set(marker_ids[key]) if key in marker_ids else None
+                have = set(_marker_ids(dest))
+                bundled = _read_yaml(src) or []
+                added = [
+                    m for m in bundled
+                    if isinstance(m, dict) and m.get("id") not in have
+                    and (previously is None or m.get("id") not in previously)
+                ]
+                if added:
+                    current = _read_yaml(dest) or []
+                    dest.write_text(
+                        MARKER_FILE_HEADER
+                        + yaml.safe_dump(current + added, sort_keys=False, allow_unicode=True, width=100,
+                                         default_flow_style=None),
+                        encoding="utf-8",
+                    )
+                    report["updated"].append(f"{key} (+{len(added)} markers)")
+                continue
+
+            if key in files and _sha256(dest) != files[key]:
+                # Changed by the user since we installed it: theirs wins.
+                report["kept"].append(key)
+                new_files[key] = files[key]
+                continue
+            if key not in files:
+                shutil.copy2(dest, dest.with_name(dest.name + ".bak"))
+            shutil.copy2(src, dest)
+            report["updated"].append(key)
+
+    manifest_path.write_text(
+        json.dumps({"files": new_files, "markers": new_marker_ids}, indent=1, sort_keys=True), encoding="utf-8"
+    )
+    for kind, paths in report.items():
+        if paths:
+            log.warning("Bundled packs %s: %s", kind, ", ".join(paths))
+    return report
 
 
 def slugify(text: str) -> str:

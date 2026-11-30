@@ -44,7 +44,13 @@ Everything Cairn writes lives in `./data`:
 - `data/cairn.db`: progress.
 - `data/packs/`: game packs. They are copied from the image on first start. Markers you add in the app are saved here.
 
-A newer image adds any **new** game packs it ships with, but never overwrites one already in `data/packs`. To take an updated version of a bundled pack, back up your edits, delete that game's folder and restart.
+A newer image brings its pack updates into `data/packs` on start, without losing your changes:
+
+- new games and new files (such as a new checklist) are copied in;
+- `game.yaml`, `mode.yaml` and checklists are replaced with the new version, unless you edited them yourself, in which case yours is kept;
+- marker files are merged: markers you placed or edited stay as they are, and new bundled markers are added. A bundled marker you deleted stays deleted.
+
+What was installed is recorded in `data/packs/.cairn-bundle.json`. The first upgrade from an image without that record saves any file it replaces as `<name>.bak`. The log lists what was installed, updated or kept.
 
 Upgrading from the first release (packs without a game level) is automatic. Old packs are moved to `data/packs/.legacy/`, markers you placed are merged into the new layout, and saved progress is carried over.
 
