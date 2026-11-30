@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cairn</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <header>
+      <h1>Cairn</h1>
+      <select id="pack-select" aria-label="Game"></select>
+    </header>
+
+    <section id="overall" aria-live="polite">
+      <div class="overall-row">
+        <span id="overall-text">–</span>
+        <span id="overall-pct"></span>
+      </div>
+      <div class="bar"><div id="overall-bar"></div></div>
+    </section>
+
+    <section class="controls">
+      <label id="variant-wrap" hidden>
+        <span id="variant-label">Variant</span>
+        <select id="variant-select"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="hide-found"> Hide found</label>
+      <div class="buttons">
+        <button type="button" id="show-all">Show all</button>
+        <button type="button" id="show-none">Show none</button>
+      </div>
+      <label class="check" id="edit-wrap" hidden>
+        <input type="checkbox" id="edit-mode"> Edit mode <small>(click the map to add)</small>
+      </label>
+    </section>
+
+    <nav id="categories" aria-label="Categories"></nav>
+
+    <footer>
+      <button type="button" id="reset" class="danger">Reset progress</button>
+      <div id="sources"></div>
+    </footer>
+  </aside>
+  <button type="button" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+  <main id="map"></main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+# Cairn
+
+A self-hosted companion for tracking progress across games: collectibles and hidden items on interactive maps, with per-category progress. Story checklists and platform achievement sync are next.
+
+Each game is a **pack**: YAML data in `packs/` describing its map, marker categories and markers. The app is a generic renderer, so adding a game means adding a pack, not changing code. See [docs/pack-format.md](docs/pack-format.md).
+
+Packs included:
+
+| Pack | Contents |
+|------|----------|
+| `rdr2` | Red Dead Redemption 2, story mode. Collectible categories with expected totals, town landmarks. Markers are placed in the app as you play. |
+| `rdr2-online` | Red Dead Online collector items (6 daily cycles), treasure maps, legendary animals and fast travel. 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
+
+## Run locally
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+```
+
+```bash
+CAIRN_EDITING=1 uv run python -m cairn
+```
+
+Then open http://127.0.0.1:8000.
+
+## Run with Docker Compose
+
+```bash
+docker compose up -d --build
+```
+
+Progress is stored in `./data/cairn.db`. `./packs` is mounted into the container, so markers placed in the app are written back to the YAML files and can be committed.
+
+## Configuration
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `CAIRN_EDITING` | `0` | `1` enables adding, moving and deleting markers from the UI. There is no login, so anyone who can reach the app can edit packs. |
+| `CAIRN_PACKS_DIR` | `./packs` | Where packs are loaded from. |
+| `CAIRN_DB` | `./data/cairn.db` | SQLite progress database. |
+| `CAIRN_WEB_DIR` | `./web` | Static UI files. |
+| `CAIRN_HOST` / `CAIRN_PORT` | `127.0.0.1` / `8000` | Listen address. |
+
+Progress is kept per profile (`?profile=name` on the progress API, default `default`). The UI uses the default profile.
+
+## Using the map
+
+- Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
+- Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
+- In **Edit mode** (needs `CAIRN_EDITING=1`), click the map to add a marker. Click a marker to edit, move or delete it.
+
+## Map tiles
+
+The RDR2 packs load Rockstar's own web map tiles from `s.rsg.sc` in your browser. The tiles are not stored in this repo.
+
+## Development
+
+```bash
+uv run --group dev pytest
+```
+
+Re-import the Online data from a fresh jeanropke checkout:
+
+```bash
+git clone --depth 1 https://github.com/jeanropke/RDR2CollectorsMap.git /tmp/jr
+```
+
+```bash
+uv run python tools/import_jeanropke.py /tmp/jr packs
+```
+
+The importer overwrites `packs/rdr2-online/markers/` and `packs/rdr2/markers/settlements.yaml`.
+
+## Roadmap
+
+1. ~~Pack format, jeanropke import, map view with filters, found toggling and progress~~
+2. Story line checklist (quests and chapters) with spoiler hiding
+3. Steam sync: map achievements to checklist items and complete them automatically (RDR2 app 1174180)
+4. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games
+
+## Licence and credits
+
+Online marker data: [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) and its [contributors](https://github.com/jeanropke/RDR2CollectorsMap/blob/master/CONTRIBUTORS.md), Unlicense. [Leaflet](https://leafletjs.com) 1.9.4 is bundled under its BSD 2-Clause licence (`web/vendor/leaflet/LICENSE`). Red Dead Redemption 2 and its map imagery belong to Rockstar Games. Cairn is not affiliated with Rockstar.
