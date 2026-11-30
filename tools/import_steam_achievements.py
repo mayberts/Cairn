@@ -2,7 +2,8 @@
 
 Usage:
     curl -s 'https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid=<APP_ID>&l=english&key=<YOUR_KEY>' > /tmp/schema.json
-    uv run python tools/import_steam_achievements.py /tmp/schema.json packs/<game>/<mode> [--only-prefix P | --exclude-prefix P]
+    uv run python tools/import_steam_achievements.py /tmp/schema.json packs/<game>/<mode> \
+        [--only-prefix P | --exclude-prefix P | --only-names A,B | --exclude-names A,B]
 
 Writes <mode>/checklists/achievements.yaml: one entry per achievement, linked
 by `steam: <API name>` so Steam sync can tick it. Hidden achievements become
@@ -10,7 +11,8 @@ by `steam: <API name>` so Steam sync can tick it. Hidden achievements become
 
 --only-prefix / --exclude-prefix pick achievements by the start of their
 description, e.g. RDR2's "Red Dead Online:" achievements. The prefix is
-removed from the notes.
+removed from the notes. --only-names / --exclude-names pick them by API name,
+for games whose descriptions don't say which mode they belong to.
 
 Links to other items (`implies:`) are not generated; add them by hand where
 an achievement certainly means those items are done.
@@ -33,12 +35,18 @@ def main() -> None:
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--only-prefix")
     group.add_argument("--exclude-prefix")
+    group.add_argument("--only-names", help="comma-separated API names to include")
+    group.add_argument("--exclude-names", help="comma-separated API names to leave out")
     args = ap.parse_args()
 
     game = json.loads(args.schema.read_text(encoding="utf-8"))["game"]
     achievements = game["availableGameStats"]["achievements"]
+    only = set(args.only_names.split(",")) if args.only_names else None
+    exclude = set(args.exclude_names.split(",")) if args.exclude_names else set()
     items = []
     for a in achievements:
+        if (only is not None and a["name"] not in only) or a["name"] in exclude:
+            continue
         desc = (a.get("description") or "").strip()
         if args.only_prefix and not desc.startswith(args.only_prefix):
             continue

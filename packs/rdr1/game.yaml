@@ -9,6 +9,9 @@ sources:
   - name: Red Dead Wiki (missions)
     url: https://reddead.fandom.com/wiki/Missions_in_Redemption
     licence: CC BY-SA
+  - name: Steam achievement list (names and descriptions belong to Rockstar Games)
+    url: https://store.steampowered.com/app/2668510/
+    licence: Rockstar Games
 
 # No maps yet: no openly licensed RDR1 map source has been found
 # (see docs/research/rdr1-map-sources.md). The modes are checklist-only.

@@ -29,8 +29,20 @@ The page groups missions by region and giver, not by chapter. The parts follow t
 
 The level names are just "Part 1" to "Part 5", so a hidden part reveals nothing. Within a part, missions keep the page's giver grouping rather than an exact play order, which the page does not give.
 
+## Steam achievements
+
+App 2668510 has 51 achievements (`ACH01`–`ACH51`), from `GetSchemaForGame` (fetched by the owner with their own key). The descriptions don't mark Undead Nightmare achievements, except ACH47 and ACH48, so the mode split follows the grouping rows of the Red Dead Wiki page [Trophies/Achievements in Redemption](https://reddead.fandom.com/wiki/Trophies/Achievements_in_Redemption) (revision 469767). Every achievement matched a row:
+
+| Wiki group | Steam achievements | Cairn mode |
+|------------|--------------------|------------|
+| Red Dead Redemption | ACH01–ACH39 | story |
+| Legends and Killers DLC | ACH40 (Axe Master) | story |
+| Liars and Cheats DLC | ACH41 (Master Exploder) | story |
+| Undead Nightmare DLC | ACH42–ACH51 | undead-nightmare |
+
+These give 41 story achievements (12 hidden) and 10 for Undead Nightmare (8 hidden). Hidden ones are `secret` entries, so their names stay hidden until unlocked. The wiki notes that the PC version has no multiplayer achievements, which fits Steam's 51.
+
 ## Not covered yet
 
 - **Maps and markers:** see [rdr1-map-sources.md](rdr1-map-sources.md).
-- **Steam achievements:** app 2668510 has 51 achievements (from the keyless global-percentages endpoint, with API names `ACH01`…). Generating the checklist needs `GetSchemaForGame` with an API key.
 - **Other checklists:** ambient challenges, outfits, gang hideouts and treasure hunts. These are candidates once a source is chosen.
