@@ -145,7 +145,7 @@ def main(src: Path, packs: Path) -> None:
         "# This file is adapted from that page and shared under the same licence (CC BY-SA).\n"
         "# Re-running the importer overwrites this file.\n"
     )
-    body = {"name": "Story missions", "group": "Story", "sections": sections}
+    body = {"name": "Story missions", "group": "Story", "order": 10, "sections": sections}
     out.write_text(header + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
     for s in sections:
         print(f"  {s['name']}: {len(s['items'])}")

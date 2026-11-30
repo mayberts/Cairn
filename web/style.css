@@ -140,6 +140,20 @@ button.primary { background: var(--accent); color: #1b1b1b; border-color: var(--
   border-style: dashed;
 }
 
+.steam h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 6px; }
+.steam .steam-row { display: flex; gap: 6px; margin-bottom: 6px; }
+.steam input {
+  flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--panel-2);
+  border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px;
+}
+.steam .hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+button:disabled { opacity: .5; cursor: default; }
+#checklist .badge {
+  margin-left: auto; font-size: 11px; color: var(--muted); border: 1px solid var(--border);
+  border-radius: 3px; padding: 0 5px; text-transform: capitalize;
+}
+#checklist .item.secret .item-name { color: var(--muted); font-style: italic; }
+
 footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 #sources { font-size: 11px; color: var(--muted); }
 #sources a { color: var(--muted); }

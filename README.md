@@ -69,6 +69,8 @@ docker compose -f compose.yaml -f compose.build.yaml up -d --build
 | `CAIRN_SEED_PACKS_DIR` | unset (image: bundled packs) | Packs copied into `CAIRN_PACKS_DIR` at startup when missing there. |
 | `CAIRN_DB` | `./data/cairn.db` (image: `/data/cairn.db`) | SQLite progress database. |
 | `CAIRN_WEB_DIR` | `./web` | Static UI files. |
+| `STEAM_API_KEY` | unset | Steam Web API key (https://steamcommunity.com/dev/apikey). Turns on Steam achievement sync. Keep it out of the repo. |
+| `CAIRN_SYNC_HOURS` | `6` | Background Steam sync interval. `0` turns background sync off; **Sync now** still works. |
 | `CAIRN_HOST` / `CAIRN_PORT` | `127.0.0.1` / `8000` | Listen address. |
 
 Progress is kept per profile, game and mode (`?profile=name` on the progress API, default `default`). The UI uses the default profile.
@@ -78,6 +80,7 @@ Progress is kept per profile, game and mode (`?profile=name` on the progress API
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
 - Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
 - Games with more than one map show a **Map** picker.
+- **Steam sync:** enter your SteamID64 in the sidebar's Steam panel and press **Sync now**, or let it run in the background. Unlocked achievements are ticked in the Achievements checklist, and hidden achievements stay hidden until you unlock them. Sync never unticks anything, and if you untick something it stays unticked. Your Steam profile's game details must be public.
 - Modes with checklists (such as story missions) have a **Checklist** view: tick entries off by section. Sections and entries past your **Revealed up to** level stay hidden, so you don't see story spoilers. Completing an entry reveals up to its level automatically.
 - In **Edit mode** (needs `CAIRN_EDITING=1`), click the map to add a marker to the map being shown. Click a marker to edit, move or delete it.
 
@@ -117,6 +120,20 @@ git clone --depth 1 https://github.com/Z-eus/RDR2-Cigarette-Card-Location.git /t
 uv run python tools/import_rdr2_story_collectibles.py /tmp/rdomap /tmp/cards packs
 ```
 
+Regenerate the RDR2 achievement checklists (needs your own Steam API key):
+
+```bash
+curl -s 'https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid=1174180&l=english&key=YOUR_KEY' > /tmp/schema.json
+```
+
+```bash
+uv run python tools/import_steam_achievements.py /tmp/schema.json packs/rdr2/story --exclude-prefix "Red Dead Online:"
+```
+
+```bash
+uv run python tools/import_steam_achievements.py /tmp/schema.json packs/rdr2/online --only-prefix "Red Dead Online:"
+```
+
 Re-import the RDR2 story missions from the Red Dead Wiki's API (see [docs/research/rdr2-missions.md](docs/research/rdr2-missions.md)):
 
 ```bash
@@ -132,8 +149,9 @@ uv run python tools/import_rdr2_missions.py /tmp/missions.json packs
 1. ~~Pack format, jeanropke import, map view with filters, found toggling and progress~~
 2. ~~Game level, optional and multiple maps, typed progress keys, pack format version~~
 3. ~~Checklists with spoiler hiding; RDR2 story missions~~
-4. Steam sync: map achievements to checklist items and complete them automatically (RDR2 app 1174180)
-5. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games, starting with checklist-heavy ones like Stardew Valley
+4. ~~Steam achievement sync~~ (stat-based collectible counts pending: RDR2's stats are unnamed)
+5. Link achievements to the items they guarantee (`implies`), and map RDR2's unnamed Steam stats to per-category counts once there is play data
+6. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games, starting with checklist-heavy ones like Stardew Valley
 
 ## Licence and credits
 

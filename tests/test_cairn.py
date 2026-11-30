@@ -1,5 +1,8 @@
+import io
+import json
 import shutil
 import sqlite3
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -331,7 +334,7 @@ def test_rejects_bad_markers(client, path, body, msg):
 
 def test_editing_disabled_by_default(tmp_path, packs):
     c = TestClient(create_app(packs, tmp_path / "db.sqlite", editing=False))
-    assert c.get("/api/config").json() == {"editing": False}
+    assert c.get("/api/config").json()["editing"] is False
     r = c.post(BASE + "/markers", json={"category": "forage", "name": "x", "lat": -1, "lng": 1})
     assert r.status_code == 403
 
@@ -456,3 +459,188 @@ def test_serves_ui(client):
         {"id": "jrpg", "name": "Quest Game", "modes": [{"id": "main", "name": "Main"}]},
         {"id": "valley", "name": "Valley Game", "modes": [{"id": "main", "name": "Main"}]},
     ]
+
+
+# ---- Steam achievement sync ----
+
+ACHIEVEMENTS = {
+    "name": "Achievements",
+    "sections": [{"id": "all", "name": "Achievements", "items": [
+        {"id": "first", "name": "First steps", "steam": "ACH_1", "implies": ["check:story/move-in"]},
+        {"id": "finale", "name": "The end", "steam": "ACH_2", "secret": True, "spoiler": "y3"},
+        {"id": "manual", "name": "Not on Steam"},
+    ]}],
+}
+STEAM_ID = "76561190000000001"
+
+
+class FakeSteam:
+    def __init__(self, unlocked=None, error=None):
+        self.unlocked, self.error, self.calls = unlocked or {}, error, []
+
+    def __call__(self, app_id, steam_id, key):
+        self.calls.append((app_id, steam_id, key))
+        if self.error:
+            from cairn.steam import SteamError
+            raise SteamError(self.error)
+        return self.unlocked
+
+
+@pytest.fixture
+def steam_app(tmp_path):
+    write_game(tmp_path / "packs", checklists={"main": {"story": STORY, "achievements": ACHIEVEMENTS}})
+    fake = FakeSteam({"ACH_1": 1700000000, "OTHER": 1})
+    c = TestClient(create_app(tmp_path / "packs", tmp_path / "c.db", steam_key="k3y", steam_fetch=fake, sync_hours=0))
+    return c, fake
+
+
+def test_steam_fields_load_and_are_validated(tmp_path, steam_app):
+    c, _ = steam_app
+    lists = {cl["id"]: cl for cl in c.get(BASE).json()["checklists"]}
+    items = {i["id"]: i for i in lists["achievements"]["sections"][0]["items"]}
+    assert items["first"]["steam"] == "ACH_1" and items["finale"]["secret"] is True
+    bad = {"sections": [{"id": "s", "items": [
+        {"id": "a", "steam": "X", "implies": ["check:story/nope"]},
+        {"id": "b", "steam": "X"},
+    ]}]}
+    with pytest.raises(PackError) as exc:
+        load_game(write_game(tmp_path / "bad", checklists={"main": {"story": STORY, "ach": bad}}))
+    problems = " | ".join(exc.value.problems)
+    assert "implies unknown item 'check:story/nope'" in problems and "steam achievement 'X' is on both" in problems
+
+
+def test_profile_steam_id(steam_app):
+    c, _ = steam_app
+    assert c.get("/api/profile").json() == {"steam_id": None}
+    assert c.put("/api/profile", json={"steam_id": "123"}).status_code == 400
+    assert c.put("/api/profile", json={"steam_id": STEAM_ID}).json() == {"steam_id": STEAM_ID}
+    assert c.get("/api/profile").json() == {"steam_id": STEAM_ID}
+    assert c.get("/api/profile?profile=other").json() == {"steam_id": None}
+    assert c.put("/api/profile", json={"steam_id": None}).json() == {"steam_id": None}
+
+
+def test_sync_needs_key_steam_id_and_linked_achievements(tmp_path, steam_app):
+    c, _ = steam_app
+    assert "link a Steam ID" in c.post(BASE + "/sync/steam").json()["detail"]
+    no_key = TestClient(create_app(tmp_path / "packs", tmp_path / "c2.db", steam_key="", sync_hours=0))
+    no_key.put("/api/profile", json={"steam_id": STEAM_ID})
+    assert "STEAM_API_KEY" in no_key.post(BASE + "/sync/steam").json()["detail"]
+    assert c.get("/api/config").json()["steam"] is True and no_key.get("/api/config").json()["steam"] is False
+
+    # A mode with no linked achievements cannot sync.
+    write_game(tmp_path / "plain")  # story checklist only
+    plain = TestClient(create_app(tmp_path / "plain", tmp_path / "c3.db", steam_key="k", sync_hours=0))
+    plain.put("/api/profile", json={"steam_id": STEAM_ID})
+    assert "no Steam achievements" in plain.post(BASE + "/sync/steam").json()["detail"]
+    assert plain.get(BASE + "/progress").json()["steam"]["available"] is False
+
+
+def test_sync_ticks_linked_items_and_what_they_imply(steam_app):
+    c, fake = steam_app
+    c.put("/api/profile", json={"steam_id": STEAM_ID})
+    r = c.post(BASE + "/sync/steam").json()
+    assert fake.calls == [(1, STEAM_ID, "k3y")]
+    assert r["unlocked"] == 1 and r["linked"] == 2
+    assert r["added"] == ["check:achievements/first", "check:story/move-in"]
+    p = c.get(BASE + "/progress").json()
+    assert p["sources"] == {"check:achievements/first": "steam", "check:story/move-in": "steam"}
+    assert p["steam"]["available"] is True and p["steam"]["last_sync"]["added"] == 2
+    # Running it again changes nothing.
+    assert c.post(BASE + "/sync/steam").json()["added"] == []
+
+
+def test_sync_respects_the_players_unticks(steam_app):
+    c, _ = steam_app
+    c.put("/api/profile", json={"steam_id": STEAM_ID})
+    c.post(BASE + "/sync/steam")
+    c.put(BASE + "/progress", json={"item": "check:story/move-in", "done": False})
+    assert c.post(BASE + "/sync/steam").json()["added"] == []
+    assert "check:story/move-in" not in c.get(BASE + "/progress").json()["done"]
+    # Ticking it again by hand lifts the dismissal; it is then the player's own tick.
+    c.put(BASE + "/progress", json={"item": "check:story/move-in", "done": True})
+    assert "check:story/move-in" not in c.get(BASE + "/progress").json()["sources"]
+
+
+def test_sync_never_unticks(steam_app):
+    c, fake = steam_app
+    c.put("/api/profile", json={"steam_id": STEAM_ID})
+    c.put(BASE + "/progress", json={"item": "check:achievements/manual", "done": True})
+    c.post(BASE + "/sync/steam")
+    fake.unlocked = {}
+    c.post(BASE + "/sync/steam")
+    done = c.get(BASE + "/progress").json()["done"]
+    assert {"check:achievements/manual", "check:achievements/first"} <= set(done)
+
+
+def test_sync_raises_the_reveal_level(steam_app):
+    c, fake = steam_app
+    c.put("/api/profile", json={"steam_id": STEAM_ID})
+    fake.unlocked = {"ACH_2": 1}
+    assert c.post(BASE + "/sync/steam").json()["reveal"] == "y3"
+
+
+def test_steam_errors_are_reported(tmp_path):
+    write_game(tmp_path / "packs", checklists={"main": {"story": STORY, "achievements": ACHIEVEMENTS}})
+    fake = FakeSteam(error="Profile is not public")
+    c = TestClient(create_app(tmp_path / "packs", tmp_path / "c.db", steam_key="k", steam_fetch=fake, sync_hours=0))
+    c.put("/api/profile", json={"steam_id": STEAM_ID})
+    r = c.post(BASE + "/sync/steam")
+    assert r.status_code == 502 and r.json()["detail"] == "Profile is not public"
+
+
+def test_progress_schema_upgrade_adds_sources(tmp_path, packs):
+    db = tmp_path / "old.db"
+    conn = sqlite3.connect(db)
+    conn.executescript("""
+        CREATE TABLE done (profile TEXT, game TEXT, mode TEXT, item TEXT, done_at TEXT,
+                           PRIMARY KEY (profile, game, mode, item));
+        INSERT INTO done VALUES ('default', 'valley', 'main', 'marker:notes/note-1', '2026-11-30T00:00:00Z');
+        PRAGMA user_version = 1;
+    """)
+    conn.close()
+    c = TestClient(create_app(packs, db, sync_hours=0))
+    p = c.get(BASE + "/progress").json()
+    assert p["done"] == ["marker:notes/note-1"] and p["sources"] == {}
+
+
+def test_background_sync_covers_linked_profiles(steam_app):
+    c, fake = steam_app
+    c.put("/api/profile?profile=alice", json={"steam_id": STEAM_ID})
+    c.app.state.sync_everything()
+    assert fake.calls == [(1, STEAM_ID, "k3y")]  # only alice is linked; one mode can sync
+    assert "check:achievements/first" in c.get(BASE + "/progress?profile=alice").json()["done"]
+    assert c.get(BASE + "/progress").json()["done"] == []
+
+
+class _Resp(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def test_fetch_unlocked_parses_steam_replies(monkeypatch):
+    from cairn import steam
+
+    def ok(url, timeout):
+        assert "appid=1174180" in url and "steamid=7656" in url and "key=k" in url
+        return _Resp(json.dumps({"playerstats": {"success": True, "achievements": [
+            {"apiname": "Achievement1", "achieved": 1, "unlocktime": 1700000000},
+            {"apiname": "Achievement2", "achieved": 0, "unlocktime": 0},
+        ]}}).encode())
+    monkeypatch.setattr(steam.urllib.request, "urlopen", ok)
+    assert steam.fetch_unlocked(1174180, STEAM_ID, "k") == {"Achievement1": 1700000000}
+
+    def private(url, timeout):
+        body = io.BytesIO(json.dumps({"playerstats": {"error": "Profile is not public", "success": False}}).encode())
+        raise urllib.error.HTTPError(url, 403, "Forbidden", {}, body)
+    monkeypatch.setattr(steam.urllib.request, "urlopen", private)
+    with pytest.raises(steam.SteamError, match="Profile is not public"):
+        steam.fetch_unlocked(1174180, STEAM_ID, "k")
+
+    def bad_key(url, timeout):
+        raise urllib.error.HTTPError(url, 403, "Forbidden", {}, io.BytesIO(b"<html>"))
+    monkeypatch.setattr(steam.urllib.request, "urlopen", bad_key)
+    with pytest.raises(steam.SteamError, match="check the API key"):
+        steam.fetch_unlocked(1174180, STEAM_ID, "k")

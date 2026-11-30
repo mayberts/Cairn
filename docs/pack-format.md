@@ -104,6 +104,7 @@ Edits made in the app rewrite the whole category file, and comments in it are no
 ```yaml
 name: Story missions
 group: Story                   # sidebar heading; default "Checklists"
+order: 10                      # optional; lists show by order (default 100), then id
 sections:
   - id: ch2                    # unique within the checklist
     name: "Chapter 2: Horseshoe Overlook"   # hidden while the section's level is hidden
@@ -114,7 +115,12 @@ sections:
         spoiler: ch3           # optional; overrides the section's level
         notes: ...             # optional
         links: [https://...]   # optional
+        steam: Achievement12   # optional; Steam achievement API name that marks this done when synced
+        implies: [check:story/x, marker:graves/grave-01]   # optional; items certainly done once this is
+        secret: true           # optional; like a hidden achievement, name and notes stay hidden until done
 ```
+
+`tools/import_steam_achievements.py` generates an achievements checklist from Steam's achievement list.
 
 Sections and entries without a spoiler level are always shown.
 
@@ -125,6 +131,17 @@ Each profile has a **reveal level** per mode, which starts at the first level. S
 - Marking an entry done raises the reveal level to that entry's level, since the player has reached it. It never lowers it.
 - The player can raise or lower it from the sidebar. Raising it asks for confirmation first.
 - Hiding happens in the UI. The API returns every name, so this is protection against accidental spoilers, not secrecy.
+
+## Sync sources (Steam)
+
+A mode can sync when its game has `platforms.steam.app_id` and at least one checklist entry has `steam:`. A sync reads the player's unlocked achievements and marks done each linked entry, plus everything in its `implies`. The rules:
+
+- A sync only ever marks items done. It never unticks anything.
+- If the player unticks an item, syncs leave that item alone until the player ticks it again.
+- Items marked by a sync are recorded with their source and shown with a "Steam" tag.
+- Completing an entry through a sync raises the reveal level, just as ticking it by hand does.
+
+Only add an `implies` link when the achievement guarantees the other item is done.
 
 ## Item keys and progress
 
