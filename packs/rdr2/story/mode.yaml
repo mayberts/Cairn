@@ -3,6 +3,20 @@ name: Story
 # Progress saved before packs had a game level used this id.
 previous_ids: [rdr2]
 
+# Chapter levels for the story checklist. Names are shown while a level is
+# hidden, so they say only the chapter number.
+spoilers:
+  label: Chapter
+  levels:
+    - {id: ch1, name: Chapter 1}
+    - {id: ch2, name: Chapter 2}
+    - {id: ch3, name: Chapter 3}
+    - {id: ch4, name: Chapter 4}
+    - {id: ch5, name: Chapter 5}
+    - {id: ch6, name: Chapter 6}
+    - {id: ep1, name: Epilogue part 1}
+    - {id: ep2, name: Epilogue part 2}
+
 # Totals marked "verify" come from general game knowledge, not a checked
 # source. Confirm them before relying on percentages.
 categories:

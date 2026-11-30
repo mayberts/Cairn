@@ -9,6 +9,9 @@ sources:
   - name: jeanropke/RDR2CollectorsMap
     url: https://github.com/jeanropke/RDR2CollectorsMap
     licence: Unlicense
+  - name: Red Dead Wiki (story missions)
+    url: https://reddead.fandom.com/wiki/Missions_in_Redemption_2
+    licence: CC BY-SA
 
 maps:
   - id: world
