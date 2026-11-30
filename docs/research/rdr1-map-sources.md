@@ -1,0 +1,160 @@
+# Red Dead Redemption (2010): open map and marker sources
+
+Checked 2026-11-30. The question: is there an openly licensed source of (a) a map image or tile set and (b) map marker coordinates for collectibles and points of interest in **Red Dead Redemption** (2010; PC release 2024, Steam app 2668510), including *Undead Nightmare*, that a Cairn pack could use? MapGenie (mapgenie.io, rdr2map.com and similar), IGN maps, and anything derived from them are ruled out.
+
+## Summary
+
+| Need | Usable open source? | Notes |
+|------|---------------------|-------|
+| Map image or tiles | **No** | No openly licensed image of the game map was found. The one CC-licensed map, JFlynnXYZ/RDR_DetailedGameMap (CC BY 4.0), is traced from Rockstar's in-game map and says so: "In-game map and logo: ©2006-2020 Rockstar Games. All rights reserved." No Rockstar-hosted RDR1 web map was found (Rockstar's hosts were unreachable from here). |
+| Treasure hunts (9 + 5 *Undead Nightmare*) | **No coordinates** | Red Dead Wiki has text directions and named places (CC BY-SA). Its map crops have no licence. |
+| Gang hideouts | **Approximate, names only** | Wiki lists them by place name. 3 are positioned on the wiki's Nuevo Paraíso interactive map (CC BY-SA, game-derived image). Some (Fort Mercer, Gaptooth Breach, Twin Rocks, Tesoro Azul, Nosalida) are in trainer teleport lists. |
+| Strangers start points | **No** | Wiki text only. |
+| Legendary animals (4 SP + 4 MP DLC) | **No coordinates** | Wiki names a place per animal (for example Khan the Jaguar at Ojo del Diablo). |
+| Plants / herbs | **No** | Nothing found. |
+| Ambient challenge items, outfit pieces | **No** | Nothing found. |
+| *Undead Nightmare*: graveyards, towns to save, unicorn, four horses | **No coordinates** | Wiki text only. The unicorn is described as "northwest of Torquemada and northeast of Diez Coronas". |
+| Town and place positions (for calibration) | **Yes, small** | 29 towns and landmarks in world coordinates in connor-ms/RDR-Trainer (GPL-3.0); 9 in TheRouletteBoi/RedDeadRedemption_PS3 (MIT). Enough to fit a world-to-image transform (see [Coordinate conversion](#coordinate-conversion)). |
+
+In short, there is no RDR1 equivalent of jeanropke's RDR2 data. A Cairn RDR1 pack would be a checklist, optionally with markers placed by hand in edit mode. A map would need an image the user supplies themselves, or one Cairn links to and does not ship.
+
+## Candidates
+
+| Candidate | Contents | Licence (covers data?) | Provenance | Verdict |
+|-----------|----------|------------------------|------------|---------|
+| [JFlynnXYZ/RDR_DetailedGameMap](https://github.com/JFlynnXYZ/RDR_DetailedGameMap) | One A3 vector map (Illustrator/PDF, 13.8 MB) with towns, roads, hideouts, gold (treasure) locations, animals, legendary animals | CC BY 4.0, repo-wide. The map itself says the in-game map is Rockstar's, all rights reserved. | "Auto-traced image of the RDR background" (README) | **Not usable as an open map.** The licence covers Flynn's additions, not Rockstar's traced base. No coordinates, only placed icons. |
+| Red Dead Wiki `Map:Nuevo Paraíso Interactive Map` | 33 place markers (3 hideouts, 2 towns, 7 settlements, ...) in pixel coordinates on a 1470×700 image | Wiki text CC BY-SA. The image file has no licence or source. | Hand-placed by an editor (2026) | **Marker positions only as approximate place pins, for Mexico only.** The image is not usable. |
+| Red Dead Wiki pages (Treasure Hunter Challenges, Gang Hideouts, Strangers, Legendary Animals, Unicorn, Four Horses, Undead Treasure Hunter, Outfits, ...) | Text directions, named places, counts | CC BY-SA | Editors | **Text only.** Usable for checklist entries with credit. |
+| Red Dead Wiki map images (`Mainmap.jpg`, `RDR-World_Map.jpg`, `Rdr-strangers.jpg`, per-location `…Map.png` crops, treasure map scans) | Scans and screenshots of the game map | None stated, `{{None selected}}`, or `{{Self}}`/`{{PD}}` on a screenshot | Game screenshots and the boxed paper map | **Not usable** (Rockstar's imagery; licence tags on screenshots are not credible). |
+| [connor-ms/RDR-Trainer](https://github.com/connor-ms/RDR-Trainer) `src/mods/teleport.c` | 29 teleport points (towns, Benedict Point, Lake Don Julio, Serendipity's Wreck, ...) | GPL-3.0, repo-wide | Recorded in-game | **Usable for calibration.** Copying the list into a pack would arguably bring GPL terms. Not a marker source. |
+| [TheRouletteBoi/RedDeadRedemption_PS3](https://github.com/TheRouletteBoi/RedDeadRedemption_PS3) `src/Submenus.cpp` | 9 teleport points | MIT | Recorded in-game | Usable for calibration; too few to be markers. |
+| [Foxxyyy/CodeX.Games.RDR1](https://github.com/Foxxyyy/CodeX.Games.RDR1) `RDR1Map.cs` | 23 town spawn points in world coordinates; a game-file viewer | **None** | Game files | Not usable (all rights reserved). Agrees with the trainer data. |
+| [Foxxyyy/Random-Game-Stuff](https://github.com/Foxxyyy/Random-Game-Stuff) | `rdr_map_wtb_bounds.png` (6144×4608 game map with terrain-tile grid), sector and layout name lists | **None** | Game map and files | Not usable. |
+| [dubrovskiy-yevhen-stakelogic/rdr1-quest](https://github.com/dubrovskiy-yevhen-stakelogic/rdr1-quest) `native/src/stereo/Teleport.h` | Town teleports | MIT | Copied from connor-ms/RDR-Trainer (comment at line 131) | Not a new source; the GPL list it copies keeps its GPL terms. |
+| [Red-Mods/RDRMP-Docs](https://github.com/Red-Mods/RDRMP-Docs) | 140 world-sector and 391 child-sector names, natives | MIT | Game files | No coordinates. |
+| Red-Mods/RDR2-Decompiled-Scripts (despite the name, RDR1 scripts) | Decompiled game scripts (treasure, zombie, hideout scripts with coordinates) | None (repository); the content is Rockstar's code | Game files | **Not used or downloaded.** Same rule as for RDR2: no game-file extracts. |
+| [salty-max/hundo](https://github.com/salty-max/hundo) `apps/rdr` | RDR1 100% checklist text (missions, Strangers, outfits, hideouts, ...) | **None** | Compiled from ireddead.com and PowerPyx (`sources.ts`) | Not usable; no coordinates. |
+| [deomkds/rdr-checklist](https://github.com/deomkds/rdr-checklist) | RDR1 100% checklist (one HTML file) | GPL-3.0 | Not stated | No coordinates. |
+| GLITCHEDMATR1X/XeniaLive `rdrmp_world_manifest_v8.json` | Sector names copied from RDRMP-Docs | Xenia's BSD licence | — | No coordinates. |
+| GitLab (`search=red dead redemption`, `rdr1`, `undead nightmare`, `reddead`) | nothing RDR1 | — | — | Nothing found. |
+
+## Details
+
+### JFlynnXYZ/RDR_DetailedGameMap
+
+- Cloned at `a995fea94a6b7b6f0f3a05c971dfa69624e35799` (2020-07-20, the last of 4 commits, all 2020-07-20).
+- **Files:** `01_source/RDR_DetailedGameMap.ai` (a PDF 1.5 file, 1417×1069 pt, A3), a banner PNG, Illustrator export scripts, `LICENSE.MD` (full CC BY 4.0 text).
+- **README:** "a detailed Red Dead Redemption™ map that was created from a wide range of sources from the original Rockstar® game … Version 2.0 was made Creative Commons on 2020/07/17." Its notes say: "Background is using a auto-traced image of the RDR background."
+- **Text on the map itself** (`pdftotext`): "In-game map and logo: ©2006-2020 Rockstar Games. All rights reserved. Initial work by JFlynnXYZ (2020). This work is licensed under a Creative Commons Attribution 4.0 International License."
+- **Contents** (from the banner image): roads, paths, rails, border, hideouts, buildings, numbered gold (treasure) locations, animal-species areas, 8 legendary animals (4 single-player, 4 multiplayer DLC), and service icons (gunsmith, doctor, saloon, ...).
+- The README says the map was first uploaded to the Red Dead Wiki. The wiki copy `File:Red-Dead-Redemption-Detailed-Game-Map.jpg` (9210×6513, uploaded 2020-07-20) has no licence on its file page.
+- **Verdict.** Fact: the author licenses his work as CC BY 4.0 and states that the underlying map is Rockstar's, all rights reserved. Inference: the terrain is a trace of Rockstar's map, so it is not an open map. The icons are positions on a print layout, not data. Shipping it in Cairn would carry the same risk as shipping a screenshot of the game map.
+
+### Red Dead Wiki (MediaWiki API only)
+
+The wiki reports `rightsinfo` CC-BY-SA and runs MediaWiki 1.43.10. All reads used `api.php`. HTML pages were not fetched.
+
+- **Interactive maps.** Namespace 2900 (`Map:`, content model `interactivemap`) holds 9 maps. Only one is RDR1: `Map:Nuevo Paraíso Interactive Map`, revision 475736 (2026-09-19, The Spartan Ghost). The others are RDR2 regions and Red Dead Online. There is no RDR1 New Austin or West Elizabeth map. The GeoJson namespace (420) is empty.
+  - Format: `coordinateOrder: xy`, `origin: bottom-left`, `mapBounds [[0,0],[1470,700]]`, image `Nuevo Paraiso Map.png`. It has 7 categories and 33 markers: Regions 3, Towns 2, Settlements 7, Hideouts 3 (Rancho Polvo, Tesoro Azul, Nosalida), Bridges and Ports 4, Natural Formations 11, Etc. 3.
+  - `File:Nuevo Paraiso Map.png` (1470×700, uploaded 2026-03-06) has an empty description: no source, no licence. It could not be downloaded, because the proxy blocks `static.wikia.nocookie.net`.
+  - Sample entries: Chuparosa [608.3, 254.4], Escalera [160.1, 229.6], Torquemada [1407.1, 473.8]. West-to-east order matches the game. All 10 places that also appear in the trainer list fit a single affine transform (see below).
+- **Category pages** (`action=parse&prop=wikitext|images`). None has coordinates. They give text directions and named places:
+
+  | Page | Revision |
+  |------|----------|
+  | Treasure Hunter Challenges | 474969 |
+  | Undead Treasure Hunter | 454232 |
+  | Gang Hideouts | 475936 |
+  | Strangers | 477595 |
+  | Legendary Animals | 477568 |
+  | Four Horses of the Apocalypse | 475950 |
+  | Unicorn | 476739 |
+  | Outfits in Redemption | 475176 |
+  | Undead Nightmare Challenges | 475941 |
+  | Single-player Challenges in Redemption | 475311 |
+  | Locations in Redemption | 476283 |
+  | Map in Redemption | 471568 |
+
+  Examples:
+  - Treasure Rank 2 is at "The Hanging Rock at the crossroads north of Armadillo".
+  - Legendary animals: Khan the Jaguar at Ojo del Diablo, Gordo the Boar at Stillwater Creek, Lobo the Wolf at Tall Trees, Brumas the Bear at Nekoti Rock. The multiplayer DLC animals are Demi, Keifer, Roberto and Wilbur.
+  - The New Austin main-game hideouts are Fort Mercer, Gaptooth Breach, Pike's Basin, Solomon's Folly, Tumbleweed and Twin Rocks.
+  - "Locations in Redemption" says there are 94 locations.
+- **Location pages** (`Ojo del Diablo` 475897, `The Hanging Rock` 455421, `Twin Rocks` 476736). The infobox gives territory, region and type (for example "Treasure #6 Location") and a map crop (`OjoDiabloMap.png`, `HangingRockMap.png`, `TwinRocksMap.png`). They give no coordinates. So the wiki can say which **named place** an item is at, but not where that place is.
+- **Map images** (`prop=imageinfo|revisions|categories`):
+
+  | File | Size | Uploaded | Licence on file page |
+  |------|------|----------|----------------------|
+  | `Mainmap.jpg` ("Hig-res image taken from original map") | 6546×5106 | 2010 | none |
+  | `RDR-World_Map.jpg` | 2179×1588 | 2021 | none |
+  | `Rdr-strangers.jpg` | — | 2015 | none |
+  | `Coyote_Location.jpg` | — | — | `{{None selected}}` |
+  | `Rank_4_Treasure_Location.jpg` | — | — | `{{None selected}}` |
+  | `Unicorn_location.jpg` | — | — | none |
+  | `Rdr_treasure_map01.jpg` (a game screenshot of the treasure map) | — | — | `{{Self}}` |
+  | `Treasure_hunter_rank_9_map_location.jpg` (a game screenshot) | — | — | `{{PD}}` |
+
+  An uploader's own tag on a screenshot of Rockstar's game does not make the image free. None of these images is usable.
+
+### Trainer teleport lists (calibration data)
+
+- **connor-ms/RDR-Trainer**: HEAD `bcdd67160546c6c3fa75983772690962c78c6b11` (2021-02-02). `src/mods/teleport.c` has been unchanged since `5b421a0` (2020-09-18). `LICENSE` is GPL-3.0, the repository's only licence.
+  - 29 named points, as `loc.x`, `loc.y` (height), `loc.z`: Agave Viejo, Armadillo, Beecher's Hope, Benedict Point, Blackwater, Casa Madrugada, Chuparosa, Cochinay, Coot's Chapel, El Matadero, El Presidio, Escalera, Fort Mercer, Gaptooth Breach, Lake Don Julio, Las Hermanas, Manzanita Post, MacFarlane's Ranch, Nosalida, Pacific Union Camp, Plainview, Rathskeller Fork, Ridgewood Farm, Serendipity's Wreck, Thieves' Landing, Tumbleweed, Tesoro Azul, Torquemada, Twin Rocks.
+  - The trainer targets the original console script engine (it was written before the PC release). The PC port uses the same world space: rdr1-quest, a PC/Android project, says "Armadillo matches our saloon spot, same world space".
+- **TheRouletteBoi/RedDeadRedemption_PS3**: `7bec3ada14e11b80aaf94699f020a55559d010c5` (2024-11-14), MIT. 9 teleports in `src/Submenus.cpp` lines 84–92, for example Armadillo (-2171, 23, 2592).
+- **Foxxyyy/CodeX.Games.RDR1**: `95944227352a749b511f4ed10ac09999b01101dc` (2026-10-24), no licence. `RDR1Map.cs` lines 48–70 hold 23 spawn points. They are written as (z, x, height) relative to the trainer's (x, height, z): Armadillo (2617.4, -2180.6, 20.2) against the trainer's (-2175.62, 16.31, 2613.50), about 6 m apart. This is independent agreement on the world system.
+- **Sanity check.** Axes: Blackwater (far north-east on the map) is at x = 711, z = 1253. Escalera (far south-west) is at x = -4279, z = 4448. Torquemada (far south-east) is at x = 377, z = 3460. So, in these values, **+x is east and +z is south**, and y is height.
+
+## Coordinate conversion
+
+A world-to-image transform can be derived from known town positions. Test case: the 10 Mexican places that are in both connor-ms's teleport list and the wiki's Nuevo Paraíso interactive map. A least-squares affine fit gives:
+
+- `px = 0.2663·x + 0.0155·z + 1253.2`
+- `py = −0.0010·x − 0.2653·z + 1391.4` (pixels, origin bottom-left, 1470×700 image)
+
+The fit is almost a pure scale (0.266 px per world unit on both axes, about 3.76 m per pixel) plus an offset, with a negligible rotation.
+
+| Fit | Error per place (px) |
+|-----|----------------------|
+| All 10 places | 0.6 (Torquemada) to 26.5 (Escalera), median about 7 |
+| Leave one out | 0.9 to 38.5 |
+
+The errors are about 2–100 m. That matches the inputs: the wiki pins are hand-placed labels, and teleport points are spots near a town, not its centre.
+
+For Cairn's image-map convention (`[-y, x]` with the origin top-left), `lat = py − height` and `lng = px`. With any map image, three or more recognisable towns from the teleport list are enough to fit such a transform. Five or more are better, spread across the map.
+
+## Hosts
+
+- **Reachable:** `api.github.com` (repository and code search; per-repository API calls are refused for repositories not attached to the session), `github.com` git clones, `gitlab.com` API, `reddead.fandom.com/api.php`.
+- **Refused by the network proxy:**
+  - Rockstar: `www.rockstargames.com`, `socialclub.rockstargames.com`, `s.rsg.sc`, `media.rockstargames.com`;
+  - Wikimedia: `commons.wikimedia.org`, `en.wikipedia.org`;
+  - Fandom's image CDN: `static.wikia.nocookie.net`;
+  - other forges: `gitee.com`, `codeberg.org`;
+  - mod and guide sites: `www.nexusmods.com`, `www.ireddead.com`, `jflynn.xyz`, `web.archive.org`, `rdr.hundo.quest`.
+- **Other:** `sourceforge.net` returned 403. WebFetch could not resolve `www.rockstargames.com`, `commons.wikimedia.org` or `jflynn.xyz`.
+
+## Not established
+
+- **Whether Rockstar hosts an official RDR1 map** (like RDR2's `s.rsg.sc` tiles). Rockstar's sites could not be reached. A web search found no official RDR1 web map, and no such tile host turned up in any repository examined. This is unconfirmed, not ruled out.
+- **Wikimedia Commons** could not be searched. It is unlikely to hold a free map of a commercial game.
+- **The source of the wiki's `Nuevo Paraiso Map.png`.** It has no description and could not be downloaded to inspect.
+- **Exact world positions of collectibles.** RDR1 has no equivalent of RDR2's RDOMap. The decompiled RDR1 scripts on GitHub contain coordinates (for example for treasure and *Undead Nightmare* scripts), but they are Rockstar's code and were deliberately not opened or used.
+- **Whether RDR2's New Austin matches RDR1's** closely enough to reuse RDR2 data. The two are different builds of the region, and Nuevo Paraíso is not in RDR2. Not investigated.
+- **Missed repositories.** Only GitHub repository and code search and GitLab project search were used. Repositories on blocked forges (gitee, Codeberg) and mod sites (Nexus Mods) were not searched.
+
+## Recommendation
+
+- **Fact.** No openly licensed RDR1 map image or collectible coordinate set was found.
+  - The only CC-licensed map is a trace of Rockstar's map, and it says the base is Rockstar's, all rights reserved.
+  - The Red Dead Wiki gives CC BY-SA text with named places for every category asked about (treasure, hideouts, Strangers, legendary animals, outfits, *Undead Nightmare* items), but no coordinates. The one RDR1 interactive map has 33 place pins in Mexico.
+  - Town positions in world coordinates are available under GPL-3.0 (29) and MIT (9).
+- **Inference.** An RDR1 pack can be a full checklist from the wiki's text, credited as CC BY-SA, as for the RDR2 missions. Map markers would have to be placed by players, or placed approximately at named places.
+- **Recommendation.**
+  1. Build the RDR1 pack (and an *Undead Nightmare* mode) as **checklist-only**. Pack maps are optional, so this needs no code changes. Take names and counts from the wiki pages and revisions listed above, and credit "Red Dead Wiki (CC BY-SA)" in `sources`.
+  2. Do not ship a map image. If a map is wanted later, the safest options are:
+     - an image the user supplies locally under `data/packs/`, not committed to the repository;
+     - or an official Rockstar-hosted image linked at runtime, if one turns up (check once `rockstargames.com` is reachable).
+     
+     Do not use JFlynn's map, the wiki's map images or `Random-Game-Stuff`'s map.
+  3. If a map image is added, calibrate it with the affine fit above against 5 or more towns. Use the MIT list as the shipped reference, or keep the GPL-3.0 list as an external input that is not copied into the pack. Then markers can be placed in edit mode. Approximate pins at named places (hideouts, legendary animals, treasure sites) can come from the wiki's place names plus hand placement, never from game-file extracts.

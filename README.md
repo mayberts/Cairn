@@ -10,6 +10,8 @@ Included:
 |------|------|----------|
 | Red Dead Redemption 2 | Story | 123 story missions by chapter, with chapter spoiler hiding, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2) (CC BY-SA). Collectible positions: dinosaur bones, dreamcatchers, rock carvings, graves, wilderness chests, orchids, alligator eggs, and legendary animals and fish (approximate areas), from [jeanropke/RDOMap](https://github.com/jeanropke/RDOMap) (Unlicense). 143 cigarette cards from [Z-eus/RDR2-Cigarette-Card-Location](https://github.com/Z-eus/RDR2-Cigarette-Card-Location) (Apache-2.0). Treasure hunts have no open source; place them in the app as you find them. |
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
+| Red Dead Redemption | Story | 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). Checklists only for now: no openly licensed map source yet. |
+| Red Dead Redemption | Undead Nightmare | 8 main and 6 side missions (Red Dead Wiki, CC BY-SA). |
 
 ## Run locally
 

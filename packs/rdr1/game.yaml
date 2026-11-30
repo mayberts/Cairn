@@ -1,0 +1,14 @@
+format: 1
+id: rdr1
+name: Red Dead Redemption
+platforms:
+  steam:
+    app_id: 2668510
+
+sources:
+  - name: Red Dead Wiki (missions)
+    url: https://reddead.fandom.com/wiki/Missions_in_Redemption
+    licence: CC BY-SA
+
+# No maps yet: no openly licensed RDR1 map source has been found
+# (see docs/research/rdr1-map-sources.md). The modes are checklist-only.

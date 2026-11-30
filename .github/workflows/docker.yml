@@ -68,6 +68,8 @@ jobs:
           docker buildx build --load -t cairn:smoke .
           docker run -d --name smoke -p 8000:8000 cairn:smoke
           for i in $(seq 1 20); do curl -sf localhost:8000/api/health && break; sleep 1; done
-          curl -sf localhost:8000/api/health | grep -q '"games":1,"modes":2'
+          # Every bundled pack must load: compare with the packs in the repo.
+          games=$(ls -d packs/*/ | wc -l); modes=$(ls packs/*/*/mode.yaml | wc -l)
+          curl -sf localhost:8000/api/health | grep -q "\"games\":$games,\"modes\":$modes"
           curl -sf localhost:8000/ | grep -q '<title>Cairn</title>'
           docker exec smoke ls /data/packs/rdr2/game.yaml /data/packs/rdr2/story/mode.yaml
