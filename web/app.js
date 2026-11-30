@@ -11,6 +11,9 @@ const state = {
   mapId: null, // map currently shown
   view: "map", // "map" or "checklist"
   reveal: null, // furthest spoiler level id shown
+  sources: {}, // item key -> sync source ("steam") for items a sync ticked
+  steam: { available: false, last_sync: null },
+  steamId: null,
   summary: null,
   visible: new Set(), // category ids shown on the map
   variant: "",
@@ -562,6 +565,7 @@ async function toggleItem(item, done) {
   }
   if (done) state.found.add(item.key);
   else state.found.delete(item.key);
+  delete state.sources[item.key];
   if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
   renderProgress();
   renderChecklists();
@@ -602,11 +606,15 @@ function renderChecklists() {
             }
             const done = state.found.has(item.key);
             const links = item.links.map(safeUrl).filter(Boolean);
-            return el("li", { class: `item${done ? " done" : ""}` },
+            // Like a hidden achievement: keep name and notes back until done.
+            const secret = item.secret && !done;
+            const source = state.sources[item.key];
+            return el("li", { class: `item${done ? " done" : ""}${secret ? " secret" : ""}` },
               el("label", {},
                 el("input", { type: "checkbox", checked: done, onchange: (e) => toggleItem(item, e.target.checked) }),
-                el("span", { class: "item-name" }, item.name)),
-              item.notes ? el("p", { class: "notes" }, item.notes) : null,
+                el("span", { class: "item-name" }, secret ? "Hidden achievement" : item.name),
+                source ? el("span", { class: "badge", title: `Ticked by ${source} sync` }, source) : null),
+              item.notes && !secret ? el("p", { class: "notes" }, item.notes) : null,
               links.length ? el("p", { class: "notes" }, links.map((u, i) =>
                 el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, `${new URL(u).hostname}${links.length > 1 ? ` (${i + 1})` : ""} `))) : null);
           })));
@@ -621,6 +629,54 @@ async function reloadProgress() {
   state.found = new Set(p.done);
   state.summary = p.summary;
   state.reveal = p.reveal;
+  state.sources = p.sources || {};
+  state.steam = p.steam || { available: false, last_sync: null };
+}
+
+// ---------- Steam sync ----------
+
+function renderSteam() {
+  const panel = $("#steam-panel");
+  panel.hidden = !state.steam.available;
+  if (!state.steam.available) return;
+  const body = $("#steam-body");
+  if (!state.config.steam) {
+    body.replaceChildren(el("p", { class: "hint" },
+      "Steam sync is not set up on the server. Set STEAM_API_KEY in its environment."));
+    return;
+  }
+  const last = state.steam.last_sync;
+  const status = el("p", { class: "hint", id: "steam-status" },
+    last ? `Last sync ${new Date(last.at).toLocaleString()}: ${last.unlocked} unlocked, ${last.added} newly ticked.` : "Not synced yet.");
+  const input = el("input", { type: "text", inputmode: "numeric", placeholder: "SteamID64 (7656119…)", value: state.steamId || "", "aria-label": "SteamID64" });
+  const save = el("button", { type: "button", onclick: async () => {
+    try {
+      const r = await api("PUT", "/api/profile", { steam_id: input.value.trim() || null });
+      state.steamId = r.steam_id;
+      renderSteam();
+    } catch (err) {
+      status.textContent = err.message;
+    }
+  } }, state.steamId ? "Update" : "Link");
+  const sync = el("button", { type: "button", class: "primary", disabled: !state.steamId, onclick: async (e) => {
+    e.target.disabled = true;
+    status.textContent = "Syncing…";
+    try {
+      const r = await api("POST", `${modeUrl()}/sync/steam`);
+      await reloadProgress();
+      if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
+      renderSidebar();
+      renderProgress();
+      renderMarkers();
+      if (state.view === "checklist") renderChecklists();
+      renderSteam();
+      $("#steam-status").textContent += r.added.length ? "" : " Nothing new.";
+    } catch (err) {
+      status.textContent = `Sync failed: ${err.message}`;
+      e.target.disabled = false;
+    }
+  } }, "Sync now");
+  body.replaceChildren(el("div", { class: "steam-row" }, input, save), el("div", { class: "buttons" }, sync), status);
 }
 
 async function loadPack(ref) {
@@ -649,11 +705,17 @@ async function loadPack(ref) {
   renderSidebar();
   renderProgress();
   renderMarkers();
+  renderSteam();
   if (location.hash !== `#${ref}`) history.replaceState(null, "", `#${ref}`);
 }
 
 async function init() {
   state.config = await api("GET", "/api/config");
+  try {
+    state.steamId = (await api("GET", "/api/profile")).steam_id;
+  } catch (_) {
+    state.steamId = null;
+  }
   const games = await api("GET", "/api/games");
   const refs = games.flatMap((g) => g.modes.map((m) => `${g.id}/${m.id}`));
   const sel = $("#pack-select");
@@ -688,6 +750,7 @@ async function init() {
     state.summary = await api("DELETE", `${modeUrl()}/progress`);
     state.reveal = state.summary.reveal;
     state.found = new Set();
+    state.sources = {};
     renderSidebar();
     renderProgress();
     renderMarkers();

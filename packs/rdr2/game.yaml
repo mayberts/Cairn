@@ -15,6 +15,9 @@ sources:
   - name: jeanropke/RDOMap (story collectibles, legendaries)
     url: https://github.com/jeanropke/RDOMap
     licence: Unlicense
+  - name: Steam achievement list (names and descriptions belong to Rockstar Games)
+    url: https://store.steampowered.com/app/1174180/
+    licence: Rockstar Games
   - name: Z-eus/RDR2-Cigarette-Card-Location (cigarette cards; Z-eus, Aku, bytesizd)
     url: https://github.com/Z-eus/RDR2-Cigarette-Card-Location
     licence: Apache-2.0

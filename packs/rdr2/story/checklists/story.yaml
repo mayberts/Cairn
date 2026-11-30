@@ -5,6 +5,7 @@
 # Re-running the importer overwrites this file.
 name: Story missions
 group: Story
+order: 10
 sections:
 - id: chapter-1
   name: 'Chapter 1: Colter'

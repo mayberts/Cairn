@@ -131,6 +131,12 @@ class ChecklistItem:
     spoiler: str | None = None  # spoiler level id; None = never hidden
     notes: str = ""
     links: list[str] = field(default_factory=list)
+    # Platform achievement that marks this entry done when synced, e.g. Steam's API name.
+    steam: str | None = None
+    # Other item keys that are certainly done once this one is.
+    implies: list[str] = field(default_factory=list)
+    # Like a hidden achievement: name and notes are hidden until done.
+    secret: bool = False
 
     @property
     def key(self) -> str:
@@ -139,7 +145,7 @@ class ChecklistItem:
     def to_api(self) -> dict[str, Any]:
         return {
             "id": self.id, "key": self.key, "name": self.name, "spoiler": self.spoiler,
-            "notes": self.notes, "links": self.links,
+            "notes": self.notes, "links": self.links, "steam": self.steam, "secret": self.secret,
         }
 
 
@@ -160,6 +166,7 @@ class Checklist:
     name: str
     group: str
     sections: list[ChecklistSection]
+    order: int = 100  # lists are shown by order, then id
 
     def items(self) -> list[ChecklistItem]:
         return [i for s in self.sections for i in s.items]
@@ -204,6 +211,10 @@ class Mode:
     def tracked_keys(self) -> set[str]:
         markers = {k for k, m in self.markers.items() if self.categories[m.category].tracked}
         return markers | set(self.checklist_items())
+
+    def steam_items(self) -> dict[str, ChecklistItem]:
+        """Checklist entries linked to a Steam achievement, by achievement API name."""
+        return {i.steam: i for i in self.checklist_items().values() if i.steam}
 
     def summary(self) -> dict[str, Any]:
         return {"id": self.id, "name": self.name}
@@ -427,10 +438,14 @@ def _load_checklist(path: Path, spoiler_ids: list[str], errors: list[str]) -> Ch
                 spoiler=spoiler_of(it.get("spoiler"), sec_spoiler, iat),
                 notes=str(it.get("notes") or ""),
                 links=[str(u) for u in it.get("links") or []],
+                steam=str(it["steam"]) if it.get("steam") else None,
+                implies=[str(k) for k in it.get("implies") or []],
+                secret=bool(it.get("secret", False)),
             ))
         sections.append(ChecklistSection(sec["id"], str(sec.get("name") or sec["id"]), sec_spoiler, items))
     return Checklist(
-        id=list_id, name=str(raw.get("name") or list_id), group=str(raw.get("group") or "Checklists"), sections=sections
+        id=list_id, name=str(raw.get("name") or list_id), group=str(raw.get("group") or "Checklists"),
+        sections=sections, order=int(raw.get("order", 100)),
     )
 
 
@@ -485,12 +500,28 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
     )
 
     checklist_dir = path / "checklists"
+    loaded = []
     for cfile in sorted(checklist_dir.glob("*.yaml")) if checklist_dir.is_dir() else []:
         checklist = _load_checklist(cfile, mode.spoiler_ids(), errors)
         if checklist is not None:
-            mode.checklists[checklist.id] = checklist
+            loaded.append(checklist)
+    for checklist in sorted(loaded, key=lambda c: (c.order, c.id)):
+        mode.checklists[checklist.id] = checklist
     if not categories and not mode.checklists:
         errors.append("mode declares no categories and has no checklists")
+
+    # Cross-checks that need the whole mode loaded.
+    tracked = mode.tracked_keys()
+    steam_seen: dict[str, str] = {}
+    for item in mode.checklist_items().values():
+        for key in item.implies:
+            if key not in tracked or key == item.key:
+                errors.append(f"checklists/{item.checklist}: {item.id} implies unknown item {key!r}")
+        if item.steam:
+            if item.steam in steam_seen:
+                errors.append(f"checklists/{item.checklist}: steam achievement {item.steam!r} "
+                              f"is on both {steam_seen[item.steam]} and {item.key}")
+            steam_seen[item.steam] = item.key
 
     markers_dir = path / "markers"
     for mfile in sorted(markers_dir.glob("*.yaml")) if markers_dir.is_dir() else []:

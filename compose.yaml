@@ -8,6 +8,9 @@ services:
       # Lets the UI add, move and delete markers. There is no login, so anyone
       # who can reach the port can edit packs: keep it on a trusted network.
       CAIRN_EDITING: "1"
+      # Steam achievement sync. Put the key in a .env file next to this one
+      # (STEAM_API_KEY=...) rather than in this file.
+      STEAM_API_KEY: ${STEAM_API_KEY:-}
     volumes:
       # Progress database and packs (seeded from the image on first start).
       - ./data:/data

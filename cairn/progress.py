@@ -19,7 +19,7 @@ from .packs import Mode
 
 log = logging.getLogger("cairn")
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS done (
@@ -54,6 +54,15 @@ class ProgressStore:
             self._conn.executescript(SCHEMA)
             if self._version() < 1:
                 self._migrate_v0(resolve_legacy or (lambda _: None))
+                self._conn.execute("PRAGMA user_version = 1")
+            if self._version() < 2:
+                # Where a done mark came from ("user", "steam"), and items the user
+                # unticked, which sync must then leave alone.
+                self._conn.execute("ALTER TABLE done ADD COLUMN source TEXT NOT NULL DEFAULT 'user'")
+                self._conn.execute(
+                    "CREATE TABLE IF NOT EXISTS dismissed (profile TEXT NOT NULL, game TEXT NOT NULL,"
+                    " mode TEXT NOT NULL, item TEXT NOT NULL, PRIMARY KEY (profile, game, mode, item))"
+                )
                 self._conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def _version(self) -> int:
@@ -92,22 +101,82 @@ class ProgressStore:
         return {r[0] for r in rows}
 
     def set_done(self, profile: str, mode: Mode, item: str, done: bool) -> None:
+        """A change made by the player. Unticking also tells sync to leave the
+        item alone from now on; ticking it again lifts that."""
+        ids = (profile, mode.game.id, mode.id, item)
         with self._lock, self._conn:
             if done:
                 self._conn.execute(
-                    "INSERT OR IGNORE INTO done (profile, game, mode, item) VALUES (?, ?, ?, ?)",
-                    (profile, mode.game.id, mode.id, item),
+                    "INSERT OR IGNORE INTO done (profile, game, mode, item, source) VALUES (?, ?, ?, ?, 'user')", ids
+                )
+                self._conn.execute(
+                    "DELETE FROM dismissed WHERE profile = ? AND game = ? AND mode = ? AND item = ?", ids
                 )
             else:
                 self._conn.execute(
-                    "DELETE FROM done WHERE profile = ? AND game = ? AND mode = ? AND item = ?",
-                    (profile, mode.game.id, mode.id, item),
+                    "DELETE FROM done WHERE profile = ? AND game = ? AND mode = ? AND item = ?", ids
                 )
+                self._conn.execute("INSERT OR IGNORE INTO dismissed VALUES (?, ?, ?, ?)", ids)
+
+    def apply_sync(self, profile: str, mode: Mode, items: set[str], source: str) -> list[str]:
+        """Mark items done on behalf of a sync source. Never unticks anything and
+        skips items the player has unticked. Returns the keys newly marked."""
+        with self._lock, self._conn:
+            params = (profile, mode.game.id, mode.id)
+            skip = {r[0] for r in self._conn.execute(
+                "SELECT item FROM done WHERE profile = ? AND game = ? AND mode = ?"
+                " UNION SELECT item FROM dismissed WHERE profile = ? AND game = ? AND mode = ?",
+                params + params,
+            )}
+            added = sorted(items - skip)
+            self._conn.executemany(
+                "INSERT INTO done (profile, game, mode, item, source) VALUES (?, ?, ?, ?, ?)",
+                [(*params, key, source) for key in added],
+            )
+        return added
+
+    def sources(self, profile: str, mode: Mode) -> dict[str, str]:
+        """Done items that were marked by a sync source, with that source."""
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT item, source FROM done WHERE profile = ? AND game = ? AND mode = ? AND source != 'user'",
+                (profile, mode.game.id, mode.id),
+            ).fetchall()
+        return dict(rows)
+
+    def get_profile_setting(self, profile: str, key: str) -> str | None:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT value FROM settings WHERE profile = ? AND game = '' AND mode = '' AND key = ?",
+                (profile, key),
+            ).fetchone()
+        return row[0] if row else None
+
+    def set_profile_setting(self, profile: str, key: str, value: str | None) -> None:
+        with self._lock, self._conn:
+            if value is None:
+                self._conn.execute(
+                    "DELETE FROM settings WHERE profile = ? AND game = '' AND mode = '' AND key = ?", (profile, key)
+                )
+            else:
+                self._conn.execute(
+                    "INSERT INTO settings (profile, game, mode, key, value) VALUES (?, '', '', ?, ?)"
+                    " ON CONFLICT (profile, game, mode, key) DO UPDATE SET value = excluded.value",
+                    (profile, key, value),
+                )
+
+    def profiles_with(self, key: str) -> dict[str, str]:
+        """Every profile that has a given profile setting, e.g. a linked Steam ID."""
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT profile, value FROM settings WHERE game = '' AND mode = '' AND key = ?", (key,)
+            ).fetchall()
+        return dict(rows)
 
     def reset(self, profile: str, mode: Mode) -> None:
         """Clear done items and the spoiler reveal level."""
         with self._lock, self._conn:
-            for table in ("done", "settings"):
+            for table in ("done", "settings", "dismissed"):
                 self._conn.execute(
                     f"DELETE FROM {table} WHERE profile = ? AND game = ? AND mode = ?",
                     (profile, mode.game.id, mode.id),
