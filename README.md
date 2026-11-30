@@ -10,8 +10,8 @@ Included:
 |------|------|----------|
 | Red Dead Redemption 2 | Story | 123 story missions by chapter, with chapter spoiler hiding, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2) (CC BY-SA). Collectible positions: dinosaur bones, dreamcatchers, rock carvings, graves, wilderness chests, orchids, alligator eggs, and legendary animals and fish (approximate areas), from [jeanropke/RDOMap](https://github.com/jeanropke/RDOMap) (Unlicense). 143 cigarette cards from [Z-eus/RDR2-Cigarette-Card-Location](https://github.com/Z-eus/RDR2-Cigarette-Card-Location) (Apache-2.0). Treasure hunts have no open source; place them in the app as you find them. |
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
-| Red Dead Redemption | Story | 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). Checklists only for now: no openly licensed map source yet. |
-| Red Dead Redemption | Undead Nightmare | 8 main and 6 side missions (Red Dead Wiki, CC BY-SA). |
+| Red Dead Redemption | Story | 41 Steam achievements (synced). 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). Checklists only for now: no openly licensed map source yet. |
+| Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions (Red Dead Wiki, CC BY-SA). |
 
 ## Run locally
 
@@ -156,6 +156,16 @@ uv run python tools/import_steam_achievements.py /tmp/schema.json packs/rdr2/sto
 
 ```bash
 uv run python tools/import_steam_achievements.py /tmp/schema.json packs/rdr2/online --only-prefix "Red Dead Online:"
+```
+
+For Red Dead Redemption (app 2668510), the descriptions don't say which achievements belong to Undead Nightmare, so they are split by API name. The split follows the Red Dead Wiki's achievement table (see `docs/research/rdr1-missions.md`):
+
+```bash
+uv run python tools/import_steam_achievements.py /tmp/rdr1-schema.json packs/rdr1/story --exclude-names ACH42,ACH43,ACH44,ACH45,ACH46,ACH47,ACH48,ACH49,ACH50,ACH51
+```
+
+```bash
+uv run python tools/import_steam_achievements.py /tmp/rdr1-schema.json packs/rdr1/undead-nightmare --only-names ACH42,ACH43,ACH44,ACH45,ACH46,ACH47,ACH48,ACH49,ACH50,ACH51
 ```
 
 Re-import the RDR2 story missions from the Red Dead Wiki's API (see [docs/research/rdr2-missions.md](docs/research/rdr2-missions.md)):
