@@ -64,14 +64,14 @@ docker compose -f compose.yaml -f compose.build.yaml up -d --build
 
 With `CAIRN_AUTH=steam`, everyone signs in with their Steam account. Steam confirms who they are, Cairn never sees a password, and friends need no API key of their own. Each person has their own progress, and the server's `STEAM_API_KEY` syncs everyone's achievements. Their Steam profile's game details must be public.
 
-Only the SteamIDs in `CAIRN_ADMINS` and `CAIRN_USERS` can sign in, and only admins can edit markers. Set `CAIRN_USERS: "*"` to let any Steam account in. Every player uses some of your Steam API quota, so keep it to people you know.
+Who may sign in is set by `CAIRN_USERS`: `*` (as in `.env.example`) lets anyone with a Steam account in, with no approving; a list of SteamID64s restricts it; empty means admins only. Only admins can edit markers. Background sync only covers players who signed in within the last 30 days, so one-off visitors stop using your Steam API quota.
 
 1. Give Cairn a public **HTTPS** address through a reverse proxy, such as SWAG, Nginx Proxy Manager or a Cloudflare Tunnel on Unraid, pointing at port 8000.
 2. In `.env`, set:
    - `CAIRN_AUTH=steam`;
    - `CAIRN_PUBLIC_URL`, the exact address people open, such as `https://cairn.example.com`;
    - `CAIRN_ADMINS`, your SteamID64;
-   - `CAIRN_USERS`, your friends' SteamID64s.
+   - `CAIRN_USERS`, `*` for anyone, or a list of your friends' SteamID64s.
 3. `docker compose up -d`, open the address and sign in. The first time the first admin in `CAIRN_ADMINS` signs in, the progress you saved before sign-in existed (the `default` profile) moves to your account.
 
 Sessions last 30 days and are stored on the server (hashed), so signing out ends them at once. Removing someone from `CAIRN_USERS` ends their access too. Each sign-in is bound to the browser that started it, and changes sent from other websites are refused.
@@ -89,7 +89,7 @@ Sessions last 30 days and are stored on the server (hashed), so signing out ends
 | `CAIRN_AUTH` | `none` | `steam` requires everyone to sign in through Steam (see "Sharing with friends"). `none` is for a single user on a trusted network: no accounts. |
 | `CAIRN_PUBLIC_URL` | unset | The address people open Cairn at. Required with `CAIRN_AUTH=steam`, because Steam returns to it after sign-in. |
 | `CAIRN_ADMINS` | unset | Comma-separated SteamID64s that may sign in and edit markers when sign-in is on. The first one takes over pre-sign-in progress. |
-| `CAIRN_USERS` | unset | Comma-separated SteamID64s of other players allowed to sign in, or `*` for any Steam account. Unset means admins only. |
+| `CAIRN_USERS` | unset | `*` lets any Steam account sign in. A comma-separated list of SteamID64s restricts it. Unset means admins only. |
 | `CAIRN_SYNC_HOURS` | `6` | Background Steam sync interval. `0` turns background sync off; **Sync now** still works. |
 | `CAIRN_HOST` / `CAIRN_PORT` | `127.0.0.1` / `8000` | Listen address. |
 

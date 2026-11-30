@@ -167,6 +167,12 @@ class AuthStore:
             ).fetchone()
         return row[0] if row else None
 
+    def active_steam_ids(self) -> set[str]:
+        """Accounts with a session that hasn't expired, i.e. signed in within SESSION_DAYS."""
+        with self._lock:
+            rows = self._conn.execute("SELECT DISTINCT steam_id FROM sessions WHERE expires > ?", (time.time(),))
+            return {r[0] for r in rows}
+
     def end_session(self, sid: str | None) -> None:
         if sid:
             with self._lock, self._conn:

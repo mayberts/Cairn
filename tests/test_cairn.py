@@ -922,3 +922,15 @@ def test_signed_in_players_sync_their_own_steam_account(tmp_path):
 def test_sign_in_mode_needs_a_public_url(tmp_path, packs):
     with pytest.raises(ValueError, match="CAIRN_PUBLIC_URL"):
         create_app(packs, tmp_path / "c.db", auth="steam", public_url="")
+
+
+def test_background_sync_skips_players_without_a_current_session(tmp_path):
+    write_game(tmp_path / "packs", checklists={"main": {"story": STORY, "achievements": ACHIEVEMENTS}})
+    fake = FakeSteam({"ACH_1": 1})
+    app = auth_app(tmp_path / "packs", tmp_path / "c.db", steam_fetch=fake, users=["*"],
+                   summary_fetch=lambda sid, key: {})
+    signed_in(app, ADMIN)
+    gone = signed_in(app, STRANGER)
+    gone.post("/auth/logout")  # same as a session that expired
+    app.state.sync_everything()
+    assert [call[1] for call in fake.calls] == [ADMIN]

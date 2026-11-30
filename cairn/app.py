@@ -116,8 +116,13 @@ def create_app(
         sync_hours = float(os.environ.get("CAIRN_SYNC_HOURS", "6") or 0)
 
     def sync_everything() -> None:
-        """Background sync: every profile with a linked Steam ID, every mode that can sync."""
+        """Background sync: every profile with a linked Steam ID, every mode that can sync.
+        With sign-in on, only players with a current session (signed in within the
+        last SESSION_DAYS), so people who tried Cairn once stop using API quota."""
+        active = accounts.active_steam_ids() if accounts else None
         for profile, steam_id in progress.profiles_with("steam_id").items():
+            if active is not None and steam_id not in active:
+                continue
             for game in store.games.values():
                 for mode in game.modes.values():
                     if not can_sync(mode):
