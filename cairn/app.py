@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -13,7 +14,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.routing import get_route_path
 from pydantic import BaseModel, Field
@@ -467,9 +468,24 @@ def create_app(
         except LookupError:
             raise HTTPException(404, "no such marker")
 
+    def asset_version() -> str:
+        """Short hash of the UI files, so their URLs change whenever they do."""
+        digest = hashlib.sha256()
+        for name in ("app.js", "style.css"):
+            digest.update((web_dir / name).read_bytes())
+        return digest.hexdigest()[:12]
+
+    def index_html() -> str:
+        # Versioned URLs: a CDN or browser that cached an old app.js (before
+        # Cache-Control headers existed) can't serve it for the new address.
+        v = asset_version()
+        html = (web_dir / "index.html").read_text(encoding="utf-8")
+        return html.replace('href="style.css"', f'href="style.css?v={v}"').replace(
+            'src="app.js"', f'src="app.js?v={v}"')
+
     @app.get("/")
-    def index() -> FileResponse:
-        return FileResponse(web_dir / "index.html")
+    def index() -> HTMLResponse:
+        return HTMLResponse(index_html())
 
     app.mount("/", StaticFiles(directory=web_dir), name="web")
     return app
