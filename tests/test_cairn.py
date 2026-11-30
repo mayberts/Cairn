@@ -973,3 +973,17 @@ def test_state_errors_say_why(signin):
         accounts.verify(openid_params(FRIEND, "abc"), PUBLIC, None, FakeOpenID())
     with pytest.raises(AuthError, match="does not match"):
         accounts.verify(openid_params(FRIEND, "abc"), PUBLIC, "xyz", FakeOpenID())
+
+
+def test_ui_assets_get_versioned_urls(client):
+    import hashlib
+    import re as _re
+    html = client.get("/").text
+    js = _re.search(r'src="app\.js\?v=([0-9a-f]{12})"', html)
+    css = _re.search(r'href="style\.css\?v=([0-9a-f]{12})"', html)
+    assert js and css and js.group(1) == css.group(1)
+    web = Path(__file__).resolve().parent.parent / "web"
+    expected = hashlib.sha256((web / "app.js").read_bytes() + (web / "style.css").read_bytes()).hexdigest()[:12]
+    assert js.group(1) == expected
+    assert client.get(f"/app.js?v={js.group(1)}").status_code == 200
+    assert client.get("/").headers["cache-control"] == "no-cache"
