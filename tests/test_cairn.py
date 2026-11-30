@@ -1,3 +1,4 @@
+import shutil
 import sqlite3
 from pathlib import Path
 
@@ -337,18 +338,69 @@ def test_editing_disabled_by_default(tmp_path, packs):
 
 # ---- install and upgrade ----
 
-def test_seed_copies_missing_games_without_overwriting(tmp_path):
+def _ids(path: Path) -> list[str]:
+    return [m["id"] for m in yaml.safe_load(path.read_text())]
+
+
+def test_seed_installs_new_games(tmp_path):
     seed = tmp_path / "seed"
     write_game(seed)
     write_game(seed, game={**GAME, "id": "other"})
     target = tmp_path / "data" / "packs"
-    assert seed_packs(target, seed) == ["other", "valley"]
+    assert seed_packs(target, seed)["installed"] == ["other", "valley"]
+    assert load_game(target / "valley").modes["main"].checklists
+    # Nothing changed: a second start does nothing.
+    assert seed_packs(target, seed) == {"installed": [], "updated": [], "kept": []}
 
-    edited = target / "valley" / "main" / "markers" / "notes.yaml"
-    edited.write_text("[]")
-    assert seed_packs(target, seed) == []
-    assert edited.read_text() == "[]"
 
+def test_seed_brings_pack_updates_into_a_volume_seeded_by_an_older_image(tmp_path):
+    """The reported bug: a volume seeded before checklists existed never got them."""
+    target = tmp_path / "data" / "packs"
+    old_seed, new_seed = tmp_path / "old", tmp_path / "new"
+    old_mode = {k: v for k, v in MODE.items() if k != "spoilers"}
+    write_game(old_seed, modes={"main": (old_mode, MARKERS)}, checklists={})
+    shutil.copytree(old_seed / "valley", target / "valley")  # what the old image did; no install record
+
+    write_game(new_seed)  # adds spoilers to mode.yaml and a checklist
+    report = seed_packs(target, new_seed)
+    assert "valley/main/checklists/story.yaml" in report["installed"]
+    assert "valley/main/mode.yaml" in report["updated"]
+    assert (target / "valley/main/mode.yaml.bak").exists()  # replaced without an install record
+    mode = load_game(target / "valley").modes["main"]
+    assert mode.spoiler_ids() == ["y1", "y2", "y3"] and "check:story/twist" in mode.checklist_items()
+
+
+def test_seed_keeps_files_the_user_changed(tmp_path):
+    seed, target = tmp_path / "seed", tmp_path / "data" / "packs"
+    write_game(seed)
+    seed_packs(target, seed)
+    mode_file = target / "valley/main/mode.yaml"
+    mode_file.write_text(mode_file.read_text().replace("name: Main", "name: My main"))
+
+    (seed / "valley/main/mode.yaml").write_text(yaml.safe_dump({**MODE, "name": "Main v2"}))
+    report = seed_packs(target, seed)
+    assert report["kept"] == ["valley/main/mode.yaml"]
+    assert "My main" in mode_file.read_text()
+    # Still theirs on the next start too.
+    assert seed_packs(target, seed)["kept"] == ["valley/main/mode.yaml"]
+
+
+def test_seed_merges_marker_files(tmp_path):
+    seed, target = tmp_path / "seed", tmp_path / "data" / "packs"
+    write_game(seed)
+    seed_packs(target, seed)
+    notes = target / "valley/main/markers/notes.yaml"
+    # The user deletes the bundled note-1 and places their own marker.
+    notes.write_text(yaml.safe_dump([{"id": "mine", "name": "Mine", "pos": [-5, 5]}]))
+
+    # A new image adds note-2.
+    (seed / "valley/main/markers/notes.yaml").write_text(yaml.safe_dump(
+        MARKERS["notes"] + [{"id": "note-2", "name": "Note 2", "pos": [-40, 40]}]
+    ))
+    report = seed_packs(target, seed)
+    assert report["updated"] == ["valley/main/markers/notes.yaml (+1 markers)"]
+    assert _ids(notes) == ["mine", "note-2"]  # user's kept, new one added, deleted one not restored
+    load_game(target / "valley")  # still valid
 
 def test_seeding_on_startup(tmp_path, monkeypatch):
     write_game(tmp_path / "seed")
