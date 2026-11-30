@@ -29,7 +29,7 @@ Then open http://127.0.0.1:8000.
 
 Each push to `main` publishes an image to the GitHub Container Registry as `ghcr.io/mayberts/cairn` (`linux/amd64` and `linux/arm64`). Tags: `latest`, `sha-<commit>`, and `X.Y.Z` / `X.Y` for `vX.Y.Z` git tags.
 
-Copy [`compose.yaml`](compose.yaml) to the host (on Unraid, paste it into a new Compose Manager stack), then:
+Copy [`compose.yaml`](compose.yaml) and [`.env.example`](.env.example) to the host (on Unraid, paste them into a new Compose Manager stack). Rename `.env.example` to `.env` and fill it in: the Steam API key and the sign-in settings all go there, and it never goes in git. Then:
 
 ```bash
 docker compose pull
@@ -67,8 +67,8 @@ With `CAIRN_AUTH=steam`, everyone signs in with their Steam account. Steam confi
 Only the SteamIDs in `CAIRN_ADMINS` and `CAIRN_USERS` can sign in, and only admins can edit markers. Set `CAIRN_USERS: "*"` to let any Steam account in. Every player uses some of your Steam API quota, so keep it to people you know.
 
 1. Give Cairn a public **HTTPS** address through a reverse proxy, such as SWAG, Nginx Proxy Manager or a Cloudflare Tunnel on Unraid, pointing at port 8000.
-2. In `compose.yaml`, uncomment and set:
-   - `CAIRN_AUTH: steam`;
+2. In `.env`, set:
+   - `CAIRN_AUTH=steam`;
    - `CAIRN_PUBLIC_URL`, the exact address people open, such as `https://cairn.example.com`;
    - `CAIRN_ADMINS`, your SteamID64;
    - `CAIRN_USERS`, your friends' SteamID64s.

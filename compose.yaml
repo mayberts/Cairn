@@ -4,21 +4,17 @@ services:
     container_name: cairn
     ports:
       - "8000:8000"
+    # Settings come from a .env file next to this one. Start from the example:
+    #   cp .env.example .env
+    # Each line below falls back to the default after ":-" if .env doesn't set it.
     environment:
-      # Lets the UI add, move and delete markers. There is no login, so anyone
-      # who can reach the port can edit packs: keep it on a trusted network.
-      CAIRN_EDITING: "1"
-      # Steam achievement sync. Put the key in a .env file next to this one
-      # (STEAM_API_KEY=...) rather than in this file.
       STEAM_API_KEY: ${STEAM_API_KEY:-}
-      # Sharing with friends over the internet: uncomment these, put
-      # Cairn behind HTTPS (see README "Sharing with friends"), and set your
-      # SteamID64 as admin so only you can edit markers.
-      # CAIRN_AUTH: steam
-      # CAIRN_PUBLIC_URL: https://cairn.example.com
-      # CAIRN_ADMINS: "76561198000000000"
-      # Friends allowed to sign in (SteamID64s, comma-separated), or "*" for anyone.
-      # CAIRN_USERS: "76561198000000001,76561198000000002"
+      CAIRN_SYNC_HOURS: ${CAIRN_SYNC_HOURS:-6}
+      CAIRN_EDITING: ${CAIRN_EDITING:-1}
+      CAIRN_AUTH: ${CAIRN_AUTH:-none}
+      CAIRN_PUBLIC_URL: ${CAIRN_PUBLIC_URL:-}
+      CAIRN_ADMINS: ${CAIRN_ADMINS:-}
+      CAIRN_USERS: ${CAIRN_USERS:-}
     volumes:
       # Progress database and packs (seeded from the image on first start).
       - ./data:/data
