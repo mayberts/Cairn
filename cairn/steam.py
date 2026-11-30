@@ -60,6 +60,23 @@ def fetch_unlocked(app_id: int, steam_id: str, key: str) -> dict[str, int]:
     return {a["apiname"]: int(a.get("unlocktime") or 0) for a in stats.get("achievements", []) if a.get("achieved")}
 
 
+SUMMARIES_API = "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/"
+
+
+def fetch_summary(steam_id: str, key: str) -> dict[str, str]:
+    """Public persona name and avatar for a SteamID64 ({} if unavailable)."""
+    query = urllib.parse.urlencode({"steamids": steam_id, "key": key})
+    try:
+        with urllib.request.urlopen(f"{SUMMARIES_API}?{query}", timeout=20) as resp:
+            players = json.load(resp).get("response", {}).get("players", [])
+    except (urllib.error.URLError, TimeoutError, ValueError):
+        return {}
+    if not players:
+        return {}
+    p = players[0]
+    return {"name": str(p.get("personaname") or ""), "avatar": str(p.get("avatarmedium") or "")}
+
+
 @dataclass
 class SyncResult:
     unlocked: int  # linked achievements the player has

@@ -60,16 +60,29 @@ To build from source instead of pulling:
 docker compose -f compose.yaml -f compose.build.yaml up -d --build
 ```
 
+## Sharing with friends
+
+With `CAIRN_AUTH=steam`, everyone signs in with their Steam account. Steam confirms who they are, Cairn never sees a password, and friends need no API key of their own. Each person has their own progress, and the server's `STEAM_API_KEY` syncs everyone's achievements. Their Steam profile's game details must be public. Only the SteamIDs in `CAIRN_ADMINS` can edit markers.
+
+1. Give Cairn a public **HTTPS** address through a reverse proxy, such as SWAG, Nginx Proxy Manager or a Cloudflare Tunnel on Unraid, pointing at port 8000.
+2. In `compose.yaml`, uncomment and set `CAIRN_AUTH: steam`, `CAIRN_PUBLIC_URL` (the exact address people open, such as `https://cairn.example.com`) and `CAIRN_ADMINS` (your SteamID64).
+3. `docker compose up -d`, open the address and sign in. The first time an admin signs in, the progress you saved before sign-in existed (the `default` profile) moves to your account.
+
+Sessions last 30 days and are stored on the server, so signing out ends them at once. Changes sent from other websites are refused.
+
 ## Configuration
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `CAIRN_EDITING` | `0` | `1` enables adding, moving and deleting markers from the UI. There is no login, so anyone who can reach the app can edit packs. |
+| `CAIRN_EDITING` | `0` | `1` enables adding, moving and deleting markers from the UI. Without sign-in, anyone who can reach the app can edit; with `CAIRN_AUTH=steam`, only `CAIRN_ADMINS` can. |
 | `CAIRN_PACKS_DIR` | `./packs` (image: `/data/packs`) | Where packs are loaded from and edits are written. |
 | `CAIRN_SEED_PACKS_DIR` | unset (image: bundled packs) | Packs copied into `CAIRN_PACKS_DIR` at startup when missing there. |
 | `CAIRN_DB` | `./data/cairn.db` (image: `/data/cairn.db`) | SQLite progress database. |
 | `CAIRN_WEB_DIR` | `./web` | Static UI files. |
 | `STEAM_API_KEY` | unset | Steam Web API key (https://steamcommunity.com/dev/apikey). Turns on Steam achievement sync. Keep it out of the repo. |
+| `CAIRN_AUTH` | `none` | `steam` requires everyone to sign in through Steam (see "Sharing with friends"). `none` is for a single user on a trusted network: no accounts. |
+| `CAIRN_PUBLIC_URL` | unset | The address people open Cairn at. Required with `CAIRN_AUTH=steam`, because Steam returns to it after sign-in. |
+| `CAIRN_ADMINS` | unset | Comma-separated SteamID64s that may edit markers when sign-in is on. |
 | `CAIRN_SYNC_HOURS` | `6` | Background Steam sync interval. `0` turns background sync off; **Sync now** still works. |
 | `CAIRN_HOST` / `CAIRN_PORT` | `127.0.0.1` / `8000` | Listen address. |
 

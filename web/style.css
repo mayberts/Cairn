@@ -154,6 +154,26 @@ button:disabled { opacity: .5; cursor: default; }
 }
 #checklist .item.secret .item-name { color: var(--muted); font-style: italic; }
 
+#me { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+#me img { border-radius: 4px; }
+#me img[src=""] { display: none; }
+#me span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#me button { padding: 2px 8px; font-size: 12px; }
+
+#signin {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
+  background: var(--bg); padding: 16px;
+}
+.signin-box { max-width: 380px; text-align: center; }
+.signin-box h1 { color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+.signin-box .hint { color: var(--muted); font-size: 12px; }
+.signin-box .error { color: var(--danger); }
+.steam-button {
+  display: inline-block; margin: 12px 0; padding: 10px 18px; border-radius: 4px;
+  background: #171a21; color: #fff; border: 1px solid #66c0f4; text-decoration: none; font-weight: 600;
+}
+.steam-button:hover { background: #1b2838; }
+
 footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 #sources { font-size: 11px; color: var(--muted); }
 #sources a { color: var(--muted); }

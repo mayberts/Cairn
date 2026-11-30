@@ -165,6 +165,19 @@ class ProgressStore:
                     (profile, key, value),
                 )
 
+    def has_data(self, profile: str) -> bool:
+        with self._lock:
+            return any(
+                self._conn.execute(f"SELECT 1 FROM {t} WHERE profile = ? LIMIT 1", (profile,)).fetchone()
+                for t in ("done", "settings", "dismissed")
+            )
+
+    def move_profile(self, src: str, dst: str) -> None:
+        """Give all of src's progress to dst (dst must be empty)."""
+        with self._lock, self._conn:
+            for table in ("done", "settings", "dismissed"):
+                self._conn.execute(f"UPDATE {table} SET profile = ? WHERE profile = ?", (dst, src))
+
     def profiles_with(self, key: str) -> dict[str, str]:
         """Every profile that has a given profile setting, e.g. a linked Steam ID."""
         with self._lock:
