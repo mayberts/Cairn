@@ -27,19 +27,39 @@ Then open http://127.0.0.1:8000.
 
 ## Run with Docker Compose
 
+Each push to `main` publishes an image to the GitHub Container Registry as `ghcr.io/mayberts/cairn` (`linux/amd64` and `linux/arm64`). Tags: `latest`, `sha-<commit>`, and `X.Y.Z` / `X.Y` for `vX.Y.Z` git tags.
+
+Copy [`compose.yaml`](compose.yaml) to the host (on Unraid, paste it into a new Compose Manager stack), then:
+
 ```bash
-docker compose up -d --build
+docker compose pull
 ```
 
-Progress is stored in `./data/cairn.db`. `./packs` is mounted into the container, so markers placed in the app are written back to the YAML files and can be committed.
+```bash
+docker compose up -d
+```
+
+Everything Cairn writes lives in `./data`:
+
+- `data/cairn.db`: progress.
+- `data/packs/`: game packs. They are copied from the image on first start. Markers you add in the app are saved here.
+
+A newer image adds any **new** packs it ships with, but never overwrites a pack already in `data/packs`. To take an updated version of a bundled pack, back up your edits, delete that pack's folder and restart.
+
+To build from source instead of pulling:
+
+```bash
+docker compose -f compose.yaml -f compose.build.yaml up -d --build
+```
 
 ## Configuration
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `CAIRN_EDITING` | `0` | `1` enables adding, moving and deleting markers from the UI. There is no login, so anyone who can reach the app can edit packs. |
-| `CAIRN_PACKS_DIR` | `./packs` | Where packs are loaded from. |
-| `CAIRN_DB` | `./data/cairn.db` | SQLite progress database. |
+| `CAIRN_PACKS_DIR` | `./packs` (image: `/data/packs`) | Where packs are loaded from and edits are written. |
+| `CAIRN_SEED_PACKS_DIR` | unset (image: bundled packs) | Packs copied into `CAIRN_PACKS_DIR` at startup when missing there. |
+| `CAIRN_DB` | `./data/cairn.db` (image: `/data/cairn.db`) | SQLite progress database. |
 | `CAIRN_WEB_DIR` | `./web` | Static UI files. |
 | `CAIRN_HOST` / `CAIRN_PORT` | `127.0.0.1` / `8000` | Listen address. |
 

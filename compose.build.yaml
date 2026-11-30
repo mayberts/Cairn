@@ -1,0 +1,5 @@
+# Build from source instead of pulling: docker compose -f compose.yaml -f compose.build.yaml up -d --build
+services:
+  cairn:
+    build: .
+    image: cairn:local
