@@ -13,6 +13,7 @@ import yaml
 from fastapi.testclient import TestClient
 
 from cairn.app import create_app
+from cairn.auth import AuthStore
 from cairn.packs import PackError, PackStore, load_game, seed_packs
 
 REPO_PACKS = Path(__file__).resolve().parent.parent / "packs"
@@ -922,3 +923,53 @@ def test_signed_in_players_sync_their_own_steam_account(tmp_path):
 def test_sign_in_mode_needs_a_public_url(tmp_path, packs):
     with pytest.raises(ValueError, match="CAIRN_PUBLIC_URL"):
         create_app(packs, tmp_path / "c.db", auth="steam", public_url="")
+
+
+def test_background_sync_skips_players_without_a_current_session(tmp_path):
+    write_game(tmp_path / "packs", checklists={"main": {"story": STORY, "achievements": ACHIEVEMENTS}})
+    fake = FakeSteam({"ACH_1": 1})
+    app = auth_app(tmp_path / "packs", tmp_path / "c.db", steam_fetch=fake, users=["*"],
+                   summary_fetch=lambda sid, key: {})
+    signed_in(app, ADMIN)
+    gone = signed_in(app, STRANGER)
+    gone.post("/auth/logout")  # same as a session that expired
+    app.state.sync_everything()
+    assert [call[1] for call in fake.calls] == [ADMIN]
+
+
+def test_responses_carry_cache_headers(signin):
+    app, _ = signin
+    c = TestClient(app, base_url=PUBLIC)
+    assert c.get("/").headers["cache-control"] == "no-cache"
+    assert c.get("/app.js").headers["cache-control"] == "no-cache"
+    assert c.get("/api/config").headers["cache-control"] == "no-store"
+    assert c.get("/auth/me").headers["cache-control"] == "no-store"
+    assert c.get("/auth/steam/login", follow_redirects=False).headers["cache-control"] == "no-store"
+
+
+def test_login_started_on_another_address_moves_to_the_public_one(signin):
+    app, _ = signin
+    lan = TestClient(app, base_url="http://192.168.1.10:8000")
+    r = lan.get("/auth/steam/login", follow_redirects=False)
+    assert r.headers["location"] == PUBLIC + "/auth/steam/login?hop=1" and "set-cookie" not in r.headers
+    # Behind a proxy that keeps Host (TLS ends at the proxy, so Cairn sees http): no extra hop.
+    proxied = TestClient(app, base_url="http://cairn.test")
+    assert proxied.get("/auth/steam/login", follow_redirects=False).headers["location"].startswith(
+        "https://steamcommunity.com/")
+    # A proxy that rewrites Host but sends X-Forwarded-Host is recognised.
+    rewritten = TestClient(app, base_url="http://cairn:8000")
+    r = rewritten.get("/auth/steam/login", headers={"X-Forwarded-Host": "cairn.test"}, follow_redirects=False)
+    assert r.headers["location"].startswith("https://steamcommunity.com/")
+    # A proxy that rewrites Host with no forwarding header: one hop, then carry on (no loop).
+    r = rewritten.get("/auth/steam/login?hop=1", follow_redirects=False)
+    assert r.headers["location"].startswith("https://steamcommunity.com/")
+
+
+def test_state_errors_say_why(signin):
+    app, _ = signin
+    from cairn.auth import AuthError
+    accounts = AuthStore(":memory:")
+    with pytest.raises(AuthError, match="no state cookie"):
+        accounts.verify(openid_params(FRIEND, "abc"), PUBLIC, None, FakeOpenID())
+    with pytest.raises(AuthError, match="does not match"):
+        accounts.verify(openid_params(FRIEND, "abc"), PUBLIC, "xyz", FakeOpenID())

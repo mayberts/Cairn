@@ -120,8 +120,12 @@ class AuthStore:
             raise AuthError("not_steam", "not an OpenID response")
         if params.get("openid.op_endpoint") != STEAM_OPENID:
             raise AuthError("not_steam", "wrong OP endpoint")
-        if not state or params.get("state") != state:
-            raise AuthError("state_mismatch", "sign-in was not started in this browser")
+        if not state:
+            raise AuthError("state_mismatch", "no state cookie: sign-in was started at a different address, "
+                                              "in another browser, or the cookie was dropped on the way")
+        if params.get("state") != state:
+            raise AuthError("state_mismatch", "state cookie does not match: the callback was reused or "
+                                              "came from another sign-in")
         if params.get("openid.return_to") != return_to(public_url, state):
             raise AuthError("wrong_address", "return_to does not match CAIRN_PUBLIC_URL")
         match = CLAIMED_ID_RE.fullmatch(params.get("openid.claimed_id", ""))
@@ -166,6 +170,12 @@ class AuthStore:
                 "SELECT steam_id FROM sessions WHERE id = ? AND expires > ?", (_hash(sid), time.time())
             ).fetchone()
         return row[0] if row else None
+
+    def active_steam_ids(self) -> set[str]:
+        """Accounts with a session that hasn't expired, i.e. signed in within SESSION_DAYS."""
+        with self._lock:
+            rows = self._conn.execute("SELECT DISTINCT steam_id FROM sessions WHERE expires > ?", (time.time(),))
+            return {r[0] for r in rows}
 
     def end_session(self, sid: str | None) -> None:
         if sid:
