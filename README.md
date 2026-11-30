@@ -39,6 +39,8 @@ docker compose pull
 docker compose up -d
 ```
 
+`compose.yaml` labels the container with Cairn's icon and a WebUI link for Unraid's Docker and Compose Manager pages. If your setup ignores the labels, paste the icon URL in by hand: `https://raw.githubusercontent.com/mayberts/Cairn/main/web/icons/cairn-512.png`.
+
 Everything Cairn writes lives in `./data`:
 
 - `data/cairn.db`: progress.

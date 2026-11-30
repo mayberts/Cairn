@@ -46,7 +46,11 @@ header h1 {
   letter-spacing: .08em;
   color: var(--accent);
   text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+header h1 .logo { height: 24px; width: auto; }
 
 select, button {
   font: inherit;
@@ -165,7 +169,8 @@ button:disabled { opacity: .5; cursor: default; }
   background: var(--bg); padding: 16px;
 }
 .signin-box { max-width: 380px; text-align: center; }
-.signin-box h1 { color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+.signin-box h1 { color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-top: 8px; }
+.signin-logo { height: 72px; width: auto; }
 .signin-box .hint { color: var(--muted); font-size: 12px; }
 .signin-box .error { color: var(--danger); }
 .steam-button {

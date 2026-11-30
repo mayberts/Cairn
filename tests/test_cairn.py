@@ -583,13 +583,15 @@ def test_sync_raises_the_reveal_level(steam_app):
     assert c.post(BASE + "/sync/steam").json()["reveal"] == "y3"
 
 
-def test_steam_errors_are_reported(tmp_path):
+def test_steam_errors_are_reported(tmp_path, caplog):
     write_game(tmp_path / "packs", checklists={"main": {"story": STORY, "achievements": ACHIEVEMENTS}})
     fake = FakeSteam(error="Profile is not public")
     c = TestClient(create_app(tmp_path / "packs", tmp_path / "c.db", steam_key="k", steam_fetch=fake, sync_hours=0))
     c.put("/api/profile", json={"steam_id": STEAM_ID})
-    r = c.post(BASE + "/sync/steam")
+    with caplog.at_level("WARNING", logger="cairn"):
+        r = c.post(BASE + "/sync/steam")
     assert r.status_code == 502 and r.json()["detail"] == "Profile is not public"
+    assert "Steam sync default valley/main failed: Profile is not public" in caplog.text
 
 
 def test_progress_schema_upgrade_adds_sources(tmp_path, packs):
@@ -987,3 +989,13 @@ def test_ui_assets_get_versioned_urls(client):
     assert js.group(1) == expected
     assert client.get(f"/app.js?v={js.group(1)}").status_code == 200
     assert client.get("/").headers["cache-control"] == "no-cache"
+
+
+def test_icons_load_without_signing_in(signin):
+    app, _ = signin
+    c = TestClient(app, base_url=PUBLIC)
+    for path in ("/favicon.ico", "/icons/cairn.svg", "/icons/logo-mark.svg", "/icons/favicon-32.png",
+                 "/icons/apple-touch-icon.png", "/icons/cairn-512.png", "/site.webmanifest"):
+        assert c.get(path).status_code == 200, path
+    html = c.get("/").text
+    assert 'rel="icon" href="icons/cairn.svg"' in html and 'rel="manifest"' in html

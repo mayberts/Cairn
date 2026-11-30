@@ -18,4 +18,9 @@ services:
     volumes:
       # Progress database and packs (seeded from the image on first start).
       - ./data:/data
+    labels:
+      # Unraid's Docker and Compose Manager pages use these for the icon and
+      # the WebUI link. Change the WebUI to your own address if you like.
+      net.unraid.docker.icon: https://raw.githubusercontent.com/mayberts/Cairn/main/web/icons/cairn-512.png
+      net.unraid.docker.webui: http://[IP]:[PORT:8000]/
     restart: unless-stopped
