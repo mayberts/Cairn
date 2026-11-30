@@ -8,7 +8,7 @@ Included:
 
 | Game | Mode | Contents |
 |------|------|----------|
-| Red Dead Redemption 2 | Story | Collectible categories with expected totals, town landmarks. Markers are placed in the app as you play. |
+| Red Dead Redemption 2 | Story | 123 story missions by chapter, with chapter spoiler hiding, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2) (CC BY-SA). Collectible categories with expected totals, and town landmarks. Markers are placed in the app as you play. |
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 
 ## Run locally
@@ -97,14 +97,24 @@ uv run python tools/import_jeanropke.py /tmp/jr packs
 
 The importer overwrites `packs/rdr2/online/markers/` and `packs/rdr2/story/markers/settlements.yaml`.
 
+Re-import the RDR2 story missions from the Red Dead Wiki's API (see [docs/research/rdr2-missions.md](docs/research/rdr2-missions.md)):
+
+```bash
+curl -s 'https://reddead.fandom.com/api.php?action=parse&page=Missions_in_Redemption_2&prop=wikitext|revid&format=json' > /tmp/missions.json
+```
+
+```bash
+uv run python tools/import_rdr2_missions.py /tmp/missions.json packs
+```
+
 ## Roadmap
 
 1. ~~Pack format, jeanropke import, map view with filters, found toggling and progress~~
 2. ~~Game level, optional and multiple maps, typed progress keys, pack format version~~
-3. ~~Checklists with spoiler hiding~~ (RDR2 story mission data still to add)
+3. ~~Checklists with spoiler hiding; RDR2 story missions~~
 4. Steam sync: map achievements to checklist items and complete them automatically (RDR2 app 1174180)
 5. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games, starting with checklist-heavy ones like Stardew Valley
 
 ## Licence and credits
 
-Online marker data: [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) and its [contributors](https://github.com/jeanropke/RDR2CollectorsMap/blob/master/CONTRIBUTORS.md), Unlicense. [Leaflet](https://leafletjs.com) 1.9.4 is bundled under its BSD 2-Clause licence (`web/vendor/leaflet/LICENSE`). Red Dead Redemption 2 and its map imagery belong to Rockstar Games. Cairn is not affiliated with Rockstar.
+RDR2 story mission list: adapted from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2), CC BY-SA; `packs/rdr2/story/checklists/story.yaml` is shared under the same licence. Online marker data: [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) and its [contributors](https://github.com/jeanropke/RDR2CollectorsMap/blob/master/CONTRIBUTORS.md), Unlicense. [Leaflet](https://leafletjs.com) 1.9.4 is bundled under its BSD 2-Clause licence (`web/vendor/leaflet/LICENSE`). Red Dead Redemption 2 and its map imagery belong to Rockstar Games. Cairn is not affiliated with Rockstar.

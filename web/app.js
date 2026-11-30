@@ -607,7 +607,7 @@ function renderChecklists() {
                 el("span", { class: "item-name" }, item.name)),
               item.notes ? el("p", { class: "notes" }, item.notes) : null,
               links.length ? el("p", { class: "notes" }, links.map((u, i) =>
-                el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, links.length > 1 ? `Link ${i + 1} ` : "Link"))) : null);
+                el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, `${new URL(u).hostname}${links.length > 1 ? ` (${i + 1})` : ""} `))) : null);
           })));
       }));
   }));
