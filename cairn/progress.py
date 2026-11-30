@@ -1,87 +1,131 @@
-"""Per-profile progress: which markers have been found, stored in SQLite.
+"""Per-profile progress: which items are done, stored in SQLite.
 
-Progress is a set of found marker keys per (profile, pack). Percentages are
-computed from that set against the pack, never stored, so editing a pack
-cannot leave stale totals behind.
+Progress is a set of done item keys per (profile, game, mode). Item keys
+carry a type prefix ("marker:<category>/<id>"), so checklist entries and
+other item types can share the table. Percentages are computed from that
+set against the pack and never stored, so editing a pack cannot leave stale
+totals behind.
 """
 
 from __future__ import annotations
 
+import logging
 import sqlite3
 import threading
+from collections.abc import Callable
 from pathlib import Path
 
-from .packs import Pack
+from .packs import Mode
+
+log = logging.getLogger("cairn")
+
+SCHEMA_VERSION = 1
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS found (
-    profile    TEXT NOT NULL,
-    pack       TEXT NOT NULL,
-    marker     TEXT NOT NULL,
-    found_at   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
-    PRIMARY KEY (profile, pack, marker)
+CREATE TABLE IF NOT EXISTS done (
+    profile  TEXT NOT NULL,
+    game     TEXT NOT NULL,
+    mode     TEXT NOT NULL,
+    item     TEXT NOT NULL,
+    done_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    PRIMARY KEY (profile, game, mode, item)
 );
 """
 
+# Maps a pre-format-1 pack id to (game id, mode id), or None if unknown.
+LegacyResolver = Callable[[str], "tuple[str, str] | None"]
+
 
 class ProgressStore:
-    def __init__(self, db_path: Path | str):
+    def __init__(self, db_path: Path | str, resolve_legacy: LegacyResolver | None = None):
         if str(db_path) != ":memory:":
             Path(db_path).parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(str(db_path), check_same_thread=False)
         self._lock = threading.Lock()
         with self._lock, self._conn:
             self._conn.executescript(SCHEMA)
+            if self._version() < 1:
+                self._migrate_v0(resolve_legacy or (lambda _: None))
+                self._conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
-    def found(self, profile: str, pack_id: str) -> set[str]:
+    def _version(self) -> int:
+        return self._conn.execute("PRAGMA user_version").fetchone()[0]
+
+    def _migrate_v0(self, resolve: LegacyResolver) -> None:
+        """Version 0 stored found(profile, pack, marker) with marker = '<category>/<id>'.
+        Rows whose pack maps to a mode are copied across; the old table is kept
+        as found_v0 so nothing is lost."""
+        has_old = self._conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'found'"
+        ).fetchone()
+        if not has_old:
+            return
+        rows = self._conn.execute("SELECT profile, pack, marker, found_at FROM found").fetchall()
+        moved = skipped = 0
+        for profile, pack, marker, found_at in rows:
+            target = resolve(pack)
+            if target is None:
+                skipped += 1
+                continue
+            self._conn.execute(
+                "INSERT OR IGNORE INTO done (profile, game, mode, item, done_at) VALUES (?, ?, ?, ?, ?)",
+                (profile, target[0], target[1], f"marker:{marker}", found_at),
+            )
+            moved += 1
+        self._conn.execute("ALTER TABLE found RENAME TO found_v0")
+        log.warning("Migrated %d progress rows to schema 1 (%d with unknown packs kept in found_v0)", moved, skipped)
+
+    def done(self, profile: str, mode: Mode) -> set[str]:
         with self._lock:
             rows = self._conn.execute(
-                "SELECT marker FROM found WHERE profile = ? AND pack = ?", (profile, pack_id)
+                "SELECT item FROM done WHERE profile = ? AND game = ? AND mode = ?",
+                (profile, mode.game.id, mode.id),
             ).fetchall()
         return {r[0] for r in rows}
 
-    def set_found(self, profile: str, pack_id: str, marker_key: str, found: bool) -> None:
+    def set_done(self, profile: str, mode: Mode, item: str, done: bool) -> None:
         with self._lock, self._conn:
-            if found:
+            if done:
                 self._conn.execute(
-                    "INSERT OR IGNORE INTO found (profile, pack, marker) VALUES (?, ?, ?)",
-                    (profile, pack_id, marker_key),
+                    "INSERT OR IGNORE INTO done (profile, game, mode, item) VALUES (?, ?, ?, ?)",
+                    (profile, mode.game.id, mode.id, item),
                 )
             else:
                 self._conn.execute(
-                    "DELETE FROM found WHERE profile = ? AND pack = ? AND marker = ?",
-                    (profile, pack_id, marker_key),
+                    "DELETE FROM done WHERE profile = ? AND game = ? AND mode = ? AND item = ?",
+                    (profile, mode.game.id, mode.id, item),
                 )
 
-    def reset(self, profile: str, pack_id: str) -> None:
+    def reset(self, profile: str, mode: Mode) -> None:
         with self._lock, self._conn:
             self._conn.execute(
-                "DELETE FROM found WHERE profile = ? AND pack = ?", (profile, pack_id)
+                "DELETE FROM done WHERE profile = ? AND game = ? AND mode = ?",
+                (profile, mode.game.id, mode.id),
             )
 
 
-def summarise(pack: Pack, found: set[str]) -> dict:
-    """Roll found markers up into per-category and overall progress.
+def summarise(mode: Mode, done: set[str]) -> dict:
+    """Roll done items up into per-category and overall progress.
 
-    Only tracked categories count. Found keys for markers no longer in the
-    pack are ignored rather than deleted, so a marker that is removed and
+    Only tracked categories count. Done keys for items no longer in the
+    pack are ignored rather than deleted, so an item that is removed and
     later restored keeps its state.
     """
     per_cat = {}
-    total_found = total = 0
-    for cat in pack.categories.values():
+    total_done = total = 0
+    for cat in mode.categories.values():
         if not cat.tracked:
             continue
-        keys = [k for k, m in pack.markers.items() if m.category == cat.id]
-        n_found = sum(1 for k in keys if k in found)
+        keys = [k for k, m in mode.markers.items() if m.category == cat.id]
+        n_done = sum(1 for k in keys if k in done)
         # expected_total covers markers nobody has placed yet.
         n_total = max(len(keys), cat.expected_total or 0)
-        per_cat[cat.id] = {"found": n_found, "total": n_total, "placed": len(keys)}
-        total_found += n_found
+        per_cat[cat.id] = {"done": n_done, "total": n_total, "placed": len(keys)}
+        total_done += n_done
         total += n_total
     return {
-        "found": total_found,
+        "done": total_done,
         "total": total,
-        "percent": round(100 * total_found / total, 1) if total else 0.0,
+        "percent": round(100 * total_done / total, 1) if total else 0.0,
         "categories": per_cat,
     }

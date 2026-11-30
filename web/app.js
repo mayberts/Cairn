@@ -7,7 +7,8 @@ const state = {
   config: { editing: false },
   pack: null,
   categories: new Map(), // id -> category
-  found: new Set(),
+  found: new Set(), // keys of done items
+  mapId: null, // map currently shown
   summary: null,
   visible: new Set(), // category ids shown on the map
   variant: "",
@@ -18,7 +19,7 @@ const state = {
 };
 
 let map = null;
-let tileLayer = null;
+let baseLayer = null;
 let markerLayer = null;
 let hintEl = null;
 
@@ -55,14 +56,30 @@ async function api(method, path, body) {
   return res.status === 204 ? null : res.json();
 }
 
+function modeRef() {
+  return `${state.pack.game.id}/${state.pack.id}`;
+}
+
+function modeUrl() {
+  return `/api/games/${encodeURIComponent(state.pack.game.id)}/modes/${encodeURIComponent(state.pack.id)}`;
+}
+
+function markerUrl(marker) {
+  return `${modeUrl()}/markers/${encodeURIComponent(marker.category)}/${encodeURIComponent(marker.id)}`;
+}
+
+function currentMap() {
+  return state.pack.maps.find((m) => m.id === state.mapId) || null;
+}
+
 function storageKey() {
-  return `cairn:${state.pack.id}:view`;
+  return `cairn:${modeRef()}:view`;
 }
 
 function saveView() {
   try {
     localStorage.setItem(storageKey(), JSON.stringify({
-      visible: [...state.visible], variant: state.variant, hideFound: state.hideFound,
+      visible: [...state.visible], variant: state.variant, hideFound: state.hideFound, mapId: state.mapId,
     }));
   } catch (_) { /* storage unavailable */ }
 }
@@ -87,8 +104,14 @@ function safeUrl(url) {
 // ---------- map ----------
 
 function setupMap() {
-  const cfg = state.pack.map;
-  if (map) map.remove();
+  const cfg = currentMap();
+  if (map) {
+    map.remove();
+    map = null;
+  }
+  $("#map").hidden = !cfg;
+  $("#no-map").hidden = Boolean(cfg);
+  if (!cfg) return;
   map = L.map("map", {
     crs: L.CRS.Simple,
     minZoom: cfg.min_zoom,
@@ -100,11 +123,16 @@ function setupMap() {
   }).setView(cfg.center, cfg.zoom);
   map.attributionControl.setPrefix(false);
 
-  tileLayer = L.tileLayer(cfg.tiles.url, {
-    noWrap: true,
-    bounds: cfg.tiles.bounds,
-    attribution: cfg.tiles.attribution,
-  }).addTo(map);
+  if (cfg.kind === "tiles") {
+    baseLayer = L.tileLayer(cfg.url, {
+      noWrap: true,
+      bounds: cfg.tile_bounds || undefined,
+      attribution: cfg.attribution,
+    });
+  } else {
+    baseLayer = L.imageOverlay(cfg.url, cfg.bounds, { attribution: cfg.attribution });
+  }
+  baseLayer.addTo(map);
 
   markerLayer = L.layerGroup().addTo(map);
   map.on("click", onMapClick);
@@ -124,6 +152,7 @@ function markerStyle(marker) {
 }
 
 function isShown(marker) {
+  if (marker.map !== state.mapId) return false;
   if (!state.visible.has(marker.category)) return false;
   if (state.variant && marker.variant !== null && marker.variant !== state.variant) return false;
   if (state.hideFound && state.found.has(marker.key)) return false;
@@ -131,6 +160,7 @@ function isShown(marker) {
 }
 
 function renderMarkers() {
+  if (!map) return;
   markerLayer.clearLayers();
   state.layers.clear();
   for (const marker of state.pack.markers) {
@@ -196,7 +226,7 @@ function popupFor(marker) {
 async function toggleFound(marker) {
   const nowFound = !state.found.has(marker.key);
   try {
-    state.summary = await api("PUT", `/api/packs/${state.pack.id}/progress`, { marker: marker.key, found: nowFound });
+    state.summary = await api("PUT", `${modeUrl()}/progress`, { item: marker.key, done: nowFound });
   } catch (err) {
     alert(`Could not save: ${err.message}`);
     return;
@@ -210,14 +240,14 @@ async function toggleFound(marker) {
 
 function renderProgress() {
   const s = state.summary;
-  $("#overall-text").textContent = `${s.found} / ${s.total} found`;
+  $("#overall-text").textContent = `${s.done} / ${s.total} done`;
   $("#overall-pct").textContent = `${s.percent}%`;
   $("#overall-bar").style.width = `${s.percent}%`;
   for (const [id, c] of Object.entries(s.categories)) {
     const row = document.querySelector(`.cat[data-id="${CSS.escape(id)}"]`);
     if (!row) continue;
-    row.querySelector(".count").textContent = `${c.found} / ${c.total}`;
-    row.querySelector(".bar > div").style.width = c.total ? `${(100 * c.found) / c.total}%` : "0";
+    row.querySelector(".count").textContent = `${c.done} / ${c.total}`;
+    row.querySelector(".bar > div").style.width = c.total ? `${(100 * c.done) / c.total}%` : "0";
     row.title = c.placed < c.total ? `${c.placed} of ${c.total} placed on the map` : "";
   }
 }
@@ -253,6 +283,12 @@ function renderSidebar() {
       nav.append(row);
     }
   }
+
+  const maps = state.pack.maps;
+  $("#map-controls").hidden = maps.length === 0;
+  $("#map-wrap").hidden = maps.length < 2;
+  $("#map-select").replaceChildren(...maps.map((m) => el("option", { value: m.id }, m.name)));
+  if (state.mapId) $("#map-select").value = state.mapId;
 
   const variant = state.pack.variant;
   $("#variant-wrap").hidden = !variant;
@@ -309,7 +345,7 @@ function onMapClick(e) {
 function markerForm(marker, isNew, container) {
   const cats = state.pack.categories;
   const variant = state.pack.variant;
-  const lastCat = (() => { try { return localStorage.getItem(`cairn:${state.pack.id}:lastcat`); } catch (_) { return null; } })();
+  const lastCat = (() => { try { return localStorage.getItem(`cairn:${modeRef()}:lastcat`); } catch (_) { return null; } })();
   const error = el("div", { class: "error" });
 
   const form = el("form", {},
@@ -341,14 +377,15 @@ function markerForm(marker, isNew, container) {
     try {
       if (isNew) {
         body.category = fd.get("category");
+        body.map = state.mapId;
         body.lat = marker.lat;
         body.lng = marker.lng;
-        try { localStorage.setItem(`cairn:${state.pack.id}:lastcat`, body.category); } catch (_) { /* ignore */ }
-        const created = await api("POST", `/api/packs/${state.pack.id}/markers`, body);
+        try { localStorage.setItem(`cairn:${modeRef()}:lastcat`, body.category); } catch (_) { /* ignore */ }
+        const created = await api("POST", `${modeUrl()}/markers`, body);
         state.pack.markers.push(created);
         state.visible.add(created.category);
       } else {
-        const updated = await api("PATCH", `/api/packs/${state.pack.id}/markers/${marker.key}`, body);
+        const updated = await api("PATCH", markerUrl(marker), body);
         Object.assign(marker, updated);
       }
     } catch (err) {
@@ -384,7 +421,7 @@ async function finishMove(latlng) {
   state.moving = null;
   setHint(null);
   try {
-    const updated = await api("PATCH", `/api/packs/${state.pack.id}/markers/${marker.key}`, { lat: latlng.lat, lng: latlng.lng });
+    const updated = await api("PATCH", markerUrl(marker), { lat: latlng.lat, lng: latlng.lng });
     Object.assign(marker, updated);
   } catch (err) {
     alert(`Could not move: ${err.message}`);
@@ -396,7 +433,7 @@ async function finishMove(latlng) {
 async function deleteMarker(marker) {
   if (!confirm(`Delete "${marker.name}" from the pack?`)) return;
   try {
-    await api("DELETE", `/api/packs/${state.pack.id}/markers/${marker.key}`);
+    await api("DELETE", markerUrl(marker));
   } catch (err) {
     alert(`Could not delete: ${err.message}`);
     return;
@@ -412,19 +449,22 @@ async function deleteMarker(marker) {
 // ---------- loading ----------
 
 async function reloadProgress() {
-  const p = await api("GET", `/api/packs/${state.pack.id}/progress`);
-  state.found = new Set(p.found);
+  const p = await api("GET", `${modeUrl()}/progress`);
+  state.found = new Set(p.done);
   state.summary = p.summary;
 }
 
-async function loadPack(id) {
-  state.pack = await api("GET", `/api/packs/${encodeURIComponent(id)}`);
+async function loadPack(ref) {
+  const [gameId, modeId] = ref.split("/");
+  state.pack = await api("GET", `/api/games/${encodeURIComponent(gameId)}/modes/${encodeURIComponent(modeId)}`);
   state.categories = new Map(state.pack.categories.map((c) => [c.id, c]));
   const view = loadView();
   const known = new Set(state.categories.keys());
   state.visible = view ? new Set(view.visible.filter((c) => known.has(c))) : new Set(known);
   state.variant = view && state.pack.variant && state.pack.variant.values.includes(view.variant) ? view.variant : "";
   state.hideFound = Boolean(view && view.hideFound);
+  const mapIds = state.pack.maps.map((m) => m.id);
+  state.mapId = view && mapIds.includes(view.mapId) ? view.mapId : (mapIds[0] || null);
   state.moving = null;
   setHint(null);
   await reloadProgress();
@@ -432,30 +472,42 @@ async function loadPack(id) {
   renderSidebar();
   renderProgress();
   renderMarkers();
-  if (location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
+  if (location.hash !== `#${ref}`) history.replaceState(null, "", `#${ref}`);
 }
 
 async function init() {
   state.config = await api("GET", "/api/config");
-  const packs = await api("GET", "/api/packs");
+  const games = await api("GET", "/api/games");
+  const refs = games.flatMap((g) => g.modes.map((m) => `${g.id}/${m.id}`));
   const sel = $("#pack-select");
-  sel.replaceChildren(...packs.map((p) => el("option", { value: p.id }, p.mode ? `${p.game} – ${p.mode}` : p.game)));
-  if (!packs.length) {
-    $("#overall-text").textContent = "No packs installed";
+  // One option per mode, grouped by game. A game with one mode shows just its name.
+  sel.replaceChildren(...games.map((g) => g.modes.length === 1
+    ? el("option", { value: `${g.id}/${g.modes[0].id}` }, g.name)
+    : el("optgroup", { label: g.name }, g.modes.map((m) => el("option", { value: `${g.id}/${m.id}` }, `${g.name} – ${m.name}`)))));
+  if (!refs.length) {
+    $("#overall-text").textContent = "No games installed";
     return;
   }
   const fromHash = decodeURIComponent(location.hash.slice(1));
-  const start = packs.some((p) => p.id === fromHash) ? fromHash : packs[0].id;
+  const start = refs.includes(fromHash) ? fromHash : refs[0];
   sel.value = start;
   sel.addEventListener("change", () => loadPack(sel.value));
 
+  $("#map-select").addEventListener("change", (e) => {
+    state.mapId = e.target.value;
+    state.moving = null;
+    setHint(null);
+    saveView();
+    setupMap();
+    renderMarkers();
+  });
   $("#variant-select").addEventListener("change", (e) => { state.variant = e.target.value; saveView(); renderMarkers(); });
   $("#hide-found").addEventListener("change", (e) => { state.hideFound = e.target.checked; saveView(); renderMarkers(); });
   $("#show-all").addEventListener("click", () => { state.visible = new Set(state.categories.keys()); saveView(); renderSidebar(); renderProgress(); renderMarkers(); });
   $("#show-none").addEventListener("click", () => { state.visible = new Set(); saveView(); renderSidebar(); renderProgress(); renderMarkers(); });
   $("#reset").addEventListener("click", async () => {
     if (!confirm(`Reset all progress for ${sel.selectedOptions[0].textContent}?`)) return;
-    state.summary = await api("DELETE", `/api/packs/${state.pack.id}/progress`);
+    state.summary = await api("DELETE", `${modeUrl()}/progress`);
     state.found = new Set();
     renderProgress();
     renderMarkers();
@@ -465,7 +517,7 @@ async function init() {
     state.editMode = e.target.checked;
     state.moving = null;
     setHint(null);
-    map.closePopup();
+    if (map) map.closePopup();
     $("#map").classList.toggle("editing", state.editMode);
   });
   $("#sidebar-toggle").addEventListener("click", () => document.body.classList.toggle("sidebar-open"));
@@ -473,8 +525,8 @@ async function init() {
     if (e.key === "Escape" && state.moving) { state.moving = null; setHint(null); }
   });
   window.addEventListener("hashchange", () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (id && id !== state.pack.id && packs.some((p) => p.id === id)) { sel.value = id; loadPack(id); }
+    const ref = decodeURIComponent(location.hash.slice(1));
+    if (ref && ref !== modeRef() && refs.includes(ref)) { sel.value = ref; loadPack(ref); }
   });
 
   await loadPack(start);

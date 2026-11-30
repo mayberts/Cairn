@@ -2,14 +2,14 @@
 
 A self-hosted companion for tracking progress across games: collectibles and hidden items on interactive maps, with per-category progress. Story checklists and platform achievement sync are next.
 
-Each game is a **pack**: YAML data in `packs/` describing its map, marker categories and markers. The app is a generic renderer, so adding a game means adding a pack, not changing code. See [docs/pack-format.md](docs/pack-format.md).
+Each game is a **game pack**: YAML data in `packs/<game>/` holding the game's maps and one or more modes (such as Story and Online), each with its own categories, markers and progress. The app is a generic renderer, so adding a game means adding a pack, not changing code. Maps are optional, and each is either a tiled map or a single image, so checklist-only games and games with many small location maps fit too. See [docs/pack-format.md](docs/pack-format.md) and [docs/GLOSSARY.md](docs/GLOSSARY.md).
 
-Packs included:
+Included:
 
-| Pack | Contents |
-|------|----------|
-| `rdr2` | Red Dead Redemption 2, story mode. Collectible categories with expected totals, town landmarks. Markers are placed in the app as you play. |
-| `rdr2-online` | Red Dead Online collector items (6 daily cycles), treasure maps, legendary animals and fast travel. 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
+| Game | Mode | Contents |
+|------|------|----------|
+| Red Dead Redemption 2 | Story | Collectible categories with expected totals, town landmarks. Markers are placed in the app as you play. |
+| Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 
 ## Run locally
 
@@ -44,7 +44,9 @@ Everything Cairn writes lives in `./data`:
 - `data/cairn.db`: progress.
 - `data/packs/`: game packs. They are copied from the image on first start. Markers you add in the app are saved here.
 
-A newer image adds any **new** packs it ships with, but never overwrites a pack already in `data/packs`. To take an updated version of a bundled pack, back up your edits, delete that pack's folder and restart.
+A newer image adds any **new** game packs it ships with, but never overwrites one already in `data/packs`. To take an updated version of a bundled pack, back up your edits, delete that game's folder and restart.
+
+Upgrading from the first release (packs without a game level) is automatic. Old packs are moved to `data/packs/.legacy/`, markers you placed are merged into the new layout, and saved progress is carried over.
 
 To build from source instead of pulling:
 
@@ -63,13 +65,14 @@ docker compose -f compose.yaml -f compose.build.yaml up -d --build
 | `CAIRN_WEB_DIR` | `./web` | Static UI files. |
 | `CAIRN_HOST` / `CAIRN_PORT` | `127.0.0.1` / `8000` | Listen address. |
 
-Progress is kept per profile (`?profile=name` on the progress API, default `default`). The UI uses the default profile.
+Progress is kept per profile, game and mode (`?profile=name` on the progress API, default `default`). The UI uses the default profile.
 
 ## Using the map
 
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
 - Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
-- In **Edit mode** (needs `CAIRN_EDITING=1`), click the map to add a marker. Click a marker to edit, move or delete it.
+- Games with more than one map show a **Map** picker.
+- In **Edit mode** (needs `CAIRN_EDITING=1`), click the map to add a marker to the map being shown. Click a marker to edit, move or delete it.
 
 ## Map tiles
 
@@ -91,14 +94,15 @@ git clone --depth 1 https://github.com/jeanropke/RDR2CollectorsMap.git /tmp/jr
 uv run python tools/import_jeanropke.py /tmp/jr packs
 ```
 
-The importer overwrites `packs/rdr2-online/markers/` and `packs/rdr2/markers/settlements.yaml`.
+The importer overwrites `packs/rdr2/online/markers/` and `packs/rdr2/story/markers/settlements.yaml`.
 
 ## Roadmap
 
 1. ~~Pack format, jeanropke import, map view with filters, found toggling and progress~~
-2. Story line checklist (quests and chapters) with spoiler hiding
-3. Steam sync: map achievements to checklist items and complete them automatically (RDR2 app 1174180)
-4. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games
+2. ~~Game level, optional and multiple maps, typed progress keys, pack format version~~
+3. Story line checklist (quests and chapters) with spoiler hiding
+4. Steam sync: map achievements to checklist items and complete them automatically (RDR2 app 1174180)
+5. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games, starting with checklist-heavy ones like Stardew Valley
 
 ## Licence and credits
 

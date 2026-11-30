@@ -11,7 +11,7 @@
   <aside id="sidebar">
     <header>
       <h1>Cairn</h1>
-      <select id="pack-select" aria-label="Game"></select>
+      <select id="pack-select" aria-label="Game and mode"></select>
     </header>
 
     <section id="overall" aria-live="polite">
@@ -23,18 +23,24 @@
     </section>
 
     <section class="controls">
+      <label id="map-wrap" hidden>
+        <span>Map</span>
+        <select id="map-select"></select>
+      </label>
       <label id="variant-wrap" hidden>
         <span id="variant-label">Variant</span>
         <select id="variant-select"></select>
       </label>
-      <label class="check"><input type="checkbox" id="hide-found"> Hide found</label>
-      <div class="buttons">
-        <button type="button" id="show-all">Show all</button>
-        <button type="button" id="show-none">Show none</button>
+      <div id="map-controls" class="controls">
+        <label class="check"><input type="checkbox" id="hide-found"> Hide found</label>
+        <div class="buttons">
+          <button type="button" id="show-all">Show all</button>
+          <button type="button" id="show-none">Show none</button>
+        </div>
+        <label class="check" id="edit-wrap" hidden>
+          <input type="checkbox" id="edit-mode"> Edit mode <small>(click the map to add)</small>
+        </label>
       </div>
-      <label class="check" id="edit-wrap" hidden>
-        <input type="checkbox" id="edit-mode"> Edit mode <small>(click the map to add)</small>
-      </label>
     </section>
 
     <nav id="categories" aria-label="Categories"></nav>
@@ -46,6 +52,9 @@
   </aside>
   <button type="button" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
   <main id="map"></main>
+  <main id="no-map" hidden>
+    <p>This game has no map. Its progress is tracked in the sidebar.</p>
+  </main>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="app.js"></script>
