@@ -81,7 +81,7 @@ function storageKey() {
 function saveView() {
   try {
     localStorage.setItem(storageKey(), JSON.stringify({
-      visible: [...state.visible], variant: state.variant, hideFound: state.hideFound, mapId: state.mapId, view: state.view,
+      visible: [...state.visible], known: [...state.categories.keys()], variant: state.variant, hideFound: state.hideFound, mapId: state.mapId, view: state.view,
     }));
   } catch (_) { /* storage unavailable */ }
 }
@@ -215,6 +215,7 @@ function popupFor(marker) {
       marker.variant !== null ? ` · ${variantLabel} ${marker.variant}` : "",
       found ? " · Found" : ""),
     marker.notes ? el("p", {}, marker.notes) : null,
+    cat.description ? el("p", { class: "meta" }, cat.description) : null,
     links.length ? el("p", {}, links.map((u, i) =>
       el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, links.length > 1 ? `Link ${i + 1} ` : "Video / link"))) : null,
     actions,
@@ -627,8 +628,13 @@ async function loadPack(ref) {
   state.pack = await api("GET", `/api/games/${encodeURIComponent(gameId)}/modes/${encodeURIComponent(modeId)}`);
   state.categories = new Map(state.pack.categories.map((c) => [c.id, c]));
   const view = loadView();
-  const known = new Set(state.categories.keys());
-  state.visible = view ? new Set(view.visible.filter((c) => known.has(c))) : new Set(known);
+  // Categories added to the pack since the view was saved get their default
+  // visibility instead of looking hidden. (Views saved before "known" existed
+  // treat every category they don't list as new.)
+  const savedKnown = new Set(view && view.known ? view.known : view ? view.visible : []);
+  state.visible = new Set(state.pack.categories
+    .filter((c) => (view && savedKnown.has(c.id) ? view.visible.includes(c.id) : c.shown !== false))
+    .map((c) => c.id));
   state.variant = view && state.pack.variant && state.pack.variant.values.includes(view.variant) ? view.variant : "";
   state.hideFound = Boolean(view && view.hideFound);
   const mapIds = state.pack.maps.map((m) => m.id);
