@@ -15,5 +15,8 @@
 | **Done** | An item the player has completed. Markers show this as "found". |
 | **Profile** | Whose progress it is. Defaults to `default`; one per player or playthrough. |
 | **Previous id** | An old mode or pack id whose saved progress moves to a mode. |
-| **Checklist item** *(planned)* | A trackable entry with no map position, such as a quest or chapter. |
-| **Spoiler level** *(planned)* | How far into a story an item reveals, so it can be hidden until reached. |
+| **Checklist** | An ordered list of things to complete, split into sections, such as story missions by chapter or bundles by room. |
+| **Section** | A heading inside a checklist that groups entries, such as a chapter. |
+| **Checklist entry** | A trackable item with no map position, such as a mission. Key: `check:<checklist>/<id>`. |
+| **Spoiler level** | One step in a mode's ordered progression, such as a chapter. Sections and entries can be hidden until it is reached. |
+| **Reveal level** | The furthest spoiler level a profile has chosen to see, or reached by completing an entry. |

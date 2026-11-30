@@ -22,7 +22,16 @@
       <div class="bar"><div id="overall-bar"></div></div>
     </section>
 
+    <div id="view-tabs" class="tabs" role="group" aria-label="View" hidden>
+      <button type="button" data-view="map">Map</button>
+      <button type="button" data-view="checklist">Checklist</button>
+    </div>
+
     <section class="controls">
+      <label id="spoiler-wrap" hidden>
+        <span id="spoiler-label">Revealed up to</span>
+        <select id="spoiler-select"></select>
+      </label>
       <label id="map-wrap" hidden>
         <span>Map</span>
         <select id="map-select"></select>
@@ -55,6 +64,7 @@
   <main id="no-map" hidden>
     <p>This game has no map. Its progress is tracked in the sidebar.</p>
   </main>
+  <main id="checklist" hidden></main>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="app.js"></script>

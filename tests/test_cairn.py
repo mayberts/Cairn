@@ -27,6 +27,7 @@ MODE = {
     "id": "main",
     "name": "Main",
     "variant": {"label": "Season", "values": ["spring", "summer"]},
+    "spoilers": {"label": "Year", "levels": [{"id": "y1", "name": "Year 1"}, {"id": "y2", "name": "Year 2"}, {"id": "y3", "name": "Year 3"}]},
     "categories": [
         {"id": "landmarks", "name": "Landmarks", "tracked": False},
         {"id": "forage", "name": "Forage", "expected_total": 5},
@@ -44,8 +45,21 @@ MARKERS = {
 }
 
 
-def write_game(root: Path, game=GAME, modes=None) -> Path:
-    """modes: {mode_id: (mode_dict, markers_dict)}"""
+STORY = {
+    "name": "Story",
+    "group": "Story",
+    "sections": [
+        {"id": "intro", "name": "Arrival", "items": [{"id": "move-in", "name": "Move in"}]},
+        {"id": "year-2", "name": "Secret plot twist", "spoiler": "y2", "items": [
+            {"id": "twist", "name": "The twist"},
+            {"id": "finale", "name": "Grand finale", "spoiler": "y3", "notes": "Ends the story"},
+        ]},
+    ],
+}
+
+
+def write_game(root: Path, game=GAME, modes=None, checklists=None) -> Path:
+    """modes: {mode_id: (mode_dict, markers_dict)}; checklists: {mode_id: {list_id: dict}}"""
     d = root / game["id"]
     d.mkdir(parents=True)
     (d / "game.yaml").write_text(yaml.safe_dump(game))
@@ -55,6 +69,11 @@ def write_game(root: Path, game=GAME, modes=None) -> Path:
         (md / "mode.yaml").write_text(yaml.safe_dump(mode))
         for cat, items in (markers or {}).items():
             (md / "markers" / f"{cat}.yaml").write_text(yaml.safe_dump(items))
+    lists = checklists if checklists is not None else ({"main": {"story": STORY}} if modes is None else {})
+    for mode_id, by_id in lists.items():
+        (d / mode_id / "checklists").mkdir(exist_ok=True)
+        for list_id, data in by_id.items():
+            (d / mode_id / "checklists" / f"{list_id}.yaml").write_text(yaml.safe_dump(data))
     return d
 
 
@@ -65,11 +84,14 @@ def packs(tmp_path):
     (d / "assets" / "maps").mkdir(parents=True)
     (d / "assets" / "maps" / "farm.png").write_bytes(b"\x89PNG fake")
     (tmp_path / "secret.txt").write_text("nope")
-    # A checklist-only game: no maps at all.
+    # A checklist-only game: no maps and no marker categories.
     write_game(
         root,
         game={"format": 1, "id": "jrpg", "name": "Quest Game"},
-        modes={"main": ({"id": "main", "name": "Main", "categories": [{"id": "quests", "name": "Quests"}]}, {})},
+        modes={"main": ({"id": "main", "name": "Main"}, {})},
+        checklists={"main": {"quests": {"name": "Quests", "sections": [
+            {"id": "act-1", "name": "Act 1", "items": [{"id": "q1", "name": "First quest"}]},
+        ]}}},
     )
     return root
 
@@ -99,7 +121,9 @@ def test_markers_are_keyed_by_type_and_default_to_the_first_map(packs):
     }
     assert mode.markers["marker:forage/leek"].map == "farm"
     assert mode.markers["marker:forage/daffodil"].map == "town"
-    assert mode.tracked_keys() == {"marker:forage/leek", "marker:forage/daffodil", "marker:notes/note-1"}
+    assert {k for k in mode.tracked_keys() if k.startswith("marker:")} == {
+        "marker:forage/leek", "marker:forage/daffodil", "marker:notes/note-1",
+    }
 
 
 def test_image_maps_use_pixel_bounds_and_resolve_asset_urls(client):
@@ -113,9 +137,18 @@ def test_image_maps_use_pixel_bounds_and_resolve_asset_urls(client):
     assert client.get("/api/games/valley/assets/maps/missing.png").status_code == 404
 
 
-def test_game_without_maps(client):
+def test_checklist_only_game(client):
     detail = client.get("/api/games/jrpg/modes/main").json()
-    assert detail["maps"] == [] and detail["markers"] == []
+    assert detail["maps"] == [] and detail["markers"] == [] and detail["categories"] == []
+    assert detail["checklists"][0]["sections"][0]["items"][0]["key"] == "check:quests/q1"
+    assert detail["spoilers"] is None
+    s = client.put("/api/games/jrpg/modes/main/progress", json={"item": "check:quests/q1", "done": True}).json()
+    assert (s["done"], s["total"], s["reveal"]) == (1, 1, None)
+
+
+def test_mode_needs_categories_or_checklists(tmp_path):
+    with pytest.raises(PackError, match="no categories and has no checklists"):
+        load_game(write_game(tmp_path, modes={"main": ({"id": "main", "name": "Main"}, {})}))
 
 
 def test_reports_every_problem_at_once(tmp_path):
@@ -141,6 +174,29 @@ def test_reports_every_problem_at_once(tmp_path):
         assert expected in problems
 
 
+def test_checklist_items_inherit_their_section_spoiler_level(packs):
+    mode = load_game(packs / "valley").modes["main"]
+    items = mode.checklist_items()
+    assert {k: i.spoiler for k, i in items.items()} == {
+        "check:story/move-in": None, "check:story/twist": "y2", "check:story/finale": "y3",
+    }
+    assert mode.spoiler_ids() == ["y1", "y2", "y3"]
+
+
+def test_checklist_problems_are_reported(tmp_path):
+    bad = {"sections": [
+        {"id": "a", "spoiler": "y9", "items": [{"id": "x"}, {"id": "Bad"}]},
+        {"id": "b", "items": [{"id": "x"}, {"id": "y", "spoiler": "nope"}]},
+        {"id": "a", "items": []},
+    ]}
+    with pytest.raises(PackError) as exc:
+        load_game(write_game(tmp_path, checklists={"main": {"story": bad}}))
+    problems = " | ".join(exc.value.problems)
+    for expected in ("unknown spoiler level 'y9'", "invalid id 'Bad'", "duplicate id 'x'",
+                     "unknown spoiler level 'nope'", "duplicate section id 'a'"):
+        assert expected in problems
+
+
 def test_unknown_format_version_is_rejected(tmp_path):
     with pytest.raises(PackError, match="format 2 is not supported"):
         load_game(write_game(tmp_path, game={**GAME, "format": 2}))
@@ -163,8 +219,11 @@ def test_ids_must_match_directories(tmp_path):
 def test_progress_rolls_up_tracked_categories_only(client):
     r = client.get(BASE + "/progress").json()
     assert r["done"] == []
-    # forage: 2 placed but 5 expected; notes: 1; landmarks untracked.
-    assert r["summary"]["total"] == 6
+    # forage: 2 placed but 5 expected; notes: 1; landmarks untracked; story checklist: 3.
+    assert r["summary"]["total"] == 9
+    assert r["summary"]["checklists"]["story"] == {
+        "done": 0, "total": 3, "sections": {"intro": {"done": 0, "total": 1}, "year-2": {"done": 0, "total": 2}},
+    }
     assert r["summary"]["categories"]["forage"] == {"done": 0, "total": 5, "placed": 2}
     assert "landmarks" not in r["summary"]["categories"]
 
@@ -191,8 +250,34 @@ def test_progress_is_per_profile_and_mode(client):
 
 def test_reset(client):
     client.put(BASE + "/progress", json={"item": "marker:notes/note-1", "done": True})
-    assert client.delete(BASE + "/progress").json()["done"] == 0
+    client.put(BASE + "/settings", json={"reveal": "y3"})
+    r = client.delete(BASE + "/progress").json()
+    assert r["done"] == 0 and r["reveal"] == "y1"
     assert client.get(BASE + "/progress").json()["done"] == []
+
+
+# ---- spoilers ----
+
+def test_reveal_starts_at_the_first_level_and_can_be_set(client):
+    assert client.get(BASE + "/progress").json()["reveal"] == "y1"
+    assert client.put(BASE + "/settings", json={"reveal": "y2"}).json() == {"reveal": "y2"}
+    assert client.get(BASE + "/progress").json()["reveal"] == "y2"
+    assert client.put(BASE + "/settings", json={"reveal": "y9"}).status_code == 400
+    # Per profile.
+    assert client.get(BASE + "/progress?profile=other").json()["reveal"] == "y1"
+
+
+def test_completing_an_item_reveals_up_to_its_level(client):
+    r = client.put(BASE + "/progress", json={"item": "check:story/finale", "done": True}).json()
+    assert r["reveal"] == "y3" and r["checklists"]["story"]["done"] == 1
+    # Completing an earlier item never hides anything again.
+    r = client.put(BASE + "/progress", json={"item": "check:story/twist", "done": True}).json()
+    assert r["reveal"] == "y3"
+    # Un-ticking does not hide either.
+    r = client.put(BASE + "/progress", json={"item": "check:story/finale", "done": False}).json()
+    assert r["reveal"] == "y3"
+    # Lowering it by hand is allowed.
+    assert client.put(BASE + "/settings", json={"reveal": "y1"}).json() == {"reveal": "y1"}
 
 
 # ---- editing ----

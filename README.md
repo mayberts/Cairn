@@ -72,6 +72,7 @@ Progress is kept per profile, game and mode (`?profile=name` on the progress API
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
 - Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
 - Games with more than one map show a **Map** picker.
+- Modes with checklists (such as story missions) have a **Checklist** view: tick entries off by section. Sections and entries past your **Revealed up to** level stay hidden, so you don't see story spoilers. Completing an entry reveals up to its level automatically.
 - In **Edit mode** (needs `CAIRN_EDITING=1`), click the map to add a marker to the map being shown. Click a marker to edit, move or delete it.
 
 ## Map tiles
@@ -100,7 +101,7 @@ The importer overwrites `packs/rdr2/online/markers/` and `packs/rdr2/story/marke
 
 1. ~~Pack format, jeanropke import, map view with filters, found toggling and progress~~
 2. ~~Game level, optional and multiple maps, typed progress keys, pack format version~~
-3. Story line checklist (quests and chapters) with spoiler hiding
+3. ~~Checklists with spoiler hiding~~ (RDR2 story mission data still to add)
 4. Steam sync: map achievements to checklist items and complete them automatically (RDR2 app 1174180)
 5. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games, starting with checklist-heavy ones like Stardew Valley
 

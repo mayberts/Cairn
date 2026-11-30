@@ -9,6 +9,8 @@ const state = {
   categories: new Map(), // id -> category
   found: new Set(), // keys of done items
   mapId: null, // map currently shown
+  view: "map", // "map" or "checklist"
+  reveal: null, // furthest spoiler level id shown
   summary: null,
   visible: new Set(), // category ids shown on the map
   variant: "",
@@ -79,7 +81,7 @@ function storageKey() {
 function saveView() {
   try {
     localStorage.setItem(storageKey(), JSON.stringify({
-      visible: [...state.visible], variant: state.variant, hideFound: state.hideFound, mapId: state.mapId,
+      visible: [...state.visible], variant: state.variant, hideFound: state.hideFound, mapId: state.mapId, view: state.view,
     }));
   } catch (_) { /* storage unavailable */ }
 }
@@ -109,8 +111,6 @@ function setupMap() {
     map.remove();
     map = null;
   }
-  $("#map").hidden = !cfg;
-  $("#no-map").hidden = Boolean(cfg);
   if (!cfg) return;
   map = L.map("map", {
     crs: L.CRS.Simple,
@@ -250,6 +250,12 @@ function renderProgress() {
     row.querySelector(".bar > div").style.width = c.total ? `${(100 * c.done) / c.total}%` : "0";
     row.title = c.placed < c.total ? `${c.placed} of ${c.total} placed on the map` : "";
   }
+  for (const [id, c] of Object.entries(s.checklists || {})) {
+    const row = document.querySelector(`.cat[data-list="${CSS.escape(id)}"]`);
+    if (!row) continue;
+    row.querySelector(".count").textContent = `${c.done} / ${c.total}`;
+    row.querySelector(".bar > div").style.width = c.total ? `${(100 * c.done) / c.total}%` : "0";
+  }
 }
 
 // ---------- sidebar ----------
@@ -284,14 +290,45 @@ function renderSidebar() {
     }
   }
 
+  const lists = state.pack.checklists;
+  const listGroups = new Map();
+  for (const list of lists) {
+    if (!listGroups.has(list.group)) listGroups.set(list.group, []);
+    listGroups.get(list.group).push(list);
+  }
+  for (const [group, ls] of listGroups) {
+    nav.append(el("h2", {}, group));
+    for (const list of ls) {
+      nav.append(el("div", {
+        class: "cat list",
+        "data-list": list.id,
+        role: "button",
+        tabindex: "0",
+        onclick: () => openChecklist(list.id),
+        onkeydown: (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); openChecklist(list.id); } },
+      },
+        el("span", { class: "dot list-dot" }),
+        el("span", {}, ""),
+        el("span", {}, list.name),
+        el("span", { class: "count" }, ""),
+        el("div", { class: "bar" }, el("div")),
+      ));
+    }
+  }
+
   const maps = state.pack.maps;
-  $("#map-controls").hidden = maps.length === 0;
-  $("#map-wrap").hidden = maps.length < 2;
+  const hasBoth = maps.length > 0 && lists.length > 0;
+  $("#view-tabs").hidden = !hasBoth;
+  for (const b of document.querySelectorAll("#view-tabs button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.view === state.view));
+  }
+  $("#map-controls").hidden = maps.length === 0 || state.view !== "map";
+  $("#map-wrap").hidden = maps.length < 2 || state.view !== "map";
   $("#map-select").replaceChildren(...maps.map((m) => el("option", { value: m.id }, m.name)));
   if (state.mapId) $("#map-select").value = state.mapId;
 
   const variant = state.pack.variant;
-  $("#variant-wrap").hidden = !variant;
+  $("#variant-wrap").hidden = !variant || state.view !== "map";
   if (variant) {
     $("#variant-label").textContent = variant.label;
     const sel = $("#variant-select");
@@ -299,6 +336,15 @@ function renderSidebar() {
     sel.value = state.variant;
   }
   $("#hide-found").checked = state.hideFound;
+
+  const spoilers = state.pack.spoilers;
+  $("#spoiler-wrap").hidden = !spoilers || !lists.length;
+  if (spoilers) {
+    $("#spoiler-label").textContent = `Revealed up to (${spoilers.label.toLowerCase()})`;
+    const sel = $("#spoiler-select");
+    sel.replaceChildren(...spoilers.levels.map((lv) => el("option", { value: lv.id }, lv.name)));
+    sel.value = state.reveal;
+  }
 
   const sources = state.pack.sources || [];
   $("#sources").replaceChildren(...(sources.length ? ["Data: "] : []), ...sources.flatMap((s, i) => {
@@ -446,12 +492,134 @@ async function deleteMarker(marker) {
   renderMarkers();
 }
 
+// ---------- checklists ----------
+
+function levelIndex(id) {
+  if (!id || !state.pack.spoilers) return -1;
+  return state.pack.spoilers.levels.findIndex((lv) => lv.id === id);
+}
+
+function levelName(id) {
+  const lv = state.pack.spoilers && state.pack.spoilers.levels.find((l) => l.id === id);
+  return lv ? lv.name : id;
+}
+
+// An item or section is hidden when its spoiler level is past the reveal level.
+function isHidden(spoiler) {
+  return spoiler !== null && levelIndex(spoiler) > levelIndex(state.reveal);
+}
+
+function setView(view) {
+  state.view = view;
+  saveView();
+  applyView();
+  renderSidebar();
+  renderProgress();
+}
+
+function applyView() {
+  const hasMaps = state.pack.maps.length > 0;
+  const hasLists = state.pack.checklists.length > 0;
+  if (!hasLists) state.view = "map";
+  if (!hasMaps && hasLists) state.view = "checklist";
+  const showList = state.view === "checklist";
+  $("#checklist").hidden = !showList;
+  $("#map").hidden = showList || !hasMaps;
+  $("#no-map").hidden = showList || hasMaps;
+  if (!showList && map) map.invalidateSize();
+  if (showList) renderChecklists();
+}
+
+function openChecklist(id) {
+  if (state.view !== "checklist") setView("checklist");
+  const target = document.getElementById(`list-${id}`);
+  if (target) target.scrollIntoView({ block: "start" });
+  document.body.classList.remove("sidebar-open");
+}
+
+async function setReveal(levelId) {
+  try {
+    const r = await api("PUT", `${modeUrl()}/settings`, { reveal: levelId });
+    state.reveal = r.reveal;
+  } catch (err) {
+    alert(`Could not save: ${err.message}`);
+    return;
+  }
+  $("#spoiler-select").value = state.reveal;
+  renderChecklists();
+}
+
+async function toggleItem(item, done) {
+  try {
+    const r = await api("PUT", `${modeUrl()}/progress`, { item: item.key, done });
+    state.summary = r;
+    state.reveal = r.reveal;
+  } catch (err) {
+    alert(`Could not save: ${err.message}`);
+    renderChecklists();
+    return;
+  }
+  if (done) state.found.add(item.key);
+  else state.found.delete(item.key);
+  if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
+  renderProgress();
+  renderChecklists();
+}
+
+function renderChecklists() {
+  const root = $("#checklist");
+  const open = new Set([...root.querySelectorAll("details[open]")].map((d) => d.dataset.key));
+  const firstRender = !root.childElementCount;
+  const summary = state.summary.checklists || {};
+  root.replaceChildren(...state.pack.checklists.map((list) => {
+    const ls = summary[list.id] || { done: 0, total: 0, sections: {} };
+    return el("section", { class: "list", id: `list-${list.id}` },
+      el("h2", {}, list.name, el("span", { class: "count" }, `${ls.done} / ${ls.total}`)),
+      list.sections.map((sec) => {
+        const ss = ls.sections[sec.id] || { done: 0, total: 0 };
+        const key = `${list.id}/${sec.id}`;
+        if (isHidden(sec.spoiler)) {
+          return el("div", { class: "section hidden-section" },
+            el("span", {}, `${levelName(sec.spoiler)} · ${ss.total} ${ss.total === 1 ? "item" : "items"} hidden`),
+            el("button", {
+              type: "button",
+              onclick: () => {
+                if (confirm(`Reveal everything up to ${levelName(sec.spoiler)}? This may show story spoilers.`)) setReveal(sec.spoiler);
+              },
+            }, "Reveal"));
+        }
+        // Sections start open until finished; after that, keep what the user chose.
+        const isOpen = firstRender ? ss.done < ss.total : open.has(key);
+        return el("details", { class: "section", "data-key": key, open: isOpen },
+          el("summary", {},
+            el("span", { class: "section-name" }, sec.name),
+            el("span", { class: "count" }, `${ss.done} / ${ss.total}`),
+            el("div", { class: "bar" }, el("div", { style: `width:${ss.total ? (100 * ss.done) / ss.total : 0}%` }))),
+          el("ul", {}, sec.items.map((item) => {
+            if (isHidden(item.spoiler)) {
+              return el("li", { class: "item hidden-item" }, `Hidden until ${levelName(item.spoiler)}`);
+            }
+            const done = state.found.has(item.key);
+            const links = item.links.map(safeUrl).filter(Boolean);
+            return el("li", { class: `item${done ? " done" : ""}` },
+              el("label", {},
+                el("input", { type: "checkbox", checked: done, onchange: (e) => toggleItem(item, e.target.checked) }),
+                el("span", { class: "item-name" }, item.name)),
+              item.notes ? el("p", { class: "notes" }, item.notes) : null,
+              links.length ? el("p", { class: "notes" }, links.map((u, i) =>
+                el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, links.length > 1 ? `Link ${i + 1} ` : "Link"))) : null);
+          })));
+      }));
+  }));
+}
+
 // ---------- loading ----------
 
 async function reloadProgress() {
   const p = await api("GET", `${modeUrl()}/progress`);
   state.found = new Set(p.done);
   state.summary = p.summary;
+  state.reveal = p.reveal;
 }
 
 async function loadPack(ref) {
@@ -465,10 +633,13 @@ async function loadPack(ref) {
   state.hideFound = Boolean(view && view.hideFound);
   const mapIds = state.pack.maps.map((m) => m.id);
   state.mapId = view && mapIds.includes(view.mapId) ? view.mapId : (mapIds[0] || null);
+  state.view = view && view.view === "checklist" ? "checklist" : "map";
+  $("#checklist").replaceChildren();
   state.moving = null;
   setHint(null);
   await reloadProgress();
   setupMap();
+  applyView();
   renderSidebar();
   renderProgress();
   renderMarkers();
@@ -499,6 +670,7 @@ async function init() {
     setHint(null);
     saveView();
     setupMap();
+    applyView();
     renderMarkers();
   });
   $("#variant-select").addEventListener("change", (e) => { state.variant = e.target.value; saveView(); renderMarkers(); });
@@ -508,11 +680,26 @@ async function init() {
   $("#reset").addEventListener("click", async () => {
     if (!confirm(`Reset all progress for ${sel.selectedOptions[0].textContent}?`)) return;
     state.summary = await api("DELETE", `${modeUrl()}/progress`);
+    state.reveal = state.summary.reveal;
     state.found = new Set();
+    renderSidebar();
     renderProgress();
     renderMarkers();
+    if (state.view === "checklist") renderChecklists();
   });
   $("#edit-wrap").hidden = !state.config.editing;
+  for (const b of document.querySelectorAll("#view-tabs button")) {
+    b.addEventListener("click", () => setView(b.dataset.view));
+  }
+  $("#spoiler-select").addEventListener("change", (e) => {
+    const target = e.target.value;
+    if (levelIndex(target) > levelIndex(state.reveal)
+        && !confirm(`Reveal everything up to ${levelName(target)}? This may show story spoilers.`)) {
+      e.target.value = state.reveal;
+      return;
+    }
+    setReveal(target);
+  });
   $("#edit-mode").addEventListener("change", (e) => {
     state.editMode = e.target.checked;
     state.moving = null;
