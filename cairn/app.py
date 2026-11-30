@@ -427,6 +427,7 @@ def create_app(
         try:
             result = sync_mode(progress, profile, mode, steam_id, steam_key, steam_fetch)
         except SteamError as exc:
+            log.warning("Steam sync %s %s/%s failed: %s", profile, game_id, mode_id, exc)
             raise HTTPException(502, str(exc))
         return {**result.to_api(), "summary": summarise(mode, progress.done(profile, mode)),
                 "reveal": progress.reveal(profile, mode)}

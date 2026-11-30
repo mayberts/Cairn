@@ -583,13 +583,15 @@ def test_sync_raises_the_reveal_level(steam_app):
     assert c.post(BASE + "/sync/steam").json()["reveal"] == "y3"
 
 
-def test_steam_errors_are_reported(tmp_path):
+def test_steam_errors_are_reported(tmp_path, caplog):
     write_game(tmp_path / "packs", checklists={"main": {"story": STORY, "achievements": ACHIEVEMENTS}})
     fake = FakeSteam(error="Profile is not public")
     c = TestClient(create_app(tmp_path / "packs", tmp_path / "c.db", steam_key="k", steam_fetch=fake, sync_hours=0))
     c.put("/api/profile", json={"steam_id": STEAM_ID})
-    r = c.post(BASE + "/sync/steam")
+    with caplog.at_level("WARNING", logger="cairn"):
+        r = c.post(BASE + "/sync/steam")
     assert r.status_code == 502 and r.json()["detail"] == "Profile is not public"
+    assert "Steam sync default valley/main failed: Profile is not public" in caplog.text
 
 
 def test_progress_schema_upgrade_adds_sources(tmp_path, packs):
