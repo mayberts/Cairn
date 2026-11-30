@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .packs import Pack, PackStore, seed_packs
+from .packs import Mode, PackStore, seed_packs, set_aside_legacy_packs
 from .progress import ProgressStore, summarise
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,13 +18,14 @@ ROOT = Path(__file__).resolve().parent.parent
 ProfileQ = Query("default", pattern=r"^[A-Za-z0-9_-]{1,64}$")
 
 
-class FoundIn(BaseModel):
-    marker: str
-    found: bool
+class DoneIn(BaseModel):
+    item: str
+    done: bool
 
 
 class MarkerIn(BaseModel):
     category: str
+    map: str | None = None
     name: str = Field(min_length=1, max_length=200)
     lat: float
     lng: float
@@ -34,6 +35,7 @@ class MarkerIn(BaseModel):
 
 
 class MarkerPatch(BaseModel):
+    map: str | None = None
     name: str | None = Field(None, min_length=1, max_length=200)
     lat: float | None = None
     lng: float | None = None
@@ -47,25 +49,35 @@ def create_app(
     db_path: Path | str | None = None,
     editing: bool | None = None,
 ) -> FastAPI:
-    # Defaults assume a source checkout; the Docker image sets all three.
+    # Defaults assume a source checkout; the Docker image sets these.
     web_dir = Path(os.environ.get("CAIRN_WEB_DIR", ROOT / "web"))
-    packs_dir = packs_dir or Path(os.environ.get("CAIRN_PACKS_DIR", ROOT / "packs"))
+    packs_dir = Path(packs_dir or os.environ.get("CAIRN_PACKS_DIR", ROOT / "packs"))
     db_path = db_path or os.environ.get("CAIRN_DB", ROOT / "data" / "cairn.db")
     if editing is None:
         editing = os.environ.get("CAIRN_EDITING", "0").lower() in ("1", "true", "yes")
 
+    # Upgrade path from pre-format-1 packs: set them aside, seed the new
+    # layout, then merge back any markers the new packs do not have.
+    legacy = set_aside_legacy_packs(packs_dir)
     seed_dir = os.environ.get("CAIRN_SEED_PACKS_DIR")
     if seed_dir:
-        seed_packs(Path(packs_dir), Path(seed_dir))
-    store = PackStore(Path(packs_dir))
-    progress = ProgressStore(db_path)
+        seed_packs(packs_dir, Path(seed_dir))
+    store = PackStore(packs_dir)
+    if legacy:
+        store.merge_legacy_markers(legacy)
+
+    def resolve_legacy(old_id: str) -> tuple[str, str] | None:
+        mode = store.resolve_previous_id(old_id)
+        return (mode.game.id, mode.id) if mode else None
+
+    progress = ProgressStore(db_path, resolve_legacy)
     app = FastAPI(title="Cairn")
 
-    def get_pack(pack_id: str) -> Pack:
-        pack = store.get(pack_id)
-        if pack is None:
-            raise HTTPException(404, f"no pack {pack_id!r}")
-        return pack
+    def get_mode(game_id: str, mode_id: str) -> Mode:
+        mode = store.get_mode(game_id, mode_id)
+        if mode is None:
+            raise HTTPException(404, f"no mode {game_id}/{mode_id}")
+        return mode
 
     def require_editing() -> None:
         if not editing:
@@ -73,57 +85,74 @@ def create_app(
 
     @app.get("/api/health")
     def health() -> dict:
-        return {"status": "ok", "packs": len(store.packs)}
+        return {
+            "status": "ok",
+            "games": len(store.games),
+            "modes": sum(len(g.modes) for g in store.games.values()),
+        }
 
     @app.get("/api/config")
     def config() -> dict:
         return {"editing": editing}
 
-    @app.get("/api/packs")
-    def list_packs() -> list[dict]:
-        return [p.summary() for p in store.packs.values()]
+    @app.get("/api/games")
+    def list_games() -> list[dict]:
+        return [g.summary() for g in store.games.values()]
 
-    @app.get("/api/packs/{pack_id}")
-    def pack_detail(pack_id: str) -> dict:
-        return get_pack(pack_id).to_api()
+    @app.get("/api/games/{game_id}/assets/{path:path}")
+    def asset(game_id: str, path: str) -> FileResponse:
+        game = store.games.get(game_id)
+        if game is None:
+            raise HTTPException(404, "no such game")
+        base = (game.path / "assets").resolve()
+        target = (base / path).resolve()
+        if not target.is_relative_to(base) or not target.is_file():
+            raise HTTPException(404, "no such asset")
+        return FileResponse(target)
 
-    @app.get("/api/packs/{pack_id}/progress")
-    def get_progress(pack_id: str, profile: str = ProfileQ) -> dict:
-        pack = get_pack(pack_id)
-        found = progress.found(profile, pack_id)
-        return {"found": sorted(found & set(pack.markers)), "summary": summarise(pack, found)}
+    base = "/api/games/{game_id}/modes/{mode_id}"
 
-    @app.put("/api/packs/{pack_id}/progress")
-    def set_progress(pack_id: str, body: FoundIn, profile: str = ProfileQ) -> dict:
-        pack = get_pack(pack_id)
-        if body.marker not in pack.tracked_keys():
-            raise HTTPException(400, f"{body.marker!r} is not a trackable marker in this pack")
-        progress.set_found(profile, pack_id, body.marker, body.found)
-        return summarise(pack, progress.found(profile, pack_id))
+    @app.get(base)
+    def mode_detail(game_id: str, mode_id: str) -> dict:
+        return get_mode(game_id, mode_id).to_api()
 
-    @app.delete("/api/packs/{pack_id}/progress")
-    def reset_progress(pack_id: str, profile: str = ProfileQ) -> dict:
-        pack = get_pack(pack_id)
-        progress.reset(profile, pack_id)
-        return summarise(pack, set())
+    @app.get(base + "/progress")
+    def get_progress(game_id: str, mode_id: str, profile: str = ProfileQ) -> dict:
+        mode = get_mode(game_id, mode_id)
+        done = progress.done(profile, mode)
+        return {"done": sorted(done & set(mode.markers)), "summary": summarise(mode, done)}
 
-    @app.post("/api/packs/{pack_id}/markers", status_code=201)
-    def add_marker(pack_id: str, body: MarkerIn) -> dict:
+    @app.put(base + "/progress")
+    def set_progress(game_id: str, mode_id: str, body: DoneIn, profile: str = ProfileQ) -> dict:
+        mode = get_mode(game_id, mode_id)
+        if body.item not in mode.tracked_keys():
+            raise HTTPException(400, f"{body.item!r} is not a trackable item in this mode")
+        progress.set_done(profile, mode, body.item, body.done)
+        return summarise(mode, progress.done(profile, mode))
+
+    @app.delete(base + "/progress")
+    def reset_progress(game_id: str, mode_id: str, profile: str = ProfileQ) -> dict:
+        mode = get_mode(game_id, mode_id)
+        progress.reset(profile, mode)
+        return summarise(mode, set())
+
+    @app.post(base + "/markers", status_code=201)
+    def add_marker(game_id: str, mode_id: str, body: MarkerIn) -> dict:
         require_editing()
-        pack = get_pack(pack_id)
+        mode = get_mode(game_id, mode_id)
         try:
-            marker = store.add_marker(pack, **body.model_dump())
+            marker = store.add_marker(mode, **body.model_dump())
         except (KeyError, ValueError) as exc:
             raise HTTPException(400, str(exc).strip("'\""))
         return marker.to_api()
 
-    @app.patch("/api/packs/{pack_id}/markers/{category}/{marker_id}")
-    def edit_marker(pack_id: str, category: str, marker_id: str, body: MarkerPatch) -> dict:
+    @app.patch(base + "/markers/{category}/{marker_id}")
+    def edit_marker(game_id: str, mode_id: str, category: str, marker_id: str, body: MarkerPatch) -> dict:
         require_editing()
-        pack = get_pack(pack_id)
+        mode = get_mode(game_id, mode_id)
         try:
             marker = store.update_marker(
-                pack, f"{category}/{marker_id}", **body.model_dump(exclude_unset=True)
+                mode, f"marker:{category}/{marker_id}", **body.model_dump(exclude_unset=True)
             )
         except LookupError:
             raise HTTPException(404, "no such marker")
@@ -131,12 +160,12 @@ def create_app(
             raise HTTPException(400, str(exc))
         return marker.to_api()
 
-    @app.delete("/api/packs/{pack_id}/markers/{category}/{marker_id}", status_code=204)
-    def delete_marker(pack_id: str, category: str, marker_id: str) -> None:
+    @app.delete(base + "/markers/{category}/{marker_id}", status_code=204)
+    def delete_marker(game_id: str, mode_id: str, category: str, marker_id: str) -> None:
         require_editing()
-        pack = get_pack(pack_id)
+        mode = get_mode(game_id, mode_id)
         try:
-            store.delete_marker(pack, f"{category}/{marker_id}")
+            store.delete_marker(mode, f"marker:{category}/{marker_id}")
         except LookupError:
             raise HTTPException(404, "no such marker")
 

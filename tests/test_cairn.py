@@ -1,3 +1,4 @@
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -5,204 +6,316 @@ import yaml
 from fastapi.testclient import TestClient
 
 from cairn.app import create_app
-from cairn.packs import PackError, PackStore, load_pack, seed_packs
+from cairn.packs import PackError, PackStore, load_game, seed_packs
 
 REPO_PACKS = Path(__file__).resolve().parent.parent / "packs"
 
-PACK = {
-    "id": "demo",
-    "game": "Demo Game",
-    "mode": "Story",
-    "map": {
-        "tiles": {"url": "https://example.invalid/{z}/{x}/{y}.png"},
-        "min_zoom": 0,
-        "max_zoom": 4,
-        "bounds": [[-100, -100], [0, 100]],
-        "center": [-50, 0],
-        "zoom": 1,
-    },
-    "variant": {"label": "Cycle", "values": [1, 2]},
-    "categories": [
-        {"id": "towns", "name": "Towns", "tracked": False},
-        {"id": "gems", "name": "Gems", "expected_total": 5},
-        {"id": "keys", "name": "Keys"},
+# A stand-in second game shaped like a farming sim: several location maps,
+# each a single image, rather than one big tiled world map.
+GAME = {
+    "format": 1,
+    "id": "valley",
+    "name": "Valley Game",
+    "platforms": {"steam": {"app_id": 1}},
+    "maps": [
+        {"id": "farm", "name": "Farm", "image": {"url": "maps/farm.png", "width": 800, "height": 600}},
+        {"id": "town", "name": "Town", "image": {"url": "https://example.invalid/town.png", "width": 400, "height": 400}},
     ],
 }
 
+MODE = {
+    "id": "main",
+    "name": "Main",
+    "variant": {"label": "Season", "values": ["spring", "summer"]},
+    "categories": [
+        {"id": "landmarks", "name": "Landmarks", "tracked": False},
+        {"id": "forage", "name": "Forage", "expected_total": 5},
+        {"id": "notes", "name": "Secret notes"},
+    ],
+}
 
-def write_pack(root: Path, pack=PACK, markers=None) -> Path:
-    d = root / pack["id"]
-    (d / "markers").mkdir(parents=True)
-    (d / "pack.yaml").write_text(yaml.safe_dump(pack))
-    for cat, items in (markers or {}).items():
-        (d / "markers" / f"{cat}.yaml").write_text(yaml.safe_dump(items))
+MARKERS = {
+    "landmarks": [{"id": "house", "name": "House", "pos": [-100, 100]}],
+    "forage": [
+        {"id": "leek", "name": "Leek", "pos": [-10, 10], "variant": "spring"},
+        {"id": "daffodil", "name": "Daffodil", "map": "town", "pos": [-20, 20]},
+    ],
+    "notes": [{"id": "note-1", "name": "Note 1", "pos": [-30, 30]}],
+}
+
+
+def write_game(root: Path, game=GAME, modes=None) -> Path:
+    """modes: {mode_id: (mode_dict, markers_dict)}"""
+    d = root / game["id"]
+    d.mkdir(parents=True)
+    (d / "game.yaml").write_text(yaml.safe_dump(game))
+    for mode_id, (mode, markers) in (modes if modes is not None else {"main": (MODE, MARKERS)}).items():
+        md = d / mode_id
+        (md / "markers").mkdir(parents=True)
+        (md / "mode.yaml").write_text(yaml.safe_dump(mode))
+        for cat, items in (markers or {}).items():
+            (md / "markers" / f"{cat}.yaml").write_text(yaml.safe_dump(items))
     return d
 
 
-DEFAULT_MARKERS = {
-    "towns": [{"id": "hub", "name": "Hub", "pos": [-50, 0]}],
-    "gems": [
-        {"id": "ruby", "name": "Ruby", "pos": [-10, 10], "variant": 1},
-        {"id": "opal", "name": "Opal", "pos": [-20, 20]},
-    ],
-    "keys": [{"id": "brass", "name": "Brass key", "pos": [-30, 30]}],
-}
+@pytest.fixture
+def packs(tmp_path):
+    root = tmp_path / "packs"
+    d = write_game(root)
+    (d / "assets" / "maps").mkdir(parents=True)
+    (d / "assets" / "maps" / "farm.png").write_bytes(b"\x89PNG fake")
+    (tmp_path / "secret.txt").write_text("nope")
+    # A checklist-only game: no maps at all.
+    write_game(
+        root,
+        game={"format": 1, "id": "jrpg", "name": "Quest Game"},
+        modes={"main": ({"id": "main", "name": "Main", "categories": [{"id": "quests", "name": "Quests"}]}, {})},
+    )
+    return root
 
 
 @pytest.fixture
-def client(tmp_path):
-    write_pack(tmp_path / "packs", markers=DEFAULT_MARKERS)
-    app = create_app(tmp_path / "packs", tmp_path / "cairn.db", editing=True)
-    return TestClient(app)
+def client(tmp_path, packs):
+    return TestClient(create_app(packs, tmp_path / "cairn.db", editing=True))
+
+
+BASE = "/api/games/valley/modes/main"
 
 
 # ---- pack format ----
 
 def test_shipped_packs_are_valid():
     store = PackStore(REPO_PACKS)
-    assert {"rdr2", "rdr2-online"} <= set(store.packs)
-    assert store.packs["rdr2"].meta["platforms"]["steam"]["app_id"] == 1174180
+    rdr2 = store.games["rdr2"]
+    assert set(rdr2.modes) == {"story", "online"}
+    assert rdr2.platforms["steam"]["app_id"] == 1174180
+    assert rdr2.modes["online"].previous_ids == ["rdr2-online"]
 
 
-def test_loads_markers_keyed_by_category(tmp_path):
-    pack = load_pack(write_pack(tmp_path, markers=DEFAULT_MARKERS))
-    assert set(pack.markers) == {"towns/hub", "gems/ruby", "gems/opal", "keys/brass"}
-    assert pack.markers["gems/ruby"].variant == "1"
-    assert pack.tracked_keys() == {"gems/ruby", "gems/opal", "keys/brass"}
+def test_markers_are_keyed_by_type_and_default_to_the_first_map(packs):
+    mode = load_game(packs / "valley").modes["main"]
+    assert set(mode.markers) == {
+        "marker:landmarks/house", "marker:forage/leek", "marker:forage/daffodil", "marker:notes/note-1",
+    }
+    assert mode.markers["marker:forage/leek"].map == "farm"
+    assert mode.markers["marker:forage/daffodil"].map == "town"
+    assert mode.tracked_keys() == {"marker:forage/leek", "marker:forage/daffodil", "marker:notes/note-1"}
+
+
+def test_image_maps_use_pixel_bounds_and_resolve_asset_urls(client):
+    maps = client.get(BASE).json()["maps"]
+    farm, town = maps
+    assert farm["kind"] == "image" and farm["bounds"] == [[-600, 0], [0, 800]]
+    assert farm["url"] == "/api/games/valley/assets/maps/farm.png"
+    assert town["url"] == "https://example.invalid/town.png"
+    assert client.get(farm["url"]).content == b"\x89PNG fake"
+    assert client.get("/api/games/valley/assets/../../secret.txt").status_code == 404
+    assert client.get("/api/games/valley/assets/maps/missing.png").status_code == 404
+
+
+def test_game_without_maps(client):
+    detail = client.get("/api/games/jrpg/modes/main").json()
+    assert detail["maps"] == [] and detail["markers"] == []
 
 
 def test_reports_every_problem_at_once(tmp_path):
     markers = {
-        "gems": [
-            {"id": "ruby", "pos": [0, 0]},
-            {"id": "ruby", "pos": [1, 1]},
-            {"id": "Bad Id", "pos": [0, 0]},
+        "forage": [
+            {"id": "leek", "pos": [-1, 1]},
+            {"id": "leek", "pos": [-2, 2]},
+            {"id": "Bad Id", "pos": [-1, 1]},
             {"id": "nopos"},
-            {"id": "odd", "pos": [0, 0], "variant": 9},
+            {"id": "odd", "pos": [-1, 1], "variant": "winter"},
+            {"id": "lost", "pos": [-1, 1], "map": "mines"},
+            {"id": "far", "pos": [-1, 9000]},
         ],
-        "ghosts": [{"id": "boo", "pos": [0, 0]}],
+        "ghosts": [{"id": "boo", "pos": [-1, 1]}],
     }
     with pytest.raises(PackError) as exc:
-        load_pack(write_pack(tmp_path, markers=markers))
+        load_game(write_game(tmp_path, modes={"main": (MODE, markers)}))
     problems = " | ".join(exc.value.problems)
-    for expected in ("duplicate id 'ruby'", "invalid id 'Bad Id'", "pos must be", "unknown variant '9'", "no category 'ghosts'"):
+    for expected in (
+        "duplicate id 'leek'", "invalid id 'Bad Id'", "pos must be", "unknown variant 'winter'",
+        "unknown map 'mines'", "outside map 'farm'", "no category 'ghosts'",
+    ):
         assert expected in problems
 
 
-def test_pack_id_must_match_directory(tmp_path):
-    d = write_pack(tmp_path)
-    d.rename(tmp_path / "other")
-    with pytest.raises(PackError, match="does not match directory"):
-        load_pack(tmp_path / "other")
+def test_unknown_format_version_is_rejected(tmp_path):
+    with pytest.raises(PackError, match="format 2 is not supported"):
+        load_game(write_game(tmp_path, game={**GAME, "format": 2}))
+
+
+def test_markers_need_a_map(tmp_path):
+    game = {"format": 1, "id": "valley", "name": "No maps"}
+    with pytest.raises(PackError, match="no maps to place markers on"):
+        load_game(write_game(tmp_path, game=game))
+
+
+def test_ids_must_match_directories(tmp_path):
+    d = write_game(tmp_path, modes={"main": ({**MODE, "id": "other"}, {})})
+    with pytest.raises(PackError, match="must match its directory"):
+        load_game(d)
 
 
 # ---- progress ----
 
 def test_progress_rolls_up_tracked_categories_only(client):
-    r = client.get("/api/packs/demo/progress").json()
-    assert r["found"] == []
-    # gems: 2 placed but 5 expected; keys: 1; towns untracked.
+    r = client.get(BASE + "/progress").json()
+    assert r["done"] == []
+    # forage: 2 placed but 5 expected; notes: 1; landmarks untracked.
     assert r["summary"]["total"] == 6
-    assert r["summary"]["categories"]["gems"] == {"found": 0, "total": 5, "placed": 2}
-    assert "towns" not in r["summary"]["categories"]
+    assert r["summary"]["categories"]["forage"] == {"done": 0, "total": 5, "placed": 2}
+    assert "landmarks" not in r["summary"]["categories"]
 
-    s = client.put("/api/packs/demo/progress", json={"marker": "gems/ruby", "found": True}).json()
-    assert s["found"] == 1 and s["categories"]["gems"]["found"] == 1
-    assert client.get("/api/packs/demo/progress").json()["found"] == ["gems/ruby"]
+    s = client.put(BASE + "/progress", json={"item": "marker:forage/leek", "done": True}).json()
+    assert s["done"] == 1 and s["categories"]["forage"]["done"] == 1
+    assert client.get(BASE + "/progress").json()["done"] == ["marker:forage/leek"]
 
-    s = client.put("/api/packs/demo/progress", json={"marker": "gems/ruby", "found": False}).json()
-    assert s["found"] == 0
-
-
-def test_cannot_mark_landmarks_or_unknown_markers(client):
-    assert client.put("/api/packs/demo/progress", json={"marker": "towns/hub", "found": True}).status_code == 400
-    assert client.put("/api/packs/demo/progress", json={"marker": "gems/nope", "found": True}).status_code == 400
+    s = client.put(BASE + "/progress", json={"item": "marker:forage/leek", "done": False}).json()
+    assert s["done"] == 0
 
 
-def test_progress_is_per_profile(client):
-    client.put("/api/packs/demo/progress?profile=alice", json={"marker": "keys/brass", "found": True})
-    assert client.get("/api/packs/demo/progress?profile=bob").json()["found"] == []
-    assert client.get("/api/packs/demo/progress?profile=alice").json()["found"] == ["keys/brass"]
-    assert client.get("/api/packs/demo/progress?profile=../x").status_code == 422
+def test_cannot_mark_landmarks_or_unknown_items(client):
+    for item in ("marker:landmarks/house", "marker:forage/nope", "forage/leek"):
+        assert client.put(BASE + "/progress", json={"item": item, "done": True}).status_code == 400
+
+
+def test_progress_is_per_profile_and_mode(client):
+    client.put(BASE + "/progress?profile=alice", json={"item": "marker:notes/note-1", "done": True})
+    assert client.get(BASE + "/progress?profile=bob").json()["done"] == []
+    assert client.get(BASE + "/progress?profile=alice").json()["done"] == ["marker:notes/note-1"]
+    assert client.get(BASE + "/progress?profile=../x").status_code == 422
+    assert client.get("/api/games/jrpg/modes/main/progress?profile=alice").json()["done"] == []
 
 
 def test_reset(client):
-    client.put("/api/packs/demo/progress", json={"marker": "keys/brass", "found": True})
-    assert client.delete("/api/packs/demo/progress").json()["found"] == 0
-    assert client.get("/api/packs/demo/progress").json()["found"] == []
+    client.put(BASE + "/progress", json={"item": "marker:notes/note-1", "done": True})
+    assert client.delete(BASE + "/progress").json()["done"] == 0
+    assert client.get(BASE + "/progress").json()["done"] == []
 
 
 # ---- editing ----
 
-def test_add_edit_delete_marker_round_trips_to_yaml(client, tmp_path):
-    r = client.post("/api/packs/demo/markers", json={
-        "category": "gems", "name": "Ruby", "lat": -40, "lng": 5, "notes": "Under the bridge", "variant": "2",
+def test_add_edit_delete_marker_round_trips_to_yaml(client, packs):
+    r = client.post(BASE + "/markers", json={
+        "category": "forage", "map": "town", "name": "Leek", "lat": -40, "lng": 5,
+        "notes": "By the bridge", "variant": "summer",
     })
     assert r.status_code == 201
     created = r.json()
-    assert created["key"] == "gems/ruby-2"  # "ruby" already taken
+    assert created["key"] == "marker:forage/leek-2"  # "leek" already taken
 
-    on_disk = yaml.safe_load((tmp_path / "packs/demo/markers/gems.yaml").read_text())
-    assert on_disk[-1] == {"id": "ruby-2", "name": "Ruby", "pos": [-40, 5], "notes": "Under the bridge", "variant": "2"}
-    # Existing markers survive the rewrite, and the file still loads.
-    assert load_pack(tmp_path / "packs/demo").markers["gems/ruby"].name == "Ruby"
+    path = packs / "valley/main/markers/forage.yaml"
+    on_disk = yaml.safe_load(path.read_text())
+    assert on_disk[-1] == {
+        "id": "leek-2", "name": "Leek", "map": "town", "pos": [-40, 5], "notes": "By the bridge", "variant": "summer",
+    }
+    # The default map is left implicit, and existing markers survive the rewrite.
+    assert "map" not in on_disk[0]
+    assert load_game(packs / "valley").modes["main"].markers["marker:forage/leek"].name == "Leek"
 
-    r = client.patch("/api/packs/demo/markers/gems/ruby-2", json={"lat": -41, "name": "Big ruby"})
-    assert r.status_code == 200 and r.json()["lat"] == -41 and r.json()["name"] == "Big ruby"
+    r = client.patch(BASE + "/markers/forage/leek-2", json={"map": "farm", "lat": -500, "name": "Big leek"})
+    assert r.status_code == 200 and r.json()["map"] == "farm" and r.json()["lat"] == -500
 
-    assert client.delete("/api/packs/demo/markers/gems/ruby-2").status_code == 204
-    assert "gems/ruby-2" not in load_pack(tmp_path / "packs/demo").markers
-    assert client.delete("/api/packs/demo/markers/gems/ruby-2").status_code == 404
+    r = client.patch(BASE + "/markers/forage/leek-2", json={"map": "town", "lat": -500})
+    assert r.status_code == 400 and "outside" in r.json()["detail"]  # town is only 400 high
 
-
-def test_new_category_file_is_created(client, tmp_path):
-    (tmp_path / "packs/demo/markers/keys.yaml").unlink()
-    r = client.post("/api/packs/demo/markers", json={"category": "keys", "name": "Iron key", "lat": -1, "lng": 1})
-    assert r.status_code == 201
-    assert (tmp_path / "packs/demo/markers/keys.yaml").exists()
+    assert client.delete(BASE + "/markers/forage/leek-2").status_code == 204
+    assert "marker:forage/leek-2" not in load_game(packs / "valley").modes["main"].markers
+    assert client.delete(BASE + "/markers/forage/leek-2").status_code == 404
 
 
-@pytest.mark.parametrize("body, msg", [
-    ({"category": "nope", "name": "x", "lat": -1, "lng": 1}, "unknown category"),
-    ({"category": "gems", "name": "x", "lat": 50, "lng": 1}, "outside the map"),
-    ({"category": "gems", "name": "x", "lat": -1, "lng": 1, "variant": "7"}, "unknown variant"),
+def test_new_markers_go_on_the_first_map_by_default(client):
+    r = client.post(BASE + "/markers", json={"category": "notes", "name": "Note 2", "lat": -1, "lng": 1})
+    assert r.status_code == 201 and r.json()["map"] == "farm"
+
+
+@pytest.mark.parametrize("path, body, msg", [
+    (BASE, {"category": "nope", "name": "x", "lat": -1, "lng": 1}, "unknown category"),
+    (BASE, {"category": "forage", "name": "x", "lat": 50, "lng": 1}, "outside the map"),
+    (BASE, {"category": "forage", "name": "x", "lat": -1, "lng": 1, "variant": "fall"}, "unknown variant"),
+    (BASE, {"category": "forage", "name": "x", "lat": -1, "lng": 1, "map": "mines"}, "unknown map"),
+    ("/api/games/jrpg/modes/main", {"category": "quests", "name": "x", "lat": -1, "lng": 1}, "no maps"),
 ])
-def test_rejects_bad_markers(client, body, msg):
-    r = client.post("/api/packs/demo/markers", json=body)
+def test_rejects_bad_markers(client, path, body, msg):
+    r = client.post(path + "/markers", json=body)
     assert r.status_code == 400 and msg in r.json()["detail"]
 
 
-def test_editing_disabled_by_default(tmp_path):
-    write_pack(tmp_path / "packs", markers=DEFAULT_MARKERS)
-    c = TestClient(create_app(tmp_path / "packs", tmp_path / "db.sqlite", editing=False))
+def test_editing_disabled_by_default(tmp_path, packs):
+    c = TestClient(create_app(packs, tmp_path / "db.sqlite", editing=False))
     assert c.get("/api/config").json() == {"editing": False}
-    r = c.post("/api/packs/demo/markers", json={"category": "gems", "name": "x", "lat": -1, "lng": 1})
+    r = c.post(BASE + "/markers", json={"category": "forage", "name": "x", "lat": -1, "lng": 1})
     assert r.status_code == 403
 
 
-def test_serves_ui(client):
-    assert "<title>Cairn</title>" in client.get("/").text
-    assert client.get("/app.js").status_code == 200
-    assert client.get("/api/packs").json() == [{"id": "demo", "game": "Demo Game", "mode": "Story"}]
+# ---- install and upgrade ----
 
-
-def test_seed_copies_missing_packs_without_overwriting(tmp_path):
+def test_seed_copies_missing_games_without_overwriting(tmp_path):
     seed = tmp_path / "seed"
-    write_pack(seed, markers=DEFAULT_MARKERS)
-    other = dict(PACK, id="other")
-    write_pack(seed, pack=other)
+    write_game(seed)
+    write_game(seed, game={**GAME, "id": "other"})
     target = tmp_path / "data" / "packs"
-    assert seed_packs(target, seed) == ["demo", "other"]
+    assert seed_packs(target, seed) == ["other", "valley"]
 
-    edited = target / "demo" / "markers" / "keys.yaml"
+    edited = target / "valley" / "main" / "markers" / "notes.yaml"
     edited.write_text("[]")
     assert seed_packs(target, seed) == []
     assert edited.read_text() == "[]"
 
 
 def test_seeding_on_startup(tmp_path, monkeypatch):
-    write_pack(tmp_path / "seed", markers=DEFAULT_MARKERS)
+    write_game(tmp_path / "seed")
     monkeypatch.setenv("CAIRN_SEED_PACKS_DIR", str(tmp_path / "seed"))
     c = TestClient(create_app(tmp_path / "data" / "packs", tmp_path / "data" / "c.db"))
-    assert c.get("/api/health").json() == {"status": "ok", "packs": 1}
-    assert (tmp_path / "data" / "packs" / "demo" / "pack.yaml").exists()
+    assert c.get("/api/health").json() == {"status": "ok", "games": 1, "modes": 1}
+
+
+def test_upgrade_from_pre_game_layout(tmp_path, monkeypatch):
+    """A data volume from the first release: flat packs and the old progress table."""
+    data = tmp_path / "data"
+    old = data / "packs" / "valley-old"
+    (old / "markers").mkdir(parents=True)
+    (old / "pack.yaml").write_text(yaml.safe_dump({"id": "valley-old", "game": "Valley"}))
+    (old / "markers" / "notes.yaml").write_text(yaml.safe_dump([
+        {"id": "note-1", "name": "Note 1", "pos": [-30, 30]},          # also in the new pack
+        {"id": "my-note", "name": "Placed by me", "pos": [-50, 60]},   # only in the old one
+    ]))
+    db = sqlite3.connect(data / "cairn.db")
+    db.execute("CREATE TABLE found (profile TEXT, pack TEXT, marker TEXT, found_at TEXT,"
+               " PRIMARY KEY (profile, pack, marker))")
+    db.executemany("INSERT INTO found VALUES (?, ?, ?, '2026-11-30T00:00:00Z')", [
+        ("default", "valley-old", "notes/note-1"),
+        ("default", "valley-old", "notes/my-note"),
+        ("default", "gone", "x/y"),
+    ])
+    db.commit()
+    db.close()
+
+    seed = tmp_path / "seed"
+    write_game(seed, modes={"main": ({**MODE, "previous_ids": ["valley-old"]}, MARKERS)})
+    monkeypatch.setenv("CAIRN_SEED_PACKS_DIR", str(seed))
+    c = TestClient(create_app(data / "packs", data / "cairn.db", editing=True))
+
+    markers = {m["key"]: m for m in c.get(BASE).json()["markers"]}
+    assert markers["marker:notes/my-note"]["name"] == "Placed by me"
+    assert c.get(BASE + "/progress").json()["done"] == ["marker:notes/my-note", "marker:notes/note-1"]
+    assert (data / "packs" / ".legacy" / "valley-old.merged").is_dir()
+    db = sqlite3.connect(data / "cairn.db")
+    assert db.execute("SELECT count(*) FROM found_v0").fetchone()[0] == 3
+    db.close()
+
+    # A restart does not merge again: a marker deleted after the upgrade stays deleted.
+    assert c.delete(BASE + "/markers/notes/my-note").status_code == 204
+    c2 = TestClient(create_app(data / "packs", data / "cairn.db"))
+    assert "marker:notes/my-note" not in {m["key"] for m in c2.get(BASE).json()["markers"]}
+
+
+def test_serves_ui(client):
+    assert "<title>Cairn</title>" in client.get("/").text
+    assert client.get("/app.js").status_code == 200
+    assert client.get("/api/games").json() == [
+        {"id": "jrpg", "name": "Quest Game", "modes": [{"id": "main", "name": "Main"}]},
+        {"id": "valley", "name": "Valley Game", "modes": [{"id": "main", "name": "Main"}]},
+    ]

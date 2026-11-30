@@ -1,17 +1,23 @@
-"""Game packs: the data that describes one game (or game mode) for Cairn.
+"""Game packs: the data that describes one game for Cairn.
 
-A pack is a directory:
+A game pack is a directory:
 
-    packs/<pack-id>/
-        pack.yaml               game metadata, map config, categories
-        markers/<category>.yaml list of markers in that category
+    packs/<game-id>/
+        game.yaml                         format version, name, platforms, maps
+        assets/                           optional files served to the UI (map images)
+        <mode-id>/
+            mode.yaml                     categories and options for this mode
+            markers/<category-id>.yaml    markers in that category
 
-The app is a generic renderer over packs, so supporting a new game means
-adding a pack, not changing code. See docs/pack-format.md.
+A game has one or more modes (RDR2 story and Online; a game without modes
+just has one). Progress is tracked per mode. The app is a generic renderer
+over packs, so supporting a new game means adding a pack, not changing code.
+See docs/pack-format.md.
 """
 
 from __future__ import annotations
 
+import logging
 import re
 import shutil
 import threading
@@ -21,6 +27,9 @@ from typing import Any
 
 import yaml
 
+log = logging.getLogger("cairn")
+
+FORMAT_VERSION = 1
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 
 MARKER_FILE_HEADER = (
@@ -30,12 +39,33 @@ MARKER_FILE_HEADER = (
 
 
 class PackError(ValueError):
-    """A pack failed to load. `problems` lists every validation failure found."""
+    """A game pack failed to load. `problems` lists every validation failure found."""
 
-    def __init__(self, pack_path: Path, problems: list[str]):
-        self.pack_path = pack_path
+    def __init__(self, path: Path, problems: list[str]):
+        self.path = path
         self.problems = problems
-        super().__init__(f"{pack_path}: " + "; ".join(problems))
+        super().__init__(f"{path}: " + "; ".join(problems))
+
+
+@dataclass
+class MapDef:
+    """One map of a game: a tile pyramid or a single image, in Leaflet CRS.Simple units."""
+
+    id: str
+    name: str
+    kind: str  # "tiles" or "image"
+    url: str  # tile URL template, or image URL (absolute, or resolved from assets/)
+    bounds: list[list[float]]  # pan limit, and where markers may be placed
+    center: list[float]
+    zoom: float
+    min_zoom: float
+    max_zoom: float
+    attribution: str = ""
+    tile_bounds: list[list[float]] | None = None  # tiles only: area that has tiles
+
+    def contains(self, lat: float, lng: float) -> bool:
+        (s, w), (n, e) = self.bounds
+        return s <= lat <= n and w <= lng <= e
 
 
 @dataclass
@@ -45,7 +75,7 @@ class Category:
     group: str = "Other"
     colour: str = "#888888"
     # Untracked categories (towns, fast travel) are landmarks: shown on the
-    # map but not counted towards progress and not toggleable as found.
+    # map but not counted towards progress and not markable as done.
     tracked: bool = True
     # How many exist in the game, when known. Lets progress read "3 / 30"
     # even before every marker has been placed.
@@ -57,6 +87,7 @@ class Category:
 class Marker:
     id: str
     category: str
+    map: str
     name: str
     lat: float
     lng: float
@@ -66,10 +97,14 @@ class Marker:
 
     @property
     def key(self) -> str:
-        return f"{self.category}/{self.id}"
+        """Progress key. Item types share one key space, so each has a prefix."""
+        return f"marker:{self.category}/{self.id}"
 
-    def to_yaml(self) -> dict[str, Any]:
-        out: dict[str, Any] = {"id": self.id, "name": self.name, "pos": [self.lat, self.lng]}
+    def to_yaml(self, default_map: str) -> dict[str, Any]:
+        out: dict[str, Any] = {"id": self.id, "name": self.name}
+        if self.map != default_map:
+            out["map"] = self.map
+        out["pos"] = [self.lat, self.lng]
         if self.notes:
             out["notes"] = self.notes
         if self.links:
@@ -79,39 +114,71 @@ class Marker:
         return out
 
     def to_api(self) -> dict[str, Any]:
-        d = asdict(self)
-        d["key"] = self.key
-        return d
+        return {**asdict(self), "key": self.key}
 
 
 @dataclass
-class Pack:
+class Mode:
+    game: "Game"
     id: str
+    name: str
     path: Path
-    meta: dict[str, Any]
+    maps: list[str]  # ids of the game maps this mode uses, in display order
     categories: dict[str, Category]
     markers: dict[str, Marker]  # by key
+    variant: dict[str, Any] | None = None
+    previous_ids: list[str] = field(default_factory=list)
+
+    @property
+    def default_map(self) -> str | None:
+        return self.maps[0] if self.maps else None
+
+    def tracked_keys(self) -> set[str]:
+        return {k for k, m in self.markers.items() if self.categories[m.category].tracked}
 
     def summary(self) -> dict[str, Any]:
-        return {
-            "id": self.id,
-            "game": self.meta["game"],
-            "mode": self.meta.get("mode"),
-        }
+        return {"id": self.id, "name": self.name}
 
     def to_api(self) -> dict[str, Any]:
+        game = self.game
         return {
-            **self.summary(),
-            "platforms": self.meta.get("platforms", {}),
-            "map": self.meta["map"],
-            "sources": self.meta.get("sources", []),
-            "variant": self.meta.get("variant"),
+            "game": {"id": game.id, "name": game.name, "platforms": game.platforms},
+            "id": self.id,
+            "name": self.name,
+            "sources": game.sources,
+            "maps": [_map_api(game, game.maps[m]) for m in self.maps],
+            "variant": self.variant,
             "categories": [asdict(c) for c in self.categories.values()],
             "markers": [m.to_api() for m in self.markers.values()],
         }
 
-    def tracked_keys(self) -> set[str]:
-        return {k for k, m in self.markers.items() if self.categories[m.category].tracked}
+
+@dataclass
+class Game:
+    id: str
+    name: str
+    path: Path
+    platforms: dict[str, Any]
+    sources: list[dict[str, Any]]
+    maps: dict[str, MapDef]
+    modes: dict[str, Mode] = field(default_factory=dict)
+
+    def summary(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "modes": [m.summary() for m in self.modes.values()],
+        }
+
+
+def _map_api(game: Game, m: MapDef) -> dict[str, Any]:
+    d = asdict(m)
+    if m.kind == "image" and not re.match(r"^https?://", m.url):
+        d["url"] = f"/api/games/{game.id}/assets/{m.url}"
+    return d
+
+
+# ---------------------------------------------------------------- loading
 
 
 def _read_yaml(path: Path) -> Any:
@@ -119,58 +186,92 @@ def _read_yaml(path: Path) -> Any:
         return yaml.safe_load(fh)
 
 
+def _is_num(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
 def _is_pos(value: Any) -> bool:
-    return (
-        isinstance(value, list)
-        and len(value) == 2
-        and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value)
+    return isinstance(value, list) and len(value) == 2 and all(_is_num(v) for v in value)
+
+
+def _is_bounds(value: Any) -> bool:
+    return isinstance(value, list) and len(value) == 2 and all(_is_pos(b) for b in value)
+
+
+def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
+    if not isinstance(raw, dict):
+        problems.append(f"{where}: must be a mapping")
+        return None
+    mid = raw.get("id")
+    if not isinstance(mid, str) or not ID_RE.match(mid):
+        problems.append(f"{where}: invalid id {mid!r}")
+        return None
+    where = f"map {mid!r}"
+    name = str(raw.get("name") or mid)
+    tiles, image = raw.get("tiles"), raw.get("image")
+    if (tiles is None) == (image is None):
+        problems.append(f"{where}: needs exactly one of 'tiles' or 'image'")
+        return None
+
+    if tiles is not None:
+        if not isinstance(tiles, dict) or not isinstance(tiles.get("url"), str):
+            problems.append(f"{where}: tiles.url is required")
+            return None
+        for key in ("bounds",):
+            if not _is_bounds(raw.get(key)):
+                problems.append(f"{where}: {key} must be [[lat, lng], [lat, lng]]")
+                return None
+        if not _is_pos(raw.get("center")):
+            problems.append(f"{where}: center must be [lat, lng]")
+            return None
+        tile_bounds = tiles.get("bounds")
+        if tile_bounds is not None and not _is_bounds(tile_bounds):
+            problems.append(f"{where}: tiles.bounds must be [[lat, lng], [lat, lng]]")
+            return None
+        return MapDef(
+            id=mid,
+            name=name,
+            kind="tiles",
+            url=tiles["url"],
+            attribution=str(tiles.get("attribution") or ""),
+            tile_bounds=tile_bounds,
+            bounds=raw["bounds"],
+            center=raw["center"],
+            zoom=raw.get("zoom", 0),
+            min_zoom=raw.get("min_zoom", 0),
+            max_zoom=raw.get("max_zoom", 5),
+        )
+
+    # Single image. Positions are pixels with the origin at the top-left:
+    # pos = [-y, x], so the image spans [[-height, 0], [0, width]].
+    if not isinstance(image, dict) or not isinstance(image.get("url"), str):
+        problems.append(f"{where}: image.url is required")
+        return None
+    w, h = image.get("width"), image.get("height")
+    if not (_is_num(w) and _is_num(h) and w > 0 and h > 0):
+        problems.append(f"{where}: image.width and image.height must be positive numbers")
+        return None
+    url = image["url"]
+    if not re.match(r"^https?://", url) and (url.startswith("/") or ".." in Path(url).parts):
+        problems.append(f"{where}: image.url must be http(s) or a path inside assets/")
+        return None
+    return MapDef(
+        id=mid,
+        name=name,
+        kind="image",
+        url=url,
+        attribution=str(image.get("attribution") or ""),
+        bounds=[[-h, 0], [0, w]],
+        center=raw.get("center") or [-h / 2, w / 2],
+        zoom=raw.get("zoom", 0),
+        min_zoom=raw.get("min_zoom", -3),
+        max_zoom=raw.get("max_zoom", 3),
     )
 
 
-def load_pack(path: Path) -> Pack:
-    """Load and validate one pack directory. Raises PackError listing all problems."""
-    problems: list[str] = []
-    pack_file = path / "pack.yaml"
-    if not pack_file.is_file():
-        raise PackError(path, ["missing pack.yaml"])
-    meta = _read_yaml(pack_file) or {}
-    if not isinstance(meta, dict):
-        raise PackError(path, ["pack.yaml must be a mapping"])
-
-    pack_id = meta.get("id")
-    if not isinstance(pack_id, str) or not ID_RE.match(pack_id):
-        problems.append(f"invalid pack id {pack_id!r}")
-    elif pack_id != path.name:
-        problems.append(f"pack id {pack_id!r} does not match directory name {path.name!r}")
-    if not isinstance(meta.get("game"), str):
-        problems.append("missing 'game' name")
-
-    map_cfg = meta.get("map")
-    if not isinstance(map_cfg, dict):
-        problems.append("missing 'map' section")
-        map_cfg = {}
-    else:
-        if not isinstance(map_cfg.get("tiles", {}).get("url"), str):
-            problems.append("map.tiles.url is required")
-        for key in ("center",):
-            if not _is_pos(map_cfg.get(key)):
-                problems.append(f"map.{key} must be [lat, lng]")
-        bounds = map_cfg.get("bounds")
-        if not (isinstance(bounds, list) and len(bounds) == 2 and all(_is_pos(b) for b in bounds)):
-            problems.append("map.bounds must be [[lat, lng], [lat, lng]]")
-
-    variant_values: set[str] | None = None
-    variant = meta.get("variant")
-    if variant is not None:
-        values = variant.get("values") if isinstance(variant, dict) else None
-        if not isinstance(values, list) or not values:
-            problems.append("variant.values must be a non-empty list")
-        else:
-            variant["values"] = [str(v) for v in values]
-            variant_values = set(variant["values"])
-
+def _load_categories(raw_list: Any, problems: list[str]) -> dict[str, Category]:
     categories: dict[str, Category] = {}
-    for i, raw in enumerate(meta.get("categories") or []):
+    for i, raw in enumerate(raw_list or []):
         if not isinstance(raw, dict):
             problems.append(f"categories[{i}] must be a mapping")
             continue
@@ -185,71 +286,218 @@ def load_pack(path: Path) -> Pack:
             problems.append(f"duplicate category id {cat.id!r}")
         else:
             categories[cat.id] = cat
-    if not categories:
-        problems.append("pack declares no categories")
+    return categories
 
-    markers: dict[str, Marker] = {}
+
+def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
+    prefix = f"{path.name}/"
+    errors: list[str] = []
+    meta = _read_yaml(path / "mode.yaml") or {}
+    if not isinstance(meta, dict):
+        problems.append(f"{prefix}mode.yaml must be a mapping")
+        return None
+    mode_id = meta.get("id")
+    if mode_id != path.name or not ID_RE.match(str(mode_id)):
+        errors.append(f"mode id {mode_id!r} must match its directory name {path.name!r}")
+
+    map_ids = meta.get("maps")
+    if map_ids is None:
+        map_ids = list(game.maps)
+    elif not isinstance(map_ids, list) or any(m not in game.maps for m in map_ids):
+        errors.append(f"maps must list ids from game.yaml ({', '.join(game.maps) or 'none'})")
+        map_ids = []
+
+    variant = meta.get("variant")
+    variant_values: set[str] | None = None
+    if variant is not None:
+        values = variant.get("values") if isinstance(variant, dict) else None
+        if not isinstance(values, list) or not values:
+            errors.append("variant.values must be a non-empty list")
+            variant = None
+        else:
+            variant = {**variant, "values": [str(v) for v in values]}
+            variant_values = set(variant["values"])
+
+    previous = meta.get("previous_ids") or []
+    if not isinstance(previous, list) or not all(isinstance(p, str) for p in previous):
+        errors.append("previous_ids must be a list of strings")
+        previous = []
+
+    categories = _load_categories(meta.get("categories"), errors)
+    if not categories:
+        errors.append("mode declares no categories")
+
+    mode = Mode(
+        game=game,
+        id=str(mode_id),
+        name=str(meta.get("name") or mode_id),
+        path=path,
+        maps=map_ids,
+        categories=categories,
+        markers={},
+        variant=variant,
+        previous_ids=previous,
+    )
+
     markers_dir = path / "markers"
-    if markers_dir.is_dir():
-        for mfile in sorted(markers_dir.glob("*.yaml")):
-            cat_id = mfile.stem
-            if cat_id not in categories:
-                problems.append(f"markers/{mfile.name}: no category {cat_id!r} in pack.yaml")
+    for mfile in sorted(markers_dir.glob("*.yaml")) if markers_dir.is_dir() else []:
+        cat_id = mfile.stem
+        if cat_id not in categories:
+            errors.append(f"markers/{mfile.name}: no category {cat_id!r} in mode.yaml")
+            continue
+        entries = _read_yaml(mfile) or []
+        if not isinstance(entries, list):
+            errors.append(f"markers/{mfile.name}: must be a list")
+            continue
+        if entries and not map_ids:
+            errors.append(f"markers/{mfile.name}: this mode has no maps to place markers on")
+            continue
+        for j, raw in enumerate(entries):
+            where = f"markers/{mfile.name}[{j}]"
+            if not isinstance(raw, dict):
+                errors.append(f"{where}: must be a mapping")
                 continue
-            entries = _read_yaml(mfile) or []
-            if not isinstance(entries, list):
-                problems.append(f"markers/{mfile.name}: must be a list")
+            mid = raw.get("id")
+            if not isinstance(mid, str) or not ID_RE.match(mid):
+                errors.append(f"{where}: invalid id {mid!r}")
                 continue
-            for j, raw in enumerate(entries):
-                where = f"markers/{mfile.name}[{j}]"
-                if not isinstance(raw, dict):
-                    problems.append(f"{where}: must be a mapping")
+            map_id = raw.get("map", mode.default_map)
+            if map_id not in map_ids:
+                errors.append(f"{where}: unknown map {map_id!r}")
+                continue
+            pos = raw.get("pos")
+            if not _is_pos(pos):
+                errors.append(f"{where}: pos must be [lat, lng]")
+                continue
+            if not game.maps[map_id].contains(*pos):
+                errors.append(f"{where}: pos {pos} is outside map {map_id!r}")
+                continue
+            var = raw.get("variant")
+            if var is not None:
+                var = str(var)
+                if variant_values is None or var not in variant_values:
+                    errors.append(f"{where}: unknown variant {var!r}")
                     continue
-                mid = raw.get("id")
-                if not isinstance(mid, str) or not ID_RE.match(mid):
-                    problems.append(f"{where}: invalid id {mid!r}")
-                    continue
-                if not _is_pos(raw.get("pos")):
-                    problems.append(f"{where}: pos must be [lat, lng]")
-                    continue
-                var = raw.get("variant")
-                if var is not None:
-                    var = str(var)
-                    if variant_values is None or var not in variant_values:
-                        problems.append(f"{where}: unknown variant {var!r}")
-                        continue
-                marker = Marker(
-                    id=mid,
-                    category=cat_id,
-                    name=str(raw.get("name") or mid),
-                    lat=float(raw["pos"][0]),
-                    lng=float(raw["pos"][1]),
-                    notes=str(raw.get("notes") or ""),
-                    links=[str(u) for u in raw.get("links") or []],
-                    variant=var,
-                )
-                if marker.key in markers:
-                    problems.append(f"{where}: duplicate id {mid!r}")
-                    continue
-                markers[marker.key] = marker
+            marker = Marker(
+                id=mid,
+                category=cat_id,
+                map=map_id,
+                name=str(raw.get("name") or mid),
+                lat=float(pos[0]),
+                lng=float(pos[1]),
+                notes=str(raw.get("notes") or ""),
+                links=[str(u) for u in raw.get("links") or []],
+                variant=var,
+            )
+            if marker.key in mode.markers:
+                errors.append(f"{where}: duplicate id {mid!r}")
+                continue
+            mode.markers[marker.key] = marker
+
+    problems.extend(prefix + e for e in errors)
+    return mode
+
+
+def load_game(path: Path) -> Game:
+    """Load and validate one game pack. Raises PackError listing every problem."""
+    problems: list[str] = []
+    game_file = path / "game.yaml"
+    if not game_file.is_file():
+        raise PackError(path, ["missing game.yaml"])
+    meta = _read_yaml(game_file) or {}
+    if not isinstance(meta, dict):
+        raise PackError(path, ["game.yaml must be a mapping"])
+
+    fmt = meta.get("format")
+    if fmt != FORMAT_VERSION:
+        raise PackError(
+            path, [f"game.yaml format {fmt!r} is not supported (this Cairn reads format {FORMAT_VERSION})"]
+        )
+    game_id = meta.get("id")
+    if not isinstance(game_id, str) or not ID_RE.match(game_id):
+        problems.append(f"invalid game id {game_id!r}")
+    elif game_id != path.name:
+        problems.append(f"game id {game_id!r} does not match directory name {path.name!r}")
+    if not isinstance(meta.get("name"), str):
+        problems.append("missing 'name'")
+
+    maps: dict[str, MapDef] = {}
+    for i, raw in enumerate(meta.get("maps") or []):
+        m = _load_map(raw, f"maps[{i}]", problems)
+        if m is None:
+            continue
+        if m.id in maps:
+            problems.append(f"duplicate map id {m.id!r}")
+        else:
+            maps[m.id] = m
+
+    game = Game(
+        id=str(game_id),
+        name=str(meta.get("name")),
+        path=path,
+        platforms=meta.get("platforms") or {},
+        sources=meta.get("sources") or [],
+        maps=maps,
+    )
+
+    for mode_dir in sorted(p for p in path.iterdir() if (p / "mode.yaml").is_file()):
+        mode = _load_mode(game, mode_dir, problems)
+        if mode is not None:
+            game.modes[mode.id] = mode
+    if not game.modes:
+        problems.append("game has no modes (a <mode>/mode.yaml directory)")
+
+    seen: dict[str, str] = {}
+    for mode in game.modes.values():
+        for old in mode.previous_ids:
+            if old in game.modes or old in seen:
+                problems.append(f"previous id {old!r} of mode {mode.id!r} is already in use")
+            seen[old] = mode.id
 
     if problems:
         raise PackError(path, problems)
-    return Pack(id=pack_id, path=path, meta=meta, categories=categories, markers=markers)
+    return game
+
+
+# ---------------------------------------------------------------- install and upgrade
+
+
+def is_legacy_pack(path: Path) -> bool:
+    """A pack from before format 1: pack.yaml at the top, no game.yaml."""
+    return (path / "pack.yaml").is_file() and not (path / "game.yaml").exists()
+
+
+LEGACY_DIR = ".legacy"
+
+
+def set_aside_legacy_packs(root: Path) -> list[Path]:
+    """Move pre-format-1 packs to <root>/.legacy/ so they can be merged after loading."""
+    moved = []
+    if not root.is_dir():
+        return moved
+    for d in sorted(p for p in root.iterdir() if p.is_dir() and is_legacy_pack(p)):
+        dest = root / LEGACY_DIR / d.name
+        dest.parent.mkdir(exist_ok=True)
+        if dest.exists():
+            dest = dest.with_name(f"{d.name}-{len(list(dest.parent.iterdir()))}")
+        d.rename(dest)
+        log.warning("Moved old-format pack %s to %s", d, dest)
+        moved.append(dest)
+    return moved
 
 
 def seed_packs(target: Path, seed: Path) -> list[str]:
-    """Copy each pack in `seed` that `target` does not have yet. Returns the ids copied.
+    """Copy each game pack in `seed` that `target` does not have yet. Returns the ids copied.
 
     The Docker image ships its packs in a read-only location and seeds them into
     the data volume on start, so markers placed in the app persist across
     upgrades. Packs already in the volume are never overwritten.
     """
     target.mkdir(parents=True, exist_ok=True)
-    copied = []
+    copied: list[str] = []
     if not seed.is_dir() or seed.resolve() == target.resolve():
         return copied
-    for src in sorted(p for p in seed.iterdir() if p.is_dir()):
+    for src in sorted(p for p in seed.iterdir() if p.is_dir() and not p.name.startswith(".")):
         dest = target / src.name
         if not dest.exists():
             shutil.copytree(src, dest)
@@ -263,27 +511,86 @@ def slugify(text: str) -> str:
 
 
 class PackStore:
-    """All packs under a directory, plus marker editing that writes back to YAML."""
+    """All game packs under a directory, plus marker editing that writes back to YAML."""
 
     def __init__(self, root: Path):
         self.root = root
         self._lock = threading.Lock()
-        self.packs: dict[str, Pack] = {}
+        self.games: dict[str, Game] = {}
         self.reload()
 
     def reload(self) -> None:
-        packs = {}
-        for d in sorted(p for p in self.root.iterdir() if p.is_dir()):
-            pack = load_pack(d)
-            packs[pack.id] = pack
-        self.packs = packs
+        games = {}
+        if self.root.is_dir():
+            for d in sorted(self.root.iterdir()):
+                if not d.is_dir() or d.name.startswith("."):
+                    continue
+                if not (d / "game.yaml").is_file():
+                    log.warning("Ignoring %s: no game.yaml", d)
+                    continue
+                game = load_game(d)
+                games[game.id] = game
+        self.games = games
 
-    def get(self, pack_id: str) -> Pack | None:
-        return self.packs.get(pack_id)
+    def get_mode(self, game_id: str, mode_id: str) -> Mode | None:
+        game = self.games.get(game_id)
+        return game.modes.get(mode_id) if game else None
 
-    def _write_category(self, pack: Pack, category: str) -> None:
-        markers = [m.to_yaml() for m in pack.markers.values() if m.category == category]
-        out = pack.path / "markers" / f"{category}.yaml"
+    def resolve_previous_id(self, old_id: str) -> Mode | None:
+        """The mode that used to be called `old_id` (a pre-format-1 pack id, or a renamed mode)."""
+        for game in self.games.values():
+            for mode in game.modes.values():
+                if old_id in mode.previous_ids:
+                    return mode
+        return None
+
+    def merge_legacy_markers(self, legacy_dirs: list[Path]) -> int:
+        """Add markers from set-aside old packs that the new packs lack (e.g. ones
+        placed in the app). Returns how many were added. Each legacy dir is
+        renamed with a .merged suffix afterwards so it is only merged once."""
+        added = 0
+        for d in legacy_dirs:
+            meta = _read_yaml(d / "pack.yaml") or {}
+            mode = self.resolve_previous_id(str(meta.get("id")))
+            if mode is None or mode.default_map is None:
+                log.warning("Old pack %s has no matching mode; left as is", d)
+                continue
+            changed: set[str] = set()
+            merged = 0
+            for mfile in sorted((d / "markers").glob("*.yaml")):
+                if mfile.stem not in mode.categories:
+                    continue
+                for raw in _read_yaml(mfile) or []:
+                    try:
+                        marker = Marker(
+                            id=raw["id"],
+                            category=mfile.stem,
+                            map=mode.default_map,
+                            name=str(raw.get("name") or raw["id"]),
+                            lat=float(raw["pos"][0]),
+                            lng=float(raw["pos"][1]),
+                            notes=str(raw.get("notes") or ""),
+                            links=[str(u) for u in raw.get("links") or []],
+                            variant=None if raw.get("variant") is None else str(raw["variant"]),
+                        )
+                    except (KeyError, TypeError, ValueError, IndexError):
+                        continue
+                    if marker.key not in mode.markers:
+                        mode.markers[marker.key] = marker
+                        changed.add(marker.category)
+                        merged += 1
+            for cat in changed:
+                self._write_category(mode, cat)
+            d.rename(d.with_name(d.name + ".merged"))
+            log.warning("Merged %d markers from old pack %s into %s/%s", merged, d, mode.game.id, mode.id)
+            added += merged
+        return added
+
+    def _write_category(self, mode: Mode, category: str) -> None:
+        markers = [
+            m.to_yaml(mode.default_map) for m in mode.markers.values() if m.category == category
+        ]
+        out = mode.path / "markers" / f"{category}.yaml"
         out.parent.mkdir(exist_ok=True)
         tmp = out.with_suffix(".yaml.tmp")
         tmp.write_text(
@@ -293,57 +600,65 @@ class PackStore:
         )
         tmp.replace(out)
 
-    def _check(self, pack: Pack, category: str, lat: float, lng: float, variant: str | None) -> None:
-        if category not in pack.categories:
+    def _check(self, mode: Mode, category: str, map_id: str | None, lat: float, lng: float, variant: str | None) -> str:
+        if category not in mode.categories:
             raise KeyError(f"unknown category {category!r}")
-        variant_cfg = pack.meta.get("variant")
-        if variant is not None and (not variant_cfg or variant not in variant_cfg["values"]):
+        map_id = map_id or mode.default_map
+        if map_id is None:
+            raise ValueError("this mode has no maps")
+        if map_id not in mode.maps:
+            raise ValueError(f"unknown map {map_id!r}")
+        if variant is not None and (not mode.variant or variant not in mode.variant["values"]):
             raise ValueError(f"unknown variant {variant!r}")
-        (s, w), (n, e) = pack.meta["map"]["bounds"]
-        if not (s <= lat <= n and w <= lng <= e):
+        if not mode.game.maps[map_id].contains(lat, lng):
             raise ValueError("position is outside the map bounds")
+        return map_id
 
     def add_marker(
         self,
-        pack: Pack,
+        mode: Mode,
         *,
         category: str,
         name: str,
         lat: float,
         lng: float,
+        map: str | None = None,
         notes: str = "",
         links: list[str] | None = None,
         variant: str | None = None,
     ) -> Marker:
         with self._lock:
-            self._check(pack, category, lat, lng, variant)
+            map_id = self._check(mode, category, map, lat, lng, variant)
             base = slugify(name)
             mid, n = base, 2
-            while f"{category}/{mid}" in pack.markers:
+            while f"marker:{category}/{mid}" in mode.markers:
                 mid, n = f"{base}-{n}", n + 1
-            marker = Marker(mid, category, name, lat, lng, notes, links or [], variant)
-            pack.markers[marker.key] = marker
-            self._write_category(pack, category)
+            marker = Marker(mid, category, map_id, name, lat, lng, notes, links or [], variant)
+            mode.markers[marker.key] = marker
+            self._write_category(mode, category)
             return marker
 
-    def update_marker(self, pack: Pack, key: str, **changes: Any) -> Marker:
+    def update_marker(self, mode: Mode, key: str, **changes: Any) -> Marker:
         with self._lock:
-            marker = pack.markers.get(key)
+            marker = mode.markers.get(key)
             if marker is None:
                 raise LookupError(key)
-            lat = changes.get("lat", marker.lat)
-            lng = changes.get("lng", marker.lng)
+            map_id = changes.get("map") or marker.map
+            lat = changes["lat"] if changes.get("lat") is not None else marker.lat
+            lng = changes["lng"] if changes.get("lng") is not None else marker.lng
             variant = changes.get("variant", marker.variant)
-            self._check(pack, marker.category, lat, lng, variant)
-            for field_name in ("name", "lat", "lng", "notes", "links", "variant"):
-                if field_name in changes and changes[field_name] is not None:
-                    setattr(marker, field_name, changes[field_name])
-            self._write_category(pack, marker.category)
+            self._check(mode, marker.category, map_id, lat, lng, variant)
+            for name in ("map", "name", "lat", "lng", "notes", "links"):
+                if changes.get(name) is not None:
+                    setattr(marker, name, changes[name])
+            if "variant" in changes:
+                marker.variant = changes["variant"]
+            self._write_category(mode, marker.category)
             return marker
 
-    def delete_marker(self, pack: Pack, key: str) -> None:
+    def delete_marker(self, mode: Mode, key: str) -> None:
         with self._lock:
-            marker = pack.markers.pop(key, None)
+            marker = mode.markers.pop(key, None)
             if marker is None:
                 raise LookupError(key)
-            self._write_category(pack, marker.category)
+            self._write_category(mode, marker.category)

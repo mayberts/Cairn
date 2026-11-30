@@ -1,28 +1,7 @@
-id: rdr2-online
-game: Red Dead Redemption 2
-mode: Online
-platforms:
-  steam:
-    app_id: 1174180
-
-map:
-  # Rockstar serves these tiles for its own web map. They are loaded by the
-  # browser at runtime and never copied into this repo.
-  tiles:
-    url: https://s.rsg.sc/sc/images/games/RDR2/map/game/{z}/{x}/{y}.jpg
-    attribution: <a href="https://www.rockstargames.com/" target="_blank" rel="noopener">Rockstar Games</a>
-    bounds: [[-144, 0], [0, 176]]
-  min_zoom: 2
-  max_zoom: 7
-  # Pan limits, and the area a marker may be placed in.
-  bounds: [[-160, -120], [25, 250]]
-  center: [-70, 111.75]
-  zoom: 3
-
-sources:
-  - name: jeanropke/RDR2CollectorsMap
-    url: https://github.com/jeanropke/RDR2CollectorsMap
-    licence: Unlicense
+id: online
+name: Online
+# Progress saved before packs had a game level used this id.
+previous_ids: [rdr2-online]
 
 # Collector items move between six daily cycles. Each marker belongs to one.
 variant:

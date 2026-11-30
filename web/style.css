@@ -11,6 +11,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html, body {
   margin: 0;
@@ -36,6 +37,8 @@ body { display: flex; }
 }
 
 #map { flex: 1; height: 100%; background: #0e0f11; }
+#no-map { flex: 1; display: grid; place-items: center; color: var(--muted); padding: 16px; text-align: center; }
+#map[hidden], #no-map[hidden] { display: none; }
 #map.editing, #map.editing .leaflet-interactive { cursor: crosshair; }
 
 header h1 {

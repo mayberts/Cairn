@@ -30,4 +30,4 @@ English names: `langs/en.json`, keyed `<text>.name` (with any trailing `_N` inde
 
 The story-mode collectibles (cigarette cards, dinosaur bones, dreamcatchers, rock carvings, story treasure hunts, legendary animals and fish, hidden weapons) are not in this data. There is no clean open source of their coordinates. MapGenie has them but is proprietary. Cairn's approach is to place them in the app (edit mode) as they are found, and commit the resulting YAML.
 
-Category totals in `packs/rdr2/pack.yaml` (30 bones, 20 dreamcatchers, 10 carvings, 144 cards, 16 legendary animals, 13 legendary fish) come from general game knowledge and are marked `# verify`.
+Category totals in `packs/rdr2/story/mode.yaml` (30 bones, 20 dreamcatchers, 10 carvings, 144 cards, 16 legendary animals, 13 legendary fish) come from general game knowledge and are marked `# verify`.
