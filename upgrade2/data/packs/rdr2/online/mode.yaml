@@ -1,0 +1,31 @@
+id: online
+name: Online
+# Progress saved before packs had a game level used this id.
+previous_ids: [rdr2-online]
+
+# Collector items move between six daily cycles. Each marker belongs to one.
+variant:
+  label: Cycle
+  values: [1, 2, 3, 4, 5, 6]
+
+categories:
+  - {id: fast_travel, name: Fast travel, group: Landmarks, colour: "#9e9e9e", tracked: false}
+  - {id: arrowhead, name: Arrowheads, group: Collector, colour: "#a1887f"}
+  - {id: bottle, name: Antique alcohol bottles, group: Collector, colour: "#8d6e63"}
+  - {id: coin, name: Coins, group: Collector, colour: "#ffd54f"}
+  - {id: egg, name: Bird eggs, group: Collector, colour: "#fff3e0"}
+  - {id: flower, name: American wild flowers, group: Collector, colour: "#f06292"}
+  - {id: fossils_random, name: Random fossils, group: Collector, colour: "#bcaaa4"}
+  - {id: heirlooms, name: Family heirlooms, group: Collector, colour: "#ce93d8"}
+  - {id: jewelry_random, name: Random jewelry, group: Collector, colour: "#80deea"}
+  - {id: ring, name: Lost jewelry - rings, group: Collector, colour: "#4dd0e1"}
+  - {id: earring, name: Lost jewelry - earrings, group: Collector, colour: "#26c6da"}
+  - {id: bracelet, name: Lost jewelry - bracelets, group: Collector, colour: "#00acc1"}
+  - {id: necklace, name: Lost jewelry - necklaces, group: Collector, colour: "#00838f"}
+  - {id: cups, name: Tarot cards - cups, group: Collector, colour: "#e57373"}
+  - {id: pentacles, name: Tarot cards - pentacles, group: Collector, colour: "#ffb74d"}
+  - {id: swords, name: Tarot cards - swords, group: Collector, colour: "#90a4ae"}
+  - {id: wands, name: Tarot cards - wands, group: Collector, colour: "#aed581"}
+  - {id: random, name: Random spots, group: Collector, colour: "#757575"}
+  - {id: treasure, name: Treasure maps, group: Treasure, colour: "#f2d024"}
+  - {id: legendary_animal, name: Legendary animals, group: Hunting, colour: "#d9534f"}

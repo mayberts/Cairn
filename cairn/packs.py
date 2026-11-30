@@ -83,6 +83,9 @@ class Category:
     # even before every marker has been placed.
     expected_total: int | None = None
     description: str = ""
+    # Whether the category is on the map until the player changes it. Dense
+    # layers (such as picking spots) can start hidden.
+    shown: bool = True
 
 
 @dataclass

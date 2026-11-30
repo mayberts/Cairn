@@ -81,7 +81,8 @@ categories:
     colour: "#e0c068"
     tracked: true              # false = landmark: shown, not counted, not markable
     expected_total: 30         # optional; counts markers not yet placed
-    description: ""
+    description: ""            # optional; shown in the category's marker popups
+    shown: true                # optional; false starts the layer hidden on the map
 ```
 
 ## markers/<category-id>.yaml

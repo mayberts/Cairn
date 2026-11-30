@@ -12,6 +12,12 @@ sources:
   - name: Red Dead Wiki (story missions)
     url: https://reddead.fandom.com/wiki/Missions_in_Redemption_2
     licence: CC BY-SA
+  - name: jeanropke/RDOMap (story collectibles, legendaries)
+    url: https://github.com/jeanropke/RDOMap
+    licence: Unlicense
+  - name: Z-eus/RDR2-Cigarette-Card-Location (cigarette cards; Z-eus, Aku, bytesizd)
+    url: https://github.com/Z-eus/RDR2-Cigarette-Card-Location
+    licence: Apache-2.0
 
 maps:
   - id: world

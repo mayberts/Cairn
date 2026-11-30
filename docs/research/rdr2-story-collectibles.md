@@ -196,3 +196,12 @@ The checks above put converted card positions within about 0.3–1.3 units of th
   2. Import legendary animals and fish from `discoverables.json` `sp_legendaries`, marked as approximate. Settle the 13 against 15 question first.
   3. Import Z-eus's cards with the conversion above. Credit and record Apache-2.0, and keep its licence text with the generated file or in `sources`. Map the set names to the wiki's names, drop the duplicate entries, and check the 4 problem cards in-game.
   4. For story treasure hunts, rare weapons and Strangers, no open source exists. Use the wiki's text (CC BY-SA, credited) for checklist entries and place markers in-app (edit mode) as they are found.
+
+## Imported (2026-11-30)
+
+`tools/import_rdr2_story_collectibles.py` imports from RDOMap `edae49df` and Z-eus `4d7b1b95`:
+
+- **RDOMap:** bones 30, dreamcatchers 20, carvings 10, graves 9, wilderness chests 83, orchids 187 (13 species), alligator eggs 20, legendary animals 16 and legendary fish 15 (both approximate map icons). Only positions and plain names are taken. Graves are numbered, not named, because the names are story spoilers. Orchids and eggs are untracked location layers.
+- **Cigarette cards:** 143 markers, converted with the formula above. A recount found **three** card numbers missing from the source, not two: Fairest Flowers & Gems of Beauty #1, Famous Gunslingers & Outlaws #1, and Flora of North America #10. Gunslingers #12 and Fauna #10 are each listed twice at different places, so each second entry is probably one of the missing cards. Those entries are kept as "unconfirmed" markers rather than dropped. The Apache-2.0 licence text is at `packs/rdr2/story/licenses/`.
+- The legendary fish total is corrected to 15, which the data and the wiki agree on.
+

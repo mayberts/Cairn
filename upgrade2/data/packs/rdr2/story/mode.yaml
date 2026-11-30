@@ -1,0 +1,83 @@
+id: story
+name: Story
+# Progress saved before packs had a game level used this id.
+previous_ids: [rdr2]
+
+# Chapter levels for the story checklist. Names are shown while a level is
+# hidden, so they say only the chapter number.
+spoilers:
+  label: Chapter
+  levels:
+    - {id: ch1, name: Chapter 1}
+    - {id: ch2, name: Chapter 2}
+    - {id: ch3, name: Chapter 3}
+    - {id: ch4, name: Chapter 4}
+    - {id: ch5, name: Chapter 5}
+    - {id: ch6, name: Chapter 6}
+    - {id: ep1, name: Epilogue part 1}
+    - {id: ep2, name: Epilogue part 2}
+
+# Totals match the imported data (docs/research/rdr2-story-collectibles.md)
+# unless marked "verify".
+categories:
+  - id: settlements
+    name: Settlements
+    group: Landmarks
+    colour: "#9e9e9e"
+    tracked: false
+  - id: dinosaur_bones
+    name: Dinosaur bones
+    group: Collectibles
+    colour: "#e0c068"
+    expected_total: 30
+  - id: dreamcatchers
+    name: Dreamcatchers
+    group: Collectibles
+    colour: "#b48ade"
+    expected_total: 20
+  - id: rock_carvings
+    name: Rock carvings
+    group: Collectibles
+    colour: "#c98a5a"
+    expected_total: 10
+  - id: cigarette_cards
+    name: Cigarette cards
+    group: Collectibles
+    colour: "#6fb3d2"
+    expected_total: 144  # 12 sets of 12; the source has 141 distinct cards
+  - id: graves
+    name: Graves
+    group: Collectibles
+    colour: "#8c8c8c"
+    description: Named by number only; the real names are story spoilers.
+  - id: wilderness_chests
+    name: Wilderness chests
+    group: Collectibles
+    colour: "#a0703c"
+  - id: treasure
+    name: Treasure
+    group: Collectibles
+    colour: "#f2d024"
+  - id: legendary_animals
+    name: Legendary animals
+    group: Hunting
+    colour: "#d9534f"
+    expected_total: 16
+    description: Positions are the in-game map icons, so they mark the area, not the exact spot.
+  - id: legendary_fish
+    name: Legendary fish
+    group: Hunting
+    colour: "#3fa7a0"
+    expected_total: 15
+    description: Positions are the in-game map icons, so they mark the area, not the exact spot.
+  - id: orchids
+    name: Orchids
+    group: Exotics
+    colour: "#e88fd0"
+    # Picking spots, many per species; not counted towards progress.
+    tracked: false
+  - id: alligator_eggs
+    name: Alligator eggs
+    group: Exotics
+    colour: "#9bc46a"
+    tracked: false

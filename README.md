@@ -8,7 +8,7 @@ Included:
 
 | Game | Mode | Contents |
 |------|------|----------|
-| Red Dead Redemption 2 | Story | 123 story missions by chapter, with chapter spoiler hiding, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2) (CC BY-SA). Collectible categories with expected totals, and town landmarks. Markers are placed in the app as you play. |
+| Red Dead Redemption 2 | Story | 123 story missions by chapter, with chapter spoiler hiding, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2) (CC BY-SA). Collectible positions: dinosaur bones, dreamcatchers, rock carvings, graves, wilderness chests, orchids, alligator eggs, and legendary animals and fish (approximate areas), from [jeanropke/RDOMap](https://github.com/jeanropke/RDOMap) (Unlicense). 143 cigarette cards from [Z-eus/RDR2-Cigarette-Card-Location](https://github.com/Z-eus/RDR2-Cigarette-Card-Location) (Apache-2.0). Treasure hunts have no open source; place them in the app as you find them. |
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 
 ## Run locally
@@ -103,6 +103,20 @@ uv run python tools/import_jeanropke.py /tmp/jr packs
 
 The importer overwrites `packs/rdr2/online/markers/` and `packs/rdr2/story/markers/settlements.yaml`.
 
+Re-import the RDR2 story collectibles (see [docs/research/rdr2-story-collectibles.md](docs/research/rdr2-story-collectibles.md)):
+
+```bash
+git clone --depth 1 https://github.com/jeanropke/RDOMap.git /tmp/rdomap
+```
+
+```bash
+git clone --depth 1 https://github.com/Z-eus/RDR2-Cigarette-Card-Location.git /tmp/cards
+```
+
+```bash
+uv run python tools/import_rdr2_story_collectibles.py /tmp/rdomap /tmp/cards packs
+```
+
 Re-import the RDR2 story missions from the Red Dead Wiki's API (see [docs/research/rdr2-missions.md](docs/research/rdr2-missions.md)):
 
 ```bash
@@ -123,4 +137,4 @@ uv run python tools/import_rdr2_missions.py /tmp/missions.json packs
 
 ## Licence and credits
 
-RDR2 story mission list: adapted from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2), CC BY-SA; `packs/rdr2/story/checklists/story.yaml` is shared under the same licence. Online marker data: [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) and its [contributors](https://github.com/jeanropke/RDR2CollectorsMap/blob/master/CONTRIBUTORS.md), Unlicense. [Leaflet](https://leafletjs.com) 1.9.4 is bundled under its BSD 2-Clause licence (`web/vendor/leaflet/LICENSE`). Red Dead Redemption 2 and its map imagery belong to Rockstar Games. Cairn is not affiliated with Rockstar.
+RDR2 story mission list: adapted from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2), CC BY-SA; `packs/rdr2/story/checklists/story.yaml` is shared under the same licence. Story collectible positions: [jeanropke/RDOMap](https://github.com/jeanropke/RDOMap) (Unlicense) and [Z-eus/RDR2-Cigarette-Card-Location](https://github.com/Z-eus/RDR2-Cigarette-Card-Location) (Apache-2.0; licence text in `packs/rdr2/story/licenses/`). Online marker data: [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) and its [contributors](https://github.com/jeanropke/RDR2CollectorsMap/blob/master/CONTRIBUTORS.md), Unlicense. [Leaflet](https://leafletjs.com) 1.9.4 is bundled under its BSD 2-Clause licence (`web/vendor/leaflet/LICENSE`). Red Dead Redemption 2 and its map imagery belong to Rockstar Games. Cairn is not affiliated with Rockstar.
