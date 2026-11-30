@@ -21,7 +21,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install . pytest httpx
+      # Editable, so the app finds web/ and packs/ in the checkout.
+      - run: pip install -e . pytest httpx
       - run: pytest -q
 
   image:
