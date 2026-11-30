@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Cairn</title>
+  <rect width="64" height="64" rx="14" fill="#16181c"/>
+  <path d="M32 58C32 58 13 38 13 25a19 19 0 0 1 38 0C51 38 32 58 32 58Z" fill="#c8a45a"/>
+  <ellipse cx="32" cy="34" rx="11" ry="4.2" fill="#16181c"/>
+  <ellipse cx="31.5" cy="26.5" rx="8" ry="3.6" fill="#16181c"/>
+  <ellipse cx="32.5" cy="19.8" rx="5" ry="3" fill="#16181c"/>
+</svg>

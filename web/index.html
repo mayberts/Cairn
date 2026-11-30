@@ -4,13 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cairn</title>
+  <meta name="theme-color" content="#16181c">
+  <link rel="icon" href="icons/cairn.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <aside id="sidebar">
     <header>
-      <h1>Cairn</h1>
+      <h1><img class="logo" src="icons/logo-mark.svg" alt="" width="20" height="27">Cairn</h1>
       <div id="me" hidden>
         <img id="me-avatar" alt="" width="24" height="24">
         <span id="me-name"></span>
@@ -78,6 +84,7 @@
 
   <div id="signin" hidden>
     <div class="signin-box">
+      <img class="signin-logo" src="icons/logo-mark.svg" alt="" width="64" height="86">
       <h1>Cairn</h1>
       <p>Track your games' collectibles, story and achievements.</p>
       <a class="steam-button" href="/auth/steam/login">Sign in through Steam</a>

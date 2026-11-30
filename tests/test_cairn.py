@@ -989,3 +989,13 @@ def test_ui_assets_get_versioned_urls(client):
     assert js.group(1) == expected
     assert client.get(f"/app.js?v={js.group(1)}").status_code == 200
     assert client.get("/").headers["cache-control"] == "no-cache"
+
+
+def test_icons_load_without_signing_in(signin):
+    app, _ = signin
+    c = TestClient(app, base_url=PUBLIC)
+    for path in ("/favicon.ico", "/icons/cairn.svg", "/icons/logo-mark.svg", "/icons/favicon-32.png",
+                 "/icons/apple-touch-icon.png", "/icons/cairn-512.png", "/site.webmanifest"):
+        assert c.get(path).status_code == 200, path
+    html = c.get("/").text
+    assert 'rel="icon" href="icons/cairn.svg"' in html and 'rel="manifest"' in html
