@@ -29,5 +29,9 @@ What was taken:
 
 - Map images: the wiki's location maps are the game's own artwork (ConcernedApe), so no map
   is shipped. Stardew's collectibles are mostly not position-based anyway.
-- Steam achievements (app 413150): can be added with `tools/import_steam_achievements.py` once
-  someone runs `GetSchemaForGame` with their own key.
+
+## Steam achievements (used)
+
+49 achievements (2 hidden) from Steam's `GetSchemaForGame` for app 413150, generated with
+`tools/import_steam_achievements.py packs/stardew/main` (no filter: the game has one mode). API
+names are mostly bare numbers (`a0`, `1`, ... `44`), so their item ids are too.
