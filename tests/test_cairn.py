@@ -5,7 +5,7 @@ import yaml
 from fastapi.testclient import TestClient
 
 from cairn.app import create_app
-from cairn.packs import PackError, PackStore, load_pack
+from cairn.packs import PackError, PackStore, load_pack, seed_packs
 
 REPO_PACKS = Path(__file__).resolve().parent.parent / "packs"
 
@@ -184,3 +184,25 @@ def test_serves_ui(client):
     assert "<title>Cairn</title>" in client.get("/").text
     assert client.get("/app.js").status_code == 200
     assert client.get("/api/packs").json() == [{"id": "demo", "game": "Demo Game", "mode": "Story"}]
+
+
+def test_seed_copies_missing_packs_without_overwriting(tmp_path):
+    seed = tmp_path / "seed"
+    write_pack(seed, markers=DEFAULT_MARKERS)
+    other = dict(PACK, id="other")
+    write_pack(seed, pack=other)
+    target = tmp_path / "data" / "packs"
+    assert seed_packs(target, seed) == ["demo", "other"]
+
+    edited = target / "demo" / "markers" / "keys.yaml"
+    edited.write_text("[]")
+    assert seed_packs(target, seed) == []
+    assert edited.read_text() == "[]"
+
+
+def test_seeding_on_startup(tmp_path, monkeypatch):
+    write_pack(tmp_path / "seed", markers=DEFAULT_MARKERS)
+    monkeypatch.setenv("CAIRN_SEED_PACKS_DIR", str(tmp_path / "seed"))
+    c = TestClient(create_app(tmp_path / "data" / "packs", tmp_path / "data" / "c.db"))
+    assert c.get("/api/health").json() == {"status": "ok", "packs": 1}
+    assert (tmp_path / "data" / "packs" / "demo" / "pack.yaml").exists()

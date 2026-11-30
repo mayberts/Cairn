@@ -13,6 +13,7 @@ adding a pack, not changing code. See docs/pack-format.md.
 from __future__ import annotations
 
 import re
+import shutil
 import threading
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -235,6 +236,25 @@ def load_pack(path: Path) -> Pack:
     if problems:
         raise PackError(path, problems)
     return Pack(id=pack_id, path=path, meta=meta, categories=categories, markers=markers)
+
+
+def seed_packs(target: Path, seed: Path) -> list[str]:
+    """Copy each pack in `seed` that `target` does not have yet. Returns the ids copied.
+
+    The Docker image ships its packs in a read-only location and seeds them into
+    the data volume on start, so markers placed in the app persist across
+    upgrades. Packs already in the volume are never overwritten.
+    """
+    target.mkdir(parents=True, exist_ok=True)
+    copied = []
+    if not seed.is_dir() or seed.resolve() == target.resolve():
+        return copied
+    for src in sorted(p for p in seed.iterdir() if p.is_dir()):
+        dest = target / src.name
+        if not dest.exists():
+            shutil.copytree(src, dest)
+            copied.append(src.name)
+    return copied
 
 
 def slugify(text: str) -> str:

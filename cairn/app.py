@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .packs import Pack, PackStore
+from .packs import Pack, PackStore, seed_packs
 from .progress import ProgressStore, summarise
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,6 +54,9 @@ def create_app(
     if editing is None:
         editing = os.environ.get("CAIRN_EDITING", "0").lower() in ("1", "true", "yes")
 
+    seed_dir = os.environ.get("CAIRN_SEED_PACKS_DIR")
+    if seed_dir:
+        seed_packs(Path(packs_dir), Path(seed_dir))
     store = PackStore(Path(packs_dir))
     progress = ProgressStore(db_path)
     app = FastAPI(title="Cairn")
@@ -67,6 +70,10 @@ def create_app(
     def require_editing() -> None:
         if not editing:
             raise HTTPException(403, "editing is disabled; set CAIRN_EDITING=1")
+
+    @app.get("/api/health")
+    def health() -> dict:
+        return {"status": "ok", "packs": len(store.packs)}
 
     @app.get("/api/config")
     def config() -> dict:

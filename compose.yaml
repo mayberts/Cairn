@@ -1,15 +1,14 @@
 services:
   cairn:
-    build: .
+    image: ghcr.io/mayberts/cairn:latest
     container_name: cairn
     ports:
       - "8000:8000"
     environment:
-      # Lets the UI add, move and delete markers, writing to the packs volume.
-      # Anyone who can reach the port can edit, so keep it on a trusted network.
+      # Lets the UI add, move and delete markers. There is no login, so anyone
+      # who can reach the port can edit packs: keep it on a trusted network.
       CAIRN_EDITING: "1"
     volumes:
+      # Progress database and packs (seeded from the image on first start).
       - ./data:/data
-      # Mount packs so markers placed in the app persist and can be committed.
-      - ./packs:/app/packs
     restart: unless-stopped
