@@ -9,7 +9,10 @@ packs/<game-id>/
   <mode-id>/
     mode.yaml                      categories and options for this mode
     markers/<category-id>.yaml     markers in one category
+    checklists/<checklist-id>.yaml one checklist, such as story missions
 ```
+
+A mode needs marker categories, checklists, or both.
 
 Ids match `[a-z0-9][a-z0-9_-]*` and must equal their directory names. Packs are validated at startup. A broken pack stops the app with a list of every problem found, rather than loading partly.
 
@@ -65,6 +68,12 @@ variant:                       # optional; one dimension markers can belong to
   label: Cycle
   values: [1, 2, 3, 4, 5, 6]
 
+spoilers:                      # optional; ordered levels checklist entries can be hidden behind
+  label: Chapter
+  levels:
+    - {id: ch1, name: Chapter 1}   # names are shown while a level is still hidden,
+    - {id: ch2, name: Chapter 2}   # so keep them spoiler-free
+
 categories:
   - id: dinosaur_bones
     name: Dinosaur bones
@@ -89,6 +98,33 @@ categories:
 
 Edits made in the app rewrite the whole category file, and comments in it are not kept.
 
+## checklists/<checklist-id>.yaml
+
+```yaml
+name: Story missions
+group: Story                   # sidebar heading; default "Checklists"
+sections:
+  - id: ch2                    # unique within the checklist
+    name: "Chapter 2: Horseshoe Overlook"   # hidden while the section's level is hidden
+    spoiler: ch2               # optional; a level id from mode.yaml
+    items:
+      - id: who-is-not-without-sin   # unique within the whole checklist
+        name: Who Is Not Without Sin
+        spoiler: ch3           # optional; overrides the section's level
+        notes: ...             # optional
+        links: [https://...]   # optional
+```
+
+Sections and entries without a spoiler level are always shown.
+
+## Spoiler hiding
+
+Each profile has a **reveal level** per mode, which starts at the first level. Sections and entries whose level comes after it are hidden in the UI: a hidden section shows only its level name and entry count, and a hidden entry shows only "Hidden until <level>".
+
+- Marking an entry done raises the reveal level to that entry's level, since the player has reached it. It never lowers it.
+- The player can raise or lower it from the sidebar. Raising it asks for confirmation first.
+- Hiding happens in the UI. The API returns every name, so this is protection against accidental spoilers, not secrecy.
+
 ## Item keys and progress
 
 Progress is the set of done **item keys** per profile, game and mode, stored in SQLite. Every key starts with its item type:
@@ -96,13 +132,13 @@ Progress is the set of done **item keys** per profile, game and mode, stored in 
 | Item type | Key |
 |-----------|-----|
 | Marker | `marker:<category-id>/<marker-id>` |
-
-Checklist items will add their own prefix. Renaming a marker id, or moving a marker to another category, changes its key and loses its done state. Renaming a mode keeps progress if the old id is listed in `previous_ids`.
+| Checklist entry | `check:<checklist-id>/<item-id>` |
+ Renaming a marker id, or moving a marker to another category, changes its key and loses its done state. Renaming a mode keeps progress if the old id is listed in `previous_ids`.
 
 Totals are always computed from the pack:
 
 - category total = max(markers placed, `expected_total`)
-- only `tracked` categories count
+- only `tracked` categories count; every checklist entry counts
 - done keys whose item has been removed are ignored but kept, so an item restored under the same key gets its state back.
 
 ## Upgrading from the first release (no format version)

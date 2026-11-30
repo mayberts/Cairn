@@ -30,6 +30,14 @@ CREATE TABLE IF NOT EXISTS done (
     done_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
     PRIMARY KEY (profile, game, mode, item)
 );
+CREATE TABLE IF NOT EXISTS settings (
+    profile  TEXT NOT NULL,
+    game     TEXT NOT NULL,
+    mode     TEXT NOT NULL,
+    key      TEXT NOT NULL,
+    value    TEXT NOT NULL,
+    PRIMARY KEY (profile, game, mode, key)
+);
 """
 
 # Maps a pre-format-1 pack id to (game id, mode id), or None if unknown.
@@ -97,15 +105,50 @@ class ProgressStore:
                 )
 
     def reset(self, profile: str, mode: Mode) -> None:
+        """Clear done items and the spoiler reveal level."""
+        with self._lock, self._conn:
+            for table in ("done", "settings"):
+                self._conn.execute(
+                    f"DELETE FROM {table} WHERE profile = ? AND game = ? AND mode = ?",
+                    (profile, mode.game.id, mode.id),
+                )
+
+    def get_setting(self, profile: str, mode: Mode, key: str) -> str | None:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT value FROM settings WHERE profile = ? AND game = ? AND mode = ? AND key = ?",
+                (profile, mode.game.id, mode.id, key),
+            ).fetchone()
+        return row[0] if row else None
+
+    def set_setting(self, profile: str, mode: Mode, key: str, value: str) -> None:
         with self._lock, self._conn:
             self._conn.execute(
-                "DELETE FROM done WHERE profile = ? AND game = ? AND mode = ?",
-                (profile, mode.game.id, mode.id),
+                "INSERT INTO settings (profile, game, mode, key, value) VALUES (?, ?, ?, ?, ?)"
+                " ON CONFLICT (profile, game, mode, key) DO UPDATE SET value = excluded.value",
+                (profile, mode.game.id, mode.id, key, value),
             )
+
+    def reveal(self, profile: str, mode: Mode) -> str | None:
+        """The furthest spoiler level shown: the saved setting, else the first level."""
+        levels = mode.spoiler_ids()
+        if not levels:
+            return None
+        saved = self.get_setting(profile, mode, "reveal")
+        return saved if saved in levels else levels[0]
+
+    def reveal_at_least(self, profile: str, mode: Mode, level: str | None) -> None:
+        """Raise the reveal level to `level` if it is further on. Completing an item
+        means the player has reached its level, so it is no longer a spoiler."""
+        levels = mode.spoiler_ids()
+        if level is None or level not in levels:
+            return
+        if levels.index(level) > levels.index(self.reveal(profile, mode)):
+            self.set_setting(profile, mode, "reveal", level)
 
 
 def summarise(mode: Mode, done: set[str]) -> dict:
-    """Roll done items up into per-category and overall progress.
+    """Roll done items up into per-category, per-checklist and overall progress.
 
     Only tracked categories count. Done keys for items no longer in the
     pack are ignored rather than deleted, so an item that is removed and
@@ -123,9 +166,20 @@ def summarise(mode: Mode, done: set[str]) -> dict:
         per_cat[cat.id] = {"done": n_done, "total": n_total, "placed": len(keys)}
         total_done += n_done
         total += n_total
+    per_list = {}
+    for checklist in mode.checklists.values():
+        sections = {}
+        for sec in checklist.sections:
+            sections[sec.id] = {"done": sum(1 for i in sec.items if i.key in done), "total": len(sec.items)}
+        n_done = sum(v["done"] for v in sections.values())
+        n_total = sum(v["total"] for v in sections.values())
+        per_list[checklist.id] = {"done": n_done, "total": n_total, "sections": sections}
+        total_done += n_done
+        total += n_total
     return {
         "done": total_done,
         "total": total,
         "percent": round(100 * total_done / total, 1) if total else 0.0,
         "categories": per_cat,
+        "checklists": per_list,
     }

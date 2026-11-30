@@ -23,6 +23,10 @@ class DoneIn(BaseModel):
     done: bool
 
 
+class SettingsIn(BaseModel):
+    reveal: str
+
+
 class MarkerIn(BaseModel):
     category: str
     map: str | None = None
@@ -120,7 +124,11 @@ def create_app(
     def get_progress(game_id: str, mode_id: str, profile: str = ProfileQ) -> dict:
         mode = get_mode(game_id, mode_id)
         done = progress.done(profile, mode)
-        return {"done": sorted(done & set(mode.markers)), "summary": summarise(mode, done)}
+        return {
+            "done": sorted(done & mode.tracked_keys()),
+            "summary": summarise(mode, done),
+            "reveal": progress.reveal(profile, mode),
+        }
 
     @app.put(base + "/progress")
     def set_progress(game_id: str, mode_id: str, body: DoneIn, profile: str = ProfileQ) -> dict:
@@ -128,13 +136,23 @@ def create_app(
         if body.item not in mode.tracked_keys():
             raise HTTPException(400, f"{body.item!r} is not a trackable item in this mode")
         progress.set_done(profile, mode, body.item, body.done)
-        return summarise(mode, progress.done(profile, mode))
+        if body.done and (item := mode.checklist_items().get(body.item)):
+            progress.reveal_at_least(profile, mode, item.spoiler)
+        return {**summarise(mode, progress.done(profile, mode)), "reveal": progress.reveal(profile, mode)}
 
     @app.delete(base + "/progress")
     def reset_progress(game_id: str, mode_id: str, profile: str = ProfileQ) -> dict:
         mode = get_mode(game_id, mode_id)
         progress.reset(profile, mode)
-        return summarise(mode, set())
+        return {**summarise(mode, set()), "reveal": progress.reveal(profile, mode)}
+
+    @app.put(base + "/settings")
+    def set_settings(game_id: str, mode_id: str, body: SettingsIn, profile: str = ProfileQ) -> dict:
+        mode = get_mode(game_id, mode_id)
+        if body.reveal not in mode.spoiler_ids():
+            raise HTTPException(400, f"unknown spoiler level {body.reveal!r}")
+        progress.set_setting(profile, mode, "reveal", body.reveal)
+        return {"reveal": progress.reveal(profile, mode)}
 
     @app.post(base + "/markers", status_code=201)
     def add_marker(game_id: str, mode_id: str, body: MarkerIn) -> dict:

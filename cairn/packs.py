@@ -118,6 +118,60 @@ class Marker:
 
 
 @dataclass
+class ChecklistItem:
+    id: str
+    checklist: str
+    section: str
+    name: str
+    spoiler: str | None = None  # spoiler level id; None = never hidden
+    notes: str = ""
+    links: list[str] = field(default_factory=list)
+
+    @property
+    def key(self) -> str:
+        return f"check:{self.checklist}/{self.id}"
+
+    def to_api(self) -> dict[str, Any]:
+        return {
+            "id": self.id, "key": self.key, "name": self.name, "spoiler": self.spoiler,
+            "notes": self.notes, "links": self.links,
+        }
+
+
+@dataclass
+class ChecklistSection:
+    id: str
+    name: str
+    spoiler: str | None
+    items: list[ChecklistItem]
+
+
+@dataclass
+class Checklist:
+    """An ordered list of things to complete, in sections: story missions by
+    chapter, museum donations by type, bundles by room."""
+
+    id: str
+    name: str
+    group: str
+    sections: list[ChecklistSection]
+
+    def items(self) -> list[ChecklistItem]:
+        return [i for s in self.sections for i in s.items]
+
+    def to_api(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "group": self.group,
+            "sections": [
+                {"id": s.id, "name": s.name, "spoiler": s.spoiler, "items": [i.to_api() for i in s.items]}
+                for s in self.sections
+            ],
+        }
+
+
+@dataclass
 class Mode:
     game: "Game"
     id: str
@@ -128,13 +182,23 @@ class Mode:
     markers: dict[str, Marker]  # by key
     variant: dict[str, Any] | None = None
     previous_ids: list[str] = field(default_factory=list)
+    # Ordered spoiler levels: {"label": "Chapter", "levels": [{"id", "name"}, ...]}
+    spoilers: dict[str, Any] | None = None
+    checklists: dict[str, Checklist] = field(default_factory=dict)
 
     @property
     def default_map(self) -> str | None:
         return self.maps[0] if self.maps else None
 
+    def spoiler_ids(self) -> list[str]:
+        return [lv["id"] for lv in self.spoilers["levels"]] if self.spoilers else []
+
+    def checklist_items(self) -> dict[str, ChecklistItem]:
+        return {i.key: i for c in self.checklists.values() for i in c.items()}
+
     def tracked_keys(self) -> set[str]:
-        return {k for k, m in self.markers.items() if self.categories[m.category].tracked}
+        markers = {k for k, m in self.markers.items() if self.categories[m.category].tracked}
+        return markers | set(self.checklist_items())
 
     def summary(self) -> dict[str, Any]:
         return {"id": self.id, "name": self.name}
@@ -150,6 +214,8 @@ class Mode:
             "variant": self.variant,
             "categories": [asdict(c) for c in self.categories.values()],
             "markers": [m.to_api() for m in self.markers.values()],
+            "spoilers": self.spoilers,
+            "checklists": [c.to_api() for c in self.checklists.values()],
         }
 
 
@@ -289,6 +355,80 @@ def _load_categories(raw_list: Any, problems: list[str]) -> dict[str, Category]:
     return categories
 
 
+def _load_spoilers(raw: Any, errors: list[str]) -> dict[str, Any] | None:
+    if raw is None:
+        return None
+    levels = raw.get("levels") if isinstance(raw, dict) else None
+    if not isinstance(levels, list) or not levels:
+        errors.append("spoilers.levels must be a non-empty list")
+        return None
+    out, seen = [], set()
+    for i, lv in enumerate(levels):
+        lid = lv.get("id") if isinstance(lv, dict) else None
+        if not isinstance(lid, str) or not ID_RE.match(lid) or lid in seen:
+            errors.append(f"spoilers.levels[{i}]: needs a unique id")
+            continue
+        seen.add(lid)
+        out.append({"id": lid, "name": str(lv.get("name") or lid)})
+    return {"label": str(raw.get("label") or "Spoiler level"), "levels": out}
+
+
+def _load_checklist(path: Path, spoiler_ids: list[str], errors: list[str]) -> Checklist | None:
+    where = f"checklists/{path.name}"
+    list_id = path.stem
+    if not ID_RE.match(list_id):
+        errors.append(f"{where}: file name must be a valid id")
+        return None
+    raw = _read_yaml(path) or {}
+    if not isinstance(raw, dict) or not isinstance(raw.get("sections"), list):
+        errors.append(f"{where}: needs a 'sections' list")
+        return None
+
+    def spoiler_of(value: Any, fallback: str | None, at: str) -> str | None:
+        if value is None:
+            return fallback
+        if value not in spoiler_ids:
+            errors.append(f"{at}: unknown spoiler level {value!r}")
+            return fallback
+        return value
+
+    sections, item_ids, section_ids = [], set(), set()
+    for i, sec in enumerate(raw["sections"]):
+        at = f"{where} sections[{i}]"
+        if not isinstance(sec, dict) or not isinstance(sec.get("id"), str) or not ID_RE.match(sec["id"]):
+            errors.append(f"{at}: needs a valid id")
+            continue
+        if sec["id"] in section_ids:
+            errors.append(f"{at}: duplicate section id {sec['id']!r}")
+            continue
+        section_ids.add(sec["id"])
+        sec_spoiler = spoiler_of(sec.get("spoiler"), None, at)
+        items = []
+        for j, it in enumerate(sec.get("items") or []):
+            iat = f"{at}.items[{j}]"
+            iid = it.get("id") if isinstance(it, dict) else None
+            if not isinstance(iid, str) or not ID_RE.match(iid):
+                errors.append(f"{iat}: invalid id {iid!r}")
+                continue
+            if iid in item_ids:
+                errors.append(f"{iat}: duplicate id {iid!r} (item ids are unique per checklist)")
+                continue
+            item_ids.add(iid)
+            items.append(ChecklistItem(
+                id=iid,
+                checklist=list_id,
+                section=sec["id"],
+                name=str(it.get("name") or iid),
+                spoiler=spoiler_of(it.get("spoiler"), sec_spoiler, iat),
+                notes=str(it.get("notes") or ""),
+                links=[str(u) for u in it.get("links") or []],
+            ))
+        sections.append(ChecklistSection(sec["id"], str(sec.get("name") or sec["id"]), sec_spoiler, items))
+    return Checklist(
+        id=list_id, name=str(raw.get("name") or list_id), group=str(raw.get("group") or "Checklists"), sections=sections
+    )
+
+
 def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
     prefix = f"{path.name}/"
     errors: list[str] = []
@@ -324,8 +464,7 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
         previous = []
 
     categories = _load_categories(meta.get("categories"), errors)
-    if not categories:
-        errors.append("mode declares no categories")
+    spoilers = _load_spoilers(meta.get("spoilers"), errors)
 
     mode = Mode(
         game=game,
@@ -337,7 +476,16 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
         markers={},
         variant=variant,
         previous_ids=previous,
+        spoilers=spoilers,
     )
+
+    checklist_dir = path / "checklists"
+    for cfile in sorted(checklist_dir.glob("*.yaml")) if checklist_dir.is_dir() else []:
+        checklist = _load_checklist(cfile, mode.spoiler_ids(), errors)
+        if checklist is not None:
+            mode.checklists[checklist.id] = checklist
+    if not categories and not mode.checklists:
+        errors.append("mode declares no categories and has no checklists")
 
     markers_dir = path / "markers"
     for mfile in sorted(markers_dir.glob("*.yaml")) if markers_dir.is_dir() else []:
@@ -601,11 +749,11 @@ class PackStore:
         tmp.replace(out)
 
     def _check(self, mode: Mode, category: str, map_id: str | None, lat: float, lng: float, variant: str | None) -> str:
-        if category not in mode.categories:
-            raise KeyError(f"unknown category {category!r}")
         map_id = map_id or mode.default_map
         if map_id is None:
             raise ValueError("this mode has no maps")
+        if category not in mode.categories:
+            raise KeyError(f"unknown category {category!r}")
         if map_id not in mode.maps:
             raise ValueError(f"unknown map {map_id!r}")
         if variant is not None and (not mode.variant or variant not in mode.variant["values"]):
