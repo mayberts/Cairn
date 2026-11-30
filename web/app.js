@@ -719,11 +719,26 @@ async function loadPack(ref) {
   if (location.hash !== `#${ref}`) history.replaceState(null, "", `#${ref}`);
 }
 
-function showSignIn(error) {
+// The server only ever sends a code; the text shown is fixed here.
+const SIGNIN_ERRORS = {
+  cancelled: "Sign-in was cancelled.",
+  not_steam: "That sign-in response did not come from Steam.",
+  state_mismatch: "That sign-in was started in a different browser or took too long. Please try again.",
+  wrong_address: "Steam returned to a different address. The server's CAIRN_PUBLIC_URL may be wrong.",
+  bad_account: "Steam did not return a valid account.",
+  unsigned: "The sign-in response was incomplete. Please try again.",
+  expired: "The sign-in response expired. Please try again.",
+  replayed: "That sign-in response was already used. Please try again.",
+  not_confirmed: "Steam did not confirm the sign-in.",
+  unreachable: "Could not reach Steam to confirm the sign-in. Please try again later.",
+  not_allowed: "This Steam account isn't on this Cairn's list of players. Ask the owner to add you.",
+};
+
+function showSignIn(code) {
   $("#signin").hidden = false;
   const box = $("#signin-error");
-  box.hidden = !error;
-  box.textContent = error || "";
+  box.hidden = !code;
+  box.textContent = code ? (SIGNIN_ERRORS[code] || "Sign-in failed. Please try again.") : "";
 }
 
 function canEdit() {

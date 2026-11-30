@@ -48,7 +48,7 @@ class ProgressStore:
     def __init__(self, db_path: Path | str, resolve_legacy: LegacyResolver | None = None):
         if str(db_path) != ":memory:":
             Path(db_path).parent.mkdir(parents=True, exist_ok=True)
-        self._conn = sqlite3.connect(str(db_path), check_same_thread=False)
+        self._conn = sqlite3.connect(str(db_path), check_same_thread=False, timeout=10)
         self._lock = threading.Lock()
         with self._lock, self._conn:
             self._conn.executescript(SCHEMA)
@@ -165,18 +165,20 @@ class ProgressStore:
                     (profile, key, value),
                 )
 
-    def has_data(self, profile: str) -> bool:
-        with self._lock:
-            return any(
-                self._conn.execute(f"SELECT 1 FROM {t} WHERE profile = ? LIMIT 1", (profile,)).fetchone()
-                for t in ("done", "settings", "dismissed")
-            )
-
-    def move_profile(self, src: str, dst: str) -> None:
-        """Give all of src's progress to dst (dst must be empty)."""
+    def claim_profile(self, src: str, dst: str) -> bool:
+        """Give all of src's progress to dst, but only if dst has none yet. Checked
+        and moved in one transaction so two concurrent calls can't both move it.
+        Returns whether anything moved."""
+        tables = ("done", "settings", "dismissed")
         with self._lock, self._conn:
-            for table in ("done", "settings", "dismissed"):
+            def has(profile: str) -> bool:
+                return any(self._conn.execute(f"SELECT 1 FROM {t} WHERE profile = ? LIMIT 1", (profile,)).fetchone()
+                           for t in tables)
+            if has(dst) or not has(src):
+                return False
+            for table in tables:
                 self._conn.execute(f"UPDATE {table} SET profile = ? WHERE profile = ?", (dst, src))
+        return True
 
     def profiles_with(self, key: str) -> dict[str, str]:
         """Every profile that has a given profile setting, e.g. a linked Steam ID."""

@@ -15,11 +15,15 @@ from urllib.parse import quote, urlsplit
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.routing import get_route_path
 from pydantic import BaseModel, Field
 
 from .packs import Mode, PackStore, seed_packs, set_aside_legacy_packs
 from .progress import ProgressStore, summarise
-from .auth import SESSION_COOKIE, SESSION_DAYS, AuthError, AuthStore, Verifier, ask_steam, login_url, profile_for
+from .auth import (
+    SESSION_DAYS, STATE_MINUTES, AuthError, AuthStore, Verifier, ask_steam, login_url, new_state, normalise_origin,
+    profile_for,
+)
 from .steam import STEAM_ID_RE, Fetcher, SteamError, can_sync, fetch_summary, fetch_unlocked, sync_mode
 
 log = logging.getLogger("cairn")
@@ -79,7 +83,8 @@ def create_app(
     sync_hours: float | None = None,
     auth: str | None = None,
     public_url: str | None = None,
-    admins: set[str] | None = None,
+    admins: list[str] | set[str] | None = None,
+    users: list[str] | set[str] | None = None,
     openid_ask: Verifier = ask_steam,
     summary_fetch=fetch_summary,
 ) -> FastAPI:
@@ -152,11 +157,29 @@ def create_app(
     public_url = (public_url or os.environ.get("CAIRN_PUBLIC_URL", "")).strip().rstrip("/")
     if auth == "steam" and not re.match(r"^https?://[^/]+(/.*)?$", public_url):
         raise ValueError("CAIRN_AUTH=steam needs CAIRN_PUBLIC_URL, the address people open Cairn at (https://...)")
-    if admins is None:
-        admins = {a.strip() for a in os.environ.get("CAIRN_ADMINS", "").split(",") if a.strip()}
-    public_origin = "{0.scheme}://{0.netloc}".format(urlsplit(public_url)) if public_url else ""
+
+    def id_list(value, env: str) -> list[str]:
+        if value is None:
+            value = os.environ.get(env, "").split(",")
+        return [v.strip() for v in value if v and v.strip()]
+
+    admin_list = id_list(admins, "CAIRN_ADMINS")
+    admins = set(admin_list)
+    owner = admin_list[0] if admin_list else None  # takes over pre-sign-in progress
+    user_list = id_list(users, "CAIRN_USERS")
+    anyone = "*" in user_list  # "*": any Steam account may sign in
+    allowed = admins | set(user_list)
+    public_origin = normalise_origin(public_url) if public_url else ""
     secure_cookie = public_url.startswith("https://")
+    # __Host- cookies can't be set by sibling subdomains and must be Secure, path=/.
+    SESSION_COOKIE = "__Host-cairn_session" if secure_cookie else "cairn_session"
+    STATE_COOKIE = "__Host-cairn_state" if secure_cookie else "cairn_state"
     accounts = AuthStore(db_path) if auth == "steam" else None
+    if auth == "steam":
+        if not secure_cookie:
+            log.warning("CAIRN_PUBLIC_URL is not https: sign-in cookies will be sent unencrypted")
+        if not anyone and not user_list:
+            log.warning("CAIRN_USERS is empty: only CAIRN_ADMINS can sign in")
     OPEN_PATHS = {"/api/health", "/api/config"}
 
     @app.middleware("http")
@@ -165,45 +188,64 @@ def create_app(
         if auth == "steam":
             if request.method not in ("GET", "HEAD", "OPTIONS"):
                 origin = request.headers.get("origin")
-                if origin and origin != public_origin:
+                site = request.headers.get("sec-fetch-site")
+                if (origin and origin.lower() != public_origin) or site in ("cross-site", "same-site"):
                     return JSONResponse({"detail": "cross-site request refused"}, status_code=403)
-            path = request.url.path
+            # Match the path the router will see (without any root_path prefix).
+            path = get_route_path(request.scope)
             if path.startswith("/api/") and path not in OPEN_PATHS:
                 steam_id = accounts.session_steam_id(request.cookies.get(SESSION_COOKIE))
-                if steam_id is None:
+                if steam_id is None or not (anyone or steam_id in allowed):
                     return JSONResponse({"detail": "sign in first"}, status_code=401)
                 request.state.user = User(profile_for(steam_id), steam_id, steam_id in admins)
         return await call_next(request)
 
     def current_user(request: Request, profile: str = ProfileQ) -> User:
-        if request.state.user is not None:
+        if auth == "steam":
+            # Fail closed: only a request the guard authenticated gets a user.
+            if request.state.user is None:
+                raise HTTPException(401, "sign in first")
             return request.state.user
         return User(profile, progress.get_profile_setting(profile, "steam_id"), True)
+
+    def signin_error(code: str) -> RedirectResponse:
+        resp = RedirectResponse(f"/?signin_error={quote(code)}", status_code=303)
+        resp.delete_cookie(STATE_COOKIE, path="/", secure=secure_cookie, httponly=True)
+        return resp
 
     @app.get("/auth/steam/login")
     def steam_login() -> RedirectResponse:
         if auth != "steam":
             raise HTTPException(404, "sign-in is not enabled")
-        return RedirectResponse(login_url(public_url), status_code=302)
+        state = new_state()
+        resp = RedirectResponse(login_url(public_url, state), status_code=302)
+        resp.set_cookie(STATE_COOKIE, state, max_age=STATE_MINUTES * 60, httponly=True, secure=secure_cookie,
+                        samesite="lax", path="/")
+        return resp
 
     @app.get("/auth/steam/callback")
     def steam_callback(request: Request) -> RedirectResponse:
         if auth != "steam":
             raise HTTPException(404, "sign-in is not enabled")
         try:
-            steam_id = accounts.verify(dict(request.query_params), public_url, openid_ask)
+            steam_id = accounts.verify(dict(request.query_params), public_url, request.cookies.get(STATE_COOKIE),
+                                       openid_ask)
         except AuthError as exc:
-            return RedirectResponse(f"/?signin_error={quote(str(exc))}", status_code=303)
+            log.warning("Steam sign-in refused: %s (%s)", exc.code, exc)
+            return signin_error(exc.code)
+        if not (anyone or steam_id in allowed):
+            log.warning("Steam sign-in refused: %s is not in CAIRN_USERS", steam_id)
+            return signin_error("not_allowed")
         profile = profile_for(steam_id)
-        # The first admin sign-in takes over progress saved before sign-in existed.
-        if steam_id in admins and not progress.has_data(profile) and progress.has_data("default"):
-            progress.move_profile("default", profile)
+        # The owner's first sign-in takes over progress saved before sign-in existed.
+        if steam_id == owner and progress.claim_profile("default", profile):
             log.warning("Moved the 'default' profile's progress to %s", profile)
         progress.set_profile_setting(profile, "steam_id", steam_id)
         if steam_key:
             for k, v in summary_fetch(steam_id, steam_key).items():
                 progress.set_profile_setting(profile, k, v or None)
         resp = RedirectResponse("/", status_code=303)
+        resp.delete_cookie(STATE_COOKIE, path="/", secure=secure_cookie, httponly=True)
         resp.set_cookie(
             SESSION_COOKIE, accounts.create_session(steam_id), max_age=SESSION_DAYS * 86400,
             httponly=True, secure=secure_cookie, samesite="lax", path="/",
@@ -215,7 +257,7 @@ def create_app(
         if accounts:
             accounts.end_session(request.cookies.get(SESSION_COOKIE))
         resp = JSONResponse({"signed_in": False})
-        resp.delete_cookie(SESSION_COOKIE, path="/")
+        resp.delete_cookie(SESSION_COOKIE, path="/", secure=secure_cookie, httponly=True)
         return resp
 
     @app.get("/auth/me")
@@ -223,7 +265,7 @@ def create_app(
         if auth != "steam":
             return {"auth": "none", "signed_in": False}
         steam_id = accounts.session_steam_id(request.cookies.get(SESSION_COOKIE))
-        if steam_id is None:
+        if steam_id is None or not (anyone or steam_id in allowed):
             return {"auth": "steam", "signed_in": False}
         profile = profile_for(steam_id)
         return {
