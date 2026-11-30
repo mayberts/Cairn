@@ -12,6 +12,7 @@ Included:
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 | Red Dead Redemption | Story | 41 Steam achievements (synced). 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). Checklists only for now: no openly licensed map source yet. |
 | Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions (Red Dead Wiki, CC BY-SA). |
+| Stardew Valley | Main | Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
 
 ## Run locally
 
@@ -178,6 +179,16 @@ curl -s 'https://reddead.fandom.com/api.php?action=parse&page=Missions_in_Redemp
 uv run python tools/import_rdr2_missions.py /tmp/missions.json packs
 ```
 
+Re-import the Stardew Valley checklists from the Stardew Valley Wiki's API (see [docs/research/stardew-sources.md](docs/research/stardew-sources.md)):
+
+```bash
+mkdir -p /tmp/sdv && for p in Bundles Artifacts Minerals Fish Cooking Crafting; do curl -s "https://stardewvalleywiki.com/mediawiki/api.php?action=parse&page=$p&prop=wikitext|revid&format=json" > /tmp/sdv/$p.json; done
+```
+
+```bash
+uv run python tools/import_stardew.py /tmp/sdv packs
+```
+
 ## Roadmap
 
 1. ~~Pack format, jeanropke import, map view with filters, found toggling and progress~~
@@ -185,8 +196,10 @@ uv run python tools/import_rdr2_missions.py /tmp/missions.json packs
 3. ~~Checklists with spoiler hiding; RDR2 story missions~~
 4. ~~Steam achievement sync~~ (stat-based collectible counts pending: RDR2's stats are unnamed)
 5. Link achievements to the items they guarantee (`implies`), and map RDR2's unnamed Steam stats to per-category counts once there is play data
-6. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games, starting with checklist-heavy ones like Stardew Valley
+6. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games (Stardew Valley checklists added; its Steam achievements next)
 
 ## Licence and credits
 
 RDR2 story mission list: adapted from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2), CC BY-SA; `packs/rdr2/story/checklists/story.yaml` is shared under the same licence. Story collectible positions: [jeanropke/RDOMap](https://github.com/jeanropke/RDOMap) (Unlicense) and [Z-eus/RDR2-Cigarette-Card-Location](https://github.com/Z-eus/RDR2-Cigarette-Card-Location) (Apache-2.0; licence text in `packs/rdr2/story/licenses/`). Online marker data: [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) and its [contributors](https://github.com/jeanropke/RDR2CollectorsMap/blob/master/CONTRIBUTORS.md), Unlicense. [Leaflet](https://leafletjs.com) 1.9.4 is bundled under its BSD 2-Clause licence (`web/vendor/leaflet/LICENSE`). Red Dead Redemption 2 and its map imagery belong to Rockstar Games. Cairn is not affiliated with Rockstar.
+
+Stardew Valley checklists: adapted from the [Stardew Valley Wiki](https://stardewvalleywiki.com/), licensed [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/); `packs/stardew/main/checklists/` is shared under the same licence. That licence is **NonCommercial**: these files may not be used for commercial purposes, which the rest of Cairn has no such restriction on. Stardew Valley belongs to ConcernedApe. Cairn is not affiliated with ConcernedApe.
