@@ -12,7 +12,7 @@ Included:
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 | Red Dead Redemption | Story | 41 Steam achievements (synced). 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). Checklists only for now: no openly licensed map source yet. |
 | Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions (Red Dead Wiki, CC BY-SA). |
-| Stardew Valley | Main | Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
+| Stardew Valley | Main | 49 Steam achievements (synced). Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
 
 ## Run locally
 
@@ -196,7 +196,7 @@ uv run python tools/import_stardew.py /tmp/sdv packs
 3. ~~Checklists with spoiler hiding; RDR2 story missions~~
 4. ~~Steam achievement sync~~ (stat-based collectible counts pending: RDR2's stats are unnamed)
 5. Link achievements to the items they guarantee (`implies`), and map RDR2's unnamed Steam stats to per-category counts once there is play data
-6. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games (Stardew Valley checklists added; its Steam achievements next)
+6. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games (Stardew Valley added)
 
 ## Licence and credits
 
