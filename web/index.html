@@ -11,6 +11,11 @@
   <aside id="sidebar">
     <header>
       <h1>Cairn</h1>
+      <div id="me" hidden>
+        <img id="me-avatar" alt="" width="24" height="24">
+        <span id="me-name"></span>
+        <button type="button" id="signout">Sign out</button>
+      </div>
       <select id="pack-select" aria-label="Game and mode"></select>
     </header>
 
@@ -70,6 +75,16 @@
     <p>This game has no map. Its progress is tracked in the sidebar.</p>
   </main>
   <main id="checklist" hidden></main>
+
+  <div id="signin" hidden>
+    <div class="signin-box">
+      <h1>Cairn</h1>
+      <p>Track your games' collectibles, story and achievements.</p>
+      <a class="steam-button" href="/auth/steam/login">Sign in through Steam</a>
+      <p class="hint">Steam confirms who you are. Cairn never sees your password, and only reads your public achievements.</p>
+      <p id="signin-error" class="error" hidden></p>
+    </div>
+  </div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="app.js"></script>

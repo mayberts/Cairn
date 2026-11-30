@@ -14,6 +14,7 @@ const state = {
   sources: {}, // item key -> sync source ("steam") for items a sync ticked
   steam: { available: false, last_sync: null },
   steamId: null,
+  me: null, // signed-in player when sign-in is on
   summary: null,
   visible: new Set(), // category ids shown on the map
   variant: "",
@@ -50,6 +51,10 @@ async function api(method, path, body) {
     headers: body ? { "Content-Type": "application/json" } : {},
     body: body ? JSON.stringify(body) : undefined,
   });
+  if (res.status === 401) {
+    showSignIn();
+    throw new Error("Please sign in.");
+  }
   if (!res.ok) {
     let detail = res.statusText;
     try {
@@ -645,6 +650,7 @@ function renderSteam() {
       "Steam sync is not set up on the server. Set STEAM_API_KEY in its environment."));
     return;
   }
+  const signedIn = state.config.auth === "steam";
   const last = state.steam.last_sync;
   const status = el("p", { class: "hint", id: "steam-status" },
     last ? `Last sync ${new Date(last.at).toLocaleString()}: ${last.unlocked} unlocked, ${last.added} newly ticked.` : "Not synced yet.");
@@ -658,7 +664,7 @@ function renderSteam() {
       status.textContent = err.message;
     }
   } }, state.steamId ? "Update" : "Link");
-  const sync = el("button", { type: "button", class: "primary", disabled: !state.steamId, onclick: async (e) => {
+  const sync = el("button", { type: "button", class: "primary", disabled: !state.steamId && !signedIn, onclick: async (e) => {
     e.target.disabled = true;
     status.textContent = "Syncing…";
     try {
@@ -676,7 +682,11 @@ function renderSteam() {
       e.target.disabled = false;
     }
   } }, "Sync now");
-  body.replaceChildren(el("div", { class: "steam-row" }, input, save), el("div", { class: "buttons" }, sync), status);
+  body.replaceChildren(
+    signedIn
+      ? el("p", { class: "hint" }, `Syncing achievements for ${state.me ? state.me.name : "your account"}.`)
+      : el("div", { class: "steam-row" }, input, save),
+    el("div", { class: "buttons" }, sync), status);
 }
 
 async function loadPack(ref) {
@@ -709,8 +719,51 @@ async function loadPack(ref) {
   if (location.hash !== `#${ref}`) history.replaceState(null, "", `#${ref}`);
 }
 
+// The server only ever sends a code; the text shown is fixed here.
+const SIGNIN_ERRORS = {
+  cancelled: "Sign-in was cancelled.",
+  not_steam: "That sign-in response did not come from Steam.",
+  state_mismatch: "That sign-in was started in a different browser or took too long. Please try again.",
+  wrong_address: "Steam returned to a different address. The server's CAIRN_PUBLIC_URL may be wrong.",
+  bad_account: "Steam did not return a valid account.",
+  unsigned: "The sign-in response was incomplete. Please try again.",
+  expired: "The sign-in response expired. Please try again.",
+  replayed: "That sign-in response was already used. Please try again.",
+  not_confirmed: "Steam did not confirm the sign-in.",
+  unreachable: "Could not reach Steam to confirm the sign-in. Please try again later.",
+  not_allowed: "This Steam account isn't on this Cairn's list of players. Ask the owner to add you.",
+};
+
+function showSignIn(code) {
+  $("#signin").hidden = false;
+  const box = $("#signin-error");
+  box.hidden = !code;
+  box.textContent = code ? (SIGNIN_ERRORS[code] || "Sign-in failed. Please try again.") : "";
+}
+
+function canEdit() {
+  return state.config.editing && (state.config.auth !== "steam" || Boolean(state.me && state.me.admin));
+}
+
 async function init() {
   state.config = await api("GET", "/api/config");
+  if (state.config.auth === "steam") {
+    const params = new URLSearchParams(location.search);
+    const error = params.get("signin_error");
+    if (error) history.replaceState(null, "", location.pathname + location.hash);
+    state.me = await api("GET", "/auth/me");
+    if (!state.me.signed_in) {
+      showSignIn(error);
+      return;
+    }
+    $("#me").hidden = false;
+    $("#me-name").textContent = state.me.name;
+    $("#me-avatar").src = state.me.avatar || "";
+    $("#signout").addEventListener("click", async () => {
+      await api("POST", "/auth/logout");
+      location.reload();
+    });
+  }
   try {
     state.steamId = (await api("GET", "/api/profile")).steam_id;
   } catch (_) {
@@ -756,7 +809,7 @@ async function init() {
     renderMarkers();
     if (state.view === "checklist") renderChecklists();
   });
-  $("#edit-wrap").hidden = !state.config.editing;
+  $("#edit-wrap").hidden = !canEdit();
   for (const b of document.querySelectorAll("#view-tabs button")) {
     b.addEventListener("click", () => setView(b.dataset.view));
   }

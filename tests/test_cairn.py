@@ -1,8 +1,11 @@
 import io
 import json
+import secrets
 import shutil
 import sqlite3
+import time
 import urllib.error
+import urllib.parse
 from pathlib import Path
 
 import pytest
@@ -644,3 +647,278 @@ def test_fetch_unlocked_parses_steam_replies(monkeypatch):
     monkeypatch.setattr(steam.urllib.request, "urlopen", bad_key)
     with pytest.raises(steam.SteamError, match="check the API key"):
         steam.fetch_unlocked(1174180, STEAM_ID, "k")
+
+
+# ---- Sign in through Steam ----
+
+PUBLIC = "https://cairn.test"
+ADMIN = "76561190000000001"
+FRIEND = "76561190000000002"
+STRANGER = "76561190000000009"
+COOKIE = "__Host-cairn_session"
+
+
+def openid_params(steam_id, state, nonce=None, **override):
+    nonce = nonce or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + secrets.token_hex(4)
+    claimed = f"https://steamcommunity.com/openid/id/{steam_id}"
+    params = {
+        "state": state,
+        "openid.ns": "http://specs.openid.net/auth/2.0",
+        "openid.mode": "id_res",
+        "openid.op_endpoint": "https://steamcommunity.com/openid/login",
+        "openid.claimed_id": claimed,
+        "openid.identity": claimed,
+        "openid.return_to": f"{PUBLIC}/auth/steam/callback?state={state}",
+        "openid.response_nonce": nonce,
+        "openid.assoc_handle": "1234567890",
+        "openid.signed": "signed,op_endpoint,claimed_id,identity,return_to,response_nonce,assoc_handle",
+        "openid.sig": "c2lnbmF0dXJl",
+    }
+    params.update(override)
+    return params
+
+
+class FakeOpenID:
+    def __init__(self, valid=True):
+        self.valid, self.calls = valid, []
+
+    def __call__(self, params):
+        self.calls.append(params)
+        return f"ns:http://specs.openid.net/auth/2.0\nis_valid:{'true' if self.valid else 'false'}\n"
+
+
+def auth_app(packs, db, openid=None, **kw):
+    kw.setdefault("users", [FRIEND])
+    kw.setdefault("steam_key", "k")
+    kw.setdefault("summary_fetch", lambda sid, key: {"name": f"Player {sid[-1]}", "avatar": "https://avatars.test/a.jpg"})
+    return create_app(packs, db, editing=True, sync_hours=0, auth="steam", public_url=PUBLIC,
+                      admins=[ADMIN], openid_ask=openid or FakeOpenID(), **kw)
+
+
+@pytest.fixture
+def signin(tmp_path, packs):
+    openid = FakeOpenID()
+    return auth_app(packs, tmp_path / "c.db", openid, steam_fetch=FakeSteam()), openid
+
+
+def start_login(c):
+    """Start a sign-in in this client; returns the state Steam will echo back."""
+    r = c.get("/auth/steam/login", follow_redirects=False)
+    assert r.status_code == 302
+    return urllib.parse.parse_qs(urllib.parse.urlsplit(r.headers["location"]).query)["openid.return_to"][0].split("state=")[1]
+
+
+def callback(c, steam_id, state=None, **override):
+    state = state if state is not None else start_login(c)
+    return c.get("/auth/steam/callback", params=openid_params(steam_id, state, **override), follow_redirects=False)
+
+
+def signed_in(app, steam_id):
+    c = TestClient(app, base_url=PUBLIC)
+    r = callback(c, steam_id)
+    assert r.status_code == 303 and r.headers["location"] == "/", r.headers.get("location")
+    return c
+
+
+def error_code(r):
+    assert r.status_code == 303
+    return urllib.parse.parse_qs(urllib.parse.urlsplit(r.headers["location"]).query)["signin_error"][0]
+
+
+def test_sign_in_is_required_when_enabled(signin):
+    app, _ = signin
+    c = TestClient(app, base_url=PUBLIC)
+    assert c.get("/api/health").status_code == 200
+    assert c.get("/api/config").json()["auth"] == "steam"
+    assert c.get("/api/games").status_code == 401
+    assert c.get(BASE + "/progress").status_code == 401
+    assert c.get("/auth/me").json() == {"auth": "steam", "signed_in": False}
+    r = c.get("/auth/steam/login", follow_redirects=False)
+    assert r.headers["location"].startswith("https://steamcommunity.com/openid/login?")
+    assert "openid.return_to=https%3A%2F%2Fcairn.test%2Fauth%2Fsteam%2Fcallback%3Fstate%3D" in r.headers["location"]
+    state_cookie = r.headers["set-cookie"]
+    assert state_cookie.startswith("__Host-cairn_state=") and "HttpOnly" in state_cookie and "Secure" in state_cookie
+
+
+def test_sign_in_creates_a_session_and_profile(signin):
+    app, openid = signin
+    c = signed_in(app, FRIEND)
+    assert openid.calls and openid.calls[0]["openid.claimed_id"].endswith(FRIEND)
+    cookie = next(ck for ck in c.cookies.jar if ck.name == COOKIE)
+    assert cookie.secure
+    me = c.get("/auth/me").json()
+    assert me == {"auth": "steam", "signed_in": True, "steam_id": FRIEND, "admin": False,
+                  "name": "Player 2", "avatar": "https://avatars.test/a.jpg"}
+    assert c.get("/api/profile").json() == {"steam_id": FRIEND}
+    assert c.put("/api/profile", json={"steam_id": ADMIN}).status_code == 400
+
+
+@pytest.mark.parametrize("override, code", [
+    ({"openid.mode": "cancel"}, "cancelled"),
+    ({"openid.op_endpoint": "https://evil.test/openid/login"}, "not_steam"),
+    ({"openid.return_to": "https://evil.test/auth/steam/callback"}, "wrong_address"),
+    ({"openid.claimed_id": "https://steamcommunity.com/openid/id/123"}, "bad_account"),
+    ({"openid.claimed_id": f"https://steamcommunity.com/openid/id/{FRIEND}\n"}, "bad_account"),
+    ({"openid.signed": "op_endpoint,claimed_id"}, "unsigned"),
+    ({"openid.response_nonce": "2001-01-01T00:00:00Zold"}, "expired"),
+])
+def test_bad_sign_in_responses_are_refused(signin, override, code):
+    app, openid = signin
+    c = TestClient(app, base_url=PUBLIC)
+    r = callback(c, FRIEND, **override)
+    assert error_code(r) == code
+    assert r.headers["location"] == f"/?signin_error={code}"  # only a code, never free text
+    assert not openid.calls  # never trusted far enough to ask Steam
+    assert c.get("/api/games").status_code == 401
+
+
+def test_sign_in_must_finish_in_the_browser_that_started_it(signin):
+    """Login CSRF: an attacker's own Steam response, opened in someone else's browser."""
+    app, openid = signin
+    attacker = TestClient(app, base_url=PUBLIC)
+    state = start_login(attacker)
+    victim = TestClient(app, base_url=PUBLIC)
+    r = victim.get("/auth/steam/callback", params=openid_params(STRANGER, state), follow_redirects=False)
+    assert error_code(r) == "state_mismatch" and not openid.calls
+    # Even with a state of its own, the victim can't use a response bound to the attacker's state.
+    start_login(victim)
+    r = victim.get("/auth/steam/callback", params=openid_params(FRIEND, state), follow_redirects=False)
+    assert error_code(r) == "state_mismatch"
+
+
+def test_steam_must_confirm_and_responses_are_single_use(signin):
+    app, openid = signin
+    c = TestClient(app, base_url=PUBLIC)
+    state = start_login(c)
+    params = openid_params(FRIEND, state)
+    openid.valid = False
+    r = c.get("/auth/steam/callback", params=params, follow_redirects=False)
+    assert error_code(r) == "not_confirmed"
+    openid.valid = True
+    c.cookies.set("__Host-cairn_state", state, domain="cairn.test", path="/")
+    assert c.get("/auth/steam/callback", params=params, follow_redirects=False).headers["location"] == "/"
+    c.cookies.set("__Host-cairn_state", state, domain="cairn.test", path="/")
+    r = c.get("/auth/steam/callback", params=params, follow_redirects=False)  # replay
+    assert error_code(r) == "replayed"
+
+
+def test_only_listed_players_can_sign_in(tmp_path, packs):
+    app = auth_app(packs, tmp_path / "c.db")
+    stranger = TestClient(app, base_url=PUBLIC)
+    assert error_code(callback(stranger, STRANGER)) == "not_allowed"
+    assert stranger.get("/api/games").status_code == 401
+    signed_in(app, FRIEND)  # listed in CAIRN_USERS
+    signed_in(app, ADMIN)  # admins are always allowed
+    open_app = auth_app(packs, tmp_path / "c2.db", users=["*"])
+    signed_in(open_app, STRANGER)
+    only_admins = auth_app(packs, tmp_path / "c3.db", users=[])
+    assert error_code(callback(TestClient(only_admins, base_url=PUBLIC), FRIEND)) == "not_allowed"
+
+
+def test_removing_a_player_from_the_list_ends_their_access(tmp_path, packs):
+    db = tmp_path / "c.db"
+    c = signed_in(auth_app(packs, db), FRIEND)
+    sid = next(ck.value for ck in c.cookies.jar if ck.name == COOKIE)
+    later = TestClient(auth_app(packs, db, users=[]), base_url=PUBLIC, cookies={COOKIE: sid})
+    assert later.get("/api/games").status_code == 401
+    assert later.get("/auth/me").json()["signed_in"] is False
+
+
+def test_each_player_sees_only_their_own_progress(signin):
+    app, _ = signin
+    friend, admin = signed_in(app, FRIEND), signed_in(app, ADMIN)
+    friend.put(BASE + "/progress", json={"item": "marker:notes/note-1", "done": True})
+    assert friend.get(BASE + "/progress").json()["done"] == ["marker:notes/note-1"]
+    assert admin.get(BASE + "/progress").json()["done"] == []
+    assert admin.get(BASE + f"/progress?profile=steam-{FRIEND}").json()["done"] == []
+
+
+def test_guard_cannot_be_sidestepped_with_a_root_path(tmp_path, packs):
+    """Behind a proxy with --root-path the ASGI path carries the prefix; the guard
+    must still see /api/... and an unguarded request must not become a user."""
+    app = auth_app(packs, tmp_path / "c.db")
+    c = TestClient(app, base_url=PUBLIC, root_path="/cairn")
+    assert c.get("/cairn" + BASE + "/progress").status_code == 401
+    assert c.get("/cairn/api/games").status_code == 401
+
+
+def test_only_admins_edit_markers(signin):
+    app, _ = signin
+    friend, admin = signed_in(app, FRIEND), signed_in(app, ADMIN)
+    body = {"category": "forage", "name": "Leek", "lat": -40, "lng": 5}
+    assert friend.post(BASE + "/markers", json=body).status_code == 403
+    assert admin.post(BASE + "/markers", json=body).status_code == 201
+
+
+def test_logout_ends_the_session_server_side(signin):
+    app, _ = signin
+    c = signed_in(app, FRIEND)
+    sid = next(ck.value for ck in c.cookies.jar if ck.name == COOKIE)
+    assert c.post("/auth/logout").json() == {"signed_in": False}
+    stolen = TestClient(app, base_url=PUBLIC, cookies={COOKIE: sid})
+    assert stolen.get("/api/games").status_code == 401
+
+
+def test_sessions_are_stored_hashed(tmp_path, packs):
+    db = tmp_path / "c.db"
+    c = signed_in(auth_app(packs, db), FRIEND)
+    sid = next(ck.value for ck in c.cookies.jar if ck.name == COOKIE)
+    stored = [r[0] for r in sqlite3.connect(db).execute("SELECT id FROM sessions")]
+    assert sid not in stored and len(stored) == 1
+
+
+@pytest.mark.parametrize("headers, status", [
+    ({"Origin": "https://evil.test"}, 403),
+    ({"Origin": "null"}, 403),
+    ({"Sec-Fetch-Site": "cross-site"}, 403),
+    ({"Sec-Fetch-Site": "same-site"}, 403),
+    ({"Origin": PUBLIC, "Sec-Fetch-Site": "same-origin"}, 200),
+    ({"Origin": "HTTPS://CAIRN.TEST"}, 200),
+])
+def test_cross_site_changes_are_refused(signin, headers, status):
+    app, _ = signin
+    c = signed_in(app, FRIEND)
+    r = c.put(BASE + "/progress", json={"item": "marker:notes/note-1", "done": True}, headers=headers)
+    assert r.status_code == status
+
+
+def test_public_url_origin_is_normalised(tmp_path, packs):
+    app = create_app(packs, tmp_path / "c.db", sync_hours=0, auth="steam", public_url="https://CAIRN.test:443",
+                     admins=[ADMIN], openid_ask=FakeOpenID(), steam_key="")
+    c = TestClient(app, base_url=PUBLIC)
+    state = start_login(c)
+    params = openid_params(ADMIN, state, **{"openid.return_to": f"https://CAIRN.test:443/auth/steam/callback?state={state}"})
+    assert c.get("/auth/steam/callback", params=params, follow_redirects=False).headers["location"] == "/"
+    assert c.put(BASE + "/progress", json={"item": "marker:notes/note-1", "done": True},
+                 headers={"Origin": PUBLIC}).status_code == 200
+
+
+def test_owner_sign_in_takes_over_existing_progress(tmp_path, packs):
+    db = tmp_path / "c.db"
+    local = TestClient(create_app(packs, db, sync_hours=0))
+    local.put(BASE + "/progress", json={"item": "marker:notes/note-1", "done": True})
+    second_admin = "76561190000000003"
+    app = create_app(packs, db, sync_hours=0, auth="steam", public_url=PUBLIC, admins=[ADMIN, second_admin],
+                     users=[FRIEND], openid_ask=FakeOpenID(), steam_key="")
+    assert signed_in(app, FRIEND).get(BASE + "/progress").json()["done"] == []
+    assert signed_in(app, second_admin).get(BASE + "/progress").json()["done"] == []  # only the first admin
+    assert signed_in(app, ADMIN).get(BASE + "/progress").json()["done"] == ["marker:notes/note-1"]
+
+
+def test_signed_in_players_sync_their_own_steam_account(tmp_path):
+    write_game(tmp_path / "packs", checklists={"main": {"story": STORY, "achievements": ACHIEVEMENTS}})
+    fake = FakeSteam({"ACH_1": 1})
+    app = auth_app(tmp_path / "packs", tmp_path / "c.db", steam_fetch=fake, summary_fetch=lambda sid, key: {})
+    friend = signed_in(app, FRIEND)
+    r = friend.post(BASE + "/sync/steam", params={"profile": f"steam-{ADMIN}"})  # profile param is ignored
+    assert r.status_code == 200 and fake.calls == [(1, FRIEND, "k")]
+    assert "check:achievements/first" in friend.get(BASE + "/progress").json()["done"]
+    assert signed_in(app, ADMIN).get(BASE + "/progress").json()["done"] == []
+    fake.calls.clear()
+    app.state.sync_everything()
+    assert sorted(call[1] for call in fake.calls) == [ADMIN, FRIEND]
+
+
+def test_sign_in_mode_needs_a_public_url(tmp_path, packs):
+    with pytest.raises(ValueError, match="CAIRN_PUBLIC_URL"):
+        create_app(packs, tmp_path / "c.db", auth="steam", public_url="")

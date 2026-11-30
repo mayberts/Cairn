@@ -5,24 +5,39 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import threading
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote, urlsplit
 
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.routing import get_route_path
 from pydantic import BaseModel, Field
 
 from .packs import Mode, PackStore, seed_packs, set_aside_legacy_packs
 from .progress import ProgressStore, summarise
-from .steam import STEAM_ID_RE, Fetcher, SteamError, can_sync, fetch_unlocked, sync_mode
+from .auth import (
+    SESSION_DAYS, STATE_MINUTES, AuthError, AuthStore, Verifier, ask_steam, login_url, new_state, normalise_origin,
+    profile_for,
+)
+from .steam import STEAM_ID_RE, Fetcher, SteamError, can_sync, fetch_summary, fetch_unlocked, sync_mode
 
 log = logging.getLogger("cairn")
 
 ROOT = Path(__file__).resolve().parent.parent
 
 ProfileQ = Query("default", pattern=r"^[A-Za-z0-9_-]{1,64}$")
+
+
+@dataclass
+class User:
+    profile: str  # progress profile
+    steam_id: str | None
+    admin: bool  # may edit shared pack data
 
 
 class DoneIn(BaseModel):
@@ -66,6 +81,12 @@ def create_app(
     steam_key: str | None = None,
     steam_fetch: Fetcher = fetch_unlocked,
     sync_hours: float | None = None,
+    auth: str | None = None,
+    public_url: str | None = None,
+    admins: list[str] | set[str] | None = None,
+    users: list[str] | set[str] | None = None,
+    openid_ask: Verifier = ask_steam,
+    summary_fetch=fetch_summary,
 ) -> FastAPI:
     # Defaults assume a source checkout; the Docker image sets these.
     web_dir = Path(os.environ.get("CAIRN_WEB_DIR", ROOT / "web"))
@@ -126,15 +147,144 @@ def create_app(
     app = FastAPI(title="Cairn", lifespan=lifespan)
     app.state.sync_everything = sync_everything
 
+    # ---- sign-in ----
+    # "none": no accounts; progress belongs to the ?profile= query parameter
+    # (single user on a trusted network). "steam": everyone signs in through
+    # Steam and only sees their own progress; only admins edit pack data.
+    auth = (auth or os.environ.get("CAIRN_AUTH", "none")).strip().lower()
+    if auth not in ("none", "steam"):
+        raise ValueError(f"CAIRN_AUTH must be 'none' or 'steam', not {auth!r}")
+    public_url = (public_url or os.environ.get("CAIRN_PUBLIC_URL", "")).strip().rstrip("/")
+    if auth == "steam" and not re.match(r"^https?://[^/]+(/.*)?$", public_url):
+        raise ValueError("CAIRN_AUTH=steam needs CAIRN_PUBLIC_URL, the address people open Cairn at (https://...)")
+
+    def id_list(value, env: str) -> list[str]:
+        if value is None:
+            value = os.environ.get(env, "").split(",")
+        return [v.strip() for v in value if v and v.strip()]
+
+    admin_list = id_list(admins, "CAIRN_ADMINS")
+    admins = set(admin_list)
+    owner = admin_list[0] if admin_list else None  # takes over pre-sign-in progress
+    user_list = id_list(users, "CAIRN_USERS")
+    anyone = "*" in user_list  # "*": any Steam account may sign in
+    allowed = admins | set(user_list)
+    public_origin = normalise_origin(public_url) if public_url else ""
+    secure_cookie = public_url.startswith("https://")
+    # __Host- cookies can't be set by sibling subdomains and must be Secure, path=/.
+    SESSION_COOKIE = "__Host-cairn_session" if secure_cookie else "cairn_session"
+    STATE_COOKIE = "__Host-cairn_state" if secure_cookie else "cairn_state"
+    accounts = AuthStore(db_path) if auth == "steam" else None
+    if auth == "steam":
+        if not secure_cookie:
+            log.warning("CAIRN_PUBLIC_URL is not https: sign-in cookies will be sent unencrypted")
+        if not anyone and not user_list:
+            log.warning("CAIRN_USERS is empty: only CAIRN_ADMINS can sign in")
+    OPEN_PATHS = {"/api/health", "/api/config"}
+
+    @app.middleware("http")
+    async def guard(request: Request, call_next):
+        request.state.user = None
+        if auth == "steam":
+            if request.method not in ("GET", "HEAD", "OPTIONS"):
+                origin = request.headers.get("origin")
+                site = request.headers.get("sec-fetch-site")
+                if (origin and origin.lower() != public_origin) or site in ("cross-site", "same-site"):
+                    return JSONResponse({"detail": "cross-site request refused"}, status_code=403)
+            # Match the path the router will see (without any root_path prefix).
+            path = get_route_path(request.scope)
+            if path.startswith("/api/") and path not in OPEN_PATHS:
+                steam_id = accounts.session_steam_id(request.cookies.get(SESSION_COOKIE))
+                if steam_id is None or not (anyone or steam_id in allowed):
+                    return JSONResponse({"detail": "sign in first"}, status_code=401)
+                request.state.user = User(profile_for(steam_id), steam_id, steam_id in admins)
+        return await call_next(request)
+
+    def current_user(request: Request, profile: str = ProfileQ) -> User:
+        if auth == "steam":
+            # Fail closed: only a request the guard authenticated gets a user.
+            if request.state.user is None:
+                raise HTTPException(401, "sign in first")
+            return request.state.user
+        return User(profile, progress.get_profile_setting(profile, "steam_id"), True)
+
+    def signin_error(code: str) -> RedirectResponse:
+        resp = RedirectResponse(f"/?signin_error={quote(code)}", status_code=303)
+        resp.delete_cookie(STATE_COOKIE, path="/", secure=secure_cookie, httponly=True)
+        return resp
+
+    @app.get("/auth/steam/login")
+    def steam_login() -> RedirectResponse:
+        if auth != "steam":
+            raise HTTPException(404, "sign-in is not enabled")
+        state = new_state()
+        resp = RedirectResponse(login_url(public_url, state), status_code=302)
+        resp.set_cookie(STATE_COOKIE, state, max_age=STATE_MINUTES * 60, httponly=True, secure=secure_cookie,
+                        samesite="lax", path="/")
+        return resp
+
+    @app.get("/auth/steam/callback")
+    def steam_callback(request: Request) -> RedirectResponse:
+        if auth != "steam":
+            raise HTTPException(404, "sign-in is not enabled")
+        try:
+            steam_id = accounts.verify(dict(request.query_params), public_url, request.cookies.get(STATE_COOKIE),
+                                       openid_ask)
+        except AuthError as exc:
+            log.warning("Steam sign-in refused: %s (%s)", exc.code, exc)
+            return signin_error(exc.code)
+        if not (anyone or steam_id in allowed):
+            log.warning("Steam sign-in refused: %s is not in CAIRN_USERS", steam_id)
+            return signin_error("not_allowed")
+        profile = profile_for(steam_id)
+        # The owner's first sign-in takes over progress saved before sign-in existed.
+        if steam_id == owner and progress.claim_profile("default", profile):
+            log.warning("Moved the 'default' profile's progress to %s", profile)
+        progress.set_profile_setting(profile, "steam_id", steam_id)
+        if steam_key:
+            for k, v in summary_fetch(steam_id, steam_key).items():
+                progress.set_profile_setting(profile, k, v or None)
+        resp = RedirectResponse("/", status_code=303)
+        resp.delete_cookie(STATE_COOKIE, path="/", secure=secure_cookie, httponly=True)
+        resp.set_cookie(
+            SESSION_COOKIE, accounts.create_session(steam_id), max_age=SESSION_DAYS * 86400,
+            httponly=True, secure=secure_cookie, samesite="lax", path="/",
+        )
+        return resp
+
+    @app.post("/auth/logout")
+    def logout(request: Request) -> JSONResponse:
+        if accounts:
+            accounts.end_session(request.cookies.get(SESSION_COOKIE))
+        resp = JSONResponse({"signed_in": False})
+        resp.delete_cookie(SESSION_COOKIE, path="/", secure=secure_cookie, httponly=True)
+        return resp
+
+    @app.get("/auth/me")
+    def me(request: Request) -> dict:
+        if auth != "steam":
+            return {"auth": "none", "signed_in": False}
+        steam_id = accounts.session_steam_id(request.cookies.get(SESSION_COOKIE))
+        if steam_id is None or not (anyone or steam_id in allowed):
+            return {"auth": "steam", "signed_in": False}
+        profile = profile_for(steam_id)
+        return {
+            "auth": "steam", "signed_in": True, "steam_id": steam_id, "admin": steam_id in admins,
+            "name": progress.get_profile_setting(profile, "name") or steam_id,
+            "avatar": progress.get_profile_setting(profile, "avatar"),
+        }
+
     def get_mode(game_id: str, mode_id: str) -> Mode:
         mode = store.get_mode(game_id, mode_id)
         if mode is None:
             raise HTTPException(404, f"no mode {game_id}/{mode_id}")
         return mode
 
-    def require_editing() -> None:
+    def require_editing(user: User) -> None:
         if not editing:
             raise HTTPException(403, "editing is disabled; set CAIRN_EDITING=1")
+        if not user.admin:
+            raise HTTPException(403, "only admins can edit markers")
 
     @app.get("/api/health")
     def health() -> dict:
@@ -146,14 +296,17 @@ def create_app(
 
     @app.get("/api/config")
     def config() -> dict:
-        return {"editing": editing, "steam": bool(steam_key)}
+        return {"editing": editing, "steam": bool(steam_key), "auth": auth}
 
     @app.get("/api/profile")
-    def get_profile(profile: str = ProfileQ) -> dict:
-        return {"steam_id": progress.get_profile_setting(profile, "steam_id")}
+    def get_profile(user: User = Depends(current_user)) -> dict:
+        return {"steam_id": progress.get_profile_setting(user.profile, "steam_id")}
 
     @app.put("/api/profile")
-    def set_profile(body: ProfileIn, profile: str = ProfileQ) -> dict:
+    def set_profile(body: ProfileIn, user: User = Depends(current_user)) -> dict:
+        if auth == "steam":
+            raise HTTPException(400, "your Steam account is set by signing in")
+        profile = user.profile
         steam_id = (body.steam_id or "").strip() or None
         if steam_id is not None and not STEAM_ID_RE.match(steam_id):
             raise HTTPException(400, "steam_id must be a 17-digit SteamID64 (starts 7656119)")
@@ -182,8 +335,9 @@ def create_app(
         return get_mode(game_id, mode_id).to_api()
 
     @app.get(base + "/progress")
-    def get_progress(game_id: str, mode_id: str, profile: str = ProfileQ) -> dict:
+    def get_progress(game_id: str, mode_id: str, user: User = Depends(current_user)) -> dict:
         mode = get_mode(game_id, mode_id)
+        profile = user.profile
         done = progress.done(profile, mode)
         return {
             "done": sorted(done & mode.tracked_keys()),
@@ -197,8 +351,9 @@ def create_app(
         }
 
     @app.put(base + "/progress")
-    def set_progress(game_id: str, mode_id: str, body: DoneIn, profile: str = ProfileQ) -> dict:
+    def set_progress(game_id: str, mode_id: str, body: DoneIn, user: User = Depends(current_user)) -> dict:
         mode = get_mode(game_id, mode_id)
+        profile = user.profile
         if body.item not in mode.tracked_keys():
             raise HTTPException(400, f"{body.item!r} is not a trackable item in this mode")
         progress.set_done(profile, mode, body.item, body.done)
@@ -207,27 +362,30 @@ def create_app(
         return {**summarise(mode, progress.done(profile, mode)), "reveal": progress.reveal(profile, mode)}
 
     @app.delete(base + "/progress")
-    def reset_progress(game_id: str, mode_id: str, profile: str = ProfileQ) -> dict:
+    def reset_progress(game_id: str, mode_id: str, user: User = Depends(current_user)) -> dict:
         mode = get_mode(game_id, mode_id)
+        profile = user.profile
         progress.reset(profile, mode)
         return {**summarise(mode, set()), "reveal": progress.reveal(profile, mode)}
 
     @app.put(base + "/settings")
-    def set_settings(game_id: str, mode_id: str, body: SettingsIn, profile: str = ProfileQ) -> dict:
+    def set_settings(game_id: str, mode_id: str, body: SettingsIn, user: User = Depends(current_user)) -> dict:
         mode = get_mode(game_id, mode_id)
+        profile = user.profile
         if body.reveal not in mode.spoiler_ids():
             raise HTTPException(400, f"unknown spoiler level {body.reveal!r}")
         progress.set_setting(profile, mode, "reveal", body.reveal)
         return {"reveal": progress.reveal(profile, mode)}
 
     @app.post(base + "/sync/steam")
-    def sync_steam(game_id: str, mode_id: str, profile: str = ProfileQ) -> dict:
+    def sync_steam(game_id: str, mode_id: str, user: User = Depends(current_user)) -> dict:
         mode = get_mode(game_id, mode_id)
+        profile = user.profile
         if not can_sync(mode):
             raise HTTPException(400, "this mode has no Steam achievements to sync")
         if not steam_key:
             raise HTTPException(400, "Steam sync is not set up on the server: set STEAM_API_KEY")
-        steam_id = progress.get_profile_setting(profile, "steam_id")
+        steam_id = user.steam_id
         if not steam_id:
             raise HTTPException(400, "link a Steam ID first")
         try:
@@ -238,8 +396,8 @@ def create_app(
                 "reveal": progress.reveal(profile, mode)}
 
     @app.post(base + "/markers", status_code=201)
-    def add_marker(game_id: str, mode_id: str, body: MarkerIn) -> dict:
-        require_editing()
+    def add_marker(game_id: str, mode_id: str, body: MarkerIn, user: User = Depends(current_user)) -> dict:
+        require_editing(user)
         mode = get_mode(game_id, mode_id)
         try:
             marker = store.add_marker(mode, **body.model_dump())
@@ -248,8 +406,10 @@ def create_app(
         return marker.to_api()
 
     @app.patch(base + "/markers/{category}/{marker_id}")
-    def edit_marker(game_id: str, mode_id: str, category: str, marker_id: str, body: MarkerPatch) -> dict:
-        require_editing()
+    def edit_marker(
+        game_id: str, mode_id: str, category: str, marker_id: str, body: MarkerPatch, user: User = Depends(current_user)
+    ) -> dict:
+        require_editing(user)
         mode = get_mode(game_id, mode_id)
         try:
             marker = store.update_marker(
@@ -262,8 +422,10 @@ def create_app(
         return marker.to_api()
 
     @app.delete(base + "/markers/{category}/{marker_id}", status_code=204)
-    def delete_marker(game_id: str, mode_id: str, category: str, marker_id: str) -> None:
-        require_editing()
+    def delete_marker(
+        game_id: str, mode_id: str, category: str, marker_id: str, user: User = Depends(current_user)
+    ) -> None:
+        require_editing(user)
         mode = get_mode(game_id, mode_id)
         try:
             store.delete_marker(mode, f"marker:{category}/{marker_id}")
