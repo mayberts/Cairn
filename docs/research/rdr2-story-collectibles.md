@@ -215,3 +215,21 @@ What Cairn does instead (`tools/import_rdr2_treasure.py`):
 - **Checklist.** The 8 hunts the wiki's "Treasure Map" page (revision 468003) lists for RDR2: Jack Hall Gang, High Stakes, Poisonous Trail, Landmarks of Riches, Le Trésor des Morts (pre-order bonus), The Elemental Trail (after the epilogue, so behind the `ep2` spoiler level), the Mended Map, and the Sketched Map. That makes 29 steps, with clues adapted from each hunt's wiki page (CC BY-SA; revisions in the generated file).
 - **Approximate pins.** Each step names a place. Where RDOMap (Unlicense) has a position for that place, the step gets a pin there: an in-game label (`discoverables.json` text labels such as `landmark_face_rock`), a point of interest (`discoverable_obelisk`, `discoverable_serpent_mound`, `discoverable_hermit_woman`), or a Red Dead Online point named after the place (encounters, collector items, bounty areas, RDO treasure areas). Two anchors are averaged where both exist. That gives 21 pins, which were checked against the map labels on Rockstar's tiles. They mark the area to search, not the spot. The category is untracked, so progress is counted once, in the checklist.
 - **No pin** (no named position in RDOMap): Tiny Church, Mysterious Hill Home, Limpany, the Saint Denis docks passage and graveyard, Manito Glade, Reed Cottage, and the High Stakes random encounter, which roams between Diablo Ridge and Riggs Station.
+
+## Marker descriptions (2026-12-01)
+
+`tools/import_rdr2_story_notes.py` adds `notes` to markers where a source gives per-item text that can be tied to the right marker:
+
+| Category | Source | How matched | Result |
+|----------|--------|-------------|--------|
+| Orchids (187) | RDOMap `langs/en.json` `map.singleplayer.sp_orchid_<species>.desc` (Unlicense) | species in the marker id | all 187 |
+| Legendary animals (16) | Red Dead Wiki "Legendary Animals", RDR2 table (CC BY-SA, revision 477568): name, area, and an unlock condition when it is a challenge (story unlock missions are left out as spoilers) | animal type | all 16 |
+| Legendary fish (15) | Wiki "Fishing" species table (bait) and each "Legendary <fish>" page's infobox `loc` | species | all 15 |
+| Rock carvings (10) | Wiki "Rock Carvings" table (revision 475188) | number | all 10 |
+| Dinosaur bones, dreamcatchers | Wiki tables | — | **not added** |
+
+The matching was tested by placing each wiki entry at the places its clue links to (RDOMap and settlement positions) and finding the nearest marker. For rock carvings the wiki's numbering agrees with RDOMap's at every carving whose clue names a specific place (1, 3, 5, 7, 8 and 10; carving 4's only anchor is the Dakota River and carving 6's is Strawberry, both too coarse to test). For dinosaur bones and dreamcatchers the numbering differs (for example wiki dreamcatcher 1 is RDOMap's 3), and several entries are equally close to two markers. A wrong clue is worse than none, so those get no per-item notes. Dinosaur bones keep RDOMap's descriptive names (such as "Cholla Springs Jorge's Gap").
+
+Category descriptions in `mode.yaml` for dinosaur bones and wilderness chests come from RDOMap's `langs/en.json` (Unlicense).
+
+Wiki pages are fetched with a plain `User-Agent: Cairn pack importer` header, because Fandom answers 403 to Python's default one.
