@@ -4,15 +4,18 @@
   name: Agarita
   pos: [-108.1343, 66.8906]
   variant: '1'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c1-provision_wldflwr_agarita_1
   name: Agarita
   pos: [-118.462, 27.4866]
   variant: '1'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=azWdNGswzTM']
 - id: c1-provision_wldflwr_agarita_2
   name: Agarita
   pos: [-119.1684, 54.2078]
   variant: '1'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c1-provision_wldflwr_bitterweed_0
   name: Bitterweed
   pos: [-49.8872, 147.9735]
@@ -41,16 +44,19 @@
   name: Blood Flower
   pos: [-69.0257, 144.5658]
   variant: '1'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=50s']
 - id: c1-provision_wldflwr_blood_flower_1
   name: Blood Flower
   pos: [-73.2311, 146.1224]
   variant: '1'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=82s']
 - id: c1-provision_wldflwr_blood_flower_2
   name: Blood Flower
   pos: [-82.6835, 145.3341]
   variant: '1'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c1-provision_wldflwr_cardinal_flower_0
   name: Cardinal Flower
   pos: [-69.0346, 147.0214]
@@ -128,15 +134,18 @@
   name: Creek Plum
   pos: [-67.5517, 81.2093]
   variant: '1'
+  notes: This flower grows on a bush.
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=212s']
 - id: c1-provision_wldflwr_creek_plum_1
   name: Creek Plum
   pos: [-70.082, 93.316]
   variant: '1'
+  notes: This flower grows on a bush.
 - id: c1-provision_wldflwr_creek_plum_2
   name: Creek Plum
   pos: [-85.9693, 123.0899]
   variant: '1'
+  notes: This flower grows on a bush.
 - id: c1-provision_wldflwr_texas_blue_bonnet_0
   name: Texas Bluebonnet
   pos: [-113.0518, 25.8196]
@@ -225,15 +234,18 @@
   name: Agarita
   pos: [-102.3179, 61.9956]
   variant: '2'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=700s']
 - id: c2-provision_wldflwr_agarita_1
   name: Agarita
   pos: [-120.5616, 42.1116]
   variant: '2'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c2-provision_wldflwr_agarita_2
   name: Agarita
   pos: [-120.593, 15.7166]
   variant: '2'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c2-provision_wldflwr_bitterweed_0
   name: Bitterweed
   pos: [-52.8226, 155.5884]
@@ -263,15 +275,18 @@
   name: Blood Flower
   pos: [-66.6203, 147.0839]
   variant: '2'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=404s']
 - id: c2-provision_wldflwr_blood_flower_1
   name: Blood Flower
   pos: [-74.3859, 153.8387]
   variant: '2'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c2-provision_wldflwr_blood_flower_2
   name: Blood Flower
   pos: [-77.8708, 135.771]
   variant: '2'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c2-provision_wldflwr_cardinal_flower_0
   name: Cardinal Flower
   pos: [-70.9818, 146.5428]
@@ -348,14 +363,17 @@
   name: Creek Plum
   pos: [-61.2632, 85.0079]
   variant: '2'
+  notes: This flower grows on a bush.
 - id: c2-provision_wldflwr_creek_plum_1
   name: Creek Plum
   pos: [-72.143, 130.1519]
   variant: '2'
+  notes: This flower grows on a bush.
 - id: c2-provision_wldflwr_creek_plum_2
   name: Creek Plum
   pos: [-74.79, 86.4139]
   variant: '2'
+  notes: This flower grows on a bush.
 - id: c2-provision_wldflwr_texas_blue_bonnet_0
   name: Texas Bluebonnet
   pos: [-101.6564, 30.9391]
@@ -444,15 +462,18 @@
   name: Agarita
   pos: [-104.358, 67.2445]
   variant: '3'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=1023s']
 - id: c3-provision_wldflwr_agarita_1
   name: Agarita
   pos: [-120.8013, 18.2526]
   variant: '3'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c3-provision_wldflwr_agarita_2
   name: Agarita
   pos: [-93.4439, 56.6933]
   variant: '3'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=1054s']
 - id: c3-provision_wldflwr_bitterweed_0
   name: Bitterweed
@@ -483,15 +504,18 @@
   name: Blood Flower
   pos: [-67.6116, 147.0807]
   variant: '3'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c3-provision_wldflwr_blood_flower_1
   name: Blood Flower
   pos: [-73.1741, 147.7431]
   variant: '3'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=838s']
 - id: c3-provision_wldflwr_blood_flower_2
   name: Blood Flower
   pos: [-81.2707, 141.6502]
   variant: '3'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c3-provision_wldflwr_cardinal_flower_0
   name: Cardinal Flower
   pos: [-68.065, 144.9525]
@@ -570,15 +594,18 @@
   name: Creek Plum
   pos: [-64.79, 75.647]
   variant: '3'
+  notes: This flower grows on a bush.
 - id: c3-provision_wldflwr_creek_plum_1
   name: Creek Plum
   pos: [-72.8794, 88.8326]
   variant: '3'
+  notes: This flower grows on a bush.
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=899s']
 - id: c3-provision_wldflwr_creek_plum_2
   name: Creek Plum
   pos: [-78.3192, 132.2901]
   variant: '3'
+  notes: This flower grows on a bush.
 - id: c3-provision_wldflwr_texas_blue_bonnet_0
   name: Texas Bluebonnet
   pos: [-108.5274, 23.7217]
@@ -669,15 +696,18 @@
   name: Agarita
   pos: [-102.0135, 37.694]
   variant: '4'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=1369s']
 - id: c4-provision_wldflwr_agarita_1
   name: Agarita
   pos: [-123.2679, 29.9324]
   variant: '4'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c4-provision_wldflwr_agarita_2
   name: Agarita
   pos: [-98.6673, 63.0515]
   variant: '4'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c4-provision_wldflwr_bitterweed_0
   name: Bitterweed
   pos: [-49.0424, 149.9516]
@@ -707,15 +737,18 @@
   name: Blood Flower
   pos: [-72.741, 154.4439]
   variant: '4'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=1210s']
 - id: c4-provision_wldflwr_blood_flower_1
   name: Blood Flower
   pos: [-73.2797, 142.6992]
   variant: '4'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c4-provision_wldflwr_blood_flower_2
   name: Blood Flower
   pos: [-89.0294, 145.571]
   variant: '4'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c4-provision_wldflwr_cardinal_flower_0
   name: Cardinal Flower
   pos: [-71.5057, 147.2662]
@@ -793,14 +826,17 @@
   name: Creek Plum
   pos: [-67.4929, 140.0471]
   variant: '4'
+  notes: This flower grows on a bush.
 - id: c4-provision_wldflwr_creek_plum_1
   name: Creek Plum
   pos: [-70.1519, 79.7038]
   variant: '4'
+  notes: This flower grows on a bush.
 - id: c4-provision_wldflwr_creek_plum_2
   name: Creek Plum
   pos: [-89.4132, 131.9603]
   variant: '4'
+  notes: This flower grows on a bush.
 - id: c4-provision_wldflwr_texas_blue_bonnet_0
   name: Texas Bluebonnet
   pos: [-114.686, 48.2901]
@@ -891,14 +927,17 @@
   name: Agarita
   pos: [-107.5331, 83.2446]
   variant: '5'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c5-provision_wldflwr_agarita_1
   name: Agarita
   pos: [-121.8705, 35.0724]
   variant: '5'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c5-provision_wldflwr_agarita_2
   name: Agarita
   pos: [-98.5634, 37.4482]
   variant: '5'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c5-provision_wldflwr_bitterweed_0
   name: Bitterweed
   pos: [-48.3396, 154.2057]
@@ -928,15 +967,18 @@
   name: Blood Flower
   pos: [-71.889, 147.9307]
   variant: '5'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c5-provision_wldflwr_blood_flower_1
   name: Blood Flower
   pos: [-74.1908, 137.5436]
   variant: '5'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=1565s']
 - id: c5-provision_wldflwr_blood_flower_2
   name: Blood Flower
   pos: [-89.5604, 143.0511]
   variant: '5'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c5-provision_wldflwr_cardinal_flower_0
   name: Cardinal Flower
   pos: [-69.9863, 140.9669]
@@ -1014,14 +1056,17 @@
   name: Creek Plum
   pos: [-69.3966, 135.4739]
   variant: '5'
+  notes: This flower grows on a bush.
 - id: c5-provision_wldflwr_creek_plum_1
   name: Creek Plum
   pos: [-71.3659, 76.6916]
   variant: '5'
+  notes: This flower grows on a bush.
 - id: c5-provision_wldflwr_creek_plum_2
   name: Creek Plum
   pos: [-91.5981, 137.46]
   variant: '5'
+  notes: This flower grows on a bush.
 - id: c5-provision_wldflwr_texas_blue_bonnet_0
   name: Texas Bluebonnet
   pos: [-116.6132, 48.9584]
@@ -1112,14 +1157,17 @@
   name: Agarita
   pos: [-105.5973, 27.7974]
   variant: '6'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c6-provision_wldflwr_agarita_1
   name: Agarita
   pos: [-116.6808, 58.7332]
   variant: '6'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c6-provision_wldflwr_agarita_2
   name: Agarita
   pos: [-99.013, 78.3306]
   variant: '6'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c6-provision_wldflwr_bitterweed_0
   name: Bitterweed
   pos: [-42.9737, 145.736]
@@ -1148,15 +1196,18 @@
   name: Blood Flower
   pos: [-72.5547, 146.5571]
   variant: '6'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c6-provision_wldflwr_blood_flower_1
   name: Blood Flower
   pos: [-76.2812, 145.9863]
   variant: '6'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
   links: ['https://www.youtube.com/watch?v=4epSWu3OrqE&t=1948s']
 - id: c6-provision_wldflwr_blood_flower_2
   name: Blood Flower
   pos: [-92.3827, 144.2902]
   variant: '6'
+  notes: This flower only spawns at night (from 10:00 PM to 5:00 AM).
 - id: c6-provision_wldflwr_cardinal_flower_0
   name: Cardinal Flower
   pos: [-68.7659, 142.5206]
@@ -1234,14 +1285,17 @@
   name: Creek Plum
   pos: [-68.5449, 126.4561]
   variant: '6'
+  notes: This flower grows on a bush.
 - id: c6-provision_wldflwr_creek_plum_1
   name: Creek Plum
   pos: [-77.8818, 82.9441]
   variant: '6'
+  notes: This flower grows on a bush.
 - id: c6-provision_wldflwr_creek_plum_2
   name: Creek Plum
   pos: [-97.8588, 132.9716]
   variant: '6'
+  notes: This flower grows on a bush.
 - id: c6-provision_wldflwr_texas_blue_bonnet_0
   name: Texas Bluebonnet
   pos: [-117.4717, 31.289]

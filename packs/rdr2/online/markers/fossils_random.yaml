@@ -4,599 +4,719 @@
   name: Random Fossil (Mud)
   pos: [-74.6165, 151.1247]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=98s']
 - id: c1-fossils_random_mud_1
   name: Random Fossil (Mud)
   pos: [-76.3878, 144.5225]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=135s']
 - id: c1-fossils_random_snow_dirt_2
   name: Random Fossil (Snow/Dirt)
   pos: [-42.5999, 88.9629]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=354s']
 - id: c1-fossils_random_snow_dirt_3
   name: Random Fossil (Snow/Dirt)
   pos: [-46.341, 67.3276]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=778s']
 - id: c1-fossils_random_snow_4
   name: Random Fossil (Snow)
   pos: [-22.2824, 98.1473]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=689s']
 - id: c1-fossils_random_snow_5
   name: Random Fossil (Snow)
   pos: [-24.1236, 90.4185]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=596s']
 - id: c1-fossils_random_snow_6
   name: Random Fossil (Snow)
   pos: [-29.5514, 84.4346]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=550s']
 - id: c1-fossils_random_snow_7
   name: Random Fossil (Snow)
   pos: [-29.6261, 80.531]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=509s']
 - id: c1-fossils_random_snow_8
   name: Random Fossil (Snow)
   pos: [-34.4596, 80.9181]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=451s']
 - id: c1-fossils_random_snow_9
   name: Random Fossil (Snow)
   pos: [-36.2311, 86.0813]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=404s']
 - id: c1-fossils_random_snow_10
   name: Random Fossil (Snow)
   pos: [-44.1862, 88.2111]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=316s']
 - id: c1-fossils_random_snow_11
   name: Random Fossil (Snow)
   pos: [-44.6187, 79.1988]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=730s']
 - id: c1-fossils_random_water_12
   name: Random Fossil (Water)
   pos: [-17.5787, 87.4074]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=642s']
 - id: c1-fossils_random_water_13
   name: Random Fossil (Water)
   pos: [-33.2738, 115.0355]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=236s']
 - id: c1-fossils_random_water_14
   name: Random Fossil (Water)
   pos: [-50.8039, 94.4365]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=274s']
 - id: c1-fossils_random_water_15
   name: Random Fossil (Water)
   pos: [-58.1465, 157.1825]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=50s']
 - id: c1-fossils_random_water_16
   name: Random Fossil (Water)
   pos: [-62.0962, 66.6068]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=839s']
 - id: c1-fossils_random_water_17
   name: Random Fossil (Water)
   pos: [-73.3416, 120.3735]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=177s']
 - id: c1-fossils_random_water_18
   name: Random Fossil (Water)
   pos: [-76.8518, 79.3213]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=907s']
 - id: c1-fossils_random_water_19
   name: Random Fossil (Water)
   pos: [-98.3321, 82.8392]
   variant: '1'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=943s']
 - id: c2-fossils_random_mud_0
   name: Random Fossil (Mud)
   pos: [-74.3902, 136.9608]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1056s']
 - id: c2-fossils_random_mud_1
   name: Random Fossil (Mud)
   pos: [-74.6808, 154.648]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1019s']
 - id: c2-fossils_random_snow_dirt_2
   name: Random Fossil (Snow/Dirt)
   pos: [-35.9942, 95.6179]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1258s']
 - id: c2-fossils_random_snow_dirt_3
   name: Random Fossil (Snow/Dirt)
   pos: [-37.7792, 85.9747]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1426s']
 - id: c2-fossils_random_snow_4
   name: Random Fossil (Snow)
   pos: [-26.1084, 93.6353]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1637s']
 - id: c2-fossils_random_snow_5
   name: Random Fossil (Snow)
   pos: [-28.0464, 90.6643]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1553s']
 - id: c2-fossils_random_snow_6
   name: Random Fossil (Snow)
   pos: [-28.3484, 80.1297]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1515s']
 - id: c2-fossils_random_snow_7
   name: Random Fossil (Snow)
   pos: [-29.8373, 95.9833]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1596s']
 - id: c2-fossils_random_snow_8
   name: Random Fossil (Snow)
   pos: [-35.6056, 77.4584]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1470s']
 - id: c2-fossils_random_snow_9
   name: Random Fossil (Snow)
   pos: [-38.3329, 99.4681]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1219s']
 - id: c2-fossils_random_snow_10
   name: Random Fossil (Snow)
   pos: [-39.6332, 88.565]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1382s']
 - id: c2-fossils_random_snow_11
   name: Random Fossil (Snow)
   pos: [-44.5605, 93.289]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1303s']
 - id: c2-fossils_random_water_12
   name: Random Fossil (Water)
   pos: [-19.0127, 95.2407]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1683s']
 - id: c2-fossils_random_water_13
   name: Random Fossil (Water)
   pos: [-33.6176, 152.208]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=985s']
 - id: c2-fossils_random_water_14
   name: Random Fossil (Water)
   pos: [-41.6358, 107.1684]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1176s']
 - id: c2-fossils_random_water_15
   name: Random Fossil (Water)
   pos: [-42.916, 90.7552]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1344s']
 - id: c2-fossils_random_water_16
   name: Random Fossil (Water)
   pos: [-59.2718, 88.4673]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1722s']
 - id: c2-fossils_random_water_17
   name: Random Fossil (Water)
   pos: [-67.9479, 101.2299]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1135s']
 - id: c2-fossils_random_water_18
   name: Random Fossil (Water)
   pos: [-88.8278, 120.2335]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1094s']
 - id: c2-fossils_random_water_19
   name: Random Fossil (Water)
   pos: [-95.6093, 76.6601]
   variant: '2'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1759s']
 - id: c3-fossils_random_mud_0
   name: Random Fossil (Mud)
   pos: [-65.7932, 155.2814]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1806s']
 - id: c3-fossils_random_mud_1
   name: Random Fossil (Mud)
   pos: [-85.4486, 146.1953]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1847s']
 - id: c3-fossils_random_snow_dirt_2
   name: Random Fossil (Snow/Dirt)
   pos: [-46.8631, 93.9344]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2062s']
 - id: c3-fossils_random_snow_dirt_3
   name: Random Fossil (Snow/Dirt)
   pos: [-47.0656, 80.3994]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2465s']
 - id: c3-fossils_random_snow_4
   name: Random Fossil (Snow)
   pos: [-20.6546, 104.6985]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2424s']
 - id: c3-fossils_random_snow_5
   name: Random Fossil (Snow)
   pos: [-26.4296, 88.9633]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2383s']
 - id: c3-fossils_random_snow_6
   name: Random Fossil (Snow)
   pos: [-29.3421, 86.6221]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2288s']
 - id: c3-fossils_random_snow_7
   name: Random Fossil (Snow)
   pos: [-31.1341, 92.7903]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2329s']
 - id: c3-fossils_random_snow_8
   name: Random Fossil (Snow)
   pos: [-36.4969, 86.3315]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2154s']
 - id: c3-fossils_random_snow_9
   name: Random Fossil (Snow)
   pos: [-36.9283, 87.6251]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2108s']
 - id: c3-fossils_random_snow_10
   name: Random Fossil (Snow)
   pos: [-37.2211, 83.4336]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2200s']
 - id: c3-fossils_random_snow_11
   name: Random Fossil (Snow)
   pos: [-40.439, 98.6114]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2019s']
 - id: c3-fossils_random_water_12
   name: Random Fossil (Water)
   pos: [-101.4556, 86.0909]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2601s']
 - id: c3-fossils_random_water_13
   name: Random Fossil (Water)
   pos: [-126.8183, 33.2023]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2640s']
 - id: c3-fossils_random_water_14
   name: Random Fossil (Water)
   pos: [-28.8232, 82.9079]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2242s']
 - id: c3-fossils_random_water_15
   name: Random Fossil (Water)
   pos: [-40.0458, 114.9989]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1971s']
 - id: c3-fossils_random_water_16
   name: Random Fossil (Water)
   pos: [-62.4578, 104.7282]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1927s']
 - id: c3-fossils_random_water_17
   name: Random Fossil (Water)
   pos: [-68.7944, 69.7648]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2511s']
 - id: c3-fossils_random_water_18
   name: Random Fossil (Water)
   pos: [-80.3111, 117.5713]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=1889s']
 - id: c3-fossils_random_water_19
   name: Random Fossil (Water)
   pos: [-81.8827, 82.0022]
   variant: '3'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2552s']
 - id: c4-fossils_random_mud_0
   name: Random Fossil (Mud)
   pos: [-70.3105, 153.6757]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2695s']
 - id: c4-fossils_random_mud_1
   name: Random Fossil (Mud)
   pos: [-80.7095, 136.5643]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2737s']
 - id: c4-fossils_random_snow_dirt_2
   name: Random Fossil (Snow/Dirt)
   pos: [-44.1446, 71.6597]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3312s']
 - id: c4-fossils_random_snow_dirt_3
   name: Random Fossil (Snow/Dirt)
   pos: [-45.9679, 79.3477]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3269s']
 - id: c4-fossils_random_snow_4
   name: Random Fossil (Snow)
   pos: [-17.9686, 94.761]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3190s']
 - id: c4-fossils_random_snow_5
   name: Random Fossil (Snow)
   pos: [-22.7371, 95.5549]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3151s']
 - id: c4-fossils_random_snow_6
   name: Random Fossil (Snow)
   pos: [-23.2536, 102.9042]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3230s']
 - id: c4-fossils_random_snow_7
   name: Random Fossil (Snow)
   pos: [-24.1371, 84.5728]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3106s']
 - id: c4-fossils_random_snow_8
   name: Random Fossil (Snow)
   pos: [-32.0824, 88.5199]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3063s']
 - id: c4-fossils_random_snow_9
   name: Random Fossil (Snow)
   pos: [-34.6043, 86.4114]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3021s']
 - id: c4-fossils_random_snow_10
   name: Random Fossil (Snow)
   pos: [-35.1244, 78.5381]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2987s']
 - id: c4-fossils_random_snow_11
   name: Random Fossil (Snow)
   pos: [-42.4581, 97.5385]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2937s']
 - id: c4-fossils_random_water_12
   name: Random Fossil (Water)
   pos: [-123.7837, 49.2285]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3476s']
 - id: c4-fossils_random_water_13
   name: Random Fossil (Water)
   pos: [-41.3544, 135.893]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2814s']
 - id: c4-fossils_random_water_14
   name: Random Fossil (Water)
   pos: [-48.1044, 103.9422]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2898s']
 - id: c4-fossils_random_water_15
   name: Random Fossil (Water)
   pos: [-54.0772, 99.6357]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2855s']
 - id: c4-fossils_random_water_16
   name: Random Fossil (Water)
   pos: [-56.3478, 84.4348]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3352s']
 - id: c4-fossils_random_water_17
   name: Random Fossil (Water)
   pos: [-87.6536, 72.4447]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3397s']
 - id: c4-fossils_random_water_18
   name: Random Fossil (Water)
   pos: [-93.9215, 96.2864]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3436s']
 - id: c4-fossils_random_water_19
   name: Random Fossil (Water)
   pos: [-97.3225, 135.0333]
   variant: '4'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=2774s']
 - id: c5-fossils_random_mud_0
   name: Random Fossil (Mud)
   pos: [-55.3088, 119.0255]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3774s']
 - id: c5-fossils_random_mud_1
   name: Random Fossil (Mud)
   pos: [-70.1702, 145.3102]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3648s']
 - id: c5-fossils_random_snow_dirt_2
   name: Random Fossil (Snow/Dirt)
   pos: [-45.5345, 80.1429]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4300s']
 - id: c5-fossils_random_snow_dirt_3
   name: Random Fossil (Snow/Dirt)
   pos: [-47.1625, 92.5091]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3893s']
 - id: c5-fossils_random_snow_4
   name: Random Fossil (Snow)
   pos: [-21.1966, 89.3395]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4251s']
 - id: c5-fossils_random_snow_5
   name: Random Fossil (Snow)
   pos: [-21.8819, 101.1438]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4196s']
 - id: c5-fossils_random_snow_6
   name: Random Fossil (Snow)
   pos: [-27.2307, 93.3797]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4145s']
 - id: c5-fossils_random_snow_7
   name: Random Fossil (Snow)
   pos: [-32.1035, 83.9314]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4104s']
 - id: c5-fossils_random_snow_8
   name: Random Fossil (Snow)
   pos: [-34.3571, 80.539]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4066s']
 - id: c5-fossils_random_snow_9
   name: Random Fossil (Snow)
   pos: [-34.662, 88.7022]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4020s']
 - id: c5-fossils_random_snow_10
   name: Random Fossil (Snow)
   pos: [-39.5615, 96.8857]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3985s']
 - id: c5-fossils_random_snow_11
   name: Random Fossil (Snow)
   pos: [-41.4064, 93.2221]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3939s']
 - id: c5-fossils_random_water_12
   name: Random Fossil (Water)
   pos: [-114.105, 70.2211]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4398s']
 - id: c5-fossils_random_water_13
   name: Random Fossil (Water)
   pos: [-29.7787, 155.1344]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3519s']
 - id: c5-fossils_random_water_14
   name: Random Fossil (Water)
   pos: [-35.6483, 119.7769]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3816s']
 - id: c5-fossils_random_water_15
   name: Random Fossil (Water)
   pos: [-42.5717, 145.9664]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3561s']
 - id: c5-fossils_random_water_16
   name: Random Fossil (Water)
   pos: [-49.6976, 146.9679]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3604s']
 - id: c5-fossils_random_water_17
   name: Random Fossil (Water)
   pos: [-51.6659, 73.0428]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4351s']
 - id: c5-fossils_random_water_18
   name: Random Fossil (Water)
   pos: [-53.3377, 131.7133]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3729s']
 - id: c5-fossils_random_water_19
   name: Random Fossil (Water)
   pos: [-65.6218, 128.8708]
   variant: '5'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=3688s']
 - id: c6-fossils_random_mud_0
   name: Random Fossil (Mud)
   pos: [-68.7095, 149.0824]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4495s']
 - id: c6-fossils_random_mud_1
   name: Random Fossil (Mud)
   pos: [-78.5752, 141.2752]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4532s']
 - id: c6-fossils_random_snow_dirt_2
   name: Random Fossil (Snow/Dirt)
   pos: [-44.5303, 81.5153]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=5039s']
 - id: c6-fossils_random_snow_dirt_3
   name: Random Fossil (Snow/Dirt)
   pos: [-46.9707, 77.53]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=5079s']
 - id: c6-fossils_random_snow_4
   name: Random Fossil (Snow)
   pos: [-15.2844, 88.3134]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4956s']
 - id: c6-fossils_random_snow_5
   name: Random Fossil (Snow)
   pos: [-22.0026, 100.0187]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=5002s']
 - id: c6-fossils_random_snow_6
   name: Random Fossil (Snow)
   pos: [-25.4969, 87.9162]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4907s']
 - id: c6-fossils_random_snow_7
   name: Random Fossil (Snow)
   pos: [-29.1675, 88.1244]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4826s']
 - id: c6-fossils_random_snow_8
   name: Random Fossil (Snow)
   pos: [-29.8221, 82.1705]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4867s']
 - id: c6-fossils_random_snow_9
   name: Random Fossil (Snow)
   pos: [-32.2703, 94.8411]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4774s']
 - id: c6-fossils_random_snow_10
   name: Random Fossil (Snow)
   pos: [-41.2073, 89.4364]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4733s']
 - id: c6-fossils_random_snow_11
   name: Random Fossil (Snow)
   pos: [-45.7843, 92.5616]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4694s']
 - id: c6-fossils_random_water_12
   name: Random Fossil (Water)
   pos: [-107.5976, 86.0472]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=5219s']
 - id: c6-fossils_random_water_13
   name: Random Fossil (Water)
   pos: [-112.4676, 57.8221]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=5266s']
 - id: c6-fossils_random_water_14
   name: Random Fossil (Water)
   pos: [-58.4253, 146.3405]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4450s']
 - id: c6-fossils_random_water_15
   name: Random Fossil (Water)
   pos: [-61.8575, 92.6603]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4653s']
 - id: c6-fossils_random_water_16
   name: Random Fossil (Water)
   pos: [-72.7597, 107.038]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4613s']
 - id: c6-fossils_random_water_17
   name: Random Fossil (Water)
   pos: [-78.4645, 97.982]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=5133s']
 - id: c6-fossils_random_water_18
   name: Random Fossil (Water)
   pos: [-82.4844, 123.65]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=4572s']
 - id: c6-fossils_random_water_19
   name: Random Fossil (Water)
   pos: [-97.4872, 87.5878]
   variant: '6'
+  notes: This spot gives you a random Fossil. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=M9IYAJiQiVY&t=5173s']

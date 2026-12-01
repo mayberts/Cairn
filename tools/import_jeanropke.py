@@ -49,6 +49,37 @@ def desc_for(en: dict, text: str, cycle: str | None = None) -> str:
     return next((en[k] for k in keys if k in en), "")
 
 
+# The map's second description line, per category or item (assets/js/marker.js,
+# secondaryDescriptionKey). Keys are item texts without their trailing _N.
+SECONDARY_BY_CATEGORY = {"arrowhead": "arrowhead_random.desc", "coin": "coin_random.desc",
+                         "fossils_random": "fossils_random.desc", "jewelry_random": "jewelry_random.desc"}
+SECONDARY_BY_ITEM = {
+    "provision_wldflwr_agarita": "map.flower_type.night_only",
+    "provision_wldflwr_blood_flower": "map.flower_type.night_only",
+    "provision_wldflwr_creek_plum": "map.flower_type.bush",
+    **{f"provision_{bird}_egg": "map.egg_type.tree" for bird in ("spoonbill", "heron", "eagle", "hawk", "egret")},
+    "provision_vulture_egg": "map.egg_type.stump",
+    **{f"provision_{bird}_egg": "map.egg_type.ground" for bird in ("duck", "goose", "loon")},
+}
+TOOLS = {1: "Needs a shovel.", 2: "Needs a metal detector."}
+
+
+def plain_text(text: str) -> str:
+    """Drop the map's in-app link placeholders ({int.xxx.link}...{int.end.link}) and the clauses around them."""
+    text = re.sub(r"\s*For more information, read \{int\.[^}]*\}.*?\{int\.end\.link\}\.?", "", text)
+    text = re.sub(r",?\s*you can view more detailed information on \{int\.[^}]*\}.*?\{int\.end\.link\}", "", text)
+    return re.sub(r"\{int\.[^}]*\}", "", text).strip()
+
+
+def secondary_for(en: dict, category: str, item: dict) -> str:
+    if category == "random":
+        key = "map.random_spot_shovel.desc" if item.get("tool") == 1 else \
+            f"map.random_spot_metal_detector_{item.get('type')}.desc"
+    else:
+        key = SECONDARY_BY_CATEGORY.get(category) or SECONDARY_BY_ITEM.get(re.sub(r"_\d+$", "", item["text"]), "")
+    return plain_text(en.get(key, "")) if key else ""
+
+
 def write(path: Path, markers: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -77,8 +108,10 @@ def import_collectibles(data: Path, en: dict) -> dict[str, list[dict]]:
                     "pos": [item["lat"], item["lng"]],
                     "variant": str(cycle),
                 }
-                if desc := desc_for(en, item["text"], cycle):
-                    m["notes"] = desc
+                parts = [plain_text(desc_for(en, item["text"], cycle)), secondary_for(en, category, item),
+                         TOOLS.get(item.get("tool"), "")]
+                if notes := " ".join(p if p.endswith((".", "!", "?")) else f"{p}." for p in parts if p):
+                    m["notes"] = notes
                 if link := links(item):
                     m["links"] = link
                 markers.append(m)

@@ -16,7 +16,7 @@
   name: Carved Wooden Hairpin
   pos: [-92.9451, 79.6986]
   variant: '1'
-  notes: Between cabin and fence.
+  notes: Between cabin and fence. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=387s']
 - id: c1-provision_hrlm_comb_cherrywood
   name: Cherrywood Comb
@@ -34,7 +34,7 @@
   name: Ebony Hairpin
   pos: [-84.7317, 133.9765]
   variant: '1'
-  notes: Beside the barrel.
+  notes: Beside the barrel. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=289s']
 - id: c1-provision_hrlm_brush_goathair
   name: Goat Hair Brush
@@ -70,7 +70,7 @@
   name: Metal Hairpin
   pos: [-28.0992, 150.6425]
   variant: '1'
-  notes: Beside broken down wagon.
+  notes: Beside broken down wagon. Needs a shovel.
   links: ['https://www.youtube.com/lwatch?v=aTLYLLZeQ6Q&t=50s']
 - id: c1-provision_hrlm_brush_rosewood_ng
   name: New Guinea Rosewood Hairbrush
@@ -106,7 +106,7 @@
   name: Carved Wooden Hairpin
   pos: [-45.5702, 72.0115]
   variant: '2'
-  notes: In front of the "Keep Out" sign.
+  notes: In front of the "Keep Out" sign. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=862s']
 - id: c2-provision_hrlm_comb_cherrywood
   name: Cherrywood Comb
@@ -124,7 +124,7 @@
   name: Ebony Hairpin
   pos: [-28.7513, 117.6771]
   variant: '2'
-  notes: Behind the large house.
+  notes: Behind the large house. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=835s']
 - id: c2-provision_hrlm_brush_goathair
   name: Goat Hair Brush
@@ -154,13 +154,13 @@
   name: Jade Hairpin
   pos: [-61.264, 144.3581]
   variant: '2'
-  notes: Near "Landry's" grave.
+  notes: Near "Landry's" grave. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=737s']
 - id: c2-provision_hrlm_hairpin_metal
   name: Metal Hairpin
   pos: [-105.045, 36.0282]
   variant: '2'
-  notes: On the side of the barn near some stacked crates.
+  notes: On the side of the barn near some stacked crates. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=994s']
 - id: c2-provision_hrlm_brush_rosewood_ng
   name: New Guinea Rosewood Hairbrush
@@ -196,7 +196,7 @@
   name: Carved Wooden Hairpin
   pos: [-55.5959, 101.8395]
   variant: '3'
-  notes: In between the two dead trees.
+  notes: In between the two dead trees. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=1372s']
 - id: c3-provision_hrlm_comb_cherrywood
   name: Cherrywood Comb
@@ -238,19 +238,19 @@
   name: Ivory Hairpin
   pos: [-55.2957, 154.3946]
   variant: '3'
-  notes: In the backyard next to the shed.
+  notes: In the backyard next to the shed. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=1066s']
 - id: c3-provision_hrlm_hairpin_jade
   name: Jade Hairpin
   pos: [-108.7056, 40.1618]
   variant: '3'
-  notes: In the middle of the wagon circle.
+  notes: In the middle of the wagon circle. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=1515s']
 - id: c3-provision_hrlm_hairpin_metal
   name: Metal Hairpin
   pos: [-67.3545, 156.031]
   variant: '3'
-  notes: In front of the burned down house.
+  notes: In front of the burned down house. Needs a shovel.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=1102s']
 - id: c3-provision_hrlm_brush_rosewood_ng
   name: New Guinea Rosewood Hairbrush
@@ -286,7 +286,7 @@
   name: Carved Wooden Hairpin
   pos: [-36.2682, 158.0968]
   variant: '4'
-  notes: In the yard to the left of the entrance by two big boxes.
+  notes: In the yard to the left of the entrance by two big boxes. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=1588s']
 - id: c4-provision_hrlm_comb_cherrywood
   name: Cherrywood Comb
@@ -304,7 +304,7 @@
   name: Ebony Hairpin
   pos: [-65.2827, 106.3918]
   variant: '4'
-  notes: Inside the broken/burnt down house.
+  notes: Inside the broken/burnt down house. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=1807s']
 - id: c4-provision_hrlm_brush_goathair
   name: Goat Hair Brush
@@ -340,7 +340,7 @@
   name: Metal Hairpin
   pos: [-75.7794, 88.0026]
   variant: '4'
-  notes: By the broken wagon on its side.
+  notes: By the broken wagon on its side. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=1975s']
 - id: c4-provision_hrlm_brush_rosewood_ng
   name: New Guinea Rosewood Hairbrush
@@ -376,7 +376,7 @@
   name: Carved Wooden Hairpin
   pos: [-85.4993, 132.6165]
   variant: '5'
-  notes: Between the wooden foundation and a small wagon.
+  notes: Between the wooden foundation and a small wagon. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=2304s']
 - id: c5-provision_hrlm_comb_cherrywood
   name: Cherrywood Comb
@@ -418,19 +418,19 @@
   name: Ivory Hairpin
   pos: [-33.1071, 141.2029]
   variant: '5'
-  notes: Next to the campfire with a cooking pot.
+  notes: Next to the campfire with a cooking pot. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=2051s']
 - id: c5-provision_hrlm_hairpin_jade
   name: Jade Hairpin
   pos: [-82.4897, 141.7576]
   variant: '5'
-  notes: Between a bunch of crates and a wooden structure at the side of the shack.
+  notes: Between a bunch of crates and a wooden structure at the side of the shack. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=2257s']
 - id: c5-provision_hrlm_hairpin_metal
   name: Metal Hairpin
   pos: [-103.6086, 24.7292]
   variant: '5'
-  notes: At the northwestern side of the ruined house.
+  notes: At the northwestern side of the ruined house. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=2533s']
 - id: c5-provision_hrlm_brush_rosewood_ng
   name: New Guinea Rosewood Hairbrush
@@ -466,7 +466,7 @@
   name: Carved Wooden Hairpin
   pos: [-84.6803, 147.4572]
   variant: '6'
-  notes: In a pile of trash.
+  notes: In a pile of trash. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=2832s']
 - id: c6-provision_hrlm_comb_cherrywood
   name: Cherrywood Comb
@@ -484,7 +484,7 @@
   name: Ebony Hairpin
   pos: [-106.3063, 36.9816]
   variant: '6'
-  notes: Near the broken wagon.
+  notes: Near the broken wagon. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=3030s']
 - id: c6-provision_hrlm_brush_goathair
   name: Goat Hair Brush
@@ -514,13 +514,13 @@
   name: Jade Hairpin
   pos: [-50.6291, 151.4591]
   variant: '6'
-  notes: Near the north-west side of the house.
+  notes: Near the north-west side of the house. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=2645s']
 - id: c6-provision_hrlm_hairpin_metal
   name: Metal Hairpin
   pos: [-54.6291, 157.1059]
   variant: '6'
-  notes: In front of the wagon wheel hanging on the tree.
+  notes: In front of the wagon wheel hanging on the tree. Needs a metal detector.
   links: ['https://www.youtube.com/watch?v=aTLYLLZeQ6Q&t=2687s']
 - id: c6-provision_hrlm_brush_rosewood_ng
   name: New Guinea Rosewood Hairbrush

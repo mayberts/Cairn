@@ -4,799 +4,999 @@
   name: Random Item
   pos: [-112.6363, 16.8176]
   variant: '1'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c1-random_item_19
   name: Random Item
   pos: [-118.3649, 26.9547]
   variant: '1'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c1-random_item_27
   name: Random Item
   pos: [-79.3281, 87.8251]
   variant: '1'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c1-random_item_32
   name: Random Item
   pos: [-41.678, 166.9821]
   variant: '1'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c1-random_item_33
   name: Random Item
   pos: [-35.673, 150.2485]
   variant: '1'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c1-random_item_35
   name: Random Item
   pos: [-91.7326, 121.8597]
   variant: '1'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c1-random_item_40
   name: Random Item
   pos: [-89.129, 144.6561]
   variant: '1'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c1-random_item_43
   name: Random Item
   pos: [-81.2544, 156.7882]
   variant: '1'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c1-random_item_57
   name: Random Item
   pos: [-42.6009, 137.203]
   variant: '1'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c1-random_item_58
   name: Random Item
   pos: [-58.9752, 70.7348]
   variant: '1'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c1-random_item_62
   name: Random Item
   pos: [-100.4811, 25.2372]
   variant: '1'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c1-random_item_70
   name: Random Item
   pos: [-95.708, 77.2043]
   variant: '1'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c1-random_item_74
   name: Random Item
   pos: [-64.95, 90.2809]
   variant: '1'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c1-random_item_84
   name: Random Item
   pos: [-61.5175, 121.1382]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_96
   name: Random Item
   pos: [-43.0666, 149.776]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_99
   name: Random Item
   pos: [-43.7078, 155.3645]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_102
   name: Random Item
   pos: [-54.4058, 151.9913]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_110
   name: Random Item
   pos: [-62.4972, 152.9946]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_120
   name: Random Item
   pos: [-98.8047, 133.3658]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_124
   name: Random Item
   pos: [-75.401, 134.9879]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_128
   name: Random Item
   pos: [-66.6814, 127.0845]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_129
   name: Random Item
   pos: [-47.9087, 124.6688]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_133
   name: Random Item
   pos: [-73.7656, 116.5052]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_135
   name: Random Item
   pos: [-73.7606, 104.3473]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_138
   name: Random Item
   pos: [-62.1771, 110.1881]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_140
   name: Random Item
   pos: [-50.7343, 112.6855]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_145
   name: Random Item
   pos: [-35.2773, 113.2315]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_164
   name: Random Item
   pos: [-62.4954, 98.5395]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_175
   name: Random Item
   pos: [-114.8988, 53.5305]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_182
   name: Random Item
   pos: [-107.6794, 48.2444]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_189
   name: Random Item
   pos: [-84.7313, 83.4931]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_195
   name: Random Item
   pos: [-93.9898, 90.4522]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_199
   name: Random Item
   pos: [-79.9063, 96.4994]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c1-random_item_200
   name: Random Item
   pos: [-107.0483, 74.288]
   variant: '1'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_6
   name: Random Item
   pos: [-117.519, 18.9957]
   variant: '2'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c2-random_item_8
   name: Random Item
   pos: [-120.9359, 38.2979]
   variant: '2'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c2-random_item_10
   name: Random Item
   pos: [-96.5753, 30.0653]
   variant: '2'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c2-random_item_13
   name: Random Item
   pos: [-103.1895, 48.6024]
   variant: '2'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c2-random_item_17
   name: Random Item
   pos: [-101.3894, 75.3724]
   variant: '2'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c2-random_item_24
   name: Random Item
   pos: [-82.1215, 100.0585]
   variant: '2'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c2-random_item_26
   name: Random Item
   pos: [-82.6025, 82.681]
   variant: '2'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c2-random_item_36
   name: Random Item
   pos: [-85.4909, 118.4245]
   variant: '2'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c2-random_item_51
   name: Random Item
   pos: [-56.0282, 122.8382]
   variant: '2'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c2-random_item_56
   name: Random Item
   pos: [-35.944, 160.1013]
   variant: '2'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c2-random_item_60
   name: Random Item
   pos: [-61.8183, 129.4124]
   variant: '2'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c2-random_item_61
   name: Random Item
   pos: [-114.932, 24.657]
   variant: '2'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c2-random_item_76
   name: Random Item
   pos: [-49.9407, 109.9907]
   variant: '2'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c2-random_item_82
   name: Random Item
   pos: [-63.5056, 150.0819]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_87
   name: Random Item
   pos: [-95.8674, 137.5534]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_88
   name: Random Item
   pos: [-84.8561, 146.297]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_89
   name: Random Item
   pos: [-73.4911, 153.6005]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_97
   name: Random Item
   pos: [-48.2645, 150.5277]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_103
   name: Random Item
   pos: [-51.8324, 153.9178]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_115
   name: Random Item
   pos: [-37.566, 149.2599]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_123
   name: Random Item
   pos: [-77.7892, 130.3304]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_136
   name: Random Item
   pos: [-68.9118, 100.241]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_146
   name: Random Item
   pos: [-43.2762, 139.4122]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_151
   name: Random Item
   pos: [-54.0183, 79.8306]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_152
   name: Random Item
   pos: [-65.8531, 68.3522]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_157
   name: Random Item
   pos: [-75.4383, 90.1549]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_163
   name: Random Item
   pos: [-62.8054, 91.4491]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_165
   name: Random Item
   pos: [-58.9149, 101.6015]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_166
   name: Random Item
   pos: [-62.6599, 118.6147]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_183
   name: Random Item
   pos: [-112.6992, 51.7071]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_185
   name: Random Item
   pos: [-110.6203, 79.8597]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_192
   name: Random Item
   pos: [-93.2559, 83.8062]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c2-random_item_194
   name: Random Item
   pos: [-94.1391, 87.6234]
   variant: '2'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_2
   name: Random Item
   pos: [-100.9001, 66.9609]
   variant: '3'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c3-random_item_16
   name: Random Item
   pos: [-97.7168, 83.571]
   variant: '3'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c3-random_item_20
   name: Random Item
   pos: [-107.1177, 54.3363]
   variant: '3'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c3-random_item_28
   name: Random Item
   pos: [-70.6446, 91.086]
   variant: '3'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c3-random_item_31
   name: Random Item
   pos: [-59.9324, 85.602]
   variant: '3'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c3-random_item_34
   name: Random Item
   pos: [-44.8943, 146.7922]
   variant: '3'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c3-random_item_44
   name: Random Item
   pos: [-75.7655, 148.3233]
   variant: '3'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c3-random_item_64
   name: Random Item
   pos: [-96.6007, 50.0942]
   variant: '3'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c3-random_item_68
   name: Random Item
   pos: [-112.2213, 75.6521]
   variant: '3'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c3-random_item_73
   name: Random Item
   pos: [-65.0141, 73.9211]
   variant: '3'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c3-random_item_80
   name: Random Item
   pos: [-45.8158, 142.4366]
   variant: '3'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c3-random_item_81
   name: Random Item
   pos: [-59.5124, 133.6911]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_85
   name: Random Item
   pos: [-83.4103, 122.4698]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_92
   name: Random Item
   pos: [-37.3217, 155.1149]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_94
   name: Random Item
   pos: [-39.3384, 151.3799]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_104
   name: Random Item
   pos: [-51.5849, 157.7131]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_107
   name: Random Item
   pos: [-58.4499, 144.0701]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_118
   name: Random Item
   pos: [-79.9685, 142.8507]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_119
   name: Random Item
   pos: [-90.3346, 134.5246]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_122
   name: Random Item
   pos: [-80.0443, 129.1534]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_132
   name: Random Item
   pos: [-64.7058, 139.5368]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_134
   name: Random Item
   pos: [-70.0521, 110.3293]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_143
   name: Random Item
   pos: [-63.7037, 117.2225]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_148
   name: Random Item
   pos: [-43.5021, 106.4918]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_159
   name: Random Item
   pos: [-78.3765, 99.3827]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_161
   name: Random Item
   pos: [-66.8546, 94.6567]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_162
   name: Random Item
   pos: [-62.6188, 103.1208]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_168
   name: Random Item
   pos: [-119.3759, 16.9074]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_177
   name: Random Item
   pos: [-118.5918, 30.8102]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_180
   name: Random Item
   pos: [-102.4869, 30.0187]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_191
   name: Random Item
   pos: [-83.5813, 79.0797]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_193
   name: Random Item
   pos: [-89.2599, 86.9191]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c3-random_item_198
   name: Random Item
   pos: [-83.9822, 96.5975]
   variant: '3'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_1
   name: Random Item
   pos: [-92.0479, 56.817]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_3
   name: Random Item
   pos: [-123.4516, 45.8322]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_9
   name: Random Item
   pos: [-116.6444, 38.6703]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_14
   name: Random Item
   pos: [-114.7434, 58.9482]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_21
   name: Random Item
   pos: [-85.2045, 72.6561]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_25
   name: Random Item
   pos: [-78.2524, 95.243]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_29
   name: Random Item
   pos: [-64.9804, 101.7195]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_30
   name: Random Item
   pos: [-67.0981, 81.9547]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_38
   name: Random Item
   pos: [-91.6283, 124.8653]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_47
   name: Random Item
   pos: [-73.8857, 110.8204]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_49
   name: Random Item
   pos: [-60.9036, 116.7551]
   variant: '4'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c4-random_item_54
   name: Random Item
   pos: [-53.6702, 145.4749]
   variant: '4'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c4-random_item_59
   name: Random Item
   pos: [-75.4247, 78.6828]
   variant: '4'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c4-random_item_75
   name: Random Item
   pos: [-52.5682, 99.309]
   variant: '4'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c4-random_item_79
   name: Random Item
   pos: [-39.5129, 146.3387]
   variant: '4'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c4-random_item_83
   name: Random Item
   pos: [-69.0884, 136.4251]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_90
   name: Random Item
   pos: [-45.0605, 127.8975]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_93
   name: Random Item
   pos: [-34.8516, 154.1252]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_98
   name: Random Item
   pos: [-44.1431, 153.0208]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_109
   name: Random Item
   pos: [-62.8103, 154.7715]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_112
   name: Random Item
   pos: [-68.1327, 144.1223]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_113
   name: Random Item
   pos: [-40.2844, 137.8618]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_116
   name: Random Item
   pos: [-33.4403, 143.3361]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_125
   name: Random Item
   pos: [-80.4505, 135.3839]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_127
   name: Random Item
   pos: [-68.9523, 128.7854]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_142
   name: Random Item
   pos: [-40.8677, 112.2864]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_150
   name: Random Item
   pos: [-56.6888, 87.5126]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_169
   name: Random Item
   pos: [-123.0261, 13.4237]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_174
   name: Random Item
   pos: [-123.3662, 21.9375]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_178
   name: Random Item
   pos: [-114.9052, 29.3687]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_184
   name: Random Item
   pos: [-105.4853, 68.8883]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_186
   name: Random Item
   pos: [-106.1397, 85.3826]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c4-random_item_197
   name: Random Item
   pos: [-93.8196, 98.0377]
   variant: '4'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_11
   name: Random Item
   pos: [-99.471, 38.9742]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_15
   name: Random Item
   pos: [-113.4646, 68.1397]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_18
   name: Random Item
   pos: [-101.125, 83.1086]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_23
   name: Random Item
   pos: [-86.7549, 96.1683]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_39
   name: Random Item
   pos: [-76.6998, 123.0368]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_41
   name: Random Item
   pos: [-86.4497, 137.3427]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_42
   name: Random Item
   pos: [-76.5848, 137.4384]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_45
   name: Random Item
   pos: [-70.3493, 150.8098]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_48
   name: Random Item
   pos: [-67.9249, 106.2322]
   variant: '5'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c5-random_item_52
   name: Random Item
   pos: [-64.415, 136.9866]
   variant: '5'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c5-random_item_63
   name: Random Item
   pos: [-117.072, 46.5002]
   variant: '5'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c5-random_item_65
   name: Random Item
   pos: [-100.5999, 64.845]
   variant: '5'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c5-random_item_66
   name: Random Item
   pos: [-103.5734, 57.7833]
   variant: '5'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c5-random_item_78
   name: Random Item
   pos: [-66.5, 114.6939]
   variant: '5'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c5-random_item_91
   name: Random Item
   pos: [-38.718, 154.8069]
   variant: '5'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c5-random_item_95
   name: Random Item
   pos: [-39.1198, 152.4463]
   variant: '5'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c5-random_item_100
   name: Random Item
   pos: [-42.0436, 144.2702]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_101
   name: Random Item
   pos: [-46.8246, 144.2827]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_105
   name: Random Item
   pos: [-59.3587, 155.2727]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_121
   name: Random Item
   pos: [-82.5651, 126.7678]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_130
   name: Random Item
   pos: [-53.5132, 134.2833]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_139
   name: Random Item
   pos: [-60.5397, 102.1982]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_144
   name: Random Item
   pos: [-58.0679, 119.7638]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_147
   name: Random Item
   pos: [-40.0866, 109.9568]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_149
   name: Random Item
   pos: [-59.0259, 91.2085]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_153
   name: Random Item
   pos: [-69.0292, 74.6155]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_154
   name: Random Item
   pos: [-65.9409, 86.3428]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_156
   name: Random Item
   pos: [-72.2265, 95.7461]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_167
   name: Random Item
   pos: [-118.257, 13.0345]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_170
   name: Random Item
   pos: [-120.3503, 18.4477]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_173
   name: Random Item
   pos: [-117.4669, 30.653]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_179
   name: Random Item
   pos: [-108.7981, 26.886]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_188
   name: Random Item
   pos: [-85.8604, 78.8935]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c5-random_item_196
   name: Random Item
   pos: [-88.2054, 92.1246]
   variant: '5'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_4
   name: Random Item
   pos: [-118.137, 11.4813]
   variant: '6'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c6-random_item_7
   name: Random Item
   pos: [-110.4813, 31.7018]
   variant: '6'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c6-random_item_12
   name: Random Item
   pos: [-98.513, 57.7712]
   variant: '6'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c6-random_item_22
   name: Random Item
   pos: [-90.2174, 100.0957]
   variant: '6'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c6-random_item_37
   name: Random Item
   pos: [-85.1705, 125.1728]
   variant: '6'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c6-random_item_46
   name: Random Item
   pos: [-68.7839, 142.2066]
   variant: '6'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c6-random_item_50
   name: Random Item
   pos: [-55.481, 103.6013]
   variant: '6'
+  notes: This spot gives you a random item. Needs a shovel.
 - id: c6-random_item_53
   name: Random Item
   pos: [-55.4794, 131.2757]
   variant: '6'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c6-random_item_55
   name: Random Item
   pos: [-42.0651, 153.1972]
   variant: '6'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c6-random_item_67
   name: Random Item
   pos: [-106.1579, 65.0636]
   variant: '6'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c6-random_item_69
   name: Random Item
   pos: [-103.1319, 86.8765]
   variant: '6'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c6-random_item_71
   name: Random Item
   pos: [-81.6207, 90.5137]
   variant: '6'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c6-random_item_72
   name: Random Item
   pos: [-71.401, 82.6075]
   variant: '6'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c6-random_item_77
   name: Random Item
   pos: [-54.821, 117.5064]
   variant: '6'
+  notes: In this spot, you will dig up a chest containing a random item. Needs a metal detector.
 - id: c6-random_item_86
   name: Random Item
   pos: [-83.355, 137.9761]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_106
   name: Random Item
   pos: [-59.5236, 146.9788]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_108
   name: Random Item
   pos: [-67.0326, 151.4274]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_111
   name: Random Item
   pos: [-50.5668, 145.2136]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_114
   name: Random Item
   pos: [-41.8964, 140.9519]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_117
   name: Random Item
   pos: [-31.105, 149.2688]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_126
   name: Random Item
   pos: [-72.365, 137.6566]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_131
   name: Random Item
   pos: [-74.6309, 125.5672]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_137
   name: Random Item
   pos: [-64.5078, 111.763]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_141
   name: Random Item
   pos: [-45.4022, 117.0591]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_155
   name: Random Item
   pos: [-61.3164, 83.5009]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_158
   name: Random Item
   pos: [-74.8859, 97.8117]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_160
   name: Random Item
   pos: [-66.4916, 97.2629]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_171
   name: Random Item
   pos: [-116.2925, 22.8177]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_172
   name: Random Item
   pos: [-121.8212, 20.5522]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_176
   name: Random Item
   pos: [-126.3198, 33.5942]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_181
   name: Random Item
   pos: [-106.9883, 36.9417]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_187
   name: Random Item
   pos: [-118.92, 62.2214]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.
 - id: c6-random_item_190
   name: Random Item
   pos: [-88.176, 74.3517]
   variant: '6'
+  notes: In this spot, you will dig up a random item from the shallow ground. Needs a metal detector.

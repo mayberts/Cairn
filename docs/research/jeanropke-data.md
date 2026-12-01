@@ -31,3 +31,14 @@ English names: `langs/en.json`, keyed `<text>.name` (with any trailing `_N` inde
 The story-mode collectibles (cigarette cards, dinosaur bones, dreamcatchers, rock carvings, story treasure hunts, legendary animals and fish, hidden weapons) are not in this data. There is no clean open source of their coordinates. MapGenie has them but is proprietary. Cairn's approach is to place them in the app (edit mode) as they are found, and commit the resulting YAML.
 
 Category totals in `packs/rdr2/story/mode.yaml` (30 bones, 20 dreamcatchers, 10 carvings, 144 cards, 16 legendary animals, 13 legendary fish) come from general game knowledge and are marked `# verify`.
+
+## Marker notes (2026-12-01)
+
+Besides each item's own `.desc`, the Collectors Map shows a second description line, chosen in `assets/js/marker.js` (`secondaryDescriptionKey`). The importer reproduces it:
+
+- random arrowheads, coins, fossils and jewellery: `<category>_random.desc` ("This spot gives you a random Fossil.");
+- random spots: `map.random_spot_shovel.desc` for `tool` 1, else `map.random_spot_metal_detector_<type>.desc` (chest or shallow);
+- eggs: `map.egg_type.tree`, `.stump` or `.ground` by species;
+- flowers: `map.flower_type.night_only` (agarita, blood flower) or `.bush` (creek plum). Other flowers have no text.
+
+The item's `tool` field (1 = shovel, 2 = metal detector) adds "Needs a shovel." or "Needs a metal detector.". The map's in-app link placeholders (`{int.….link}…{int.end.link}`) and the "For more information…" clauses around them are dropped. Fast travel points have no text upstream.
