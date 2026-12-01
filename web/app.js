@@ -657,7 +657,7 @@ function renderSave() {
     status.textContent = "Reading the save…";
     try {
       const res = await fetch(`${modeUrl()}/sync/save`, {
-        method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: chosen,
+        method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Save-Name": chosen.name }, body: chosen,
       });
       if (res.status === 401) { showSignIn(); throw new Error("Please sign in."); }
       const r = await res.json();

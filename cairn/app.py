@@ -458,7 +458,9 @@ def create_app(
             raise HTTPException(413, "that file is too big to be a save")
         profile = user.profile
         try:
-            result = saves.import_save(progress, profile, mode, data)
+            # The browser sends the file's name: some formats tell modes apart by it.
+            name = request.headers.get("x-save-name", "")[:200]
+            result = saves.import_save(progress, profile, mode, data, name)
         except saves.SaveError as exc:
             raise HTTPException(400, str(exc))
         return {**result, "summary": summarise(mode, progress.done(profile, mode)),

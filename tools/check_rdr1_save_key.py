@@ -29,13 +29,14 @@ def main() -> None:
         if key is None:
             sys.exit("CAIRN_RDR1_SAVE_KEY is not set")
         blocks = saves.rdr1_blocks(data, key)
-        facts = saves.rdr1_facts(data, key)
+        facts = saves.rdr1_facts(data, key, Path(args[0]).name)
     except saves.SaveError as e:
         sys.exit(f"Not OK: {e}")
     meta = data[56:400].decode("utf-16-le", errors="ignore").split("\x00")[0].strip()
-    missions = sorted(int(f.split(":")[1]) for f in facts if f.startswith("mission:"))
+    kind = "Undead Nightmare missions" if any(f.startswith("undead-") for f in facts) else "Story missions"
+    missions = sorted(int(f.rsplit(":", 1)[1]) for f in facts)
     print(f"OK: the key reads this save ({meta or 'no title'}).")
-    print(f"Story missions done: {len(missions)} {missions}")
+    print(f"{kind} done: {len(missions)} {missions}")
     if "--blocks" in sys.argv:
         for name, block in blocks.items():
             print(f"  {name:30} {len(block):6} bytes")

@@ -14,6 +14,7 @@ sections:
     name: Love in the Time of Plague
     links:
     - https://reddead.fandom.com/wiki/Love_in_the_Time_of_Plague
+    save: undead-mission:1
   - id: curious-tales-from-blackwater
     name: Curious Tales from Blackwater
     links:

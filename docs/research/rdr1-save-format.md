@@ -13,6 +13,7 @@ Checked 2026-12-01 against the owner's own saves from the 2024 PC release: `RDR2
 | File | Contents |
 |------|----------|
 | `RDR2SAVE<n>.SAV` | One story save slot (about 110 KB). Despite the name, these are Red Dead Redemption saves; "RDR2" is the game's internal name. |
+| `RDR2ZOMBIESAVE<n>.SAV` | One Undead Nightmare save slot. Same format and the same 83 blocks as a story save. The title is a place (for example `1/12/2026 12:17, BLACKWATER`) instead of a mission. |
 | `RDR2EXTRAS.SAV` | Save version 5, two blocks: `CheatState` and `Avatars`. No progress. |
 
 They live in `Documents\Rockstar Games\Red Dead Redemption\Profiles\<id>\`.
@@ -68,6 +69,16 @@ This is strong but not proof for every mission inside a group. Later saves will 
 
 Other deed groups (`0x003`, `0x004`, `0x095`, small ids such as `0x392`) are other activities. Records 95–99 appeared with state 3 between the two saves and are probably ambient jobs or challenges from Bonnie's missions. These need more saves to identify.
 
+## Undead Nightmare
+
+Checked against one save, `RDR2ZOMBIESAVE0.SAV`, made just after the first mission.
+
+- **Same records as the story.** Its missions are `gDeed` records like story missions: group `0x001`, state 3 when done. Record `0x01001` (mission 1) is done, and `geLastMission` is 1. That is "Love in the Time of Plague".
+- **Mission numbers overlap with the story.** Records for missions 2, 3 and 4 exist with state 0. Nothing in the file marks it as an Undead Nightmare save: the small flag blocks (`gbGameProgression`, `giSaveLoadFlags` and so on) look alike in both kinds.
+- **So the file name decides.** A name containing `ZOMBIE` gives facts `undead-mission:<n>` instead of `mission:<n>`. The browser sends the file name with the upload (`X-Save-Name`). A save whose progress matches nothing on the page it's uploaded to is refused, with a hint to use the other mode's page, so an Undead Nightmare save can't tick story missions.
+- **Mapped so far:** only `undead-mission:1`. Several Undead Nightmare missions are available in parallel, so the order of 2 onwards can't be assumed from the story list. `UNDEAD_SAVE` in `tools/import_rdr1_missions.py` grows as saves confirm each one.
+- **Other changes in this save:** five `0x013` records (numbers 18, 22, 32, 38 and 43, state 0), probably Survivor missions now on offer, and one `gaQuestData` slot (2) in state 6. Not mapped yet.
+
 ## Not done yet
 
-Strangers, Undead Nightmare (its saves were not available), outfits, gang hideouts, bounties, treasure, herbs and challenges. The way to map each is the same: compare saves from before and after a known event.
+Strangers, the rest of Undead Nightmare, outfits, gang hideouts, bounties, treasure, herbs and challenges. The way to map each is the same: compare saves from before and after a known event.

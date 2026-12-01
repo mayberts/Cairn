@@ -11,7 +11,10 @@ rdr1  Red Dead Redemption (PC, 2024) story saves, RDR2SAVE<n>.SAV. See
       docs/research/rdr1-save-format.md. The data is AES-256-ECB encrypted
       with a key built into the game. Cairn does not ship that key: set
       CAIRN_RDR1_SAVE_KEY (64 hex digits). Facts: "mission:<n>" for each
-      completed story mission, numbered as in the game (1-57).
+      completed story mission, numbered as in the game (1-57). Undead
+      Nightmare saves (RDR2ZOMBIESAVE<n>.SAV) use the same records; nothing
+      inside the file tells the two apart, so the file name does, and their
+      facts are "undead-mission:<n>".
 """
 
 from __future__ import annotations
@@ -95,24 +98,26 @@ def rdr1_blocks(data: bytes, key: bytes) -> dict[str, bytes]:
     return blocks
 
 
-def rdr1_facts(data: bytes, key: bytes) -> set[str]:
+def rdr1_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     blocks = rdr1_blocks(data, key)
     deeds = blocks.get("gDeed")
     if deeds is None:
         raise SaveError("this save has no story progress (no gDeed block)")
     (count,) = struct.unpack_from("<I", deeds, 0)
+    prefix = "undead-mission" if "ZOMBIE" in name.upper() else "mission"
     facts = set()
     for i in range(min(count, (len(deeds) - 8) // RDR1_DEED_SIZE)):
         deed_id, state = struct.unpack_from("<II", deeds, 8 + i * RDR1_DEED_SIZE)
         if state == RDR1_DONE and deed_id & 0xFFF in RDR1_MISSION_GROUPS:
-            facts.add(f"mission:{deed_id >> 12}")
+            facts.add(f"{prefix}:{deed_id >> 12}")
     return facts
 
 
 # ---- registry ----
 
 # format name -> (reads facts from a file, returns the key or None when it is not configured)
-READERS: dict[str, tuple[Callable[[bytes, bytes], set[str]], Callable[[], bytes | None]]] = {
+# reader(data, key, file name) -> facts
+READERS: dict[str, tuple[Callable[[bytes, bytes, str], set[str]], Callable[[], bytes | None]]] = {
     "rdr1": (rdr1_facts, rdr1_key),
 }
 
@@ -146,7 +151,7 @@ def problem(fmt: str | None) -> str | None:
     return None
 
 
-def import_save(progress, profile: str, mode, data: bytes) -> dict:
+def import_save(progress, profile: str, mode, data: bytes, name: str = "") -> dict:
     """Mark done every checklist entry whose save fact is in the file. Like Steam sync,
     this only adds marks and skips entries the player has unticked (ADR 0003)."""
     import json
@@ -156,7 +161,7 @@ def import_save(progress, profile: str, mode, data: bytes) -> dict:
     linked = mode.save_items()
     if not fmt or not linked:
         raise SaveError("this mode has nothing to import from a save")
-    facts = read_facts(fmt, data)
+    facts = read_facts(fmt, data, name)
     keys: set[str] = set()
     hits = 0
     for fact, item in linked.items():
@@ -164,6 +169,10 @@ def import_save(progress, profile: str, mode, data: bytes) -> dict:
             hits += 1
             keys.add(item.key)
             keys.update(item.implies)
+    if facts and not hits and not (facts & set(linked)):
+        # Progress the save shows, none of it for this mode: probably the other mode's save.
+        raise SaveError("none of this save's progress belongs on this page. Is it a save for another "
+                        "mode (for example an Undead Nightmare save, RDR2ZOMBIESAVE…)?")
     added = progress.apply_sync(profile, mode, keys, "save")
     items = mode.checklist_items()
     for k in added:
@@ -175,11 +184,11 @@ def import_save(progress, profile: str, mode, data: bytes) -> dict:
     return {"found": hits, "linked": len(linked), "added": added}
 
 
-def read_facts(fmt: str, data: bytes) -> set[str]:
+def read_facts(fmt: str, data: bytes, name: str = "") -> set[str]:
     if fmt not in READERS:
         raise SaveError(f"unknown save format {fmt!r}")
     reader, key_for = READERS[fmt]
     key = key_for()
     if key is None:
         raise SaveError("save import is not set up on this server")
-    return reader(data, key)
+    return reader(data, key, name)
