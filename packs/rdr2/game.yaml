@@ -4,6 +4,8 @@ name: Red Dead Redemption 2
 platforms:
   steam:
     app_id: 1174180
+  save:
+    format: rdr2   # cairn/saves.py; needs CAIRN_RDR2_SAVE_KEY on the server
 
 sources:
   - name: jeanropke/RDR2CollectorsMap
@@ -21,6 +23,9 @@ sources:
   - name: Z-eus/RDR2-Cigarette-Card-Location (cigarette cards; Z-eus, Aku, bytesizd)
     url: https://github.com/Z-eus/RDR2-Cigarette-Card-Location
     licence: Apache-2.0
+  - name: definitelynotcrab/rdr2_asl (mission ids for save import; facts only, checked against saves)
+    url: https://github.com/definitelynotcrab/rdr2_asl
+    licence: none stated
 
 maps:
   - id: world

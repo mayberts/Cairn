@@ -13,26 +13,32 @@ sections:
   items:
   - id: outlaws-from-the-west
     name: Outlaws from the West
+    save: mission:wnt1
     links:
     - https://reddead.fandom.com/wiki/Outlaws_from_the_West
   - id: enter-pursued-by-a-memory
     name: Enter, Pursued by a Memory
+    save: mission:wnt2
     links:
     - https://reddead.fandom.com/wiki/Enter,_Pursued_by_a_Memory
   - id: the-aftermath-of-genesis
     name: The Aftermath of Genesis
+    save: mission:rprsn
     links:
     - https://reddead.fandom.com/wiki/The_Aftermath_of_Genesis
   - id: old-friends
     name: Old Friends
+    save: mission:dst1
     links:
     - https://reddead.fandom.com/wiki/Old_Friends
   - id: who-the-hell-is-leviticus-cornwall
     name: Who the Hell is Leviticus Cornwall?
+    save: mission:wnt4
     links:
     - https://reddead.fandom.com/wiki/Who_the_Hell_is_Leviticus_Cornwall%3F
   - id: eastward-bound
     name: Eastward Bound
+    save: mission:mud1
     links:
     - https://reddead.fandom.com/wiki/Eastward_Bound
 - id: chapter-2
@@ -41,26 +47,32 @@ sections:
   items:
   - id: who-is-not-without-sin
     name: Who is Not Without Sin
+    save: mission:rev1
     links:
     - https://reddead.fandom.com/wiki/Who_is_Not_Without_Sin
   - id: a-strange-kindness
     name: A Strange Kindness
+    save: mission:rdtc1
     links:
     - https://reddead.fandom.com/wiki/A_Strange_Kindness
   - id: exit-pursued-by-a-bruised-ego
     name: Exit Pursued by a Bruised Ego
+    save: mission:hnt1
     links:
     - https://reddead.fandom.com/wiki/Exit_Pursued_by_a_Bruised_Ego
   - id: the-spines-of-america
     name: The Spines of America
+    save: mission:rhmr0
     links:
     - https://reddead.fandom.com/wiki/The_Spines_of_America
   - id: the-sheep-and-the-goats
     name: The Sheep and the Goats
+    save: mission:mud4
     links:
     - https://reddead.fandom.com/wiki/The_Sheep_and_the_Goats
   - id: polite-society-valentine-style
     name: Polite Society, Valentine Style
+    save: mission:mud3
     links:
     - https://reddead.fandom.com/wiki/Polite_Society,_Valentine_Style
   - id: good-honest-snake-oil
@@ -69,70 +81,87 @@ sections:
     - https://reddead.fandom.com/wiki/Good,_Honest,_Snake_Oil
   - id: pouring-forth-oil-i
     name: Pouring Forth Oil I
+    save: mission:rmud31
     links:
     - https://reddead.fandom.com/wiki/Pouring_Forth_Oil_I
   - id: pouring-forth-oil-ii
     name: Pouring Forth Oil II
+    save: mission:rmud32
     links:
     - https://reddead.fandom.com/wiki/Pouring_Forth_Oil_II
   - id: pouring-forth-oil-iii
     name: Pouring Forth Oil III
+    save: mission:rmud33
     links:
     - https://reddead.fandom.com/wiki/Pouring_Forth_Oil_III
   - id: pouring-forth-oil-iv
     name: Pouring Forth Oil IV
+    save: mission:mud6
     links:
     - https://reddead.fandom.com/wiki/Pouring_Forth_Oil_IV
   - id: a-fisher-of-men
     name: A Fisher of Men
+    save: mission:rabi1
     links:
     - https://reddead.fandom.com/wiki/A_Fisher_of_Men
   - id: americans-at-rest
     name: Americans at Rest
+    save: mission:mud2
     links:
     - https://reddead.fandom.com/wiki/Americans_at_Rest
   - id: the-first-shall-be-last
     name: The First Shall Be Last
+    save: mission:sen1
     links:
     - https://reddead.fandom.com/wiki/The_First_Shall_Be_Last
   - id: paying-a-social-call
     name: Paying a Social Call
+    save: mission:rdst2
     links:
     - https://reddead.fandom.com/wiki/Paying_a_Social_Call
   - id: money-lending-and-other-sins-i
     name: Money Lending and Other Sins I
     notes: Honor mission.
+    save: mission:rdown1
     links:
     - https://reddead.fandom.com/wiki/Money_Lending_and_Other_Sins_I_&_II
   - id: we-loved-once-and-true-i
     name: We Loved Once and True I
+    save: mission:rmary1
     links:
     - https://reddead.fandom.com/wiki/We_Loved_Once_and_True_I_&_II
   - id: we-loved-once-and-true-ii
     name: We Loved Once and True II
+    save: mission:rmary2
   - id: we-loved-once-and-true-iii
     name: We Loved Once and True III
     notes: Optional.
+    save: mission:rmary3
     links:
     - https://reddead.fandom.com/wiki/We_Loved_Once_and_True_III
   - id: money-lending-and-other-sins-ii
     name: Money Lending and Other Sins II
     notes: Honor mission. Three parts (Lily Millet, Wrobel, Chick Matthews) that can be played separately.
+    save: mission:rdown2
   - id: money-lending-and-other-sins-iii
     name: Money Lending and Other Sins III
     notes: Honor mission.
+    save: mission:rdown3
     links:
     - https://reddead.fandom.com/wiki/Money_Lending_and_Other_Sins_III
   - id: a-quiet-time
     name: A Quiet Time
+    save: mission:sal1
     links:
     - https://reddead.fandom.com/wiki/A_Quiet_Time
   - id: blessed-are-the-meek
     name: Blessed are the Meek?
+    save: mission:utp1
     links:
     - https://reddead.fandom.com/wiki/Blessed_are_the_Meek%3F
   - id: an-american-pastoral-scene
     name: An American Pastoral Scene
+    save: mission:utp2
     links:
     - https://reddead.fandom.com/wiki/An_American_Pastoral_Scene
 - id: chapter-3
@@ -141,79 +170,98 @@ sections:
   items:
   - id: further-questions-of-female-suffrage
     name: Further Questions of Female Suffrage
+    save: mission:rsad1
     links:
     - https://reddead.fandom.com/wiki/Further_Questions_of_Female_Suffrage
   - id: friends-in-very-low-places
     name: Friends in Very Low Places
+    save: mission:rchrb
     links:
     - https://reddead.fandom.com/wiki/Friends_in_Very_Low_Places
   - id: a-short-walk-in-a-pretty-town
     name: A Short Walk in a Pretty Town
+    save: mission:gry3
     links:
     - https://reddead.fandom.com/wiki/A_Short_Walk_in_a_Pretty_Town
   - id: blood-feuds-ancient-and-modern
     name: Blood Feuds, Ancient and Modern
+    save: mission:brt3
     links:
     - https://reddead.fandom.com/wiki/Blood_Feuds,_Ancient_and_Modern
   - id: the-battle-of-shady-belle
     name: The Battle of Shady Belle
+    save: mission:rdtc2
     links:
     - https://reddead.fandom.com/wiki/The_Battle_of_Shady_Belle
   - id: the-new-south
     name: The New South
+    save: mission:fud1
     links:
     - https://reddead.fandom.com/wiki/The_New_South
   - id: the-course-of-true-love-i
     name: The Course of True Love I
+    save: mission:rbnp10
     links:
     - https://reddead.fandom.com/wiki/The_Course_of_True_Love_I
   - id: american-distillation
     name: American Distillation
+    save: mission:gry1
     links:
     - https://reddead.fandom.com/wiki/American_Distillation
   - id: an-honest-mistake
     name: An Honest Mistake
+    save: mission:crn1
     links:
     - https://reddead.fandom.com/wiki/An_Honest_Mistake
   - id: the-course-of-true-love-ii
     name: The Course of True Love II
+    save: mission:rbnp11
     links:
     - https://reddead.fandom.com/wiki/The_Course_of_True_Love_II
   - id: the-course-of-true-love-iii
     name: The Course of True Love III
+    save: mission:rbnp12
     links:
     - https://reddead.fandom.com/wiki/The_Course_of_True_Love_III
   - id: advertising-the-new-american-art
     name: Advertising, The New American Art
+    save: mission:brt1
     links:
     - https://reddead.fandom.com/wiki/Advertising,_The_New_American_Art
   - id: magicians-for-sport
     name: Magicians for Sport
+    save: mission:tre1
     links:
     - https://reddead.fandom.com/wiki/Magicians_for_Sport
   - id: the-fine-joys-of-tobacco
     name: The Fine Joys of Tobacco
+    save: mission:brt2
     links:
     - https://reddead.fandom.com/wiki/The_Fine_Joys_of_Tobacco
   - id: horse-flesh-for-dinner
     name: Horse Flesh for Dinner
+    save: mission:gry2
     links:
     - https://reddead.fandom.com/wiki/Horse_Flesh_for_Dinner
   - id: blessed-are-the-peacemakers
     name: Blessed are the Peacemakers
+    save: mission:dst3
     links:
     - https://reddead.fandom.com/wiki/Blessed_are_the_Peacemakers
   - id: preaching-forgiveness-as-he-went
     name: Preaching Forgiveness as He Went
+    save: mission:rxcf1
     links:
     - https://reddead.fandom.com/wiki/Preaching_Forgiveness_as_He_Went
   - id: sodom-back-to-gomorrah
     name: Sodom? Back to Gomorrah
+    save: mission:mud5
     links:
     - https://reddead.fandom.com/wiki/Sodom%3F_Back_to_Gomorrah
   - id: money-lending-and-other-sins-iv
     name: Money Lending and Other Sins IV
     notes: Optional.
+    save: mission:rstr1
     links:
     - https://reddead.fandom.com/wiki/Money_Lending_and_Other_Sins_IV
 - id: chapter-4
@@ -222,39 +270,48 @@ sections:
   items:
   - id: the-joys-of-civilization
     name: The Joys of Civilization
+    save: mission:mob1
     links:
     - https://reddead.fandom.com/wiki/The_Joys_of_Civilization
   - id: no-no-and-thrice-no
     name: No, No and Thrice, No
+    save: mission:sus1
     links:
     - https://reddead.fandom.com/wiki/No,_No_and_Thrice,_No
   - id: angelo-bronte-a-man-of-honor
     name: Angelo Bronte, A Man of Honor
+    save: mission:mob2
     links:
     - https://reddead.fandom.com/wiki/Angelo_Bronte,_A_Man_of_Honor
   - id: help-a-brother-out
     name: Help a Brother Out
     notes: Honor mission.
+    save: mission:rcldn1
     links:
     - https://reddead.fandom.com/wiki/Help_a_Brother_Out
   - id: horsemen-apocalypses
     name: Horsemen, Apocalypses
+    save: mission:odr4
     links:
     - https://reddead.fandom.com/wiki/Horsemen,_Apocalypses
   - id: urban-pleasures
     name: Urban Pleasures
+    save: mission:mob3
     links:
     - https://reddead.fandom.com/wiki/Urban_Pleasures
   - id: country-pursuits
     name: Country Pursuits
+    save: mission:mob4
     links:
     - https://reddead.fandom.com/wiki/Country_Pursuits
   - id: revenge-is-a-dish-best-eaten
     name: Revenge is a Dish Best Eaten
+    save: mission:mob5
     links:
     - https://reddead.fandom.com/wiki/Revenge_is_a_Dish_Best_Eaten
   - id: banking-the-old-american-art
     name: Banking, The Old American Art
+    save: mission:nbd1
     links:
     - https://reddead.fandom.com/wiki/Banking,_The_Old_American_Art
   - id: lost-and-not-quite-found
@@ -264,6 +321,7 @@ sections:
     - https://reddead.fandom.com/wiki/Lost_and_Not_Quite_Found
   - id: the-gilded-cage
     name: The Gilded Cage
+    save: mission:ind1
     links:
     - https://reddead.fandom.com/wiki/The_Gilded_Cage
   - id: fatherhood-and-other-dreams
@@ -272,24 +330,29 @@ sections:
     - https://reddead.fandom.com/wiki/Fatherhood_and_Other_Dreams
   - id: a-fine-night-of-debauchery
     name: A Fine Night of Debauchery
+    save: mission:ind3
     links:
     - https://reddead.fandom.com/wiki/A_Fine_Night_of_Debauchery
   - id: american-fathers-i
     name: American Fathers I
+    save: mission:rnatv1
     links:
     - https://reddead.fandom.com/wiki/American_Fathers_I
   - id: american-fathers-ii
     name: American Fathers II
+    save: mission:rnatv2
     links:
     - https://reddead.fandom.com/wiki/American_Fathers_II
   - id: brothers-and-sisters-one-and-all
     name: Brothers and Sisters, One and All
     notes: Honor mission.
+    save: mission:rcldn2
     links:
     - https://reddead.fandom.com/wiki/Brothers_and_Sisters,_One_and_All
   - id: money-lending-and-other-sins-v
     name: Money Lending and Other Sins V
     notes: Honor mission.
+    save: mission:rstr2
     links:
     - https://reddead.fandom.com/wiki/Money_Lending_and_Other_Sins_V
 - id: chapter-5
@@ -298,30 +361,37 @@ sections:
   items:
   - id: welcome-to-the-new-world
     name: Welcome to the New World
+    save: mission:gua2
     links:
     - https://reddead.fandom.com/wiki/Welcome_to_the_New_World
   - id: a-kind-and-benevolent-despot
     name: A Kind and Benevolent Despot
+    save: mission:fus1
     links:
     - https://reddead.fandom.com/wiki/A_Kind_and_Benevolent_Despot
   - id: savagery-unleashed
     name: Savagery Unleashed
+    save: mission:fus2
     links:
     - https://reddead.fandom.com/wiki/Savagery_Unleashed
   - id: hell-hath-no-fury
     name: Hell Hath No Fury
+    save: mission:smg2
     links:
     - https://reddead.fandom.com/wiki/Hell_Hath_No_Fury
   - id: paradise-mercifully-departed
     name: Paradise Mercifully Departed
+    save: mission:gua3
     links:
     - https://reddead.fandom.com/wiki/Paradise_Mercifully_Departed
   - id: dear-uncle-tacitus
     name: Dear Uncle Tacitus
+    save: mission:rgng02
     links:
     - https://reddead.fandom.com/wiki/Dear_Uncle_Tacitus
   - id: fleeting-joy
     name: Fleeting Joy
+    save: mission:gng1
     links:
     - https://reddead.fandom.com/wiki/Fleeting_Joy
 - id: chapter-6
@@ -330,74 +400,92 @@ sections:
   items:
   - id: thats-murfree-country
     name: That's Murfree Country
+    save: mission:rdch3
     links:
     - https://reddead.fandom.com/wiki/That's_Murfree_Country
   - id: a-fork-in-the-road
     name: A Fork in the Road
+    save: mission:rdopn
     links:
     - https://reddead.fandom.com/wiki/A_Fork_in_the_Road
   - id: icarus-and-friends
     name: Icarus and Friends
+    save: mission:gng2
     links:
     - https://reddead.fandom.com/wiki/Icarus_and_Friends
   - id: the-course-of-true-love-iv
     name: The Course of True Love IV
+    save: mission:rbnp20
     links:
     - https://reddead.fandom.com/wiki/The_Course_of_True_Love_IV
   - id: money-lending-and-other-sins-vi
     name: Money Lending and Other Sins VI
     notes: Honor mission.
+    save: mission:rstr31
     links:
     - https://reddead.fandom.com/wiki/Money_Lending_and_Other_Sins_VI_&_VII
   - id: visiting-hours
     name: Visiting Hours
+    save: mission:gng3
     links:
     - https://reddead.fandom.com/wiki/Visiting_Hours
   - id: the-course-of-true-love-v
     name: The Course of True Love V
+    save: mission:rbnp21
     links:
     - https://reddead.fandom.com/wiki/The_Course_of_True_Love_V
   - id: money-lending-and-other-sins-vii
     name: Money Lending and Other Sins VII
     notes: Honor mission.
+    save: mission:rstr32
   - id: just-a-social-call
     name: Just a Social Call
+    save: mission:trn1
     links:
     - https://reddead.fandom.com/wiki/Just_a_Social_Call
   - id: the-delights-of-van-horn
     name: The Delights of Van Horn
+    save: mission:trn2
     links:
     - https://reddead.fandom.com/wiki/The_Delights_of_Van_Horn
   - id: a-rage-unleashed
     name: A Rage Unleashed
+    save: mission:nts1
     links:
     - https://reddead.fandom.com/wiki/A_Rage_Unleashed
   - id: mrs-sadie-adler-widow-i
     name: Mrs. Sadie Adler, Widow I
+    save: mission:rdst61
     links:
     - https://reddead.fandom.com/wiki/Mrs._Sadie_Adler,_Widow_I
   - id: mrs-sadie-adler-widow-ii
     name: Mrs. Sadie Adler, Widow II
+    save: mission:rdst62
     links:
     - https://reddead.fandom.com/wiki/Mrs._Sadie_Adler,_Widow_II
   - id: the-bridge-to-nowhere
     name: The Bridge to Nowhere
+    save: mission:trn3
     links:
     - https://reddead.fandom.com/wiki/The_Bridge_to_Nowhere
   - id: my-last-boy
     name: My Last Boy
+    save: mission:ntv3
     links:
     - https://reddead.fandom.com/wiki/My_Last_Boy
   - id: our-best-selves
     name: Our Best Selves
+    save: mission:trn4
     links:
     - https://reddead.fandom.com/wiki/Our_Best_Selves
   - id: red-dead-redemption
     name: Red Dead Redemption
+    save: mission:fin1
     links:
     - https://reddead.fandom.com/wiki/Red_Dead_Redemption
   - id: goodbye-dear-friend
     name: Goodbye, Dear Friend
+    save: mission:dst5
     links:
     - https://reddead.fandom.com/wiki/Goodbye,_Dear_Friend
   - id: archeology-for-beginners
@@ -406,14 +494,17 @@ sections:
     - https://reddead.fandom.com/wiki/Archeology_for_Beginners
   - id: the-fine-art-of-conversation
     name: The Fine Art of Conversation
+    save: mission:ntv2
     links:
     - https://reddead.fandom.com/wiki/The_Fine_Art_of_Conversation
   - id: favored-sons
     name: Favored Sons
+    save: mission:nts2
     links:
     - https://reddead.fandom.com/wiki/Favored_Sons
   - id: the-kings-son
     name: The King's Son
+    save: mission:nts3
     links:
     - https://reddead.fandom.com/wiki/The_King's_Son
   - id: honor-amongst-thieves
@@ -423,59 +514,72 @@ sections:
   - id: do-not-seek-absolution-i
     name: Do Not Seek Absolution I
     notes: Honor mission.
+    save: mission:redw21
     links:
     - https://reddead.fandom.com/wiki/Do_Not_Seek_Absolution_I
   - id: of-men-and-angels-i
     name: Of Men and Angels I
     notes: Honor mission. The wiki describes it as dialogue only.
+    save: mission:rcld21
     links:
     - https://reddead.fandom.com/wiki/Of_Men_and_Angels
   - id: do-not-seek-absolution-ii
     name: Do Not Seek Absolution II
     notes: Honor mission.
+    save: mission:redw22
     links:
     - https://reddead.fandom.com/wiki/Do_Not_Seek_Absolution_II
   - id: of-men-and-angels-ii
     name: Of Men and Angels II
     notes: Honor mission.
+    save: mission:rcld22
 - id: epilogue-1
   name: 'Epilogue Part 1: Pronghorn Ranch'
   spoiler: ep1
   items:
   - id: the-wheel
     name: The Wheel
+    save: mission:mar1
     links:
     - https://reddead.fandom.com/wiki/The_Wheel
   - id: simple-pleasures
     name: Simple Pleasures
+    save: mission:mar5
     links:
     - https://reddead.fandom.com/wiki/Simple_Pleasures
   - id: farming-for-beginners
     name: Farming, For Beginners
+    save: mission:mr52
     links:
     - https://reddead.fandom.com/wiki/Farming,_For_Beginners
   - id: fatherhood-for-beginners
     name: Fatherhood, For Beginners
+    save: mission:mr53
     links:
     - https://reddead.fandom.com/wiki/Fatherhood,_For_Beginners
   - id: old-habits
     name: Old Habits
+    save: mission:lar1
     links:
     - https://reddead.fandom.com/wiki/Old_Habits
   - id: fatherhood-for-idiots
     name: Fatherhood, For Idiots
+    save: mission:mar2
     links:
     - https://reddead.fandom.com/wiki/Fatherhood,_For_Idiots
   - id: jim-milton-rides-again
     name: Jim Milton Rides, Again?
+    save: mission:mar4
     links:
     - https://reddead.fandom.com/wiki/Jim_Milton_Rides,_Again%3F
   - id: motherhood
     name: Motherhood
+    save: mission:ab21
     links:
     - https://reddead.fandom.com/wiki/Motherhood
   - id: gainful-employment
     name: Gainful Employment
+    save: mission:sad2
     links:
     - https://reddead.fandom.com/wiki/Gainful_Employment
   - id: the-landowning-classes
@@ -484,6 +588,7 @@ sections:
     - https://reddead.fandom.com/wiki/The_Landowning_Classes
   - id: home-of-the-gentry
     name: Home of the Gentry?
+    save: mission:rbch12
     links:
     - https://reddead.fandom.com/wiki/Home_of_the_Gentry%3F
 - id: epilogue-2
@@ -492,30 +597,37 @@ sections:
   items:
   - id: bare-knuckle-friendships
     name: Bare Knuckle Friendships
+    save: mission:mar6
     links:
     - https://reddead.fandom.com/wiki/Bare_Knuckle_Friendships
   - id: an-honest-days-labors
     name: An Honest Day's Labors
+    save: mission:sad5
     links:
     - https://reddead.fandom.com/wiki/An_Honest_Day's_Labors
   - id: home-improvement-for-beginners
     name: Home Improvement for Beginners
+    save: mission:rbch21
     links:
     - https://reddead.fandom.com/wiki/Home_Improvement_for_Beginners
   - id: the-tool-box
     name: The Tool Box
+    save: mission:mar7
     links:
     - https://reddead.fandom.com/wiki/The_Tool_Box
   - id: a-new-jerusalem
     name: A New Jerusalem
+    save: mission:be22
     links:
     - https://reddead.fandom.com/wiki/A_New_Jerusalem
   - id: a-quick-favor-for-an-old-friend
     name: A Quick Favor for an Old Friend
+    save: mission:sad3
     links:
     - https://reddead.fandom.com/wiki/A_Quick_Favor_for_an_Old_Friend
   - id: uncles-bad-day
     name: Uncle's Bad Day
+    save: mission:mar8
     links:
     - https://reddead.fandom.com/wiki/Uncle's_Bad_Day
   - id: the-best-of-women
@@ -525,17 +637,21 @@ sections:
     - https://reddead.fandom.com/wiki/The_Best_of_Women
   - id: trying-again
     name: Trying Again
+    save: mission:rjck2
     links:
     - https://reddead.fandom.com/wiki/Trying_Again
   - id: a-really-big-bastard
     name: A Really Big Bastard
+    save: mission:sad4
     links:
     - https://reddead.fandom.com/wiki/A_Really_Big_Bastard
   - id: a-new-future-imagined
     name: A New Future Imagined
+    save: mission:rabi3
     links:
     - https://reddead.fandom.com/wiki/A_New_Future_Imagined
   - id: american-venom
     name: American Venom
+    save: mission:fin2
     links:
     - https://reddead.fandom.com/wiki/American_Venom

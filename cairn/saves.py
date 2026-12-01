@@ -15,6 +15,13 @@ rdr1  Red Dead Redemption (PC, 2024) story saves, RDR2SAVE<n>.SAV. See
       Nightmare saves (RDR2ZOMBIESAVE<n>.SAV) use the same records; nothing
       inside the file tells the two apart, so the file name does, and their
       facts are "undead-mission:<n>".
+
+rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
+      docs/research/rdr2-save-format.md. AES-256-ECB with a key built into the
+      game; set CAIRN_RDR2_SAVE_KEY. Facts: "mission:<id>" for each mission the
+      save lists as complete, where <id> is the game's own mission id (for
+      example "wnt1" for Outlaws from the West). The save stores only a hash of
+      the id, so packs write the id and FACT_KEYS hashes it for comparison.
 """
 
 from __future__ import annotations
@@ -44,16 +51,7 @@ RDR1_MISSION_GROUPS = {0x01, 0x11, 0x21, 0x31}
 
 
 def rdr1_key() -> bytes | None:
-    raw = os.environ.get("CAIRN_RDR1_SAVE_KEY", "").strip()
-    if not raw:
-        return None
-    try:
-        key = bytes.fromhex(raw)
-    except ValueError as e:
-        raise SaveError("CAIRN_RDR1_SAVE_KEY must be 64 hex digits") from e
-    if len(key) != 32:
-        raise SaveError("CAIRN_RDR1_SAVE_KEY must be 64 hex digits (32 bytes)")
-    return key
+    return _hex_key("CAIRN_RDR1_SAVE_KEY")
 
 
 def rdr1_blocks(data: bytes, key: bytes) -> dict[str, bytes]:
@@ -113,13 +111,156 @@ def rdr1_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     return facts
 
 
+# ---- rdr2 ----
+
+RDR2_HEADER = 0x110        # u32 4, UTF-16LE title such as "(Autosave) American Venom (84.0%) - 07/17/21", padding
+RDR2_PARTS = (b"PSIN", b"PMAP", b"PSCH", b"PSIG", b"CHKS")
+# Mission states (the game's own enum): 0 incomplete, 1 skipped, 2 complete, 3 bronze, 4 silver, 5 gold.
+RDR2_DONE = 2
+RDR2_ARRAY = 13            # PSO field type of an array, whose item type is another field of the same struct
+RDR2_HASH = 11             # PSO field type of a name hash
+RDR2_ENUM = 14
+
+
+def joaat(text: str) -> int:
+    """Jenkins one-at-a-time hash, as Rockstar's games use for names (lower-cased first)."""
+    h = 0
+    for byte in text.lower().encode():
+        h = (h + byte) & 0xFFFFFFFF
+        h = (h + (h << 10)) & 0xFFFFFFFF
+        h ^= h >> 6
+    h = (h + (h << 3)) & 0xFFFFFFFF
+    h ^= h >> 11
+    return (h + (h << 15)) & 0xFFFFFFFF
+
+
+RDR2_MISSIONS = joaat("missions")  # the field holding the mission list
+
+
+def rdr2_key() -> bytes | None:
+    return _hex_key("CAIRN_RDR2_SAVE_KEY")
+
+
+def _hex_key(variable: str) -> bytes | None:
+    raw = os.environ.get(variable, "").strip()
+    if not raw:
+        return None
+    try:
+        key = bytes.fromhex(raw)
+    except ValueError as e:
+        raise SaveError(f"{variable} must be 64 hex digits") from e
+    if len(key) != 32:
+        raise SaveError(f"{variable} must be 64 hex digits (32 bytes)")
+    return key
+
+
+def rdr2_title(data: bytes) -> str:
+    return data[4:RDR2_HEADER].decode("utf-16-le", errors="ignore").split("\x00")[0].strip()
+
+
+def rdr2_code(data: bytes, key: bytes) -> tuple[bytes, dict[bytes, int]]:
+    """Decrypt an RDR2 PC save and find its CODE section: (decrypted bytes, {part tag: offset})."""
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+    if not (RDR2_HEADER < len(data) <= MAX_SAVE_BYTES) or (len(data) - RDR2_HEADER) % 16 \
+            or struct.unpack_from(">I", data, 0)[0] != 4:
+        raise SaveError("not a Red Dead Redemption 2 PC save")
+    d = Cipher(algorithms.AES(key), modes.ECB()).decryptor()
+    plain = d.update(data[RDR2_HEADER:]) + d.finalize()
+    if plain[:4] != b"RSAV":
+        raise SaveError("could not decrypt the save: check CAIRN_RDR2_SAVE_KEY")
+    try:
+        version, header_size = struct.unpack_from("<II", plain, 4)
+        if version != 3 or plain[header_size:header_size + 4] != b"CODE":
+            raise SaveError("this Red Dead Redemption 2 save has a layout Cairn doesn't know")
+        parts: dict[bytes, int] = {}
+        off = header_size + 16
+        while plain[off:off + 4] in RDR2_PARTS:
+            parts[plain[off:off + 4]] = off
+            off += struct.unpack_from(">I", plain, off + 4)[0]
+    except struct.error as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    if not {b"PSIN", b"PMAP", b"PSCH"} <= parts.keys():
+        raise SaveError("the save file is damaged or incomplete")
+    return plain, parts
+
+
+def rdr2_missions(data: bytes, key: bytes) -> dict[int, int]:
+    """{mission name hash: state} from the save's mission list (docs/research/rdr2-save-format.md)."""
+    p, parts = rdr2_code(data, key)
+    psin, pmap, psch = parts[b"PSIN"], parts[b"PMAP"], parts[b"PSCH"]
+    try:
+        # Schema: struct name hash -> (size, fields), each field (name hash, type, offset, ref).
+        structs: dict[int, tuple[int, list[tuple[int, int, int, int]]]] = {}
+        count, psch_len = struct.unpack_from(">I", p, psch + 8)[0], struct.unpack_from(">I", p, psch + 4)[0]
+        index = [struct.unpack_from(">II", p, psch + 12 + k * 8) for k in range(count)]
+        ends = sorted({off for _, off in index} | {psch_len})
+        for name, off in index:
+            word, length = struct.unpack_from(">II", p, psch + off)
+            n = word & 0xFFFFFF
+            # Enums are stored here too; a struct is a 12-byte head and n 12-byte fields.
+            if word >> 24 or ends[ends.index(off) + 1] - off != 12 + n * 12:
+                continue
+            fields = []
+            for e in range(n):
+                fname, ftype, _sub, foff, ref = struct.unpack_from(">IBBHI", p, psch + off + 12 + e * 12)
+                fields.append((fname, ftype, foff, ref))
+            structs[name] = (length, fields)
+        # Data blocks: (struct name hash, offset into PSIN, length).
+        (nblocks,) = struct.unpack_from(">H", p, pmap + 16)
+        blocks = []
+        for k in range(nblocks):
+            name, off, _unk, length = struct.unpack_from(">IIII", p, pmap + 24 + k * 16)
+            blocks.append((name, psin + off, length))
+        # The struct holding the "missions" array, and the struct of one mission.
+        for holder, (_, fields) in structs.items():
+            array = next((f for f in fields if f[0] == RDR2_MISSIONS and f[1] == RDR2_ARRAY), None)
+            if array:
+                break
+        else:
+            raise SaveError("this save has no mission list")
+        size, item = structs[fields[array[3]][3]]
+        key_at = next(f[2] for f in item if f[1] == RDR2_HASH)
+        state_at = next(f[2] for f in item if f[1] == RDR2_ENUM)
+        missions: dict[int, int] = {}
+        for name, start, length in blocks:
+            if name != holder:
+                continue
+            # The array field is a pointer (block number in the low 12 bits, offset above) and a u16 count.
+            ptr, _pad, n = struct.unpack_from(">IIH", p, start + array[2])
+            _, base, blen = blocks[(ptr & 0xFFF) - 1]
+            base += ptr >> 12
+            if (ptr >> 12) + n * size > blen:
+                raise SaveError("the save file is damaged or incomplete")
+            for i in range(n):
+                (h,) = struct.unpack_from(">I", p, base + i * size + key_at)
+                (state,) = struct.unpack_from(">I", p, base + i * size + state_at)
+                missions[h] = max(state, missions.get(h, 0))
+        return missions
+    except (struct.error, IndexError, KeyError, StopIteration) as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+
+
+def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
+    return {f"mission:0x{h:08x}" for h, state in rdr2_missions(data, key).items() if state >= RDR2_DONE}
+
+
+def rdr2_fact_key(fact: str) -> str:
+    """Packs name missions by the game's own id ("mission:wnt1"); the save stores its hash."""
+    kind, _, name = fact.partition(":")
+    return f"{kind}:0x{joaat(name):08x}"
+
+
 # ---- registry ----
 
 # format name -> (reads facts from a file, returns the key or None when it is not configured)
 # reader(data, key, file name) -> facts
 READERS: dict[str, tuple[Callable[[bytes, bytes, str], set[str]], Callable[[], bytes | None]]] = {
     "rdr1": (rdr1_facts, rdr1_key),
+    "rdr2": (rdr2_facts, rdr2_key),
 }
+# How a pack's save: value is turned into what the reader produces, where the two differ.
+FACT_KEYS: dict[str, Callable[[str], str]] = {"rdr2": rdr2_fact_key}
 
 
 def available(fmt: str | None) -> bool:
@@ -132,7 +273,7 @@ def available(fmt: str | None) -> bool:
         return False
 
 
-KEY_VARIABLES = {"rdr1": "CAIRN_RDR1_SAVE_KEY"}
+KEY_VARIABLES = {"rdr1": "CAIRN_RDR1_SAVE_KEY", "rdr2": "CAIRN_RDR2_SAVE_KEY"}
 
 
 def problem(fmt: str | None) -> str | None:
@@ -154,16 +295,21 @@ def problem(fmt: str | None) -> str | None:
 def describe(facts: set[str], name: str) -> str:
     """'File RDR2SAVE0.SAV: read as a story save with missions 1-6 done.' for error messages."""
     kinds: dict[str, list[int]] = {}
+    hashed: dict[str, int] = {}
     for fact in facts:
         kind, _, number = fact.rpartition(":")
         if number.isdigit():
             kinds.setdefault(kind, []).append(int(number))
+        else:
+            hashed[kind] = hashed.get(kind, 0) + 1
     labels = {"mission": "story mission", "undead-mission": "Undead Nightmare mission"}
     parts = []
     for kind, numbers in sorted(kinds.items()):
         numbers.sort()
         listed = ", ".join(map(str, numbers[:12])) + (" …" if len(numbers) > 12 else "")
         parts.append(f"{labels.get(kind, kind)}s {listed}")
+    for kind, n in sorted(hashed.items()):
+        parts.append(f"{n} {kind}{'s' if n != 1 else ''}")
     file = f"File {name!r}" if name else "The browser sent no file name, so this"
     return f"{file} was read as having {' and '.join(parts) or 'nothing'} done."
 
@@ -181,8 +327,9 @@ def import_save(progress, profile: str, mode, data: bytes, name: str = "") -> di
     facts = read_facts(fmt, data, name)
     keys: set[str] = set()
     hits = 0
+    to_key = FACT_KEYS.get(fmt, str)
     for fact, item in linked.items():
-        if fact in facts:
+        if to_key(fact) in facts:
             hits += 1
             keys.add(item.key)
             keys.update(item.implies)
