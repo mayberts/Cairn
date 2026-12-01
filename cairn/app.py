@@ -459,7 +459,8 @@ def create_app(
         profile = user.profile
         try:
             # The browser sends the file's name: some formats tell modes apart by it.
-            name = request.headers.get("x-save-name", "")[:200]
+            # Also in the query string, in case a proxy drops the custom header.
+            name = (request.headers.get("x-save-name") or request.query_params.get("name") or "")[:200]
             result = saves.import_save(progress, profile, mode, data, name)
         except saves.SaveError as exc:
             raise HTTPException(400, str(exc))

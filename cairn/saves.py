@@ -151,6 +151,23 @@ def problem(fmt: str | None) -> str | None:
     return None
 
 
+def describe(facts: set[str], name: str) -> str:
+    """'File RDR2SAVE0.SAV: read as a story save with missions 1-6 done.' for error messages."""
+    kinds: dict[str, list[int]] = {}
+    for fact in facts:
+        kind, _, number = fact.rpartition(":")
+        if number.isdigit():
+            kinds.setdefault(kind, []).append(int(number))
+    labels = {"mission": "story mission", "undead-mission": "Undead Nightmare mission"}
+    parts = []
+    for kind, numbers in sorted(kinds.items()):
+        numbers.sort()
+        listed = ", ".join(map(str, numbers[:12])) + (" …" if len(numbers) > 12 else "")
+        parts.append(f"{labels.get(kind, kind)}s {listed}")
+    file = f"File {name!r}" if name else "The browser sent no file name, so this"
+    return f"{file} was read as having {' and '.join(parts) or 'nothing'} done."
+
+
 def import_save(progress, profile: str, mode, data: bytes, name: str = "") -> dict:
     """Mark done every checklist entry whose save fact is in the file. Like Steam sync,
     this only adds marks and skips entries the player has unticked (ADR 0003)."""
@@ -169,10 +186,11 @@ def import_save(progress, profile: str, mode, data: bytes, name: str = "") -> di
             hits += 1
             keys.add(item.key)
             keys.update(item.implies)
-    if facts and not hits and not (facts & set(linked)):
+    if facts and not hits:
         # Progress the save shows, none of it for this mode: probably the other mode's save.
-        raise SaveError("none of this save's progress belongs on this page. Is it a save for another "
-                        "mode (for example an Undead Nightmare save, RDR2ZOMBIESAVE…)?")
+        # Say what was found, so a wrong page or a lost file name is easy to spot.
+        raise SaveError(f"none of this save's progress belongs on this page. {describe(facts, name)} "
+                        f"Is it a save for another mode (for example an Undead Nightmare save, RDR2ZOMBIESAVE…)?")
     added = progress.apply_sync(profile, mode, keys, "save")
     items = mode.checklist_items()
     for k in added:
