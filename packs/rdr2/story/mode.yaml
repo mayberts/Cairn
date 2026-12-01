@@ -90,3 +90,8 @@ categories:
     colour: "#9bc46a"
     tracked: false
     shown: false
+    # Adapted from the Red Dead Wiki "Duchesses and other Animals" (revision 475531), CC BY-SA.
+    description: >-
+      Nest spots in Lemoyne's wetlands. Algernon Wasserman's third request in the stranger mission
+      "Duchesses and other Animals" asks for 25 gator eggs, so collecting them early saves time.
+      Spare eggs sell to butchers.
