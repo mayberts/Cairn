@@ -51,7 +51,7 @@ categories:
     name: Graves
     group: Collectibles
     colour: "#8c8c8c"
-    description: Named by number only; the real names are story spoilers.
+    description: Named by number only; the real names are story spoilers. Visit each to earn the Paying Respects achievement. Some appear only later in the story.
   - id: wilderness_chests
     name: Wilderness chests
     group: Collectibles
