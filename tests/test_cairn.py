@@ -999,3 +999,55 @@ def test_icons_load_without_signing_in(signin):
         assert c.get(path).status_code == 200, path
     html = c.get("/").text
     assert 'rel="icon" href="icons/cairn.svg"' in html and 'rel="manifest"' in html
+
+
+def test_jeanropke_rdr1_importer_builds_a_loadable_local_pack(tmp_path, monkeypatch):
+    """The personal-use RDRMap importer, run offline from a cache of fake data files."""
+    import importlib.util
+    import sys
+
+    spec = importlib.util.spec_from_file_location("import_jeanropke_rdr1", REPO_PACKS.parent / "tools" / "import_jeanropke_rdr1.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+
+    cache = tmp_path / "cache"
+    (cache / "data" / "undead").mkdir(parents=True)
+    (cache / "locales").mkdir()
+    (cache / "data" / "datasets.json").write_text(json.dumps({"datasets": [
+        {"id": "treasures", "path": "data/treasures.json", "mode": "base"},
+        {"id": "plants", "path": "data/plants.json", "mode": "base"},
+        {"id": "undead_cemeteries", "path": "data/undead/cemeteries.json", "mode": "undead"},
+        {"id": "brand_new", "path": "data/brand_new.json", "mode": "base"},
+    ]}))
+    (cache / "data" / "treasures.json").write_text(json.dumps([
+        {"key": "treasure_1", "marker_color": "gold", "modes": ["base"],
+         "markers": [{"key": "treasure_1", "x": 3214.5, "y": 2246.5, "z": 27.5}]}]))
+    (cache / "data" / "plants.json").write_text(json.dumps([
+        {"key": "red_sage", "marker_color": "green", "markers": [
+            {"key": "red_sage_0001", "x": 100, "y": 200, "z": 1, "modes": ["base", "undead"], "i18nKey": "red_sage"},
+            {"key": "red_sage_0001", "x": 110, "y": 210, "z": 1, "modes": ["base"], "i18nKey": "red_sage"}]}]))
+    (cache / "data" / "undead" / "cemeteries.json").write_text(json.dumps([
+        {"key": "cemeteries", "marker_color": "purple", "modes": ["undead"],
+         "markers": [{"key": "cemeteries_blk", "x": 6000, "y": 1000, "z": 0}]}]))
+    (cache / "locales" / "en.json").write_text(json.dumps({
+        "base.treasure_1.name": "Rhodes' Gold", "base.treasure_1.desc": "Dig here.",
+        "base.red_sage.name": "Red Sage", "undead.cemeteries_blk.name": "Blackwater"}))
+
+    out = tmp_path / "volume"
+    monkeypatch.setattr(sys, "argv", ["x", str(out), "--tiles-zoom", "0", "--cache", str(cache)])
+    tool.main()
+
+    game = load_game(out / "rdr1")
+    assert sorted(game.maps) == ["undead", "world"]
+    assert game.maps["world"].bounds == [[-5364, 0], [0, 7152]]
+    story, undead = game.modes["story"], game.modes["undead-nightmare"]
+    assert story.maps == ["world"] and undead.maps == ["undead"]
+    treasure = story.markers["marker:treasures/treasure_1"]
+    assert (treasure.name, treasure.lat, treasure.lng, treasure.notes) == ("Rhodes' Gold", -2246.5, 3214.5, "Dig here.")
+    assert story.categories["treasures"].tracked and not story.categories["red_sage"].tracked
+    # A repeated key gets a suffix; a plant in both modes lands in both.
+    assert {"marker:red_sage/red_sage_0001", "marker:red_sage/red_sage_0001-2"} <= set(story.markers)
+    assert "marker:red_sage/red_sage_0001" in undead.markers
+    assert undead.markers["marker:cemeteries/cemeteries_blk"].name == "Blackwater"
+    # The bundled checklists come along.
+    assert (out / "rdr1" / "story" / "checklists" / "story.yaml").is_file()
