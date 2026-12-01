@@ -110,6 +110,26 @@ PLACE_KEYS = {"emerald_ranch": "gfh_emerald_ranch_train_station", "fort_wallace"
 TOWNS = {"saint_denis", "blackwater", "armadillo", "valentine", "rhodes", "annesburg", "strawberry",
          "tumbleweed", "van_horn_trading_post"}
 NEAR, NEAR_TOWN = 6.5, 9.0  # map units (about 1.5 and 2 km)
+# Cards whose named place has no open position, checked by hand instead: each card was
+# drawn on Rockstar's map tiles and found where that place's own wiki page puts it
+# (docs/research/rdr2-story-collectibles.md, "The last 13 cigarette cards").
+CHECKED_CARDS = {
+    ("Artists, Writers & Poets", 1),          # Braithwaite Manor: in the middle of the manor grounds
+    ("Marvels of Travel & Locomotion", 7),    # Braithwaite Manor boathouse: on the lakeshore by the manor
+    ("Prominent Americans", 1),               # Southfield Flats: south-west of the larger pond
+    ("Stars of the Stage", 1),                # Robard Farm: "within the Southfield Flats, north of the larger lake"
+    ("Famous Gunslingers & Outlaws", 6),      # Fairvale Shanty: "far to the north of O'Creagh's Run"
+    ("Famous Gunslingers & Outlaws", 10),     # row names Fort Wallace & Bluewater Marsh; the card is in Bluewater Marsh
+    ("Fauna of North America", 1),            # Vetter's Echo: south-west of Hanging Dog Ranch
+    ("Flora of North America", 11),           # Vetter's Echo (same cabin)
+    ("The World's Champions", 1),             # Huron Glen: "roughly due west of the Van Horn Trading Post"
+    ("The World's Champions", 2),             # Clawson's Rest: "northeast of Cattail Pond and west of the Dakota River"
+    ("The World's Champions", 11),            # Clawson's Rest (same shack)
+    ("The World's Champions", 6),             # Old Trail Rise (north of the Scarlett Meadows horse shop)
+}
+# Cards whose position disagrees with the wiki and could not be explained: the text is
+# kept, with a warning.
+DOUBTFUL_CARDS = {("Breeds of Horses", 8)}  # wiki: Fort Wallace; the card is in Grizzlies East
 
 
 def page_link(title: str) -> str:
@@ -320,10 +340,15 @@ def cigarette_cards(rdomap: Path, packs: Path, cache: Path | None) -> None:
             target = re.match(r"\s*\[\[([^\]|]+)", where)
             spot = place(index, target.group(1) if target else plain(where))
             limit = NEAR_TOWN if spot and slug(target.group(1) if target else plain(where)) in TOWNS else NEAR
-            if not m or not spot or ((m["pos"][0] - spot[0]) ** 2 + (m["pos"][1] - spot[1]) ** 2) ** 0.5 > limit:
+            text_note = f"{plain(card)}. {plain(where)}, {plain(state)}: {plain(note)}"
+            if m and (set_name, number) in DOUBTFUL_CARDS:
+                text_note += (" Note: the wiki puts this card here, but this pin is somewhere else and the"
+                              " two sources disagree; check in-game.")
+            elif not m or ((set_name, number) not in CHECKED_CARDS and (
+                    not spot or ((m["pos"][0] - spot[0]) ** 2 + (m["pos"][1] - spot[1]) ** 2) ** 0.5 > limit)):
                 skipped.append(f"{set_name} #{number}")
                 continue
-            notes[m["id"]] = (f"{plain(card)}. {plain(where)}, {plain(state)}: {plain(note)}", page_link(page))
+            notes[m["id"]] = (text_note, page_link(page))
     out = [with_note(m, *notes[m["id"]]) if m["id"] in notes else m for m in markers]
     save(packs, "cigarette_cards", head, out, "card set pages " + ", ".join(revs))
     print(f"    no note (place unknown or does not fit): {', '.join(skipped)}")
