@@ -1147,3 +1147,17 @@ def test_save_import_endpoint(tmp_path, monkeypatch):
     # Garbage and oversized uploads are refused.
     assert c.post(base + "/sync/save", content=b"not a save").status_code == 400
     assert c.post(base + "/sync/save", content=b"x" * (2 * 1024 * 1024 + 1)).status_code == 413
+
+
+def test_save_links_without_a_save_format_do_not_stop_startup(tmp_path):
+    """An update can bring save: links while the volume keeps the player's own game.yaml."""
+    packs = tmp_path / "packs"
+    shutil.copytree(REPO_PACKS / "rdr1", packs / "rdr1")
+    game_file = packs / "rdr1" / "game.yaml"
+    game = yaml.safe_load(game_file.read_text())
+    del game["platforms"]["save"]
+    game_file.write_text(yaml.safe_dump(game))
+    mode = load_game(packs / "rdr1").modes["story"]
+    assert mode.save_items() and mode.save_format() is None
+    c = TestClient(create_app(packs, tmp_path / "db.sqlite"))
+    assert c.get("/api/games/rdr1/modes/story/progress").json()["save"]["set_up"] is False

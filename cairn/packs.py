@@ -542,7 +542,10 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                               f"is on both {save_seen[item.save]} and {item.key}")
             save_seen[item.save] = item.key
     if save_seen and mode.save_format() is None:
-        errors.append("checklist entries have save: but game.yaml has no platforms.save.format")
+        # Not fatal: a data volume can keep the player's own game.yaml while an update
+        # brings checklists with save: links. Save import is just off until it's added.
+        log.warning("%s/%s: checklist entries have save: but game.yaml has no platforms.save.format;"
+                    " save import is off for this mode", game.id, mode.id)
 
     markers_dir = path / "markers"
     for mfile in sorted(markers_dir.glob("*.yaml")) if markers_dir.is_dir() else []:
