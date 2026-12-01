@@ -83,7 +83,15 @@ Cairn reads all three arrays by their field names and reports `found:<hash>` for
 - **Alligator egg nests:** the game has 19 nests and RDOMap 20 spots.
 - **Treasure hunts:** 24 loot entries against 21 checklist entries, which can't be matched.
 - **Legendary fish, taxidermy and exotics:** no markers here to match.
-- **Dreamcatchers and graves:** they are discoverables, not collectables. Their names weren't found in the discoveries lists (`CMapDiscoverables`, which hold map locations such as `MAP_LANDMARK_VALLEY_VIEW`). Graves use the same two-letter codes as RDOMap (`DISCO_GRAVE_AM` and `sp_grave_am`), but where the save records them is still unknown.
+- **Dreamcatchers:** they are discoverables, not collectables. Their names weren't found in the discoveries lists (`CMapDiscoverables`, which hold map locations such as `MAP_LANDMARK_VALLEY_VIEW`) or the flags below.
+
+## Graves (used)
+
+The owner sent a save from just before and just after paying respects at one grave (2026-12-01, the finished story save). The one relevant change was a new record in a list of flags: struct `0x2439CA20`, 16 bytes each, holding a u32 value (field `0x7F35E4F5`) and a name hash (field `0x371C022C`). The new record was the hash of `ach_respect_<name>` for that grave. The same list also holds mission hashes and other flags.
+
+- **The nine names** come from the game's scripts (`ACH_RESPECT_<name>`, one per grave). Each pairs one-to-one with RDOMap's nine grave codes (`sp_grave_<initials>`) by the character's initials.
+- **Positions agree.** For the six graves that have a named map placement in femga's list, the placement is at our pin for that code, within 0.1 map units.
+- **No names in the pack.** The names would spoil the story, so `GRAVE_FLAGS` in `tools/import_rdr2_story_collectibles.py` keeps only the hashes, and the markers say `save: flag:0x...`. Cairn reads every set flag as `flag:<hash>`.
 
 ## Cigarette cards in the inventory
 
