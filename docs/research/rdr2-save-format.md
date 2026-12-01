@@ -90,7 +90,18 @@ Cairn reads all three arrays by their field names and reports `found:<hash>` for
 - **Alligator egg nests:** the game has 19 nests and RDOMap 20 spots.
 - **Treasure hunts:** 24 loot entries against 21 checklist entries, which can't be matched.
 - **Legendary fish, taxidermy and exotics:** no markers here to match.
-- **Dreamcatchers:** they are discoverables, not collectables. Their names weren't found in the discoveries lists (`CMapDiscoverables`, which hold map locations such as `MAP_LANDMARK_VALLEY_VIEW`) or the flags below.
+- **Dreamcatchers:** most aren't linked yet; see "Dreamcatchers" below.
+
+## Dreamcatchers (one linked)
+
+Finding a dreamcatcher discovers a place. The owner's before/after saves around one dreamcatcher (2026-12-01) moved one hash, `0xCB45F1D9`, from `CMapDiscoverables.NotYetDiscovered` to `Discovered`. Nothing else relevant changed.
+
+- **The discoveries lists** are arrays of name hashes (1,690 places in all, sorted by hash, so their order says nothing). Their array pointers keep the block number in the low 12 bits and the byte offset in the top 12. Cairn reads `Discovered` as `discovered:<hash>`.
+- **The game's own numbering.** The game's dreamcatcher script (`discoverable_generic_carriable`) turns a dreamcatcher's index, 0–19, into its discovery hash. This dreamcatcher is index 13. All 20 hashes are in `DREAMCATCHER_DISCOVERIES` in `tools/import_rdr2_story_collectibles.py`.
+- **RDOMap's numbering is different.** Each save also records where the player stood (struct `0x660FB7C3`, a big-endian float x, y, z at +16). Both saves put the player beside RDOMap's dreamcatcher 20, about 25 m away, not beside dreamcatcher 14. So unlike the bones, RDOMap's order can't be used. Each pin is linked only once a save shows which one it is (`DREAMCATCHER_PINS`), which so far is just pin 20.
+- **The owner's finished save** already had index 8 discovered. Its pin isn't known.
+
+To link the rest, a save made right after each dreamcatcher is enough. The new discovery gives the index, and the saved position gives the pin.
 
 ## Graves (used)
 

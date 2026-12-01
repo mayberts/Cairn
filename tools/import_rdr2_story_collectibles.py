@@ -185,6 +185,18 @@ GRAVE_FLAGS = [0xB4BE7DBA, 0x23FAD594, 0x4BE08662, 0x8B0DFDC9, 0xB11D7ED2, 0xD4D
                0x3C5A2AA1, 0x592620AE]
 
 
+# Dreamcatchers: finding one marks a place "discovered". The game's dreamcatcher script turns
+# its index (0-19) into these discovery hashes. RDOMap's numbering is NOT the game's, so each
+# pin is linked only once a save shows which one it is: the owner's before/after saves
+# (each also records where the player stood) tie game index -> RDOMap marker number.
+DREAMCATCHER_DISCOVERIES = [
+    0x4C52F50D, 0x1A13108E, 0x2EF53A52, 0xFEA259A5, 0xF39D439F, 0x09146E8D, 0xD5F18848, 0xEDA7B7B4,
+    0xBA7DD161, 0xF62D47A3, 0xA2E52114, 0x999F0E88, 0x9C77143C, 0xCB45F1D9, 0xBBDC5306, 0x6EA1B892,
+    0x562D87AA, 0x83E0630F, 0x79014D51, 0xDC6892F2,
+]
+DREAMCATCHER_PINS = {20: 13}  # RDOMap marker number -> game index, confirmed from saves
+
+
 def save_link(category: str, marker_id: str) -> str | None:
     """The save fact for a marker, or None. Bones were checked one by one against the game's own
     placements of bone_00 to bone_29; the rest follow RDOMap's order, which is the game's
@@ -201,6 +213,8 @@ def save_link(category: str, marker_id: str) -> str | None:
         return f"found:rock_{n - 1:02d}_{CARVING_REGIONS[n - 1]}"
     if category == "wilderness_chests" and prefix == "chest" and 1 <= n <= WILDERNESS_CHESTS:
         return f"found:wilderness_chest_{n:02d}"
+    if category == "dreamcatchers" and prefix == "dreamcatcher" and n in DREAMCATCHER_PINS:
+        return f"discovered:0x{DREAMCATCHER_DISCOVERIES[DREAMCATCHER_PINS[n]]:08x}"
     if category == "graves" and prefix == "grave" and 1 <= n <= len(GRAVE_FLAGS):
         return f"flag:0x{GRAVE_FLAGS[n - 1]:08x}"
     if category == "orchids" and prefix in ORCHIDS and 1 <= n <= ORCHIDS[prefix][1]:

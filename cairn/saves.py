@@ -24,7 +24,8 @@ rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       item the player carries (cigarette cards: "document_cig_card_gun_8"), and
       "found:<name>" for each collectable the save marks found ("bone_02",
       "rock_04_bgv", "wilderness_chest_12", "orchid_cigar_03"), and
-      "flag:<hash>" for each flag the save has set (graves visited).
+      "flag:<hash>" for each flag the save has set (graves visited), and
+      "discovered:<hash>" for each discovered place (dreamcatchers).
       The save stores only hashes of the names, so packs write the names and
       FACT_KEYS hashes them for comparison.
 """
@@ -148,6 +149,7 @@ RDR2_INVENTORY_ITEM, RDR2_ITEM, RDR2_COUNT = 0x8CE2CF3F, 0xF50C1B43, 0x02B6478E
 RDR2_KEY, RDR2_FOUND, RDR2_STATE, RDR2_FOUND_COUNT = 0xE9806307, 0x66593D26, 0x77A848C7, 0xD0D66478
 # Flag records: a u32 value and a name hash (field names not known).
 RDR2_FLAG_VALUE, RDR2_FLAG_KEY = 0x7F35E4F5, 0x371C022C
+RDR2_DISCOVERED = 0x78807D00  # field "Discovered", an array of name hashes
 
 
 def rdr2_key() -> bytes | None:
@@ -337,11 +339,34 @@ def rdr2_flags(data: bytes, key: bytes) -> set[int]:
     return flags
 
 
+def rdr2_discovered(data: bytes, key: bytes) -> set[int]:
+    """Name hashes in the save's list of discovered places (CMapDiscoverables.Discovered):
+    landmarks and homesteads, and dreamcatchers once found."""
+    pso = _Pso(data, key)
+    found: set[int] = set()
+    try:
+        for name, (_size, fields) in pso.structs.items():
+            array = next((f for f in fields if f[0] == RDR2_DISCOVERED and f[1] == RDR2_ARRAY), None)
+            if not array:
+                continue
+            for start in pso.records(name):
+                # Pointer: block number in the low 12 bits, byte offset in the top 12; then a u16 count.
+                ptr, _pad, n = struct.unpack_from(">IIH", pso.p, start + array[2])
+                _, base, blen = pso.blocks[(ptr & 0xFFF) - 1]
+                if (ptr >> 20) + 4 * n > blen:
+                    raise SaveError("the save file is damaged or incomplete")
+                found.update(struct.unpack_from(f">{n}I", pso.p, base + (ptr >> 20)))
+    except (struct.error, IndexError) as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    return found
+
+
 def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     facts = {f"mission:0x{h:08x}" for h, state in rdr2_missions(data, key).items() if state >= RDR2_DONE}
     facts |= {f"item:0x{h:08x}" for h in rdr2_inventory(data, key)}
     facts |= {f"found:0x{h:08x}" for h in rdr2_collectables(data, key)}
-    return facts | {f"flag:0x{h:08x}" for h in rdr2_flags(data, key)}
+    facts |= {f"flag:0x{h:08x}" for h in rdr2_flags(data, key)}
+    return facts | {f"discovered:0x{h:08x}" for h in rdr2_discovered(data, key)}
 
 
 def rdr2_fact_key(fact: str) -> str:
@@ -412,7 +437,7 @@ def describe(facts: set[str], name: str) -> str:
         listed = ", ".join(map(str, numbers[:12])) + (" …" if len(numbers) > 12 else "")
         parts.append(f"{labels.get(kind, kind)}s {listed}")
     for kind, n in sorted(hashed.items()):
-        label = {"item": "carried item", "found": "collectable", "flag": "flag"}.get(kind, kind)
+        label = {"item": "carried item", "found": "collectable", "discovered": "discovered place"}.get(kind, kind)
         parts.append(f"{n} {label}{'s' if n != 1 else ''}")
     file = f"File {name!r}" if name else "The browser sent no file name, so this"
     return f"{file} was read as having {' and '.join(parts) or 'nothing'} done."
