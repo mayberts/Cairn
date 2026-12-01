@@ -4,7 +4,7 @@ Usage:
     curl -s 'https://reddead.fandom.com/api.php?action=parse&page=Missions_in_Redemption_2&prop=wikitext|revid&format=json' > /tmp/missions.json
     uv run python tools/import_rdr2_missions.py /tmp/missions.json packs
 
-Writes packs/rdr2/story/checklists/story.yaml.
+Writes packs/rdr2/story/checklists/story.yaml and strangers.yaml.
 
 The source page is a per-chapter flowchart of mission branches, so a mission
 can appear on several branches. Each mission is listed once, in the chapter
@@ -119,6 +119,32 @@ SAVE_IDS = {
     "A Really Big Bastard": "sad4", "A New Future Imagined": "rabi3", "American Venom": "fin2",
 }
 
+# Stranger strands -> the game's id for each part, in order. From the same autosplitter
+# table; the ids the owner's saves contain all fit it (docs/research/rdr2-save-format.md).
+# None means no id is known for that part, and a save won't tick it. "The Ties That Bind Us"
+# has more ids in the saves than the wiki has parts, so only its first part is linked.
+STRANGER_IDS = {
+    "A Better World, A New Friend": ["rctax1", "rctax2"], "A Bright Bouncing Boy": ["rckpt1", "rckpt2"],
+    "A Fine Night For It": ["rcraw"], "A Fisher of Fish": ["rcfsh1", "rcfsh2"],
+    "A Test of Faith": ["rcdin1", "rcdin2"], "All That Glitters": ["reth"], "American Dreams": ["rsklr"],
+    "Arcadia for Amateurs": ["rmasn1", "rmasn2", "rmasn3", "rmasn4", "rmasn5"],
+    "Duchesses and other Animals": ["rcexo1", "rcexo2", "rcexo3", "rcexo4", "rcexo5", "rcexo6"],
+    "Fundraiser": ["refnd"], "Geology for Beginners": ["rcrkf1", "rcrkf2"],
+    "He's British, of Course": ["rktty1", "rktty2", "rktty3", "rktty4", "rktty5"],
+    "Idealism and Pragmatism for Beginners": ["rmayr1", "rmayr2", "rmayr3"], "No Good Deed": ["rcrle"],
+    "Oh, Brother": ["robt1", "robt2", "robt3"], "Smoking and other Hobbies": ["rccig"],
+    "The American Inferno, Burnt Out": ["rmllr1", "rmllr2", "rmllr3", "rmllr4", "rmllr5"],
+    "The Artist’s Way": ["rfma1", "rfma2", "rfma3", "rfma4"], "The Iniquities of History": ["rslvc1", "rslvc2"],
+    "The Mercies of Knowledge": ["rrtl1", "rrtl2", "rrtl3", "rrtl4", "rrtl5", "rrtl6", "rrtl7"],
+    "The Noblest of Men, and a Woman": ["rcal11"],
+    "Emmet Granger": ["rgun12"], "Flaco Hernandez": ["rgun2"], "Billy Midnight": ["rgun3"], "Black Belle": ["rgun5"],
+    "The Smell of the Grease Paint": ["roddf1", "roddf2"], "The Ties That Bind Us": ["rbwcg1", None, None, None],
+    "The Veteran": ["rwarv1", "rwarv2", "rwarv3", "rwarv4"],
+    "The Wisdom of the Elders": ["rhntn1", "rhntn2", "rhntn3", "rhntn4", "rhntn5"],
+}
+PARTS = {"Two": 2, "Three": 3, "Four": 4, "Five": 5, "Six": 6, "Seven": 7}
+NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII"]
+
 LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 
 
@@ -210,6 +236,35 @@ def add_save_ids(sections) -> None:
         raise SystemExit(f"SAVE_IDS names missions the page doesn't list: {', '.join(unknown)}")
 
 
+def build_strangers(wikitext: str) -> list[dict]:
+    """The page's "Stranger Side Missions" list, one entry per part, with save links."""
+    text = wikitext.split("==Stranger Side Missions==", 1)[1].split("\n==", 1)[0]
+    items: list[dict] = []
+    seen: set[str] = set()
+    for line in text.splitlines():
+        m = re.match(r"^(\*+)\s*\[\[([^\]|]+)(?:\|([^\]]+))?\]\](.*)$", line.strip())
+        if not m:
+            continue
+        target, name, rest = m.group(2).strip(), (m.group(3) or m.group(2)).strip(), m.group(4)
+        count = re.search(r"(Two|Three|Four|Five|Six|Seven)[ -]parts?", rest, re.I)
+        n = PARTS[count.group(1).title()] if count else 1
+        if name == "The Noblest of Men, and a Woman":
+            n = 1  # its four parts are the four gunslingers listed under it
+        ids = STRANGER_IDS.get(name, [])
+        for part in range(n):
+            title = f"{name} {NUMERALS[part]}" if n > 1 else name
+            item = {"id": slug(title), "name": title}
+            if part < len(ids) and ids[part]:
+                item["save"] = f"mission:{ids[part]}"
+            item["links"] = [WIKI + quote(target.replace(" ", "_"), safe="_(),'&!.’")]
+            items.append(item)
+            seen.add(name)
+    unknown = sorted(set(STRANGER_IDS) - seen)
+    if unknown:
+        raise SystemExit(f"STRANGER_IDS names strands the page doesn't list: {', '.join(unknown)}")
+    return items
+
+
 def main(src: Path, packs: Path) -> None:
     data = json.loads(src.read_text(encoding="utf-8"))["parse"]
     sections = build(data["wikitext"]["*"])
@@ -225,6 +280,13 @@ def main(src: Path, packs: Path) -> None:
     )
     body = {"name": "Story missions", "group": "Story", "order": 10, "sections": sections}
     out.write_text(header + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+    strangers = build_strangers(data["wikitext"]["*"])
+    out2 = out.parent / "strangers.yaml"
+    body2 = {"name": "Strangers", "group": "Side missions", "order": 20,
+             "sections": [{"id": "strangers", "name": "Stranger side missions", "items": strangers}]}
+    out2.write_text(header.replace("Re-running", "The honor missions are in story.yaml.\n# Re-running")
+                    + yaml.safe_dump(body2, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+    print(f"  strangers: {len(strangers)} parts, {sum(1 for i in strangers if 'save' in i)} linked -> {out2}")
     for s in sections:
         print(f"  {s['name']}: {len(s['items'])}")
     print(f"  total: {sum(len(s['items']) for s in sections)} -> {out}")
