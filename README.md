@@ -145,7 +145,7 @@ git clone --depth 1 https://github.com/Z-eus/RDR2-Cigarette-Card-Location.git /t
 uv run python tools/import_rdr2_story_collectibles.py /tmp/rdomap /tmp/cards packs
 ```
 
-Then add the descriptions (orchid species from RDOMap; legendary animals, legendary fish and rock carvings from the Red Dead Wiki, CC BY-SA):
+Then add the descriptions (orchid species from RDOMap; the rest from the Red Dead Wiki, CC BY-SA: legendary animals and fish, rock carvings, dinosaur bones, dreamcatchers, cigarette cards, graves without names, towns, and Online fast travel and wild flowers). It edits files both importers write, so run it after `import_rdr2_story_collectibles.py` and `import_jeanropke.py`:
 
 ```bash
 uv run python tools/import_rdr2_story_notes.py /tmp/rdomap packs
