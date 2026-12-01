@@ -6,106 +6,125 @@
 - id: dreamcatcher-01
   name: Dreamcatcher 1
   pos: [-35.7346, 115.9319]
+  save: discovered:0x2ef53a52
   notes: 'Ambarino - Grizzlies East: Between Cotorra Springs and Bacchus Bridge north of the railroad
     tracks.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-02
   name: Dreamcatcher 2
   pos: [-33.6818, 140.5428]
+  save: discovered:0xfea259a5
   notes: 'Ambarino - Grizzlies East: Northeast of the "O" in "Ambarino". Southwest of The Loft.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-03
   name: Dreamcatcher 3
   pos: [-47.8982, 96.6686]
+  save: discovered:0x4c52f50d
   notes: 'Ambarino - Grizzlies West: On the hill northeast of Cattail Pond, south of the "S" in west.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-04
   name: Dreamcatcher 4
   pos: [-42.5491, 103.6751]
+  save: discovered:0x1a13108e
   notes: 'Ambarino - Grizzlies West: North of the road between Cattail Pond and Window Rock, due north
     of the "t" in Dakota River.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-05
   name: Dreamcatcher 5
   pos: [-67.8894, 103.144]
+  save: discovered:0xdc6892f2
   notes: 'New Hanover - The Heartlands: Between the lettering of the Dakota River and Flatneck Station.
     The dream catcher is located on a cliff on a dead tree.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-06
   name: Dreamcatcher 6
   pos: [-63.6177, 136.5295]
+  save: discovered:0x9c77143c
   notes: 'Lemoyne - Emerald Ranch: South of the Lemoyne border, northwest of Aberdeen Pig Farm, due west
     of the "p" in pig, on a grassy hill.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-07
   name: Dreamcatcher 7
   pos: [-63.2518, 122.3659]
+  save: discovered:0x562d87aa
   notes: 'New Hanover - The Heartlands: In the "N" of The Heartlands.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-08
   name: Dreamcatcher 8
   pos: [-60.2147, 110.9696]
+  save: discovered:0x6ea1b892
   notes: 'New Hanover - The Heartlands: West of the "E" of the "New" in New Hanover west of the railroad
     tracks.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-09
   name: Dreamcatcher 9
   pos: [-59.6029, 102.9185]
+  save: discovered:0x79014d51
   notes: 'New Hanover - Valentine: West of Caliban''s Seat on the north side of the road that runs parallel
     to the riverbank.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-10
   name: Dreamcatcher 10
   pos: [-54.9358, 102.7631]
+  save: discovered:0x83e0630f
   notes: 'New Hanover - Valentine: South of the first "E" of Valentine.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-11
   name: Dreamcatcher 11
   pos: [-55.4058, 130.9038]
+  save: discovered:0x999f0e88
   notes: 'New Hanover - Emerald Ranch: In the words "New Hanover" between the "A" and the "N" in the Heartland
     Overflow.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-12
   name: Dreamcatcher 12
   pos: [-53.6959, 113.0114]
+  save: discovered:0xbbdc5306
   notes: 'New Hanover - Valentine: North of the "K" of Citadel Rock just above the railroad tracks.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-13
   name: Dreamcatcher 13
   pos: [-52.4104, 137.6598]
+  save: discovered:0xf62d47a3
   notes: 'New Hanover - Emerald Ranch: In the "O" of New Hanover.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-14
   name: Dreamcatcher 14
   pos: [-66.8315, 142.1169]
+  save: discovered:0xa2e52114
   notes: 'New Hanover - Emerald Ranch: Desc = Attain 100% Completion.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-15
   name: Dreamcatcher 15
   pos: [-50.4941, 147.6526]
+  save: discovered:0xba7dd161
   notes: 'New Hanover - Annesburg: South of the Elysian Pool and east of the "E" of "Hanover" in New Hanover
     lettering.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-16
   name: Dreamcatcher 16
   pos: [-45.5681, 151.2952]
+  save: discovered:0xeda7b7b4
   notes: 'New Hanover - Annesburg: On the top of the hill southwest of Annesburg. Halfway between the
     "D" of the lettering of "Roanoke Ridge, and the Kamassa River.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-17
   name: Dreamcatcher 17
   pos: [-42.2588, 149.9328]
+  save: discovered:0x09146e8d
   notes: 'New Hanover - Annesburg: Between the second "N" and the "E" of Annesburg''s lettering. Just
     above the letters.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-18
   name: Dreamcatcher 18
   pos: [-43.6248, 152.5394]
+  save: discovered:0xd5f18848
   notes: 'New Hanover - Annesburg: South of the "U" of Annesburg, west of the sharp bend of a path.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-19
   name: Dreamcatcher 19
   pos: [-38.4002, 150.8465]
+  save: discovered:0xf39d439f
   notes: 'New Hanover - Annesburg: On the hillside between the Kamassa River and Deer Cottage.'
   links: ['https://reddead.fandom.com/wiki/Dreamcatchers']
 - id: dreamcatcher-20
