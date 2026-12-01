@@ -211,3 +211,30 @@ Web searches (extended) for an official Rockstar RDR1 map, Creative Commons RDR1
 - **The Steam guide's map and data source** (host not reachable).
 - **Repositories on gitee.com and Nexus Mods** (blocked or 403).
 - **Game-file extraction** (for example Red-Mods' decompiled RDR1 scripts, or the `Foxxyyy` tools) would give exact positions. It is not recommended: the content is Rockstar's, and Cairn's rule against game-file extracts applies.
+
+## Third search: map images (2026-12-01)
+
+Looked for an RDR1 map image that Cairn could ship or link to. Nothing usable was found.
+
+| Candidate | Licence | Verdict |
+|-----------|---------|---------|
+| [brennanthenerd, "Red Dead Redemption Inspired Map"](https://www.deviantart.com/brennanthenerd/art/Red-Dead-Redemption-Inspired-Map-803130733) (DeviantArt, 2700×3300) | "© 2019 - 2026 brennanthenerd" | Not usable: all rights reserved, and an "inspired" original-character map, not the game's geography. |
+| [VGCartography, "Red Dead Redemption \| Combined World Map"](https://www.deviantart.com/vgcartography/art/Red-Dead-Redemption-%7C-Combined-World-Map-992745243) (3568×2867) | "© 2023 - 2026 VGCartography" | Not usable: all rights reserved, and the terrain is "the satellite imagery map extracted by DuPzOr" (game files). |
+| [ireddead.com "Map of RDR (unofficial)"](https://www.ireddead.com/rdr/images/map-of-rdr-unofficial-485) | Site copyright notice | Not usable. |
+| [JFlynnXYZ/RDR_DetailedGameMap](https://github.com/JFlynnXYZ/RDR_DetailedGameMap) | CC BY 4.0, over Rockstar's traced map | As before: not an open map. |
+| Wikimedia Commons | — | No RDR1 map found. |
+
+Conclusion: the realistic options are an image the player supplies in their own data volume (not shipped), or an original schematic map drawn for Cairn.
+
+## jeanropke RDRMap: personal-use importer (2026-12-01)
+
+The owner reports jeanropke has said yes informally; there is still no licence. So the data is used only through `tools/import_jeanropke_rdr1.py`, which downloads it at run time into the user's own data volume. Nothing from RDRMap is committed or put in the Docker image.
+
+What the site serves (all under `https://jeanropke.github.io/RDRMap/`):
+
+- `data/datasets.json`: 31 datasets (20 base game, 11 *Undead Nightmare*), each a list of categories `{key, icon, marker_color, modes, collectible?, markers: [{key, x, y, z, i18nKey?, modes?}]}`. 2,199 markers in all, including 1,030 plants that appear in both modes.
+- `locales/en.json`: names and descriptions keyed `<mode>.<key>.name` / `.desc`, falling back to the category key. Every marker has a name.
+- Coordinates: `x`, `y` are pixels on a 7152×5364 base image (`coordinateSpace: image-pixels-v1` in the bundle). Cairn uses an image map of that size, with `pos: [-y, x]`.
+- Tiles: `https://map-tiles.b-cdn.net/assets/rdr2/{base|undead}/{z}/{x}_{y}.png?v=2`, 256 px, zoom 8–13, zoom 13 native, with tile (4064, 4064) at zoom 13 holding pixel (0, 0). At zoom 12 the map is 14×11 tiles (3576×2682), at 13 it is 28×21. The importer stitches one zoom level into a JPEG per mode, downloading each tile once.
+
+The importer folds RDRMap's categories into about 25 Cairn categories, one per dataset; plants stay one category per species. Collectibles (treasures, gang hideouts, bounties, outfit scraps, weapons, chests, supply boxes, cemeteries, town defense, rescues) count towards progress. Missions, activities, places and plants are landmarks. Story mission starts start hidden because their names are spoilers and markers have no spoiler levels.

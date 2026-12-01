@@ -179,6 +179,18 @@ curl -s 'https://reddead.fandom.com/api.php?action=parse&page=Missions_in_Redemp
 uv run python tools/import_rdr2_missions.py /tmp/missions.json packs
 ```
 
+### Red Dead Redemption map (personal use only)
+
+jeanropke's [RDRMap](https://jeanropke.github.io/RDRMap/) has RDR1 markers and map tiles but no licence, so Cairn does not ship them. With the author's permission you can build a map for your own server. The importer downloads his data and tiles and writes a complete `rdr1` pack (the bundled checklists plus a map and markers for Story and Undead Nightmare) into a folder you choose:
+
+```bash
+uv run --with pillow python tools/import_jeanropke_rdr1.py /path/to/cairn-data/packs --cache /tmp/rdrmap-cache
+```
+
+Point it at the `packs` folder of your data volume, or build elsewhere and copy the resulting `rdr1` folder over `packs/rdr1` there, then restart Cairn. Saved progress is in the database and is not affected. Do not commit or publish the output. `--tiles-zoom 13` gives a sharper (7152×5364) map; `--tiles-zoom 0` skips the tiles.
+
+When a later Cairn update changes the bundled RDR1 pack, Cairn keeps your copy (and logs it as kept); re-run the importer to pick up the changes.
+
 Re-import the Stardew Valley checklists from the Stardew Valley Wiki's API (see [docs/research/stardew-sources.md](docs/research/stardew-sources.md)):
 
 ```bash
