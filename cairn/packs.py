@@ -99,11 +99,18 @@ class Marker:
     notes: str = ""
     links: list[str] = field(default_factory=list)
     variant: str | None = None
+    # Save-file fact that marks this marker done when a save is imported, as on checklist
+    # entries. It comes with the pack; the app never edits it.
+    save: str | None = None
 
     @property
     def key(self) -> str:
         """Progress key. Item types share one key space, so each has a prefix."""
         return f"marker:{self.category}/{self.id}"
+
+    @property
+    def implies(self) -> list[str]:
+        return []
 
     def to_yaml(self, default_map: str) -> dict[str, Any]:
         out: dict[str, Any] = {"id": self.id, "name": self.name}
@@ -116,6 +123,8 @@ class Marker:
             out["links"] = list(self.links)
         if self.variant is not None:
             out["variant"] = self.variant
+        if self.save:
+            out["save"] = self.save
         return out
 
     def to_api(self) -> dict[str, Any]:
@@ -224,9 +233,11 @@ class Mode:
         save = self.game.platforms.get("save")
         return str(save.get("format")) if isinstance(save, dict) and save.get("format") else None
 
-    def save_items(self) -> dict[str, ChecklistItem]:
-        """Checklist entries linked to a save-file fact, by fact."""
-        return {i.save: i for i in self.checklist_items().values() if i.save}
+    def save_items(self) -> dict[str, ChecklistItem | Marker]:
+        """Checklist entries and markers linked to a save-file fact, by fact."""
+        linked: dict[str, ChecklistItem | Marker] = {m.save: m for m in self.markers.values() if m.save}
+        linked.update((i.save, i) for i in self.checklist_items().values() if i.save)
+        return linked
 
     def summary(self) -> dict[str, Any]:
         return {"id": self.id, "name": self.name}
@@ -541,11 +552,6 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                 errors.append(f"checklists/{item.checklist}: save fact {item.save!r} "
                               f"is on both {save_seen[item.save]} and {item.key}")
             save_seen[item.save] = item.key
-    if save_seen and mode.save_format() is None:
-        # Not fatal: a data volume can keep the player's own game.yaml while an update
-        # brings checklists with save: links. Save import is just off until it's added.
-        log.warning("%s/%s: checklist entries have save: but game.yaml has no platforms.save.format;"
-                    " save import is off for this mode", game.id, mode.id)
 
     markers_dir = path / "markers"
     for mfile in sorted(markers_dir.glob("*.yaml")) if markers_dir.is_dir() else []:
@@ -596,11 +602,24 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                 notes=str(raw.get("notes") or ""),
                 links=[str(u) for u in raw.get("links") or []],
                 variant=var,
+                save=str(raw["save"]) if raw.get("save") else None,
             )
             if marker.key in mode.markers:
                 errors.append(f"{where}: duplicate id {mid!r}")
                 continue
             mode.markers[marker.key] = marker
+
+    for marker in mode.markers.values():
+        if marker.save:
+            if marker.save in save_seen:
+                errors.append(f"markers/{marker.category}: save fact {marker.save!r} "
+                              f"is on both {save_seen[marker.save]} and {marker.key}")
+            save_seen[marker.save] = marker.key
+    if save_seen and mode.save_format() is None:
+        # Not fatal: a data volume can keep the player's own game.yaml while an update
+        # brings save: links. Save import is just off until it's added.
+        log.warning("%s/%s: entries have save: but game.yaml has no platforms.save.format;"
+                    " save import is off for this mode", game.id, mode.id)
 
     problems.extend(prefix + e for e in errors)
     return mode
@@ -728,7 +747,9 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
       with the bundled version; one they changed (markers placed, edited or
       deleted in the app) is merged: the user's markers are kept as they are,
       and markers the bundle has added since the last install are appended. A
-      bundled marker the user deleted is not brought back.
+      bundled marker the user deleted is not brought back. Save links (save:)
+      on the user's copies of bundled markers follow the bundle, because they
+      belong to the pack and the app never edits them.
 
     What was installed is recorded in <target>/.cairn-bundle.json. Volumes
     from before that record existed are treated as unchanged by the user,
@@ -786,15 +807,18 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
                     if isinstance(m, dict) and m.get("id") not in have
                     and (previously is None or m.get("id") not in previously)
                 ]
-                if added:
-                    current = _read_yaml(dest) or []
+                current = _read_yaml(dest) or []
+                relinked = _relink_saves(current, bundled)
+                if added or relinked:
                     dest.write_text(
                         MARKER_FILE_HEADER
                         + yaml.safe_dump(current + added, sort_keys=False, allow_unicode=True, width=100,
                                          default_flow_style=None),
                         encoding="utf-8",
                     )
-                    report["updated"].append(f"{key} (+{len(added)} markers)")
+                    what = [f"+{len(added)} markers"] if added else []
+                    what += [f"{relinked} save links"] if relinked else []
+                    report["updated"].append(f"{key} ({', '.join(what)})")
                 continue
 
             if key in files and _sha256(dest) != files[key]:
@@ -814,6 +838,21 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
         if paths:
             log.warning("Bundled packs %s: %s", kind, ", ".join(paths))
     return report
+
+
+def _relink_saves(current: list, bundled: list) -> int:
+    """Give the user's copies of bundled markers the bundle's save: links. Returns how many changed."""
+    links = {m["id"]: m.get("save") for m in bundled if isinstance(m, dict) and "id" in m}
+    changed = 0
+    for m in current:
+        if not isinstance(m, dict) or m.get("id") not in links or m.get("save") == links[m["id"]]:
+            continue
+        if links[m["id"]]:
+            m["save"] = links[m["id"]]
+        else:
+            m.pop("save", None)
+        changed += 1
+    return changed
 
 
 def slugify(text: str) -> str:

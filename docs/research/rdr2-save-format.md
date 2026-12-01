@@ -9,6 +9,8 @@ Checked 2026-12-01 against the owner's own PC saves: a 25.4% autosave after "Pou
 - **definitelynotcrab/rdr2_asl**, a LiveSplit autosplitter that has no licence. Its table of mission ids and names was used as a lead. Each id was then hashed and looked up in the owner's saves. Only the facts (which id is which mission) are used, and they are written out in `tools/import_rdr2_missions.py`. None of its code or wording is used.
 - **femga/rdr3_discoveries** (no licence). Its game asset names were hashed to find the names `bone_NN` and `wilderness_chest_NN` (below). Nothing from it is used in Cairn.
 - **jeanropke/RDOMap and RDR2CollectorsMap** (Unlicense). Their item names were hashed the same way. They use their own names, not the game's, so nothing matched.
+- **creativewild/rdr2-scripts-decompiled** (the game's own scripts, decompiled; no licence). Read only for the names they use (`bone_00`, `rock_04_bgv`, `orchid_cigar_03`, card set order), which were then checked against the saves. None of it is copied into Cairn.
+- **Cigarette card names:** see "Cigarette cards in the inventory" below.
 
 ## Layout
 
@@ -47,16 +49,64 @@ The `CODE` section has a struct with a `missions` array field. Each item is 12 b
 
 **Not linked yet:** Good, Honest, Snake Oil; Lost and Not Quite Found; Fatherhood and Other Dreams; Archeology for Beginners; Honor, Amongst Thieves; The Landowning Classes; The Best of Women. The 84% save has finished ids that aren't mapped (`mry1`, `mry3`, `rhmrb`, `rehec1`, `rmob02`, `rbch11`, `rabi22`, two unresolved hashes and others), and some of these are probably those missions. A pair of saves from just before and just after one of them will settle it (`tools/check_rdr2_save_key.py --all` lists them).
 
-## Collectables (found, not used yet)
+## Collectables (used)
 
-Also in `CODE`, a struct with three arrays:
+Also in `CODE` is a struct with three arrays. Their item structs share a `key` field, the hash of the collectable's name:
 
-| Array | Item | Contents so far |
-|-------|------|-----------------|
-| `uniquefindAndKeepItems` | `key` hash, `found` (u8) | 106 items: 24 unknown, then `wilderness_chest_01` to `_82` in order |
-| `uniqueFindAndTurnInItems` | `key` hash, `state` enum | 435 items: `bone_00` to `bone_29` first (dinosaur bones), then 405 unknown |
-| `infinateFindAndTurnInItem` | `key`, `foundCount`, `turnedInCount` | `gator_eggs` and two unknown counters |
+| Array | Item | Contents |
+|-------|------|----------|
+| `uniquefindAndKeepItems` | `key`, `found` (u8) | 106: `treasure_hunt_loot_01`–`_24`, then `wilderness_chest_01`–`_82` |
+| `uniqueFindAndTurnInItems` | `key`, `state` (0 not found, 1 found, 2 turned in) | 435, in this order: `bone_00`–`_29`, `rock_00_grz`–`rock_09_roa`, 190 single orchids (`orchid_<kind>_NN`), 144 cigarette cards, `legendary_fishing_spot_01`–`_14`, `legendary_fish_01`–`_14`, `gator_egg_nest_01`–`_19`, taxidermy orders and exotics |
+| `infinateFindAndTurnInItem` | `key`, `foundCount`, `turnedInCount` | `gator_eggs`, `carolina_parakeets` and one other |
 
-The 84% save has one bone (`bone_02`) in state 2, two "keep" items found, and 14 turn-in items in state 1. The game's numbering (`bone_00` to `bone_29`) is not RDOMap's (`sp_dino_bone_1` to `_30`), and it isn't known which is which. Mapping these needs a save from just before and just after picking up one known item. Cigarette cards, dreamcatchers, rock carvings and orchids have not been found by name yet.
+Cairn reads all three arrays by their field names and reports `found:<hash>` for each entry that is found (or counted at least once). Packs write `save: found:<name>`, or `found:0x<hash>` when the name isn't known.
 
-`CMapDiscoverables` (`Discovered` and `NotYetDiscovered` lists) and stat records (`statId`, `Data`) are there too, unmapped.
+**Where the names came from.**
+- The decompiled single-player scripts (creativewild/rdr2-scripts-decompiled, game build 1491.50; Rockstar's code, read only for names) were the main source. Every name literal in about 100 collectable-related scripts, plus numbered variants, was hashed against the save's lists. This named all but the cards and four other entries.
+- The scripts also show how the game decides which item a spot is: a world spot's scenario point radius is its index in the category (`dino_bones`, `rock_carvings`), and the game turns that index into the item.
+
+**How each kind is tied to Cairn's markers.**
+- **Dinosaur bones (30, exact).** femga/rdr3_discoveries (no licence; used for coordinates only) lists the game's map placements (imaps) with world coordinates, including `bone_00`–`bone_29`. For the 21 bones that have one, the placement is within 0.03 map units (a few metres) of marker `bone-(NN+1)`, and the next nearest marker is far away. The other 9 follow the same numbering. So RDOMap's `sp_dino_bone_NN` is the game's `bone_(NN-1)`.
+- **Rock carvings (10, by region).** Each name carries its region:
+  - `grz`: Mount Hagen and Whinyard Strait
+  - `cml`: Bacchus Station and west of Cumberland Forest
+  - `bgv`: Owanjila and north of Strawberry
+  - `hrt`: Flatneck and Moonstone Pond
+  - `roa`: Roanoke and Elysian Pool
+
+  RDOMap's markers 1–10 fall in exactly that region order, two per region. The order inside each pair follows RDOMap, as it did for the bones.
+- **Cigarette cards (141, exact).** The 144 cards sit in the list as 12 sets of 12, in the set order of the game's card-collecting script: GUN, ART, LND, GRL, PLT, ACT, AML, VEH, SPT, INV, HOR, PAM. Their names weren't found, so the pack lists their hashes (`CARD_FOUND` in `tools/import_rdr2_story_collectibles.py`). Checked: every card the owner's saves mark found (2 in the 25.4% save, 8 in the 84% one) is a card the same save holds in its inventory (below).
+- **Wilderness chests (82 of 83, by order).** RDOMap's 1–82 are linked to `wilderness_chest_01`–`_82`. Two things back this. The chest script treats 75 and 76 as a pair, and RDOMap has them at the same spot. It also groups 69–72, and RDOMap puts all four in New Austin. RDOMap's 83rd chest has no game entry. Not confirmed one by one: the owner's saves have no chests opened.
+- **Orchids (130 of 187, by order).** Ten kinds have as many RDOMap markers as the game has entries, and these are linked in RDOMap's order. Ghost (11 vs 10), lady slipper (16 vs 15) and sparrow's egg (30 vs 25) are not linked: RDOMap lists extra spots, so its order can't be trusted for them.
+
+**Not linked.**
+- **Alligator egg nests:** the game has 19 nests and RDOMap 20 spots.
+- **Treasure hunts:** 24 loot entries against 21 checklist entries, which can't be matched.
+- **Legendary fish, taxidermy and exotics:** no markers here to match.
+- **Dreamcatchers and graves:** they are discoverables, not collectables. Their names weren't found in the discoveries lists (`CMapDiscoverables`, which hold map locations such as `MAP_LANDMARK_VALLEY_VIEW`). Graves use the same two-letter codes as RDOMap (`DISCO_GRAVE_AM` and `sp_grave_am`), but where the save records them is still unknown.
+
+## Cigarette cards in the inventory
+
+Cards live in the player's **inventory**. This is the struct `0x8CE2CF3F` (its name is unknown), 48 bytes per item:
+
+- the item's name hash at +24
+- a u64 count at +40
+- 64-bit ids at +8 and +16
+
+Its fields are named only by hashes (`0xF50C1B43` is the item, `0x02B6478E` the count). A card's item name is `document_cig_card_<set>_<number>`:
+
+| Set | Code | Set | Code |
+|-----|------|-----|------|
+| Amazing Inventions | `inv` | Fauna of North America | `aml` |
+| Artists, Writers & Poets | `art` | Flora of North America | `plt` |
+| Breeds of Horses | `hor` | Marvels of Travel & Locomotion | `veh` |
+| Fairest Flowers & Gems of Beauty | `grl` | Prominent Americans | `pam` |
+| Famous Gunslingers & Outlaws | `gun` | Stars of the Stage | `act` |
+| The World's Champions | `spt` | Vistas, Scenery & Cities of America | `lnd` |
+
+- **Where the names came from.** The pattern came from a RedM resource's card images (Sadicius/tilp-hdrp-collectablecards, used only for the naming hint). The set codes were found by hashing every 2–5 letter code against the save's item list. Only the 12 above give whole sets of 1–12; the longer "hits" are single random collisions.
+- **The numbers match the wiki's.** The game's own text for each card (a public text dump, PichotM's `some_gxt_rdr3.txt` gist, keyed by the hash of `<item>_desc`) reads, for example, "An illustration of Black Belle" for `gun_8`. Every one of the 141 card markers was checked this way, and each names the same card as the wiki row its marker came from. The only differences are spelling ("Agnès"/"Agnes") and one the wiki calls a Bluejay where the game says Bluebird (Fauna #3).
+- **What it shows.** The inventory holds the cards the player **has**: 2 in the 25.4% save and 8 in the 84% one. It was used to check the card hashes above. Cairn links card markers to the found state instead, which stays set after a card leaves the satchel. The reader still reports carried items as `item:<hash>`.
+- **Not linked.** The two "unconfirmed" duplicate markers have no card number. Three cards have no marker (Famous Gunslingers #1, Flora #10, Fairest Flowers #1).
+
+Stat records (`statId`, `Data`) are in the save too, unmapped.

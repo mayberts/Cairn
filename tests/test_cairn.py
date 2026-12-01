@@ -1207,14 +1207,16 @@ def test_save_name_can_come_from_the_query_string(tmp_path, monkeypatch):
     assert r.status_code == 400 and "RDR2ZOMBIESAVE1.SAV" in r.json()["detail"]
 
 
-def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave) Test (1.0%)") -> bytes:
+def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave) Test (1.0%)",
+                   items: dict[str, int] | None = None, collectables: dict[str | int, int] | None = None) -> bytes:
     """A minimal Red Dead Redemption 2 PC save in the real layout (docs/research/rdr2-save-format.md):
-    {mission id: state}, where 2 and above means finished."""
+    {mission id: state}, where 2 and above means finished, {carried item: count}, and
+    {collectable name or hash: state}, where 1 is found and 2 turned in."""
     import struct
 
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-    from cairn.saves import RDR2_MISSIONS, joaat
+    from cairn.saves import RDR2_COUNT, RDR2_INVENTORY_ITEM, RDR2_ITEM, RDR2_KEY, RDR2_MISSIONS, RDR2_STATE, joaat
 
     holder, item, enum = 0x8ABD2499, 0x03A83D72, 0x178A6A5F
 
@@ -1225,6 +1227,9 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         (holder, struct_def(32, [(0x3521B964, 6, 0, 8, 0), (0x100, 12, 0, 0, item), (RDR2_MISSIONS, 13, 0, 16, 1)])),
         (enum, struct.pack(">III", 0x01000006, 0, 0) + b"".join(struct.pack(">IIII", 0x1000 + v, 0, 0, v) for v in range(6))),
         (item, struct_def(12, [(0xE6E17F14, 11, 7, 0, 0), (0xE4BB5967, 14, 1, 4, enum), (0x4CA303AA, 6, 0, 8, 0)])),
+        (RDR2_INVENTORY_ITEM, struct_def(48, [(0xD8CBE729, 31, 0, 8, 0), (RDR2_ITEM, 11, 7, 24, 0),
+                                              (0x72F3252E, 6, 0, 28, 0), (RDR2_COUNT, 31, 0, 40, 0)])),
+        (0x029A4C1D, struct_def(8, [(RDR2_KEY, 11, 7, 0, 0), (RDR2_STATE, 14, 1, 4, enum)])),
     ]
     head = 12 + 8 * len(defs)
     index, body = b"", b""
@@ -1235,9 +1240,21 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
     records = b"".join(struct.pack(">III", joaat(m), s, 1000 + i) for i, (m, s) in enumerate(missions.items()))
     holder_data = bytearray(32)
     struct.pack_into(">IIHH", holder_data, 16, 2, 0, len(missions), len(missions))  # pointer to block 2, offset 0
-    psin = b"PSIN" + struct.pack(">I", 16 + 32 + len(records)) + b"p" * 8 + bytes(holder_data) + records
-    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 32, 1, 0, 2) \
-        + struct.pack(">IIII", holder, 16, 0, 32) + struct.pack(">IIII", item, 48, 0, len(records))
+    carried = b""
+    for i, (name, count) in enumerate((items or {}).items()):
+        rec = bytearray(48)
+        struct.pack_into(">QI", rec, 8, i + 1, 0)
+        struct.pack_into(">II", rec, 24, joaat(name), 0x409F50CB)
+        struct.pack_into(">Q", rec, 40, count)
+        carried += bytes(rec)
+    found = b"".join(struct.pack(">II", k if isinstance(k, int) else joaat(k), v)
+                     for k, v in (collectables or {}).items())
+    psin = b"PSIN" + struct.pack(">I", 16 + 32 + len(records) + len(carried) + len(found)) + b"p" * 8 \
+        + bytes(holder_data) + records + carried + found
+    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 64, 1, 0, 4) \
+        + struct.pack(">IIII", holder, 16, 0, 32) + struct.pack(">IIII", item, 48, 0, len(records)) \
+        + struct.pack(">IIII", RDR2_INVENTORY_ITEM, 48 + len(records), 0, len(carried)) \
+        + struct.pack(">IIII", 0x029A4C1D, 48 + len(records) + len(carried), 0, len(found))
     plain = bytearray(b"RSAV" + struct.pack("<IIII", 3, 0xB0, 0, 0))
     plain += bytes(0xB0 - len(plain)) + b"CODE" + bytes(12) + psin + pmap + psch + b"ENDS" + bytes(12)
     plain += bytes(-len(plain) % 16)
@@ -1298,5 +1315,66 @@ def test_rdr2_mission_save_ids_are_unique_and_known():
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     linked = load_game(REPO_PACKS / "rdr2").modes["story"].save_items()
-    assert {fact.split(":", 1)[1] for fact in linked} == set(m.SAVE_IDS.values())
+    assert {fact.split(":", 1)[1] for fact in linked if fact.startswith("mission:")} == set(m.SAVE_IDS.values())
     assert len(set(m.SAVE_IDS.values())) == len(m.SAVE_IDS) == 116
+
+
+def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
+    """Collectables the save marks found tick their map markers; unfound ones (state 0) don't."""
+    key = bytes(range(192, 224))
+    monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    save = make_rdr2_save(key, {"wnt1": 5}, items={"consumable_coffee": 3}, collectables={
+        "bone_02": 2, "bone_03": 0, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,
+        0x91377FF2: 1,  # Famous Gunslingers card 8, known only by hash
+    })
+    r = c.post("/api/games/rdr2/modes/story/sync/save", content=save)
+    assert r.status_code == 200, r.text
+    assert sorted(r.json()["added"]) == [
+        "check:story/outlaws-from-the-west",
+        "marker:cigarette_cards/famous-gunslingers-outlaws-08",
+        "marker:dinosaur_bones/bone-03",
+        "marker:orchids/cigar-03",
+        "marker:rock_carvings/carving-05",
+        "marker:wilderness_chests/chest-12",
+    ]
+
+
+def test_rdr2_collectable_markers_name_their_game_entries():
+    from cairn.packs import load_game as load
+
+    mode = load(REPO_PACKS / "rdr2").modes["story"]
+    by_cat: dict[str, list] = {}
+    for m in mode.markers.values():
+        by_cat.setdefault(m.category, []).append(m)
+    linked = {cat: sum(1 for m in ms if m.save) for cat, ms in by_cat.items()}
+    assert linked["cigarette_cards"] == 141 and linked["dinosaur_bones"] == 30
+    assert linked["rock_carvings"] == 10 and linked["wilderness_chests"] == 82 and linked["orchids"] == 130
+    assert mode.save_items()["found:bone_00"].id == "bone-01"
+    assert mode.save_items()["found:0x91377ff2"].id == "famous-gunslingers-outlaws-08"
+
+
+def test_marker_save_links_reach_edited_marker_files(tmp_path):
+    """A marker file the player edited keeps their markers, but save links follow the bundle."""
+    seed, live = tmp_path / "seed", tmp_path / "live"
+    shutil.copytree(REPO_PACKS / "rdr2", seed / "rdr2")
+    seed_packs(live, seed)
+    rel = Path("rdr2/story/markers/dreamcatchers.yaml")
+    # The player edits a marker's note; the file is now theirs.
+    edited = yaml.safe_load((live / rel).read_text())
+    edited[0]["notes"] = "my note"
+    (live / rel).write_text(yaml.safe_dump(edited))
+    # An update links that marker to a save fact.
+    bundled = yaml.safe_load((seed / rel).read_text())
+    bundled[0]["save"] = "item:dreamcatcher_test"
+    (seed / rel).write_text(yaml.safe_dump(bundled))
+    report = seed_packs(live, seed)
+    after = yaml.safe_load((live / rel).read_text())
+    assert after[0]["notes"] == "my note" and after[0]["save"] == "item:dreamcatcher_test"
+    assert any("1 save links" in u for u in report["updated"])
+    # Editing the marker in the app keeps the link.
+    store = PackStore(live)
+    mode = store.games["rdr2"].modes["story"]
+    key = f"marker:dreamcatchers/{after[0]['id']}"
+    store.update_marker(mode, key, notes="changed again")
+    assert yaml.safe_load((live / rel).read_text())[0]["save"] == "item:dreamcatcher_test"

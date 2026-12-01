@@ -6,169 +6,199 @@
 - id: bone-01
   name: Heartlands Oil Field
   pos: [-63.8404, 116.9697]
+  save: found:bone_00
   notes: 'The Heartlands: South between the "A" and "R" of "The Heartlands". At the bottom of the well
     underneath the Oil Derrick.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-02
   name: Heartlands Dewberry Creek
   pos: [-67.3385, 125.5006]
+  save: found:bone_01
   notes: 'North Scarlett Meadows: West side of Dewberry Creek, due west of the "rr" in Dewberry.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-03
   name: Scarlett Meadows Dewberry Creek
   pos: [-70.3555, 124.6707]
+  save: found:bone_02
   notes: 'North Scarlett Meadows: South of the "L" in Lemoyne.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-04
   name: Heartlands Grassy Hill
   pos: [-70.3704, 115.7132]
+  save: found:bone_03
   notes: 'The Heartlands: Slightly East of the second "T" of the Trading Post, North of a small railway
     bridge.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-05
   name: Big Valley Rocky Slope
   pos: [-58.5431, 74.153]
+  save: found:bone_04
   notes: 'Big Valley: Between the "W" and "E" of the word "West" on the path.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-06
   name: Grizzlies Rock Wall
   pos: [-48.7295, 102.3986]
+  save: found:bone_05
   notes: 'Grizzlies West - Valentine: North of the "L" in Valentine, on the north side of the Dakota River
     on a rock cliff.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-07
   name: Heartlands Cliff Face
   pos: [-61.6991, 96.3072]
+  save: found:bone_06
   notes: 'Valentine: South of the Cumberland Falls between the two parallel roadways at the base of the
     rock cliff wall.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-08
   name: Heartlands Abandoned Shack
   pos: [-51.0793, 136.6822]
+  save: found:bone_07
   notes: 'Emerald Station: North of the "O" from the word "Hanover" in the South of the cabin.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-09
   name: Cholla Springs High Desert
   pos: [-98.0007, 42.4426]
+  save: found:bone_08
   notes: 'Cholla Springs: North of Cholla Springs inside a small rock wall at the base of a hill (close
     to Rattlesnake Hollow).'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-10
   name: Cholla Springs Jorge's Gap
   pos: [-108.3817, 45.9171]
+  save: found:bone_09
   notes: 'Cholla Springs: On a small hill southwest of Jorge''s Gap, partly hidden by bushes.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-11
   name: Hennigan's Stead Pike's Basin
   pos: [-99.0856, 64.0211]
+  save: found:bone_10
   notes: 'Hennigan''s Stead: In the canyon pocket to the left of the northwest curve of Pike''s Basin.
     South of the first "N" in "Hennigan".'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-12
   name: Hennigan's Stead San Luis River
   pos: [-113.1349, 69.4857]
+  save: found:bone_11
   notes: 'Hennigan''s Stead: Above the river shore, to the North of the small islet in the San Luis River,
     above the "San" in "San Luis River".'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-13
   name: Cumberland Forest Six Point Overlook
   pos: [-45.6077, 109.0607]
+  save: found:bone_12
   notes: 'Cumberland Forest: South of the "C" of "Cumberland Forest" at the top of a cliff.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-14
   name: Grizzlies Calumet Ravine
   pos: [-32.19, 122.631]
+  save: found:bone_13
   notes: 'Grizzlies East - Cumberland Forest: Slightly west of the bottom of the "I" in "Ambarino" caught
     in the red rocky outcrop near the top of the hill, hidden by grey rocks.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-15
   name: Grizzlies Dakota River Ledge
   pos: [-38.9968, 113.6017]
+  save: found:bone_14
   notes: 'Grizzlies East - Cumberland Forest: South of Cotorra Springs on a small ledge just below the
     top of the cliff.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-16
   name: Grizzlies Northern Boundary
   pos: [-31.9702, 136.0134]
+  save: found:bone_15
   notes: 'Grizzlies East: North of the "O" in "Ambarino". South of the Fairvale Shanty, after crossing
     the road, on a grassy hill.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-17
   name: Grizzlies O'Creagh's Run Overlook
   pos: [-41.0918, 132.2637]
+  save: found:bone_16
   notes: 'Grizzlies East: Slightly southwest of the "S" in "East" in Grizzlies East on the peak.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-18
   name: Roanoke Ridge Overlook
   pos: [-37.0943, 143.4257]
+  save: found:bone_17
   notes: 'Annesburg: On a small rocky plateau in the South of the railway bridge between Roanoke Ridge
     and Grizzlies East. On the border between Ambarino and Annesburg (New Hanover).'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-19
   name: Cumberland Forest Bacchus Station
   pos: [-38.498, 118.1597]
+  save: found:bone_18
   notes: 'Cumberland Forest: Next to a stone spike at the top of the rock cliff of the mountain southwest
     of Bacchus Station, near the S of "Station" on the map. Fort Wallace will be visible near the rock.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-20
   name: Roanoke Ridge Valley Overlook
   pos: [-35.0044, 154.5735]
+  save: found:bone_19
   notes: 'Annesburg: On a cliff that overlooks the path from Annesburg heading towards the Brandywine
     Drop waterfall.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-21
   name: Roanoke Ridge Kamassa River
   pos: [-46.5038, 147.6645]
+  save: found:bone_20
   notes: 'Annesburg: East to the ''I'' in "Kamassa River". On the intermediate level of the cliffs on
     the west side of Kamassa River in the North of the Elysian Pool.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-22
   name: Roanoke Ridge Van Horn
   pos: [-52.2816, 154.7989]
+  save: found:bone_21
   notes: 'Annesburg: Between the the "R" of "Hanover" and Van Horn Trading Post. Going south from the
     Roadside Brothel, after crossing the road, at the edge of a clearing.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-23
   name: Heartlands Northern Boundary
   pos: [-50.3517, 101.837]
+  save: found:bone_22
   notes: 'Valentine: Northwest of Valentine at the Dakota River at the top of a cliff, close to the edge.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-24
   name: Big Valley Beryl's Dream Overlook
   pos: [-63.836, 75.3738]
+  save: found:bone_23
   notes: 'Big Valley: On rocky terrain, about halfway up of west path to Mount Shann peak, where the path
     winds in an approximate "S" shape (under "m" from Beryl''s Dream).'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-25
   name: Heartlands Southern Gorge
   pos: [-66.1352, 118.1353]
+  save: found:bone_24
   notes: 'The Heartlands: Follow the bed of the dried-up river adjacent to the oil derrick, going south
     to the top of the hill, at the rock formation.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-26
   name: Big Valley Northern Cave
   pos: [-52.0561, 87.7332]
+  save: found:bone_25
   notes: 'Wallace Station: Inside a cave northwest of Wallace Station.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-27
   name: Rio Bravo Del Lobo Rock
   pos: [-119.5557, 55.8674]
+  save: found:bone_26
   notes: 'Rio Bravo: On a small slope near the eastern trip of Del Lobo Rock.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-28
   name: Rio Bravo San Luis River
   pos: [-120.4585, 42.3901]
+  save: found:bone_27
   notes: 'Rio Bravo: South of the "B" of "Rio Bravo" on the big rock plateau overlooking Fort Mercer.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-29
   name: Gaptooth Ridge North Tumbleweed
   pos: [-105.3898, 29.3375]
+  save: found:bone_28
   notes: 'Gaptooth Ridge: Slightly west to the "G" of "Ridge" from Gaptooth Ridge at the top of a cliff
     overlooking the canyon.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']
 - id: bone-30
   name: Gaptooth Ridge South Tumbleweed
   pos: [-110.9844, 27.5867]
+  save: found:bone_29
   notes: 'Gaptooth Ridge: South of the "L" of Tumbleweed at the southeast edge of the plateau overlooking
     the town.'
   links: ['https://reddead.fandom.com/wiki/Dinosaur_Bones']

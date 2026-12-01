@@ -3,10 +3,11 @@
 Usage:
     CAIRN_RDR2_SAVE_KEY=<64 hex digits> uv run python tools/check_rdr2_save_key.py SRDR30000 [--all]
 
-Prints the save's title and which story checklist missions it shows as done,
+Prints the save's title and the linked story missions and collectables it shows,
 or why it could not be read. --all also lists the save's other finished
-missions (Strangers and so on) by hash, which helps when mapping more of the
-save (docs/research/rdr2-save-format.md). The key is never printed.
+missions (Strangers and so on) and carried items by hash, which helps when
+mapping more of the save (docs/research/rdr2-save-format.md). The key is
+never printed.
 """
 
 from __future__ import annotations
@@ -30,7 +31,6 @@ def main() -> None:
         key = saves.rdr2_key()
         if key is None:
             sys.exit("CAIRN_RDR2_SAVE_KEY is not set")
-        missions = saves.rdr2_missions(data, key)
         facts = saves.rdr2_facts(data, key)
     except saves.SaveError as e:
         sys.exit(f"Not OK: {e}")
@@ -38,14 +38,14 @@ def main() -> None:
     linked = load_game(ROOT / "packs" / "rdr2").modes["story"].save_items()
     names = {saves.rdr2_fact_key(fact): item.name for fact, item in linked.items()}
     done = [names[f] for f in sorted(facts) if f in names]
-    print(f"Story checklist missions done: {len(done)} of {len(linked)} linked")
+    print(f"Linked entries done (story missions and map markers): {len(done)} of {len(linked)} linked")
     for name in sorted(done):
         print(f"  {name}")
     other = sorted(f for f in facts if f not in names)
-    print(f"Other finished missions in the save: {len(other)}")
+    print(f"Other missions and carried items in the save: {len(other)}")
     if "--all" in sys.argv:
         for fact in other:
-            print(f"  {fact} (state {missions[int(fact.rsplit('0x', 1)[1], 16)]})")
+            print(f"  {fact}")
 
 
 if __name__ == "__main__":
