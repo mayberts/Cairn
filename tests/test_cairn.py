@@ -1340,14 +1340,15 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
     monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
     c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
     save = make_rdr2_save(key, {"wnt1": 5}, items={"consumable_coffee": 3}, collectables={
-        "bone_02": 2, "bone_03": 0, "gator_egg_nest_12": 1, "gator_egg_nest_17": 1, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,
+        "bone_02": 2, "bone_03": 0, "gator_egg_nest_12": 1, "gator_egg_nest_17": 1, "treasure_hunt_loot_09": 1, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,
         0x91377FF2: 1,  # Famous Gunslingers card 8, known only by hash
     }, flags=[0xD4DBE7F5, 0x12345678],  # a grave visited, and an unrelated flag
-        discovered=[0xCB45F1D9, 0x4C52F50D])  # a linked dreamcatcher, and one not linked yet
+        discovered=[0xCB45F1D9, 0x12345678])  # a dreamcatcher, and some other place
     r = c.post("/api/games/rdr2/modes/story/sync/save", content=save)
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == [
         "check:story/outlaws-from-the-west",
+        "check:treasure/poisonous-trail-map-1",
         "marker:alligator_eggs/egg-11",
         "marker:cigarette_cards/famous-gunslingers-outlaws-08",
         "marker:dinosaur_bones/bone-03",
@@ -1370,6 +1371,7 @@ def test_rdr2_collectable_markers_name_their_game_entries():
     assert linked["cigarette_cards"] == 141 and linked["dinosaur_bones"] == 30
     assert linked["rock_carvings"] == 10 and linked["wilderness_chests"] == 82 and linked["orchids"] == 130
     assert linked["graves"] == 9
+    assert linked["dreamcatchers"] == 20
     # Graves are linked by hash only: the flag names would name the characters (spoilers).
     assert all(m.save.startswith("flag:0x") for m in by_cat["graves"])
     assert mode.save_items()["found:bone_00"].id == "bone-01"

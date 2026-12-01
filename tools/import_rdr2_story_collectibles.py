@@ -186,15 +186,19 @@ GRAVE_FLAGS = [0xB4BE7DBA, 0x23FAD594, 0x4BE08662, 0x8B0DFDC9, 0xB11D7ED2, 0xD4D
 
 
 # Dreamcatchers: finding one marks a place "discovered". The game's dreamcatcher script turns
-# its index (0-19) into these discovery hashes. RDOMap's numbering is NOT the game's, so each
-# pin is linked only once a save shows which one it is: the owner's before/after saves
-# (each also records where the player stood) tie game index -> RDOMap marker number.
+# its index (0-19) into these discovery hashes, and another of its functions gives each
+# index's position. RDOMap numbers them differently; each game position lies within a few
+# metres of exactly one RDOMap marker, which gives DREAMCATCHER_PINS. Index 13 -> pin 20 was
+# also confirmed by the owner's before/after saves.
 DREAMCATCHER_DISCOVERIES = [
     0x4C52F50D, 0x1A13108E, 0x2EF53A52, 0xFEA259A5, 0xF39D439F, 0x09146E8D, 0xD5F18848, 0xEDA7B7B4,
     0xBA7DD161, 0xF62D47A3, 0xA2E52114, 0x999F0E88, 0x9C77143C, 0xCB45F1D9, 0xBBDC5306, 0x6EA1B892,
     0x562D87AA, 0x83E0630F, 0x79014D51, 0xDC6892F2,
 ]
-DREAMCATCHER_PINS = {20: 13}  # RDOMap marker number -> game index, confirmed from saves
+DREAMCATCHER_PINS = {  # RDOMap marker number -> game index
+    3: 0, 4: 1, 1: 2, 2: 3, 19: 4, 17: 5, 18: 6, 16: 7, 15: 8, 13: 9,
+    14: 10, 11: 11, 6: 12, 20: 13, 12: 14, 8: 15, 7: 16, 10: 17, 9: 18, 5: 19,
+}
 # Alligator egg nests: the game has gator_egg_nest_01-19, RDOMap 20 spots, so its numbering
 # drifts somewhere. Linked one by one from the owner's saves (a new found nest plus the
 # position the save records): RDOMap marker number -> game nest number.

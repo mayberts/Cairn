@@ -87,21 +87,30 @@ Cairn reads all three arrays by their field names and reports `found:<hash>` for
 - **Orchids (130 of 187, by order).** Ten kinds have as many RDOMap markers as the game has entries, and these are linked in RDOMap's order. Ghost (11 vs 10), lady slipper (16 vs 15) and sparrow's egg (30 vs 25) are not linked: RDOMap lists extra spots, so its order can't be trusted for them.
 
 **Not linked.**
-- **Alligator egg nests (one linked):** the game has 19 nests (`gator_egg_nest_01`–`_19`) and RDOMap 20 spots. The owner's before/after saves around one egg (2026-12-01) set `gator_egg_nest_12` to found and raised the `gator_eggs` count from 2 to 3. Both saves record the player beside RDOMap's egg 11 (about 3 m away). So RDOMap's numbering is off by one somewhere before 11, and pins are linked only as saves confirm them (`EGG_PINS`). The owner's finished save also has nests 17 and 19 found; their pins aren't known.
-- **Treasure hunts:** 24 loot entries against 21 checklist entries, which can't be matched.
+- **Alligator egg nests (one linked):** no position table was found for them (the gator egg script takes each nest's number from map data, not from code). The game has 19 nests (`gator_egg_nest_01`–`_19`) and RDOMap 20 spots. The owner's before/after saves around one egg (2026-12-01) set `gator_egg_nest_12` to found and raised the `gator_eggs` count from 2 to 3. Both saves record the player beside RDOMap's egg 11 (about 3 m away). So RDOMap's numbering is off by one somewhere before 11, and pins are linked only as saves confirm them (`EGG_PINS`). The owner's finished save also has nests 17 and 19 found; their pins aren't known.
+- **Treasure hunts (24 of 31 steps linked).** `treasure_hunt_loot_01`–`_24` are the steps of six hunts, in order. The game's scripts name each: the brief for loot 09 is `RCM_BRIEF_DESC_TH_POISON_01`, loot 14's objective is a riddle, and the last of each hunt is "found" (the treasure). Picking up treasure map document NN marks the next step, e.g. `DOCUMENT_TREASURE_MAP_07` marks loot 09.
+
+  | Loot | Hunt |
+  |------|------|
+  | 01–04 | Jack Hall Gang |
+  | 05–08 | High Stakes |
+  | 09–12 | Poisonous Trail |
+  | 13–15 | Le Trésor des Morts (map, riddle note, treasure) |
+  | 16–19 | The Elemental Trail |
+  | 20–24 | Landmarks of Riches |
+
+  Checked with the owner's before/after saves around one pickup (2026-12-01). The save gained `DOCUMENT_TREASURE_MAP_07` and `treasure_hunt_loot_09`, and the player was near the Poisonous Trail map 1 area. The Mended Map and Sketched Map have no loot entries. Links are in `TREASURE_LOOT` in `tools/import_rdr2_treasure.py`, on the checklist entries; the approximate treasure pins are not linked.
 - **Legendary fish, taxidermy and exotics:** no markers here to match.
 - **Dreamcatchers:** most aren't linked yet; see "Dreamcatchers" below.
 
-## Dreamcatchers (one linked)
+## Dreamcatchers (all 20 linked)
 
 Finding a dreamcatcher discovers a place. The owner's before/after saves around one dreamcatcher (2026-12-01) moved one hash, `0xCB45F1D9`, from `CMapDiscoverables.NotYetDiscovered` to `Discovered`. Nothing else relevant changed.
 
 - **The discoveries lists** are arrays of name hashes (1,690 places in all, sorted by hash, so their order says nothing). Their array pointers keep the block number in the low 12 bits and the byte offset in the top 12. Cairn reads `Discovered` as `discovered:<hash>`.
 - **The game's own numbering.** The game's dreamcatcher script (`discoverable_generic_carriable`) turns a dreamcatcher's index, 0–19, into its discovery hash. This dreamcatcher is index 13. All 20 hashes are in `DREAMCATCHER_DISCOVERIES` in `tools/import_rdr2_story_collectibles.py`.
-- **RDOMap's numbering is different.** Each save also records where the player stood (struct `0x660FB7C3`, a big-endian float x, y, z at +16). Both saves put the player beside RDOMap's dreamcatcher 20, about 25 m away, not beside dreamcatcher 14. So unlike the bones, RDOMap's order can't be used. Each pin is linked only once a save shows which one it is (`DREAMCATCHER_PINS`), which so far is just pin 20.
-- **The owner's finished save** already had index 8 discovered. Its pin isn't known.
-
-To link the rest, a save made right after each dreamcatcher is enough. The new discovery gives the index, and the saved position gives the pin.
+- **RDOMap's numbering is different.** Each save also records where the player stood (struct `0x660FB7C3`, a big-endian float x, y, z at +16). Both saves put the player beside RDOMap's dreamcatcher 20, about 25 m away, not beside dreamcatcher 14.
+- **The positions are in the same script.** A function there returns each dreamcatcher's world position by index. Index 13 is (1562.6, −219.7, 84.5), where the owner stood. Converted to map units, each of the 20 positions lies within 0.025 units (about 5 m) of exactly one RDOMap marker, with the next nearest at least 2.3 units away. That gives `DREAMCATCHER_PINS` for all 20. The owner's earlier find, index 8, is pin 15.
 
 ## Graves (used)
 
