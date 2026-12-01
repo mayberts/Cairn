@@ -146,6 +146,22 @@ def positions(rdomap: Path) -> dict[tuple[str, str], tuple[float, float]]:
     return found
 
 
+# Save import (docs/research/rdr2-save-format.md): the game records each step of a hunt as a
+# found collectable, treasure_hunt_loot_<nn>, numbered through the hunts in order. Its own
+# script names each one (RCM_BRIEF_DESC_TH_JACK_01 is loot 01, ..._TH_POISON_01 is loot 09):
+# a map step is marked when that map is picked up, the last step when the treasure is.
+# Hunt -> the loot number of its first step. The Mended and Sketched maps have none.
+TREASURE_LOOT = {"jack-hall-gang": 1, "high-stakes": 5, "poisonous-trail": 9, "le-tresor-des-morts": 13,
+                 "elemental-trail": 16, "landmarks-of-riches": 20}
+
+
+def save_fact(hunt: str, step_index: int) -> str | None:
+    """'found:treasure_hunt_loot_09' for the first step of Poisonous Trail, or None."""
+    if hunt not in TREASURE_LOOT:
+        return None
+    return f"found:treasure_hunt_loot_{TREASURE_LOOT[hunt] + step_index:02d}"
+
+
 def main(rdomap: Path, packs: Path) -> None:
     commit = subprocess.run(["git", "-C", str(rdomap), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     pos = positions(rdomap)
@@ -153,8 +169,11 @@ def main(rdomap: Path, packs: Path) -> None:
     for hid, hname, level, steps in HUNTS:
         page, _ = PAGES[hid]
         items = []
-        for sid, sname, clue, anchors in steps:
-            item = {"id": f"{hid}-{sid}", "name": f"{hname}: {sname}", "notes": clue, "links": [WIKI + page]}
+        for i, (sid, sname, clue, anchors) in enumerate(steps):
+            item = {"id": f"{hid}-{sid}", "name": f"{hname}: {sname}", "notes": clue}
+            if save_fact(hid, i):
+                item["save"] = save_fact(hid, i)
+            item["links"] = [WIKI + page]
             items.append(item)
             if anchors:
                 lat = sum(pos[a][0] for a in anchors) / len(anchors)

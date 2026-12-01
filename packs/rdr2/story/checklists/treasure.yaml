@@ -13,21 +13,25 @@ sections:
     name: 'Jack Hall Gang: Map 1'
     notes: Buy it from Maximo, a treasure hunter met near Flatneck Station from Chapter 2 (stranger mission
       All That Glitters). A fence sells it later if you miss him.
+    save: found:treasure_hunt_loot_01
     links:
     - https://reddead.fandom.com/wiki/Jack_Hall_Gang_Map
   - id: jack-hall-gang-map-2
     name: 'Jack Hall Gang: Map 2'
     notes: At Caliban's Seat, south-west of Valentine.
+    save: found:treasure_hunt_loot_02
     links:
     - https://reddead.fandom.com/wiki/Jack_Hall_Gang_Map
   - id: jack-hall-gang-map-3
     name: 'Jack Hall Gang: Map 3'
     notes: Cotorra Springs, in a rock formation in the western part of the glade.
+    save: found:treasure_hunt_loot_03
     links:
     - https://reddead.fandom.com/wiki/Jack_Hall_Gang_Map
   - id: jack-hall-gang-treasure
     name: 'Jack Hall Gang: Treasure'
     notes: Under a rock on the small island in the middle of the lake at O'Creagh's Run. Two gold bars.
+    save: found:treasure_hunt_loot_04
     links:
     - https://reddead.fandom.com/wiki/Jack_Hall_Gang_Map
 - id: high-stakes
@@ -37,22 +41,26 @@ sections:
     name: 'High Stakes: Map 1'
     notes: From a treasure hunter in a random encounter between Diablo Ridge and Riggs Station, after
       All That Glitters has started. A fence sells it if you let him go several times.
+    save: found:treasure_hunt_loot_05
     links:
     - https://reddead.fandom.com/wiki/High_Stakes_Treasure_Map
   - id: high-stakes-map-2
     name: 'High Stakes: Map 2'
     notes: Behind the waterfall at Cumberland Falls.
+    save: found:treasure_hunt_loot_06
     links:
     - https://reddead.fandom.com/wiki/High_Stakes_Treasure_Map
   - id: high-stakes-map-3
     name: 'High Stakes: Map 3'
     notes: Inside the log bridge between the island and the shore at Barrow Lagoon.
+    save: found:treasure_hunt_loot_07
     links:
     - https://reddead.fandom.com/wiki/High_Stakes_Treasure_Map
   - id: high-stakes-treasure
     name: 'High Stakes: Treasure'
     notes: 'On the ridge between Fort Wallace and Bacchus Station, north-east of Fort Wallace: drop down
       from the rock path above the rock carving. Three gold bars.'
+    save: found:treasure_hunt_loot_08
     links:
     - https://reddead.fandom.com/wiki/High_Stakes_Treasure_Map
 - id: poisonous-trail
@@ -61,22 +69,26 @@ sections:
   - id: poisonous-trail-map-1
     name: 'Poisonous Trail: Map 1'
     notes: Cairn Lodge at Cairn Lake, in a lockbox under the bed by the door.
+    save: found:treasure_hunt_loot_09
     links:
     - https://reddead.fandom.com/wiki/Poisonous_Trail_Treasure_Map
   - id: poisonous-trail-map-2
     name: 'Poisonous Trail: Map 2'
     notes: In the base of a hollow tree near Face Rock, Scarlett Meadows, by the road north-west of Hill
       Haven Ranch.
+    save: found:treasure_hunt_loot_10
     links:
     - https://reddead.fandom.com/wiki/Poisonous_Trail_Treasure_Map
   - id: poisonous-trail-map-3
     name: 'Poisonous Trail: Map 3'
     notes: 'Serpent Mound, west of Van Horn: in the centre of the oval rock formation at its western end.'
+    save: found:treasure_hunt_loot_11
     links:
     - https://reddead.fandom.com/wiki/Poisonous_Trail_Treasure_Map
   - id: poisonous-trail-treasure
     name: 'Poisonous Trail: Treasure'
     notes: Deep in the cave at Elysian Pool, past the campsite and across the chasm. Four gold bars.
+    save: found:treasure_hunt_loot_12
     links:
     - https://reddead.fandom.com/wiki/Poisonous_Trail_Treasure_Map
 - id: landmarks-of-riches
@@ -85,26 +97,31 @@ sections:
   - id: landmarks-of-riches-map-1
     name: 'Landmarks of Riches: Map 1'
     notes: Behind a plaque on the Obelisk north-west of Owanjila, against the western edge of the map.
+    save: found:treasure_hunt_loot_20
     links:
     - https://reddead.fandom.com/wiki/Landmarks_of_Riches_Map
   - id: landmarks-of-riches-map-2
     name: 'Landmarks of Riches: Map 2'
     notes: On the roof of the Tiny Church in Lemoyne.
+    save: found:treasure_hunt_loot_21
     links:
     - https://reddead.fandom.com/wiki/Landmarks_of_Riches_Map
   - id: landmarks-of-riches-map-3
     name: 'Landmarks of Riches: Map 3'
     notes: On a window of the Mysterious Hill Home.
+    save: found:treasure_hunt_loot_22
     links:
     - https://reddead.fandom.com/wiki/Landmarks_of_Riches_Map
   - id: landmarks-of-riches-map-4
     name: 'Landmarks of Riches: Map 4'
     notes: Inside a tree on a small hill ringed by a trench, near a broken cannon at Bolger Glade.
+    save: found:treasure_hunt_loot_23
     links:
     - https://reddead.fandom.com/wiki/Landmarks_of_Riches_Map
   - id: landmarks-of-riches-treasure
     name: 'Landmarks of Riches: Treasure'
     notes: Under a rock at the base of the sundial on Mount Shann, north of Strawberry. Six gold bars.
+    save: found:treasure_hunt_loot_24
     links:
     - https://reddead.fandom.com/wiki/Landmarks_of_Riches_Map
 - id: le-tresor-des-morts
@@ -113,17 +130,20 @@ sections:
   - id: le-tresor-des-morts-map-1
     name: 'Le Trésor des Morts: Map'
     notes: Pre-order bonus content only. In the unburnt jail cell at Limpany, north of Flatneck Station.
+    save: found:treasure_hunt_loot_13
     links:
     - https://reddead.fandom.com/wiki/Le_Tresor_des_Morts_Map
   - id: le-tresor-des-morts-riddle-note
     name: 'Le Trésor des Morts: Riddle note'
     notes: In the underground passage reached from the Saint Denis docks, in the dirt wall by a crate.
+    save: found:treasure_hunt_loot_14
     links:
     - https://reddead.fandom.com/wiki/Le_Tresor_des_Morts_Map
   - id: le-tresor-des-morts-treasure
     name: 'Le Trésor des Morts: Treasure'
     notes: In a tomb in the small mausoleum with a stained-glass window, Saint Denis graveyard. Six gold
       bars.
+    save: found:treasure_hunt_loot_15
     links:
     - https://reddead.fandom.com/wiki/Le_Tresor_des_Morts_Map
 - id: elemental-trail
@@ -134,22 +154,26 @@ sections:
     name: 'The Elemental Trail: Map 1'
     notes: On a corpse hanging from a cliff on the shore of the Sea of Coronado, south-west of Tumbleweed.
       Shoot the rope.
+    save: found:treasure_hunt_loot_16
     links:
     - https://reddead.fandom.com/wiki/The_Elemental_Trail_Map
   - id: elemental-trail-map-2
     name: 'The Elemental Trail: Map 2'
     notes: In the chimney at Greenhollow.
+    save: found:treasure_hunt_loot_17
     links:
     - https://reddead.fandom.com/wiki/The_Elemental_Trail_Map
   - id: elemental-trail-map-3
     name: 'The Elemental Trail: Map 3'
     notes: Halfway along the water gutter on stilts near Benedict Point.
+    save: found:treasure_hunt_loot_18
     links:
     - https://reddead.fandom.com/wiki/The_Elemental_Trail_Map
   - id: elemental-trail-treasure
     name: 'The Elemental Trail: Treasure'
     notes: 'Coot''s Chapel cemetery: under a loose rock on the grave with a wooden cross beneath a tree.
       Includes the Crow Beak Trinket.'
+    save: found:treasure_hunt_loot_19
     links:
     - https://reddead.fandom.com/wiki/The_Elemental_Trail_Map
 - id: mended-map

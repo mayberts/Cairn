@@ -88,7 +88,18 @@ Cairn reads all three arrays by their field names and reports `found:<hash>` for
 
 **Not linked.**
 - **Alligator egg nests (one linked):** the game has 19 nests (`gator_egg_nest_01`–`_19`) and RDOMap 20 spots. The owner's before/after saves around one egg (2026-12-01) set `gator_egg_nest_12` to found and raised the `gator_eggs` count from 2 to 3. Both saves record the player beside RDOMap's egg 11 (about 3 m away). So RDOMap's numbering is off by one somewhere before 11, and pins are linked only as saves confirm them (`EGG_PINS`). The owner's finished save also has nests 17 and 19 found; their pins aren't known.
-- **Treasure hunts:** 24 loot entries against 21 checklist entries, which can't be matched.
+- **Treasure hunts (24 of 31 steps linked).** `treasure_hunt_loot_01`–`_24` are the steps of six hunts, in order. The game's scripts name each: the brief for loot 09 is `RCM_BRIEF_DESC_TH_POISON_01`, loot 14's objective is a riddle, and the last of each hunt is "found" (the treasure). Picking up treasure map document NN marks the next step, e.g. `DOCUMENT_TREASURE_MAP_07` marks loot 09.
+
+  | Loot | Hunt |
+  |------|------|
+  | 01–04 | Jack Hall Gang |
+  | 05–08 | High Stakes |
+  | 09–12 | Poisonous Trail |
+  | 13–15 | Le Trésor des Morts (map, riddle note, treasure) |
+  | 16–19 | The Elemental Trail |
+  | 20–24 | Landmarks of Riches |
+
+  Checked with the owner's before/after saves around one pickup (2026-12-01). The save gained `DOCUMENT_TREASURE_MAP_07` and `treasure_hunt_loot_09`, and the player was near the Poisonous Trail map 1 area. The Mended Map and Sketched Map have no loot entries. Links are in `TREASURE_LOOT` in `tools/import_rdr2_treasure.py`, on the checklist entries; the approximate treasure pins are not linked.
 - **Legendary fish, taxidermy and exotics:** no markers here to match.
 - **Dreamcatchers:** most aren't linked yet; see "Dreamcatchers" below.
 
