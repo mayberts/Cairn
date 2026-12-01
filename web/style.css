@@ -151,6 +151,7 @@ button.primary { background: var(--accent); color: #1b1b1b; border-color: var(--
   border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px;
 }
 .steam .hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+.steam .hint.error { color: var(--danger); }
 button:disabled { opacity: .5; cursor: default; }
 #checklist .badge {
   margin-left: auto; font-size: 11px; color: var(--muted); border: 1px solid var(--border);

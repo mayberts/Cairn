@@ -1161,3 +1161,15 @@ def test_save_links_without_a_save_format_do_not_stop_startup(tmp_path):
     assert mode.save_items() and mode.save_format() is None
     c = TestClient(create_app(packs, tmp_path / "db.sqlite"))
     assert c.get("/api/games/rdr1/modes/story/progress").json()["save"]["set_up"] is False
+
+
+def test_save_panel_says_why_import_is_off(tmp_path, monkeypatch):
+    monkeypatch.delenv("CAIRN_RDR1_SAVE_KEY", raising=False)
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    save = c.get("/api/games/rdr1/modes/story/progress").json()["save"]
+    assert save["available"] and not save["set_up"] and "CAIRN_RDR1_SAVE_KEY" in save["problem"]
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", "abc")
+    assert "64 hex digits" in c.get("/api/games/rdr1/modes/story/progress").json()["save"]["problem"]
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", bytes(32).hex())
+    save = c.get("/api/games/rdr1/modes/story/progress").json()["save"]
+    assert save["set_up"] and save["problem"] is None
