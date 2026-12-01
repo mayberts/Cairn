@@ -145,6 +145,12 @@ git clone --depth 1 https://github.com/Z-eus/RDR2-Cigarette-Card-Location.git /t
 uv run python tools/import_rdr2_story_collectibles.py /tmp/rdomap /tmp/cards packs
 ```
 
+Then add the descriptions (orchid species from RDOMap; legendary animals, legendary fish and rock carvings from the Red Dead Wiki, CC BY-SA):
+
+```bash
+uv run python tools/import_rdr2_story_notes.py /tmp/rdomap packs
+```
+
 Regenerate the RDR2 achievement checklists (needs your own Steam API key):
 
 ```bash

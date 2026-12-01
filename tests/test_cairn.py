@@ -409,6 +409,22 @@ def test_seed_merges_marker_files(tmp_path):
     assert _ids(notes) == ["mine", "note-2"]  # user's kept, new one added, deleted one not restored
     load_game(target / "valley")  # still valid
 
+
+def test_seed_replaces_marker_files_the_user_has_not_changed(tmp_path):
+    """New notes on existing bundled markers reach a volume where nobody edited that file."""
+    seed, target = tmp_path / "seed", tmp_path / "data" / "packs"
+    write_game(seed)
+    seed_packs(target, seed)
+    notes = target / "valley/main/markers/notes.yaml"
+
+    updated = [{**m, "notes": "Look behind the barn."} for m in MARKERS["notes"]]
+    (seed / "valley/main/markers/notes.yaml").write_text(yaml.safe_dump(updated))
+    report = seed_packs(target, seed)
+    assert report["updated"] == ["valley/main/markers/notes.yaml"]
+    assert [m.get("notes") for m in yaml.safe_load(notes.read_text())] == ["Look behind the barn."] * len(updated)
+    assert seed_packs(target, seed) == {"installed": [], "updated": [], "kept": []}
+
+
 def test_seeding_on_startup(tmp_path, monkeypatch):
     write_game(tmp_path / "seed")
     monkeypatch.setenv("CAIRN_SEED_PACKS_DIR", str(tmp_path / "seed"))

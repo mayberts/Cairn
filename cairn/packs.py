@@ -700,8 +700,10 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
     - other files (game.yaml, mode.yaml, checklists, assets) are replaced with the
       bundled version, unless the user changed them since the last install, in
       which case the user's file is kept;
-    - marker files are merged: the user's markers are kept as they are, and
-      markers the bundle has added since the last install are appended. A
+    - a marker file the user has not changed since the last install is replaced
+      with the bundled version; one they changed (markers placed, edited or
+      deleted in the app) is merged: the user's markers are kept as they are,
+      and markers the bundle has added since the last install are appended. A
       bundled marker the user deleted is not brought back.
 
     What was installed is recorded in <target>/.cairn-bundle.json. Volumes
@@ -745,6 +747,12 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
             if _sha256(dest) == new_files[key]:
                 continue
 
+            if _is_marker_file(rel) and key in files and _sha256(dest) == files[key]:
+                # Not edited since we installed it: take the bundled file whole,
+                # so changes to existing markers (names, notes) arrive too.
+                shutil.copy2(src, dest)
+                report["updated"].append(key)
+                continue
             if _is_marker_file(rel):
                 previously = set(marker_ids[key]) if key in marker_ids else None
                 have = set(_marker_ids(dest))

@@ -30,6 +30,8 @@ categories:
     group: Collectibles
     colour: "#e0c068"
     expected_total: 30
+    # From jeanropke/RDOMap langs/en.json (Unlicense).
+    description: The search starts after the mission "A Test of Faith", where you meet Deborah MacGuiness, an aspiring paleontologist who asks for help finding dinosaur bones.
   - id: dreamcatchers
     name: Dreamcatchers
     group: Collectibles
@@ -54,6 +56,8 @@ categories:
     name: Wilderness chests
     group: Collectibles
     colour: "#a0703c"
+    # From jeanropke/RDOMap langs/en.json (Unlicense).
+    description: Holds an assortment of items. If a chest is missing, come back later in the story; some only appear as the story progresses.
   # Approximate pins for the story treasure hunts; progress is ticked in the
   # Treasure hunts checklist, so these are not counted (see tools/import_rdr2_treasure.py).
   - id: treasure
