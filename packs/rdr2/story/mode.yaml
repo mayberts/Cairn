@@ -54,10 +54,13 @@ categories:
     name: Wilderness chests
     group: Collectibles
     colour: "#a0703c"
+  # Approximate pins for the story treasure hunts; progress is ticked in the
+  # Treasure hunts checklist, so these are not counted (see tools/import_rdr2_treasure.py).
   - id: treasure
-    name: Treasure
+    name: Treasure hunts (approximate)
     group: Collectibles
     colour: "#f2d024"
+    tracked: false
   - id: legendary_animals
     name: Legendary animals
     group: Hunting
