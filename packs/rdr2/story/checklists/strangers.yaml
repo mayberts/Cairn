@@ -31,6 +31,11 @@ sections:
     save: mission:rckpt2
     links:
     - https://reddead.fandom.com/wiki/A_Bright_Bouncing_Boy
+  - id: a-bright-bouncing-boy-iii
+    name: A Bright Bouncing Boy III
+    save: mission:rckpt3
+    links:
+    - https://reddead.fandom.com/wiki/A_Bright_Bouncing_Boy
   - id: a-fine-night-for-it
     name: A Fine Night For It
     save: mission:rcraw
@@ -296,6 +301,21 @@ sections:
     save: mission:rcal11
     links:
     - https://reddead.fandom.com/wiki/The_Noblest_of_Men,_and_a_Woman
+  - id: the-noblest-of-men-and-a-woman-ii
+    name: The Noblest of Men, and a Woman II
+    save: mission:rcal1b
+    links:
+    - https://reddead.fandom.com/wiki/The_Noblest_of_Men,_and_a_Woman
+  - id: the-noblest-of-men-and-a-woman-iii
+    name: The Noblest of Men, and a Woman III
+    save: mission:rcal12
+    links:
+    - https://reddead.fandom.com/wiki/The_Noblest_of_Men,_and_a_Woman
+  - id: the-noblest-of-men-and-a-woman-iv
+    name: The Noblest of Men, and a Woman IV
+    save: mission:rcal13
+    links:
+    - https://reddead.fandom.com/wiki/The_Noblest_of_Men,_and_a_Woman
   - id: emmet-granger
     name: Emmet Granger
     save: mission:rgun12
@@ -333,14 +353,22 @@ sections:
     - https://reddead.fandom.com/wiki/The_Ties_That_Bind_Us
   - id: the-ties-that-bind-us-ii
     name: The Ties That Bind Us II
+    save: mission:rbwcg3
     links:
     - https://reddead.fandom.com/wiki/The_Ties_That_Bind_Us
   - id: the-ties-that-bind-us-iii
     name: The Ties That Bind Us III
+    save: mission:rbwcg4
     links:
     - https://reddead.fandom.com/wiki/The_Ties_That_Bind_Us
   - id: the-ties-that-bind-us-iv
     name: The Ties That Bind Us IV
+    save: mission:rbwcg6
+    links:
+    - https://reddead.fandom.com/wiki/The_Ties_That_Bind_Us
+  - id: the-ties-that-bind-us-v
+    name: The Ties That Bind Us V
+    save: mission:rbwcg7
     links:
     - https://reddead.fandom.com/wiki/The_Ties_That_Bind_Us
   - id: the-veteran-i
@@ -390,6 +418,7 @@ sections:
     - https://reddead.fandom.com/wiki/The_Wisdom_of_the_Elders
   - id: to-the-ends-of-the-earth
     name: To the Ends of the Earth
+    save: mission:rehec2
     links:
     - https://reddead.fandom.com/wiki/To_the_Ends_of_the_Earth
   - id: charlotte-balfour-i

@@ -37,24 +37,19 @@ The `CODE` section has a struct with a `missions` array field. Each item is 12 b
 - **The state** is the game's enum (its value names hash to these words): 0 `INCOMPLETE`, 1 `SKIPPED`, 2 `COMPLETE`, 3 `BRONZE`, 4 `SILVER`, 5 `GOLD`. Story missions finish with a medal (3–5). Stranger missions without medals finish as 2. Cairn counts 2 and above as done.
 - **The list grows in the order missions are finished.** The 25.4% save has 34 items. The 84% save has 172, and its first 34 are the same ones in the same order.
 
-**Mapping to the checklist.** The 84% save is a finished story, so every main mission should be in it. 114 checklist entries match an id that is in that save, and their order fits the story chapter by chapter. Two more ("Of Men and Angels I" and "II", `rcld21`/`rcld22`) come from the autosplitter table only; they are optional, and the owner didn't play them. Ids were confirmed by hashing:
+**Mapping to the checklist: all 123 story missions.** The game's text uses each mission id as the label of its title. In the public text dump, the hash of `wnt1` is the label for "Outlaws from the West", `bou1` for "Good, Honest, Snake Oil" and `rabi22` for "The Best of Women". So every id is named by the game itself, and `SAVE_IDS` in `tools/import_rdr2_missions.py` was checked id by id against those titles.
 
-- **Everything in the autosplitter table** that the save has.
-- **Short id patterns** tried exhaustively: 2–4 letters plus digits, and `r` plus 4 letters plus digits. This found the ids the table lacks:
-  - `rmud31`/`rmud32` (Pouring Forth Oil I and II; the table has III as `rmud33`)
-  - `rmary1`/`rmary3` (We Loved Once and True I and III)
-  - `rbnp10` (The Course of True Love I)
-  - `rdst62` (Mrs. Sadie Adler, Widow II)
-  - `mr52`, `mr53`, `ab21`, `be22` (Farming and Fatherhood for Beginners, Motherhood, A New Jerusalem)
-
-**Not linked yet:** Good, Honest, Snake Oil; Lost and Not Quite Found; Fatherhood and Other Dreams; Archeology for Beginners; Honor, Amongst Thieves; The Landowning Classes; The Best of Women. The 84% save has finished ids that aren't mapped (`mry1`, `mry3`, `rhmrb`, `rehec1`, `rmob02`, `rbch11`, `rabi22`, two unresolved hashes and others), and some of these are probably those missions. A pair of saves from just before and just after one of them will settle it (`tools/check_rdr2_save_key.py --all` lists them).
+- **Ids:** they first came from an autosplitter table (definitelynotcrab/rdr2_asl, no licence, facts only). The game's titles corrected three of its entries: `bou1` is "Good, Honest, Snake Oil", not a bounty; "We Loved Once and True III" is `mry1`; "Money Lending and Other Sins VII" is `rstr33`.
+- **Missions in parts:** where the game splits a checklist mission into parts, the last part is linked. "Fatherhood and Other Dreams" is `rmary3` then `mry3`, and "Advertising, the New American Art" is `rbrt0` then `brt1`.
+- **In the owner's finished save:** every linked id except "Of Men and Angels" I and II (`rcld21`/`rcld22`, optional and not played; their titles match).
 
 ## Stranger missions (used)
 
-`packs/rdr2/story/checklists/strangers.yaml` lists the wiki's 26 Stranger strands one entry per part (80 entries), linked to the game's ids from the autosplitter table (`STRANGER_IDS` in `tools/import_rdr2_missions.py`). 73 are linked.
+`packs/rdr2/story/checklists/strangers.yaml` lists the wiki's 26 Stranger strands one entry per part (85 entries), linked to the game's ids (`STRANGER_IDS` in `tools/import_rdr2_missions.py`). 82 are linked.
 
 - **Checked:** the owner's before/after saves around one Stranger mission, titled "He's British, of Course", added exactly one mission, `rktty1`, as the table says. Every Stranger id in the finished save fits the table. 33 of the linked parts are in that save.
-- **Not linked:** "The Ties That Bind Us" II–IV (the saves have five ids, `rbwcg1`–`4` and `6`, for the wiki's four parts), "To the Ends of the Earth" and the three Charlotte Balfour missions. No ids are known for those.
+- **Checked against the game's titles** ("The Ties That Bind Us - III" and so on). These show more parts than the wiki lists: "The Noblest of Men, and a Woman" has four (`rcal11`, `rcal1b`, `rcal12`, `rcal13`) besides its four gunslingers, "The Ties That Bind Us" five (`rbwcg1`, `3`, `4`, `6`, `7`; `2` and `5` are earlier stages of II and IV), and "A Bright Bouncing Boy" three. The checklist has those parts. "To the Ends of the Earth" is `rehec2`.
+- **Not linked:** the three Charlotte Balfour entries. They are companion activities and have no mission ids.
 
 ## Collectables (used)
 
