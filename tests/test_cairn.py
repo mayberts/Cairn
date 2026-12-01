@@ -1192,3 +1192,16 @@ def test_undead_nightmare_saves_only_tick_undead_nightmare(tmp_path, monkeypatch
     # A story save on the Undead Nightmare page is refused too.
     r = c.post(undead + "/sync/save", content=make_rdr1_save(key, [1, 2]), headers={"X-Save-Name": "RDR2SAVE0.SAV"})
     assert r.status_code == 400
+
+
+def test_save_name_can_come_from_the_query_string(tmp_path, monkeypatch):
+    """If a proxy drops X-Save-Name, the name in the URL still tells the modes apart."""
+    key = bytes(range(96, 128))
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    r = c.post("/api/games/rdr1/modes/undead-nightmare/sync/save?name=RDR2ZOMBIESAVE0.SAV",
+               content=make_rdr1_save(key, [1]))
+    assert r.status_code == 200 and r.json()["added"] == ["check:missions/love-in-the-time-of-plague"]
+    r = c.post("/api/games/rdr1/modes/story/sync/save", content=make_rdr1_save(key, [9]),
+               headers={"X-Save-Name": "RDR2ZOMBIESAVE1.SAV"})
+    assert r.status_code == 400 and "RDR2ZOMBIESAVE1.SAV" in r.json()["detail"]
