@@ -238,3 +238,10 @@ What the site serves (all under `https://jeanropke.github.io/RDRMap/`):
 - Tiles: `https://map-tiles.b-cdn.net/assets/rdr2/{base|undead}/{z}/{x}_{y}.png?v=2`, 256 px, zoom 8–13, zoom 13 native, with tile (4064, 4064) at zoom 13 holding pixel (0, 0). At zoom 12 the map is 14×11 tiles (3576×2682), at 13 it is 28×21. The importer stitches one zoom level into a JPEG per mode, downloading each tile once.
 
 The importer folds RDRMap's categories into about 25 Cairn categories, one per dataset; plants stay one category per species. Collectibles (treasures, gang hideouts, bounties, outfit scraps, weapons, chests, supply boxes, cemeteries, town defense, rescues) count towards progress. Missions, activities, places and plants are landmarks. Story mission starts start hidden because their names are spoilers and markers have no spoiler levels.
+
+### Marker notes in the personal-use pack (2026-12-01)
+
+Every marker the importer writes now has a note (3,173 of 3,173).
+
+- **Lookup fix.** Undead Nightmare reuses base-game items such as plants, whose text exists only under `base.` keys. The importer used to look only under `undead.` keys for those; it now falls back to `base.`.
+- **No text upstream.** RDRMap has no text for story mission starts, Stranger and Survivor missions, cemeteries or towns to save. Its per-mission files (`data/missions/story_mission_N.json`) hold only routes. So these notes use what RDRMap's data and checklist labels say: who gives each mission (its category name), "Cemeteries cleared" and "Towns saved". No story details are added.

@@ -92,6 +92,17 @@ CATEGORIES: dict[str, tuple[str | None, str, str, bool, bool]] = {
 }
 
 
+# RDRMap has no text for these; the notes say what its own data and checklist labels
+# say ("Story missions", "Stranger missions", "Survivor missions", "Cemeteries cleared",
+# "Towns saved"), and who gives each mission (its category name). No story details.
+FALLBACK_NOTES = {
+    "mission_starts": {"base": "Story mission start. Given by {giver}.", "undead": "Story mission start. Given by {giver}."},
+    "strangers": {"base": "Stranger mission for {giver}.", "undead": "Survivor mission for {giver}."},
+    "cemeteries": {"undead": "Cemetery to clear of the undead."},
+    "town_defense": {"undead": "Town to save from the undead."},
+}
+
+
 def ident(key: str) -> str:
     out = re.sub(r"[^a-z0-9_-]+", "-", key.lower()).strip("-_")
     return out if re.match(r"^[a-z0-9]", out) else f"m{out}"
@@ -136,7 +147,11 @@ def build_markers(cache: Path | None) -> dict[str, dict[str, dict]]:
                     })
                     lookup = [f"{p}.{k}" for p in (mode, "base") for k in (m["key"], m.get("i18nKey"), rcat["key"]) if k]
                     name = next((names[f"{k}.name"] for k in lookup if f"{k}.name" in names), m["key"])
-                    desc = next((names[f"{k}.desc"] for k in lookup[:2] if f"{k}.desc" in names), "")
+                    # Undead Nightmare reuses base-game items (plants) whose text is only under "base.".
+                    desc = next((names[f"{k}.desc"] for k in lookup if names.get(f"{k}.desc")), "")
+                    if not desc and cid in FALLBACK_NOTES:
+                        giver = names.get(f"{mode}.{rcat['key']}.name") or names.get(f"base.{rcat['key']}.name", "")
+                        desc = FALLBACK_NOTES[cid][mode].format(giver=giver)
                     mid = ident(m["key"])
                     n = 2
                     while mid in bucket["ids"]:
