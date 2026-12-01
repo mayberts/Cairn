@@ -92,6 +92,7 @@ Sessions last 30 days and are stored on the server (hashed), so signing out ends
 | `CAIRN_WEB_DIR` | `./web` | Static UI files. |
 | `STEAM_API_KEY` | unset | Steam Web API key (https://steamcommunity.com/dev/apikey). Turns on Steam achievement sync. Keep it out of the repo. |
 | `CAIRN_RDR1_SAVE_KEY` | unset | 64 hex digits. Turns on Red Dead Redemption (PC) save import: upload a save to tick off finished story missions. The key is built into the game and Cairn does not ship it; see "Save files". Keep it out of the repo. |
+| `CAIRN_RDR2_SAVE_KEY` | unset | 64 hex digits. The same for Red Dead Redemption 2 (PC) saves, with that game's own key. Keep it out of the repo. |
 | `CAIRN_AUTH` | `none` | `steam` requires everyone to sign in through Steam (see "Sharing with friends"). `none` is for a single user on a trusted network: no accounts. |
 | `CAIRN_PUBLIC_URL` | unset | The address people open Cairn at. Required with `CAIRN_AUTH=steam`, because Steam returns to it after sign-in. |
 | `CAIRN_ADMINS` | unset | Comma-separated SteamID64s that may sign in and edit markers when sign-in is on. The first one takes over pre-sign-in progress. |
@@ -112,6 +113,14 @@ CAIRN_RDR1_SAVE_KEY=... uv run python tools/check_rdr1_save_key.py RDR2SAVE0.SAV
 ```
 
 The format is described in [docs/research/rdr1-save-format.md](docs/research/rdr1-save-format.md).
+
+**Red Dead Redemption 2 (PC).** Saves are `SRDR3<nnnn>` files (no extension) in `Documents\Rockstar Games\Red Dead Redemption 2\Profiles\<id>\`; autosaves and manual saves both work. Story missions are read: 116 of the 123 on the checklist are linked to the game's own mission ids (the other seven are listed in `tools/import_rdr2_missions.py`). Set `CAIRN_RDR2_SAVE_KEY` to the game's save key, then check it:
+
+```bash
+CAIRN_RDR2_SAVE_KEY=... uv run python tools/check_rdr2_save_key.py SRDR30000
+```
+
+The format is described in [docs/research/rdr2-save-format.md](docs/research/rdr2-save-format.md).
 
 ## Using the map
 

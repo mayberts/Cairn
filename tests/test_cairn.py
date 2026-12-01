@@ -1205,3 +1205,98 @@ def test_save_name_can_come_from_the_query_string(tmp_path, monkeypatch):
     r = c.post("/api/games/rdr1/modes/story/sync/save", content=make_rdr1_save(key, [9]),
                headers={"X-Save-Name": "RDR2ZOMBIESAVE1.SAV"})
     assert r.status_code == 400 and "RDR2ZOMBIESAVE1.SAV" in r.json()["detail"]
+
+
+def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave) Test (1.0%)") -> bytes:
+    """A minimal Red Dead Redemption 2 PC save in the real layout (docs/research/rdr2-save-format.md):
+    {mission id: state}, where 2 and above means finished."""
+    import struct
+
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+    from cairn.saves import RDR2_MISSIONS, joaat
+
+    holder, item, enum = 0x8ABD2499, 0x03A83D72, 0x178A6A5F
+
+    def struct_def(size, fields):
+        return struct.pack(">III", len(fields), size, 0) + b"".join(struct.pack(">IBBHI", *f) for f in fields)
+
+    defs = [
+        (holder, struct_def(32, [(0x3521B964, 6, 0, 8, 0), (0x100, 12, 0, 0, item), (RDR2_MISSIONS, 13, 0, 16, 1)])),
+        (enum, struct.pack(">III", 0x01000006, 0, 0) + b"".join(struct.pack(">IIII", 0x1000 + v, 0, 0, v) for v in range(6))),
+        (item, struct_def(12, [(0xE6E17F14, 11, 7, 0, 0), (0xE4BB5967, 14, 1, 4, enum), (0x4CA303AA, 6, 0, 8, 0)])),
+    ]
+    head = 12 + 8 * len(defs)
+    index, body = b"", b""
+    for name, d in defs:
+        index += struct.pack(">II", name, head + len(body))
+        body += d
+    psch = b"PSCH" + struct.pack(">II", head + len(body), len(defs)) + index + body
+    records = b"".join(struct.pack(">III", joaat(m), s, 1000 + i) for i, (m, s) in enumerate(missions.items()))
+    holder_data = bytearray(32)
+    struct.pack_into(">IIHH", holder_data, 16, 2, 0, len(missions), len(missions))  # pointer to block 2, offset 0
+    psin = b"PSIN" + struct.pack(">I", 16 + 32 + len(records)) + b"p" * 8 + bytes(holder_data) + records
+    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 32, 1, 0, 2) \
+        + struct.pack(">IIII", holder, 16, 0, 32) + struct.pack(">IIII", item, 48, 0, len(records))
+    plain = bytearray(b"RSAV" + struct.pack("<IIII", 3, 0xB0, 0, 0))
+    plain += bytes(0xB0 - len(plain)) + b"CODE" + bytes(12) + psin + pmap + psch + b"ENDS" + bytes(12)
+    plain += bytes(-len(plain) % 16)
+    e = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+    header = bytearray(0x110)
+    struct.pack_into(">I", header, 0, 4)
+    encoded = title.encode("utf-16-le")
+    header[4:4 + len(encoded)] = encoded
+    return bytes(header) + e.update(bytes(plain)) + e.finalize()
+
+
+def test_rdr2_save_reader(monkeypatch):
+    from cairn import saves
+
+    key = bytes(range(128, 160))
+    monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
+    save = make_rdr2_save(key, {"wnt1": 5, "wnt2": 2, "dst1": 1, "mud1": 0})  # 1 skipped, 0 incomplete
+    facts = saves.read_facts("rdr2", save)
+    assert facts == {saves.rdr2_fact_key("mission:wnt1"), saves.rdr2_fact_key("mission:wnt2")}
+    assert saves.rdr2_fact_key("mission:WNT1") == saves.rdr2_fact_key("mission:wnt1")
+    assert saves.rdr2_title(save) == "(Autosave) Test (1.0%)"
+    assert "2 missions" in saves.describe(facts, "SRDR30000")
+    with pytest.raises(saves.SaveError, match="not a Red Dead Redemption 2"):
+        saves.read_facts("rdr2", save[:-1])
+    with pytest.raises(saves.SaveError, match="not a Red Dead Redemption 2"):
+        saves.read_facts("rdr2", make_rdr1_save(key, [1]))
+    monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", bytes(32).hex())
+    with pytest.raises(saves.SaveError, match="check CAIRN_RDR2_SAVE_KEY"):
+        saves.read_facts("rdr2", save)
+    monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", "abc")
+    assert not saves.available("rdr2") and "64 hex digits" in saves.problem("rdr2")
+
+
+def test_rdr2_save_import_ticks_story_missions(tmp_path, monkeypatch):
+    key = bytes(range(160, 192))
+    monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    base = "/api/games/rdr2/modes/story"
+    assert c.get(base + "/progress").json()["save"]["set_up"]
+    # A Stranger mission (rabi22) that the checklist doesn't list is ignored.
+    save = make_rdr2_save(key, {"wnt1": 5, "wnt2": 3, "fin2": 4, "rabi22": 2})
+    c.put(base + "/progress", json={"item": "check:story/american-venom", "done": True})
+    c.put(base + "/progress", json={"item": "check:story/american-venom", "done": False})
+    r = c.post(base + "/sync/save", content=save, headers={"X-Save-Name": "SRDR30015"})
+    assert r.status_code == 200, r.text
+    assert r.json()["found"] == 3
+    assert sorted(r.json()["added"]) == ["check:story/enter-pursued-by-a-memory", "check:story/outlaws-from-the-west"]
+    # A save with only unlisted missions says what it found.
+    r = c.post(base + "/sync/save", content=make_rdr2_save(key, {"rabi22": 2}), headers={"X-Save-Name": "SRDR30001"})
+    assert r.status_code == 400 and "1 mission done" in r.json()["detail"]
+
+
+def test_rdr2_mission_save_ids_are_unique_and_known():
+    """Every save id in the story checklist comes from the importer's table, once."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("import_rdr2_missions", REPO_PACKS.parent / "tools" / "import_rdr2_missions.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    linked = load_game(REPO_PACKS / "rdr2").modes["story"].save_items()
+    assert {fact.split(":", 1)[1] for fact in linked} == set(m.SAVE_IDS.values())
+    assert len(set(m.SAVE_IDS.values())) == len(m.SAVE_IDS) == 116

@@ -58,6 +58,67 @@ NOTES = {
     "Of Men and Angels I": "The wiki describes it as dialogue only.",
 }
 
+# The game's own id for each mission, which its PC saves record when a mission is done
+# (docs/research/rdr2-save-format.md). Ids come from the definitelynotcrab/rdr2_asl
+# autosplitter's mission table and from hashing candidate ids against the owner's
+# saves; every id here except "Of Men and Angels" was found in a finished save, in an
+# order that fits the story. Missions with no confirmed id are left out, so a save
+# never ticks them: Good, Honest, Snake Oil; Lost and Not Quite Found; Fatherhood and
+# Other Dreams; Archeology for Beginners; Honor, Amongst Thieves; The Landowning
+# Classes; The Best of Women.
+SAVE_IDS = {
+    # Chapter 1
+    "Outlaws from the West": "wnt1", "Enter, Pursued by a Memory": "wnt2", "The Aftermath of Genesis": "rprsn",
+    "Old Friends": "dst1", "Who the Hell is Leviticus Cornwall?": "wnt4", "Eastward Bound": "mud1",
+    # Chapter 2
+    "Who is Not Without Sin": "rev1", "A Strange Kindness": "rdtc1", "Exit Pursued by a Bruised Ego": "hnt1",
+    "The Spines of America": "rhmr0", "The Sheep and the Goats": "mud4", "Polite Society, Valentine Style": "mud3",
+    "Pouring Forth Oil I": "rmud31", "Pouring Forth Oil II": "rmud32", "Pouring Forth Oil III": "rmud33",
+    "Pouring Forth Oil IV": "mud6", "A Fisher of Men": "rabi1", "Americans at Rest": "mud2",
+    "The First Shall Be Last": "sen1", "Paying a Social Call": "rdst2", "Money Lending and Other Sins I": "rdown1",
+    "We Loved Once and True I": "rmary1", "We Loved Once and True II": "rmary2", "We Loved Once and True III": "rmary3",
+    "Money Lending and Other Sins II": "rdown2", "Money Lending and Other Sins III": "rdown3", "A Quiet Time": "sal1",
+    "Blessed are the Meek?": "utp1", "An American Pastoral Scene": "utp2",
+    # Chapter 3
+    "Further Questions of Female Suffrage": "rsad1", "Friends in Very Low Places": "rchrb",
+    "A Short Walk in a Pretty Town": "gry3", "Blood Feuds, Ancient and Modern": "brt3",
+    "The Battle of Shady Belle": "rdtc2", "The New South": "fud1", "The Course of True Love I": "rbnp10",
+    "American Distillation": "gry1", "An Honest Mistake": "crn1", "The Course of True Love II": "rbnp11",
+    "The Course of True Love III": "rbnp12", "Advertising, The New American Art": "brt1",
+    "Magicians for Sport": "tre1", "The Fine Joys of Tobacco": "brt2", "Horse Flesh for Dinner": "gry2",
+    "Blessed are the Peacemakers": "dst3", "Preaching Forgiveness as He Went": "rxcf1",
+    "Sodom? Back to Gomorrah": "mud5", "Money Lending and Other Sins IV": "rstr1",
+    # Chapter 4
+    "The Joys of Civilization": "mob1", "No, No and Thrice, No": "sus1", "Angelo Bronte, A Man of Honor": "mob2",
+    "Help a Brother Out": "rcldn1", "Horsemen, Apocalypses": "odr4", "Urban Pleasures": "mob3",
+    "Country Pursuits": "mob4", "Revenge is a Dish Best Eaten": "mob5", "Banking, The Old American Art": "nbd1",
+    "The Gilded Cage": "ind1", "A Fine Night of Debauchery": "ind3", "American Fathers I": "rnatv1",
+    "American Fathers II": "rnatv2", "Brothers and Sisters, One and All": "rcldn2",
+    "Money Lending and Other Sins V": "rstr2",
+    # Chapter 5
+    "Welcome to the New World": "gua2", "A Kind and Benevolent Despot": "fus1", "Savagery Unleashed": "fus2",
+    "Hell Hath No Fury": "smg2", "Paradise Mercifully Departed": "gua3", "Dear Uncle Tacitus": "rgng02",
+    "Fleeting Joy": "gng1",
+    # Chapter 6
+    "That's Murfree Country": "rdch3", "A Fork in the Road": "rdopn", "Icarus and Friends": "gng2",
+    "The Course of True Love IV": "rbnp20", "Money Lending and Other Sins VI": "rstr31", "Visiting Hours": "gng3",
+    "The Course of True Love V": "rbnp21", "Money Lending and Other Sins VII": "rstr32",
+    "Just a Social Call": "trn1", "The Delights of Van Horn": "trn2", "A Rage Unleashed": "nts1",
+    "Mrs. Sadie Adler, Widow I": "rdst61", "Mrs. Sadie Adler, Widow II": "rdst62", "The Bridge to Nowhere": "trn3",
+    "My Last Boy": "ntv3", "Our Best Selves": "trn4", "Red Dead Redemption": "fin1", "Goodbye, Dear Friend": "dst5",
+    "The Fine Art of Conversation": "ntv2", "Favored Sons": "nts2", "The King's Son": "nts3",
+    "Do Not Seek Absolution I": "redw21", "Do Not Seek Absolution II": "redw22",
+    "Of Men and Angels I": "rcld21", "Of Men and Angels II": "rcld22",  # from the autosplitter only
+    # Epilogue
+    "The Wheel": "mar1", "Simple Pleasures": "mar5", "Farming, For Beginners": "mr52",
+    "Fatherhood, For Beginners": "mr53", "Old Habits": "lar1", "Fatherhood, For Idiots": "mar2",
+    "Jim Milton Rides, Again?": "mar4", "Motherhood": "ab21", "Gainful Employment": "sad2",
+    "Home of the Gentry?": "rbch12", "Bare Knuckle Friendships": "mar6", "An Honest Day's Labors": "sad5",
+    "Home Improvement for Beginners": "rbch21", "The Tool Box": "mar7", "A New Jerusalem": "be22",
+    "A Quick Favor for an Old Friend": "sad3", "Uncle's Bad Day": "mar8", "Trying Again": "rjck2",
+    "A Really Big Bastard": "sad4", "A New Future Imagined": "rabi3", "American Venom": "fin2",
+}
+
 LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 
 
@@ -126,10 +187,27 @@ def build(wikitext: str) -> list[dict]:
                     "id": slug(name), "name": name, "notes": note,
                     "links": [WIKI + quote(target.replace(" ", "_"), safe="_(),'&!.")],
                 })
+    add_save_ids(sections.values())
     missing = [s["name"] for s in sections.values() if not s["items"]]
     if missing:
         raise SystemExit(f"no missions found for: {', '.join(missing)} (page layout changed?)")
     return list(sections.values())
+
+
+def add_save_ids(sections) -> None:
+    """Link each mission to its save id (save: mission:<id>); stop if the table names a mission the page lacks."""
+    names = set()
+    for section in sections:
+        for item in section["items"]:
+            names.add(item["name"])
+            if item["name"] in SAVE_IDS:
+                links = item.pop("links", None)
+                item["save"] = f"mission:{SAVE_IDS[item['name']]}"
+                if links:
+                    item["links"] = links
+    unknown = sorted(set(SAVE_IDS) - names)
+    if unknown:
+        raise SystemExit(f"SAVE_IDS names missions the page doesn't list: {', '.join(unknown)}")
 
 
 def main(src: Path, packs: Path) -> None:
