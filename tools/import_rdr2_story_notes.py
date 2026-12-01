@@ -12,6 +12,10 @@ Adds `notes` (and a wiki link) to:
     dreamcatchers      where to find it, from the wiki "Dreamcatchers" page
     cigarette_cards    the card and where it is, from the wiki's 12 "... Card Set" pages
     graves             where it is, from the wiki "Paying Respects" page, with no names
+    settlements        town type, region and state, from each town's wiki page
+  and to Red Dead Online markers (written by import_jeanropke.py, so run this after it too):
+    fast_travel        the town, and whether Story mode has a stagecoach stop there
+    flower             the species description, from the wiki "American Wild Flowers" page
 
 Wiki text is CC BY-SA (https://www.fandom.com/licensing). Files that get wiki
 notes say so in their header and are shared under the same licence; their
@@ -146,19 +150,20 @@ def table_rows(text: str) -> list[list[str]]:
     return rows
 
 
-def load(packs: Path, category: str) -> tuple[str, list[dict]]:
-    path = packs / MARKERS / f"{category}.yaml"
+def load(packs: Path, category: str, where: Path = MARKERS) -> tuple[str, list[dict]]:
+    path = packs / where / f"{category}.yaml"
     text = path.read_text(encoding="utf-8")
     head = "".join(line + "\n" for line in text.splitlines() if line.startswith("#"))
     head = re.sub(r"# Notes adapted from the Red Dead Wiki.*", "", head, flags=re.S)  # re-runs replace it
     return head, yaml.safe_load(text) or []
 
 
-def save(packs: Path, category: str, head: str, markers: list[dict], credit: str | None) -> None:
+def save(packs: Path, category: str, head: str, markers: list[dict], credit: str | None,
+         where: Path = MARKERS) -> None:
     if credit:
         head += (f"# Notes adapted from the Red Dead Wiki ({credit}), CC BY-SA; this file is shared under\n"
                  "# the same licence (positions: as above). Added by tools/import_rdr2_story_notes.py.\n")
-    path = packs / MARKERS / f"{category}.yaml"
+    path = packs / where / f"{category}.yaml"
     path.write_text(head + yaml.safe_dump(markers, sort_keys=False, allow_unicode=True, width=100,
                                           default_flow_style=None), encoding="utf-8")
     print(f"  {path}: notes on {sum(1 for m in markers if m.get('notes'))} of {len(markers)}")
@@ -347,6 +352,65 @@ def graves(rdomap: Path, packs: Path, cache: Path | None) -> None:
     save(packs, "graves", head, out, f'"Paying Respects", revision {rev}, locations only')
 
 
+ONLINE = Path("rdr2") / "online" / "markers"
+# Marker names that differ from the wiki's page title.
+TOWN_PAGES = {"Emerald Ranch Station": "Emerald Station"}
+
+
+def town_notes(names: list[str], cache: Path | None) -> tuple[dict[str, tuple[str, str]], list[str]]:
+    """name -> ("City in Bayou Nwa, Lemoyne", wiki link), from each town page's infobox."""
+    out, revs = {}, []
+    for name in names:
+        page = TOWN_PAGES.get(name, name)
+        text, rev = wiki(page, cache)
+        revs.append(f"{page} ({rev})")
+        box = dict(re.findall(r"^\|\s*(type|region|territory)\s*=\s*(.*)$", text[:4000], flags=re.M))
+        kind = plain(re.sub(r"<small>.*?</small>|<br\s*/?>", "", box.get("type", "Settlement"))).strip()
+        state = re.match(r"\[\[([^\]|]+)", box.get("territory", ""))
+        region = plain(box.get("region", ""))
+        place = ", ".join(p for p in (region, state.group(1) if state else "") if p)
+        out[name] = (f"{kind[0].upper()}{kind[1:]} in {place}." if place else f"{kind}.", page_link(page))
+    return out, revs
+
+
+def settlements(packs: Path, cache: Path | None) -> None:
+    head, markers = load(packs, "settlements")
+    notes, revs = town_notes([m["name"] for m in markers], cache)
+    save(packs, "settlements", head, [with_note(m, *notes[m["name"]]) for m in markers], "town pages " + ", ".join(revs))
+
+
+def fast_travel(packs: Path, cache: Path | None) -> None:
+    text, rev = wiki("Fast Travel", cache)
+    online = text[text.index("== Red Dead Online"):]
+    extras = re.search(r"plus two additional points at \[\[([^\]|]+)\]\] and \[\[([^\]|]+)\]\]", online)
+    extra = set(extras.groups()) if extras else set()
+    head, markers = load(packs, "fast_travel", ONLINE)
+    notes, revs = town_notes([m["name"] for m in markers], cache)
+    out = []
+    for m in markers:
+        town, link = notes[m["name"]]
+        more = (" One of the two posts Online adds to Story mode's stagecoach stops." if m["name"] in extra
+                else " Where the stagecoach stop is in Story mode.")
+        out.append(with_note(m, f"Fast travel post. {town}{more} The fare depends on the distance.", link))
+    save(packs, "fast_travel", head, out, f'"Fast Travel" ({rev}), town pages ' + ", ".join(revs), ONLINE)
+
+
+def flowers(packs: Path, cache: Path | None) -> None:
+    text, rev = wiki("American Wild Flowers", cache)
+    desc = {}
+    for cells in table_rows(text[text.index("{|"):]):
+        if len(cells) >= 2:
+            desc[plain(cells[0])] = plain(re.split(r"<br\s*/?>", cells[1])[0])
+    head, markers = load(packs, "flower", ONLINE)
+    out = []
+    for m in markers:
+        species, rest = desc.get(m["name"], ""), m.get("notes", "")
+        if species and not rest.startswith(species):  # the import's own notes (night-only, bush, tool) follow
+            m = {**m, "notes": f"{species} {rest}".strip()}
+        out.append(m)
+    save(packs, "flower", head, out, f'"American Wild Flowers", revision {rev}', ONLINE)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rdomap", type=Path)
@@ -361,6 +425,10 @@ def main() -> None:
     dreamcatchers(args.packs, args.cache)
     cigarette_cards(args.rdomap, args.packs, args.cache)
     graves(args.rdomap, args.packs, args.cache)
+    settlements(args.packs, args.cache)
+    # Online markers come from import_jeanropke.py; run this after it too.
+    fast_travel(args.packs, args.cache)
+    flowers(args.packs, args.cache)
 
 
 if __name__ == "__main__":

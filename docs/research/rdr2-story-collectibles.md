@@ -240,3 +240,7 @@ Category descriptions in `mode.yaml` for dinosaur bones and wilderness chests co
 Wiki pages are fetched with a plain `User-Agent: Cairn pack importer` header, because Fandom answers 403 to Python's default one.
 
 **Graves.** Who is buried where is a story spoiler, so names are used only inside the tool to match, and are never written to the pack. Each note keeps only the wiki's location sentences: any sentence that mentions a character name is dropped, and the two graves that lie together in Bluewater Marsh get "Two graves lie together here; visit both." instead. The story missions that unlock each grave are left out too, and grave markers have no wiki link, because the wiki page names everyone.
+
+**Towns, fast travel and wild flowers.** Story settlements and Online fast travel points get the town's type, region and state from the infobox of its wiki page ("City in Bayou Nwa, Lemoyne."). The wiki's "Fast Travel" page (Red Dead Online section) names the two posts Online adds to Story mode's stagecoach stops (Lagras and Manzanita Post), and says the fare depends on distance. Online wild flowers get their species description from the wiki's "American Wild Flowers" table, placed before the Collectors Map's own night-only, bush and tool notes.
+
+**Still without per-item notes:** alligator eggs and wilderness chests (interchangeable spots with no per-item text in any source; both have a category description instead), and 13 cigarette cards whose place has no open position or doesn't fit.
