@@ -49,6 +49,13 @@ The `CODE` section has a struct with a `missions` array field. Each item is 12 b
 
 **Not linked yet:** Good, Honest, Snake Oil; Lost and Not Quite Found; Fatherhood and Other Dreams; Archeology for Beginners; Honor, Amongst Thieves; The Landowning Classes; The Best of Women. The 84% save has finished ids that aren't mapped (`mry1`, `mry3`, `rhmrb`, `rehec1`, `rmob02`, `rbch11`, `rabi22`, two unresolved hashes and others), and some of these are probably those missions. A pair of saves from just before and just after one of them will settle it (`tools/check_rdr2_save_key.py --all` lists them).
 
+## Stranger missions (used)
+
+`packs/rdr2/story/checklists/strangers.yaml` lists the wiki's 26 Stranger strands one entry per part (80 entries), linked to the game's ids from the autosplitter table (`STRANGER_IDS` in `tools/import_rdr2_missions.py`). 73 are linked.
+
+- **Checked:** the owner's before/after saves around one Stranger mission, titled "He's British, of Course", added exactly one mission, `rktty1`, as the table says. Every Stranger id in the finished save fits the table. 33 of the linked parts are in that save.
+- **Not linked:** "The Ties That Bind Us" II–IV (the saves have five ids, `rbwcg1`–`4` and `6`, for the wiki's four parts), "To the Ends of the Earth" and the three Charlotte Balfour missions. No ids are known for those.
+
 ## Collectables (used)
 
 Also in `CODE` is a struct with three arrays. Their item structs share a `key` field, the hash of the collectable's name:
