@@ -114,7 +114,7 @@ CAIRN_RDR1_SAVE_KEY=... uv run python tools/check_rdr1_save_key.py RDR2SAVE0.SAV
 
 The format is described in [docs/research/rdr1-save-format.md](docs/research/rdr1-save-format.md).
 
-**Red Dead Redemption 2 (PC).** Saves are `SRDR3<nnnn>` files (no extension) in `Documents\Rockstar Games\Red Dead Redemption 2\Profiles\<id>\`; autosaves and manual saves both work. Story missions are read: 116 of the 123 on the checklist are linked to the game's own mission ids (the other seven are listed in `tools/import_rdr2_missions.py`). Set `CAIRN_RDR2_SAVE_KEY` to the game's save key, then check it:
+**Red Dead Redemption 2 (PC).** Saves are `SRDR3<nnnn>` files (no extension) in `Documents\Rockstar Games\Red Dead Redemption 2\Profiles\<id>\`; autosaves and manual saves both work. Story missions are read: 116 of the 123 on the checklist are linked to the game's own mission ids (the other seven are listed in `tools/import_rdr2_missions.py`). Cigarette cards you carry tick their map markers (141 of 143). Set `CAIRN_RDR2_SAVE_KEY` to the game's save key, then check it:
 
 ```bash
 CAIRN_RDR2_SAVE_KEY=... uv run python tools/check_rdr2_save_key.py SRDR30000

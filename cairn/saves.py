@@ -20,8 +20,10 @@ rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       docs/research/rdr2-save-format.md. AES-256-ECB with a key built into the
       game; set CAIRN_RDR2_SAVE_KEY. Facts: "mission:<id>" for each mission the
       save lists as complete, where <id> is the game's own mission id (for
-      example "wnt1" for Outlaws from the West). The save stores only a hash of
-      the id, so packs write the id and FACT_KEYS hashes it for comparison.
+      example "wnt1" for Outlaws from the West), and "item:<name>" for each
+      item the player carries (cigarette cards: "document_cig_card_gun_8").
+      The save stores only hashes of the names, so packs write the names and
+      FACT_KEYS hashes them for comparison.
 """
 
 from __future__ import annotations
@@ -135,6 +137,8 @@ def joaat(text: str) -> int:
 
 
 RDR2_MISSIONS = joaat("missions")  # the field holding the mission list
+# One item the player carries (struct and field names are hashes; their names aren't known).
+RDR2_INVENTORY_ITEM, RDR2_ITEM, RDR2_COUNT = 0x8CE2CF3F, 0xF50C1B43, 0x02B6478E
 
 
 def rdr2_key() -> bytes | None:
@@ -185,50 +189,68 @@ def rdr2_code(data: bytes, key: bytes) -> tuple[bytes, dict[bytes, int]]:
     return plain, parts
 
 
+class _Pso:
+    """The schema and data blocks of a save's CODE section (Rockstar's PSO format, big-endian)."""
+
+    def __init__(self, data: bytes, key: bytes):
+        p, parts = rdr2_code(data, key)
+        self.p = p
+        psin, pmap, psch = parts[b"PSIN"], parts[b"PMAP"], parts[b"PSCH"]
+        try:
+            # Schema: struct name hash -> (size, fields), each field (name hash, type, offset, ref).
+            self.structs: dict[int, tuple[int, list[tuple[int, int, int, int]]]] = {}
+            count, psch_len = struct.unpack_from(">I", p, psch + 8)[0], struct.unpack_from(">I", p, psch + 4)[0]
+            index = [struct.unpack_from(">II", p, psch + 12 + k * 8) for k in range(count)]
+            ends = sorted({off for _, off in index} | {psch_len})
+            for name, off in index:
+                word, length = struct.unpack_from(">II", p, psch + off)
+                n = word & 0xFFFFFF
+                # Enums are stored here too; a struct is a 12-byte head and n 12-byte fields.
+                if word >> 24 or ends[ends.index(off) + 1] - off != 12 + n * 12:
+                    continue
+                fields = []
+                for e in range(n):
+                    fname, ftype, _sub, foff, ref = struct.unpack_from(">IBBHI", p, psch + off + 12 + e * 12)
+                    fields.append((fname, ftype, foff, ref))
+                self.structs[name] = (length, fields)
+            # Data blocks: (struct name hash, absolute offset, length).
+            (nblocks,) = struct.unpack_from(">H", p, pmap + 16)
+            self.blocks = []
+            for k in range(nblocks):
+                name, off, _unk, length = struct.unpack_from(">IIII", p, pmap + 24 + k * 16)
+                self.blocks.append((name, psin + off, length))
+        except (struct.error, IndexError, ValueError) as e:
+            raise SaveError("the save file is damaged or incomplete") from e
+
+    def records(self, struct_hash: int):
+        """Every stored instance of a struct: (absolute offset, size)."""
+        size = self.structs[struct_hash][0]
+        for name, start, length in self.blocks:
+            if name == struct_hash:
+                for i in range(length // size):
+                    yield start + i * size
+
+
 def rdr2_missions(data: bytes, key: bytes) -> dict[int, int]:
     """{mission name hash: state} from the save's mission list (docs/research/rdr2-save-format.md)."""
-    p, parts = rdr2_code(data, key)
-    psin, pmap, psch = parts[b"PSIN"], parts[b"PMAP"], parts[b"PSCH"]
+    pso = _Pso(data, key)
+    p = pso.p
     try:
-        # Schema: struct name hash -> (size, fields), each field (name hash, type, offset, ref).
-        structs: dict[int, tuple[int, list[tuple[int, int, int, int]]]] = {}
-        count, psch_len = struct.unpack_from(">I", p, psch + 8)[0], struct.unpack_from(">I", p, psch + 4)[0]
-        index = [struct.unpack_from(">II", p, psch + 12 + k * 8) for k in range(count)]
-        ends = sorted({off for _, off in index} | {psch_len})
-        for name, off in index:
-            word, length = struct.unpack_from(">II", p, psch + off)
-            n = word & 0xFFFFFF
-            # Enums are stored here too; a struct is a 12-byte head and n 12-byte fields.
-            if word >> 24 or ends[ends.index(off) + 1] - off != 12 + n * 12:
-                continue
-            fields = []
-            for e in range(n):
-                fname, ftype, _sub, foff, ref = struct.unpack_from(">IBBHI", p, psch + off + 12 + e * 12)
-                fields.append((fname, ftype, foff, ref))
-            structs[name] = (length, fields)
-        # Data blocks: (struct name hash, offset into PSIN, length).
-        (nblocks,) = struct.unpack_from(">H", p, pmap + 16)
-        blocks = []
-        for k in range(nblocks):
-            name, off, _unk, length = struct.unpack_from(">IIII", p, pmap + 24 + k * 16)
-            blocks.append((name, psin + off, length))
         # The struct holding the "missions" array, and the struct of one mission.
-        for holder, (_, fields) in structs.items():
+        for holder, (_, fields) in pso.structs.items():
             array = next((f for f in fields if f[0] == RDR2_MISSIONS and f[1] == RDR2_ARRAY), None)
             if array:
                 break
         else:
             raise SaveError("this save has no mission list")
-        size, item = structs[fields[array[3]][3]]
+        size, item = pso.structs[fields[array[3]][3]]
         key_at = next(f[2] for f in item if f[1] == RDR2_HASH)
         state_at = next(f[2] for f in item if f[1] == RDR2_ENUM)
         missions: dict[int, int] = {}
-        for name, start, length in blocks:
-            if name != holder:
-                continue
+        for start in pso.records(holder):
             # The array field is a pointer (block number in the low 12 bits, offset above) and a u16 count.
             ptr, _pad, n = struct.unpack_from(">IIH", p, start + array[2])
-            _, base, blen = blocks[(ptr & 0xFFF) - 1]
+            _, base, blen = pso.blocks[(ptr & 0xFFF) - 1]
             base += ptr >> 12
             if (ptr >> 12) + n * size > blen:
                 raise SaveError("the save file is damaged or incomplete")
@@ -241,12 +263,33 @@ def rdr2_missions(data: bytes, key: bytes) -> dict[int, int]:
         raise SaveError("the save file is damaged or incomplete") from e
 
 
+def rdr2_inventory(data: bytes, key: bytes) -> dict[int, int]:
+    """{item name hash: count} for what the player is carrying, such as cigarette cards."""
+    pso = _Pso(data, key)
+    if RDR2_INVENTORY_ITEM not in pso.structs:
+        return {}
+    try:
+        fields = {f[0]: f[2] for f in pso.structs[RDR2_INVENTORY_ITEM][1]}
+        item_at, count_at = fields[RDR2_ITEM], fields[RDR2_COUNT]
+        items: dict[int, int] = {}
+        for start in pso.records(RDR2_INVENTORY_ITEM):
+            (h,) = struct.unpack_from(">I", pso.p, start + item_at)
+            (n,) = struct.unpack_from(">Q", pso.p, start + count_at)
+            if n:
+                items[h] = items.get(h, 0) + n
+        return items
+    except (struct.error, KeyError) as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+
+
 def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
-    return {f"mission:0x{h:08x}" for h, state in rdr2_missions(data, key).items() if state >= RDR2_DONE}
+    facts = {f"mission:0x{h:08x}" for h, state in rdr2_missions(data, key).items() if state >= RDR2_DONE}
+    return facts | {f"item:0x{h:08x}" for h in rdr2_inventory(data, key)}
 
 
 def rdr2_fact_key(fact: str) -> str:
-    """Packs name missions by the game's own id ("mission:wnt1"); the save stores its hash."""
+    """Packs name missions and items by the game's own names ("mission:wnt1",
+    "item:document_cig_card_gun_8"); the save stores their hashes."""
     kind, _, name = fact.partition(":")
     return f"{kind}:0x{joaat(name):08x}"
 
@@ -309,7 +352,8 @@ def describe(facts: set[str], name: str) -> str:
         listed = ", ".join(map(str, numbers[:12])) + (" …" if len(numbers) > 12 else "")
         parts.append(f"{labels.get(kind, kind)}s {listed}")
     for kind, n in sorted(hashed.items()):
-        parts.append(f"{n} {kind}{'s' if n != 1 else ''}")
+        label = {"item": "carried item"}.get(kind, kind)
+        parts.append(f"{n} {label}{'s' if n != 1 else ''}")
     file = f"File {name!r}" if name else "The browser sent no file name, so this"
     return f"{file} was read as having {' and '.join(parts) or 'nothing'} done."
 

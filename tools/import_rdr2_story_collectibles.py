@@ -135,6 +135,27 @@ def set_name(raw: str) -> str:
     return " ".join(w.lower() if i and w.lower() in small else w for i, w in enumerate(words))
 
 
+# The game's own code for each card set. A card's inventory item is
+# document_cig_card_<code>_<number>, which RDR2 saves record while the player has the card
+# (save import, docs/research/rdr2-save-format.md). Checked card by card: each item's
+# in-game text ("An illustration of Black Belle") names the same card as the wiki.
+CARD_CODES = {
+    "amazing-inventions": "inv", "artists-writers-poets": "art", "breeds-of-horses": "hor",
+    "fairest-flowers-gems-of-beauty": "grl", "famous-gunslingers-outlaws": "gun",
+    "fauna-of-north-america": "aml", "flora-of-north-america": "plt", "marvels-of-travel-locomotion": "veh",
+    "prominent-americans": "pam", "stars-of-the-stage": "act", "the-world-s-champions": "spt",
+    "vistas-scenery-cities-of-america": "lnd",
+}
+
+
+def card_save(card_id: str) -> str | None:
+    """'famous-gunslingers-outlaws-08' -> 'item:document_cig_card_gun_8' (None for unconfirmed entries)."""
+    m = re.fullmatch(r"(.+)-(\d\d)", card_id)
+    if not m or m.group(1) not in CARD_CODES:
+        return None
+    return f"item:document_cig_card_{CARD_CODES[m.group(1)]}_{int(m.group(2))}"
+
+
 def import_cards(src: Path, packs: Path) -> None:
     sha = git_sha(src)
     entries = json.loads((src / "Cigarette Card Cords.json").read_text(encoding="utf-8"))
@@ -153,7 +174,12 @@ def import_cards(src: Path, packs: Path) -> None:
             cards.append({"id": f"{cid}-unconfirmed", "name": f"{s} #{n}? (unconfirmed)", "pos": pos})
             continue
         seen.add(cid)
-        cards.append({"id": cid, "name": f"{s} #{n}", "pos": pos})
+        card = {"id": cid, "name": f"{s} #{n}", "pos": pos}
+        if card_save(cid):
+            card["save"] = card_save(cid)
+        else:
+            sys.exit(f"no game set code for {cid}: add the set to CARD_CODES")
+        cards.append(card)
     cards.sort(key=lambda c: c["id"])
     by_set = Counter(c["name"].rsplit(" #", 1)[0] for c in cards)
     missing = [
