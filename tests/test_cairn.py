@@ -1340,7 +1340,7 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
     monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
     c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
     save = make_rdr2_save(key, {"wnt1": 5}, items={"consumable_coffee": 3}, collectables={
-        "bone_02": 2, "bone_03": 0, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,
+        "bone_02": 2, "bone_03": 0, "gator_egg_nest_12": 1, "gator_egg_nest_17": 1, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,
         0x91377FF2: 1,  # Famous Gunslingers card 8, known only by hash
     }, flags=[0xD4DBE7F5, 0x12345678],  # a grave visited, and an unrelated flag
         discovered=[0xCB45F1D9, 0x4C52F50D])  # a linked dreamcatcher, and one not linked yet
@@ -1348,6 +1348,7 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == [
         "check:story/outlaws-from-the-west",
+        "marker:alligator_eggs/egg-11",
         "marker:cigarette_cards/famous-gunslingers-outlaws-08",
         "marker:dinosaur_bones/bone-03",
         "marker:dreamcatchers/dreamcatcher-20",

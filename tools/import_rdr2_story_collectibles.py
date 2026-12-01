@@ -195,6 +195,10 @@ DREAMCATCHER_DISCOVERIES = [
     0x562D87AA, 0x83E0630F, 0x79014D51, 0xDC6892F2,
 ]
 DREAMCATCHER_PINS = {20: 13}  # RDOMap marker number -> game index, confirmed from saves
+# Alligator egg nests: the game has gator_egg_nest_01-19, RDOMap 20 spots, so its numbering
+# drifts somewhere. Linked one by one from the owner's saves (a new found nest plus the
+# position the save records): RDOMap marker number -> game nest number.
+EGG_PINS = {11: 12}
 
 
 def save_link(category: str, marker_id: str) -> str | None:
@@ -215,6 +219,8 @@ def save_link(category: str, marker_id: str) -> str | None:
         return f"found:wilderness_chest_{n:02d}"
     if category == "dreamcatchers" and prefix == "dreamcatcher" and n in DREAMCATCHER_PINS:
         return f"discovered:0x{DREAMCATCHER_DISCOVERIES[DREAMCATCHER_PINS[n]]:08x}"
+    if category == "alligator_eggs" and prefix == "egg" and n in EGG_PINS:
+        return f"found:gator_egg_nest_{EGG_PINS[n]:02d}"
     if category == "graves" and prefix == "grave" and 1 <= n <= len(GRAVE_FLAGS):
         return f"flag:0x{GRAVE_FLAGS[n - 1]:08x}"
     if category == "orchids" and prefix in ORCHIDS and 1 <= n <= ORCHIDS[prefix][1]:
