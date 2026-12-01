@@ -40,6 +40,7 @@ STORY_PARTS = {
 }
 FINAL = ("The Last Enemy That Shall Be Destroyed", ("finale", "The last mission", "p5"))
 NOT_FOR_100 = {"I Know You": "Not needed for 100% completion (per the wiki)."}
+UNDEAD_SAVE = {"Love in the Time of Plague": 1}
 LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 
 
@@ -125,6 +126,11 @@ def main(src: Path, packs: Path) -> None:
     un = sections["Undead Nightmare"]
     main_m = [item(t, d) for sub, t, d in un if sub == "Main Missions"]
     side_m = [item(t, d) for sub, t, d in un if sub == "Side Missions"]
+    # Undead Nightmare save numbers confirmed from the owner's saves (docs/research/rdr1-save-format.md).
+    # Only confirmed ones are listed: some of its missions run in parallel, so the order can't be assumed.
+    for entry in main_m + side_m:
+        if entry["name"] in UNDEAD_SAVE:
+            entry["save"] = f"undead-mission:{UNDEAD_SAVE[entry['name']]}"
     write(packs / "rdr1" / "undead-nightmare" / "checklists" / "missions.yaml", revid,
           {"name": "Missions", "group": "Story", "order": 10, "sections": [
               {"id": "main", "name": "Main missions", "items": main_m},

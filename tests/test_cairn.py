@@ -1173,3 +1173,22 @@ def test_save_panel_says_why_import_is_off(tmp_path, monkeypatch):
     monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", bytes(32).hex())
     save = c.get("/api/games/rdr1/modes/story/progress").json()["save"]
     assert save["set_up"] and save["problem"] is None
+
+
+def test_undead_nightmare_saves_only_tick_undead_nightmare(tmp_path, monkeypatch):
+    """RDR2ZOMBIESAVE files store missions like story saves; the file name keeps them apart."""
+    key = bytes(range(64, 96))
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    zombie = make_rdr1_save(key, [1])
+    story, undead = "/api/games/rdr1/modes/story", "/api/games/rdr1/modes/undead-nightmare"
+    # On the Story page it is refused, and nothing is ticked.
+    r = c.post(story + "/sync/save", content=zombie, headers={"X-Save-Name": "RDR2ZOMBIESAVE0.SAV"})
+    assert r.status_code == 400 and "Undead Nightmare" in r.json()["detail"]
+    assert c.get(story + "/progress").json()["done"] == []
+    # On the Undead Nightmare page it ticks the first mission.
+    r = c.post(undead + "/sync/save", content=zombie, headers={"X-Save-Name": "RDR2ZOMBIESAVE0.SAV"})
+    assert r.status_code == 200 and r.json()["added"] == ["check:missions/love-in-the-time-of-plague"]
+    # A story save on the Undead Nightmare page is refused too.
+    r = c.post(undead + "/sync/save", content=make_rdr1_save(key, [1, 2]), headers={"X-Save-Name": "RDR2SAVE0.SAV"})
+    assert r.status_code == 400
