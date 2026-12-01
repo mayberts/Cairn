@@ -1071,7 +1071,7 @@ def test_jeanropke_rdr1_importer_builds_a_loadable_local_pack(tmp_path, monkeypa
 
 # ---- save import (ADR 0003: only adds done marks) ----
 
-def make_rdr1_save(key: bytes, missions: list[int], encrypt: bool = True) -> bytes:
+def make_rdr1_save(key: bytes, missions: list[int], encrypt: bool = True, quests: list[int] | None = None) -> bytes:
     """A minimal Red Dead Redemption PC save in the real layout (docs/research/rdr1-save-format.md)."""
     import struct
     import zlib
@@ -1081,7 +1081,9 @@ def make_rdr1_save(key: bytes, missions: list[int], encrypt: bool = True) -> byt
     deeds = struct.pack("<II", 275, 0) + b"".join(
         struct.pack("<II", (m << 12) | 0x01, 3) + bytes(48) for m in missions
     ) + struct.pack("<II", (99 << 12) | 0x03, 3) + bytes(48)  # a done deed that is not a story mission
-    blocks = [("gDeed", deeds), ("geLastMission", struct.pack("<I", max(missions or [0])))]
+    slots = [6 if i in (quests or []) else 1 for i in range(200)]  # 6: done, 1: untouched
+    quest_data = struct.pack("<II", 200, 0) + b"".join(struct.pack("<I", st) + bytes(44) for st in slots)
+    blocks = [("gDeed", deeds), ("geLastMission", struct.pack("<I", max(missions or [0]))), ("gaQuestData", quest_data)]
     body = b"".join(struct.pack("<I", len(n)) + n.encode() + b"\x01" + struct.pack("<I", len(d)) + d for n, d in blocks)
     if encrypt:
         whole = len(body) // 16 * 16
@@ -1412,3 +1414,18 @@ def test_rdr2_save_import_ticks_stranger_missions(tmp_path, monkeypatch):
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == ["check:strangers/hes-british-of-course-i",
                                          "check:strangers/the-mercies-of-knowledge-vii"]
+
+
+def test_undead_nightmare_quest_slots_tick_its_missions(tmp_path, monkeypatch):
+    """Undead Nightmare strands are quest slots; the story milestones are deeds."""
+    key = bytes(range(32))
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    save = make_rdr1_save(key, [1, 2], quests=[2, 12, 14, 37])  # Bonnie's strand done (12-14), Sasquatch's last
+    r = c.post("/api/games/rdr1/modes/undead-nightmare/sync/save", content=save,
+               headers={"X-Save-Name": "RDR2ZOMBIESAVE0.SAV"})
+    assert r.status_code == 200, r.text
+    assert sorted(r.json()["added"]) == [
+        "check:missions/american-imperialism", "check:missions/birth-of-the-conservation-movement",
+        "check:missions/love-in-the-time-of-plague", "check:missions/paternal-pride",
+    ]

@@ -76,8 +76,39 @@ Checked against one save, `RDR2ZOMBIESAVE0.SAV`, made just after the first missi
 - **Same records as the story.** Its missions are `gDeed` records like story missions: group `0x001`, state 3 when done. Record `0x01001` (mission 1) is done, and `geLastMission` is 1. That is "Love in the Time of Plague".
 - **Mission numbers overlap with the story.** Records for missions 2, 3 and 4 exist with state 0. Nothing in the file marks it as an Undead Nightmare save: the small flag blocks (`gbGameProgression`, `giSaveLoadFlags` and so on) look alike in both kinds.
 - **So the file name decides.** A name containing `ZOMBIE` gives facts `undead-mission:<n>` instead of `mission:<n>`. The browser sends the file name with the upload (`X-Save-Name`). A save whose progress matches nothing on the page it's uploaded to is refused, with a hint to use the other mode's page, so an Undead Nightmare save can't tick story missions.
-- **Mapped so far:** only `undead-mission:1`. Several Undead Nightmare missions are available in parallel, so the order of 2 onwards can't be assumed from the story list. `UNDEAD_SAVE` in `tools/import_rdr1_missions.py` grows as saves confirm each one.
+- **All 14 missions are now linked** (`UNDEAD_SAVE` in `tools/import_rdr1_missions.py`), from the game's own Undead Nightmare script (see below).
 - **Other changes in this save:** five `0x013` records (numbers 18, 22, 32, 38 and 43, state 0), probably Survivor missions now on offer, and one `gaQuestData` slot (2) in state 6. Not mapped yet.
+
+## Undead Nightmare missions (from the game's script)
+
+The decompiled Xbox 360 Game of the Year scripts (Red-Mods/RDR2-Decompiled-Scripts, made with Magic RDR; read only for facts) include Undead Nightmare's main script, `main_z`.
+
+- **Quest table.** It fills a table of 38 quests. Each has a giver, an objective, a mission script (`RCM_Bonnie1` …) and a cutscene. The table index is the `gaQuestData` slot, and a slot's state 6 means done: in the owner's zombie save, after the first mission, slot 2 (`blackwater1`) is the only slot at 6. The strands, by slot:
+
+  | Slots | Giver |
+  |-------|-------|
+  | 0–1 | MACKENNA |
+  | 2–5 | BLACKWATER |
+  | 6–7 | SETH |
+  | 8–11 | MERCHANT |
+  | 12–14 | BONNIE |
+  | 15–18 | MARSHAL |
+  | 19–21 | MISSING |
+  | 22–23 | RICKETTS |
+  | 24–27 | MOTHER |
+  | 28–30 | RETURN |
+  | 31–37 | SASQUATCH |
+
+- **Story deeds.** The story itself has four `gDeed` milestones (group `0x001`, numbers 1–4). The journal code shows the order.
+  1. Deed 1 opens the story ("Love in the Time of Plague").
+  2. Step 3 waits for the last slot of most strands (14, 18, 37, 7, 11, 5, 21) and ends with deed 2.
+  3. Step 4 starts the MOTHER strand.
+  4. Step 5 waits for slots 27, 1 and 23 and ends with deed 3. Deed 4 is the last.
+- **Mapping to the wiki's 14 missions.** Each wiki mission's giver (from its page) picks the strand, and the strand's last slot is linked, so a mission never ticks before the game counts it done. "American Imperialism" (going to Mexico, which needs the other missions first) is deed 2, "A Civilized Man" deed 3, and "On a Pale Horse" deed 4.
+  - **Confirmed by a save:** only "Love in the Time of Plague".
+  - **Read from the game's logic:** the strand slots.
+  - **Inferred from that order:** deeds 2–4.
+- **Story saves** have the same quest slots. Cairn reports them as `quest:<n>` for mapping Strangers later; they aren't linked yet.
 
 ## Not done yet
 

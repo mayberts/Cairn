@@ -40,7 +40,26 @@ STORY_PARTS = {
 }
 FINAL = ("The Last Enemy That Shall Be Destroyed", ("finale", "The last mission", "p5"))
 NOT_FOR_100 = {"I Know You": "Not needed for 100% completion (per the wiki)."}
-UNDEAD_SAVE = {"Love in the Time of Plague": 1}
+# Undead Nightmare save facts (docs/research/rdr1-save-format.md). Its story milestones are
+# gDeed records 1-4 ("undead-mission:<n>"); its mission strands are quest slots
+# ("undead-quest:<n>", done at state 6) from the game's own quest table in main_z. A strand is
+# linked by its last slot, the one the game's story gates wait for, so it never ticks early.
+UNDEAD_SAVE = {
+    "Love in the Time of Plague": "undead-mission:1",
+    "Curious Tales from Blackwater": "undead-quest:5",        # BLACKWATER strand, slots 3-5
+    "Get Back in That Hole, Partner": "undead-quest:7",       # SETH, slots 6-7
+    "A Cure for Most of What Ails You": "undead-quest:11",    # MERCHANT, slots 8-11
+    "American Imperialism": "undead-mission:2",               # story milestone after the strands
+    "Mother Superior Blues": "undead-quest:27",               # MOTHER, slots 24-27
+    "A Civilized Man": "undead-mission:3",                    # milestone after Mother, Ricketts, MacKenna
+    "On a Pale Horse": "undead-mission:4",
+    "Birth of the Conservation Movement": "undead-quest:37",  # SASQUATCH, slots 31-37
+    "Paternal Pride": "undead-quest:14",                      # BONNIE, slots 12-14
+    "Dinner for Two": "undead-quest:18",                      # MARSHAL, slots 15-18
+    "Missing Souls": "undead-quest:21",                       # MISSING, slots 19-21
+    "Filth and Other Entertainment": "undead-quest:1",        # MACKENNA, slots 0-1
+    "Biographies and Lies": "undead-quest:23",                # RICKETTS, slots 22-23
+}
 LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 
 
@@ -126,11 +145,9 @@ def main(src: Path, packs: Path) -> None:
     un = sections["Undead Nightmare"]
     main_m = [item(t, d) for sub, t, d in un if sub == "Main Missions"]
     side_m = [item(t, d) for sub, t, d in un if sub == "Side Missions"]
-    # Undead Nightmare save numbers confirmed from the owner's saves (docs/research/rdr1-save-format.md).
-    # Only confirmed ones are listed: some of its missions run in parallel, so the order can't be assumed.
     for entry in main_m + side_m:
         if entry["name"] in UNDEAD_SAVE:
-            entry["save"] = f"undead-mission:{UNDEAD_SAVE[entry['name']]}"
+            entry["save"] = UNDEAD_SAVE[entry["name"]]
     write(packs / "rdr1" / "undead-nightmare" / "checklists" / "missions.yaml", revid,
           {"name": "Missions", "group": "Story", "order": 10, "sections": [
               {"id": "main", "name": "Main missions", "items": main_m},
