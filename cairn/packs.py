@@ -133,6 +133,9 @@ class ChecklistItem:
     links: list[str] = field(default_factory=list)
     # Platform achievement that marks this entry done when synced, e.g. Steam's API name.
     steam: str | None = None
+    # Save-file fact that marks this entry done when a save is imported, e.g. "mission:6".
+    # What facts exist depends on the game's save format (platforms.save in game.yaml).
+    save: str | None = None
     # Other item keys that are certainly done once this one is.
     implies: list[str] = field(default_factory=list)
     # Like a hidden achievement: name and notes are hidden until done.
@@ -145,7 +148,7 @@ class ChecklistItem:
     def to_api(self) -> dict[str, Any]:
         return {
             "id": self.id, "key": self.key, "name": self.name, "spoiler": self.spoiler,
-            "notes": self.notes, "links": self.links, "steam": self.steam, "secret": self.secret,
+            "notes": self.notes, "links": self.links, "steam": self.steam, "save": self.save, "secret": self.secret,
         }
 
 
@@ -215,6 +218,15 @@ class Mode:
     def steam_items(self) -> dict[str, ChecklistItem]:
         """Checklist entries linked to a Steam achievement, by achievement API name."""
         return {i.steam: i for i in self.checklist_items().values() if i.steam}
+
+    def save_format(self) -> str | None:
+        """The save-file format of this game (game.yaml platforms.save.format), if it has one."""
+        save = self.game.platforms.get("save")
+        return str(save.get("format")) if isinstance(save, dict) and save.get("format") else None
+
+    def save_items(self) -> dict[str, ChecklistItem]:
+        """Checklist entries linked to a save-file fact, by fact."""
+        return {i.save: i for i in self.checklist_items().values() if i.save}
 
     def summary(self) -> dict[str, Any]:
         return {"id": self.id, "name": self.name}
@@ -439,6 +451,7 @@ def _load_checklist(path: Path, spoiler_ids: list[str], errors: list[str]) -> Ch
                 notes=str(it.get("notes") or ""),
                 links=[str(u) for u in it.get("links") or []],
                 steam=str(it["steam"]) if it.get("steam") else None,
+                save=str(it["save"]) if it.get("save") else None,
                 implies=[str(k) for k in it.get("implies") or []],
                 secret=bool(it.get("secret", False)),
             ))
@@ -513,6 +526,7 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
     # Cross-checks that need the whole mode loaded.
     tracked = mode.tracked_keys()
     steam_seen: dict[str, str] = {}
+    save_seen: dict[str, str] = {}
     for item in mode.checklist_items().values():
         for key in item.implies:
             if key not in tracked or key == item.key:
@@ -522,6 +536,13 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                 errors.append(f"checklists/{item.checklist}: steam achievement {item.steam!r} "
                               f"is on both {steam_seen[item.steam]} and {item.key}")
             steam_seen[item.steam] = item.key
+        if item.save:
+            if item.save in save_seen:
+                errors.append(f"checklists/{item.checklist}: save fact {item.save!r} "
+                              f"is on both {save_seen[item.save]} and {item.key}")
+            save_seen[item.save] = item.key
+    if save_seen and mode.save_format() is None:
+        errors.append("checklist entries have save: but game.yaml has no platforms.save.format")
 
     markers_dir = path / "markers"
     for mfile in sorted(markers_dir.glob("*.yaml")) if markers_dir.is_dir() else []:

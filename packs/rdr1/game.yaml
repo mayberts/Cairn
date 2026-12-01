@@ -4,6 +4,9 @@ name: Red Dead Redemption
 platforms:
   steam:
     app_id: 2668510
+  # PC save files (RDR2SAVE<n>.SAV) can be imported; needs CAIRN_RDR1_SAVE_KEY on the server.
+  save:
+    format: rdr1
 
 sources:
   - name: Red Dead Wiki (missions)

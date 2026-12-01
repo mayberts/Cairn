@@ -1067,3 +1067,83 @@ def test_jeanropke_rdr1_importer_builds_a_loadable_local_pack(tmp_path, monkeypa
     assert undead.markers["marker:cemeteries/cemeteries_blk"].name == "Blackwater"
     # The bundled checklists come along.
     assert (out / "rdr1" / "story" / "checklists" / "story.yaml").is_file()
+
+
+# ---- save import (ADR 0003: only adds done marks) ----
+
+def make_rdr1_save(key: bytes, missions: list[int], encrypt: bool = True) -> bytes:
+    """A minimal Red Dead Redemption PC save in the real layout (docs/research/rdr1-save-format.md)."""
+    import struct
+    import zlib
+
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+    deeds = struct.pack("<II", 275, 0) + b"".join(
+        struct.pack("<II", (m << 12) | 0x01, 3) + bytes(48) for m in missions
+    ) + struct.pack("<II", (99 << 12) | 0x03, 3) + bytes(48)  # a done deed that is not a story mission
+    blocks = [("gDeed", deeds), ("geLastMission", struct.pack("<I", max(missions or [0])))]
+    body = b"".join(struct.pack("<I", len(n)) + n.encode() + b"\x01" + struct.pack("<I", len(d)) + d for n, d in blocks)
+    if encrypt:
+        whole = len(body) // 16 * 16
+        enc = body[:whole]
+        for _ in range(16):
+            e = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+            enc = e.update(enc) + e.finalize()
+        body = enc + body[whole:]
+    head = bytearray(1344)
+    head[32:40] = b"METAXTR\0"
+    struct.pack_into("<HHI", head, 1336, 7, 0x7777 if encrypt else 0, len(blocks))
+    data = bytearray(head + body)
+    struct.pack_into("<II", data, 8, len(data) - 32, len(data) - 32)
+    struct.pack_into("<I", data, 0, 1)
+    struct.pack_into("<I", data, 4, zlib.crc32(bytes(data[32:])) & 0xFFFFFFFF)
+    return bytes(data)
+
+
+def test_rdr1_save_reader(monkeypatch):
+    from cairn import saves
+
+    key = bytes(range(32))
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    assert saves.read_facts("rdr1", make_rdr1_save(key, [1, 2, 6])) == {"mission:1", "mission:2", "mission:6"}
+    assert saves.read_facts("rdr1", make_rdr1_save(key, [3], encrypt=False)) == {"mission:3"}
+    good = make_rdr1_save(key, [1])
+    with pytest.raises(saves.SaveError, match="damaged"):
+        saves.read_facts("rdr1", good[:-1])
+    with pytest.raises(saves.SaveError, match="PC save"):
+        saves.read_facts("rdr1", b"\x02" + good[1:])
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", bytes(32).hex())
+    with pytest.raises(saves.SaveError, match="check CAIRN_RDR1_SAVE_KEY"):
+        saves.read_facts("rdr1", good)
+    monkeypatch.delenv("CAIRN_RDR1_SAVE_KEY")
+    assert not saves.available("rdr1")
+
+
+def test_save_import_endpoint(tmp_path, monkeypatch):
+    key = bytes(range(32, 64))
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    base = "/api/games/rdr1/modes/story"
+    save = make_rdr1_save(key, [1, 2, 3])
+    # Not set up: no key on the server.
+    assert c.get("/api/config").json()["saves"] == []
+    assert c.post(base + "/sync/save", content=save).status_code == 400
+
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    assert c.get("/api/config").json()["saves"] == ["rdr1"]
+    # The player unticked mission 2 earlier; the import must not tick it again.
+    first, second = "check:story/exodus-in-america", "check:story/new-friends-old-problems"
+    c.put(base + "/progress", json={"item": second, "done": True})
+    c.put(base + "/progress", json={"item": second, "done": False})
+    r = c.post(base + "/sync/save", content=save)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["found"] == 3 and first in body["added"] and second not in body["added"]
+    done = set(c.get(base + "/progress").json()["done"])
+    assert first in done and second not in done
+    # Nothing new the second time.
+    assert c.post(base + "/sync/save", content=save).json()["added"] == []
+    # Undead Nightmare has no save-linked entries.
+    assert c.post("/api/games/rdr1/modes/undead-nightmare/sync/save", content=save).status_code == 400
+    # Garbage and oversized uploads are refused.
+    assert c.post(base + "/sync/save", content=b"not a save").status_code == 400
+    assert c.post(base + "/sync/save", content=b"x" * (2 * 1024 * 1024 + 1)).status_code == 413

@@ -636,6 +636,50 @@ async function reloadProgress() {
   state.reveal = p.reveal;
   state.sources = p.sources || {};
   state.steam = p.steam || { available: false, last_sync: null };
+  state.save = p.save || { available: false, set_up: false, last_import: null };
+}
+
+// ---------- save file import ----------
+
+function renderSave() {
+  const panel = $("#save-panel");
+  panel.hidden = !state.save.available;
+  if (!state.save.available) return;
+  const body = $("#save-body");
+  if (!state.save.set_up) {
+    body.replaceChildren(el("p", { class: "hint" },
+      "Save import is not set up on the server. See the README (save files)."));
+    return;
+  }
+  const last = state.save.last_import;
+  const status = el("p", { class: "hint", id: "save-status" },
+    last ? `Last import ${new Date(last.at).toLocaleString()}: ${last.found} done in the save, ${last.added} newly ticked.`
+      : "Pick your save file to tick off what it shows as done. Nothing is ever unticked.");
+  const file = el("input", { type: "file", "aria-label": "Save file", onchange: async (e) => {
+    const chosen = e.target.files[0];
+    if (!chosen) return;
+    status.textContent = "Reading the save…";
+    try {
+      const res = await fetch(`${modeUrl()}/sync/save`, {
+        method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: chosen,
+      });
+      if (res.status === 401) { showSignIn(); throw new Error("Please sign in."); }
+      const r = await res.json();
+      if (!res.ok) throw new Error(typeof r.detail === "string" ? r.detail : res.statusText);
+      await reloadProgress();
+      if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
+      renderSidebar();
+      renderProgress();
+      renderMarkers();
+      if (state.view === "checklist") renderChecklists();
+      renderSave();
+      $("#save-status").textContent += r.added.length ? "" : " Nothing new.";
+    } catch (err) {
+      status.textContent = `Import failed: ${err.message}`;
+    }
+    e.target.value = "";
+  } });
+  body.replaceChildren(el("label", { class: "check" }, file), status);
 }
 
 // ---------- Steam sync ----------
@@ -716,6 +760,7 @@ async function loadPack(ref) {
   renderProgress();
   renderMarkers();
   renderSteam();
+  renderSave();
   if (location.hash !== `#${ref}`) history.replaceState(null, "", `#${ref}`);
 }
 
