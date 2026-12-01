@@ -3,7 +3,7 @@
 Usage:
     CAIRN_RDR2_SAVE_KEY=<64 hex digits> uv run python tools/check_rdr2_save_key.py SRDR30000 [--all]
 
-Prints the save's title and the story missions and cigarette cards it shows,
+Prints the save's title and the linked story missions and collectables it shows,
 or why it could not be read. --all also lists the save's other finished
 missions (Strangers and so on) and carried items by hash, which helps when
 mapping more of the save (docs/research/rdr2-save-format.md). The key is

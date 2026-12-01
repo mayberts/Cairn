@@ -50,6 +50,7 @@ def git_sha(repo: Path) -> str:
 
 
 def write(packs: Path, category: str, markers: list[dict], head: str) -> None:
+    markers = with_save_links(category, markers)
     out = packs / STORY / "markers" / f"{category}.yaml"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(head + yaml.safe_dump(markers, sort_keys=False, allow_unicode=True, width=100,
@@ -135,10 +136,29 @@ def set_name(raw: str) -> str:
     return " ".join(w.lower() if i and w.lower() in small else w for i, w in enumerate(words))
 
 
-# The game's own code for each card set. A card's inventory item is
-# document_cig_card_<code>_<number>, which RDR2 saves record while the player has the card
-# (save import, docs/research/rdr2-save-format.md). Checked card by card: each item's
-# in-game text ("An illustration of Black Belle") names the same card as the wiki.
+# ---- Save links (save import, docs/research/rdr2-save-format.md) ----
+# RDR2 saves list every collectable by the hash of the game's own name, with a found
+# state. These tables tie each marker to that name.
+
+# Cigarette cards: the save's collectable list holds the 144 cards in the game's set order
+# (GUN, ART, LND, ... as its card-collecting script lists them), cards 1-12 within each set.
+# Their names aren't known, so the hashes are listed. Checked against the owner's saves:
+# every card marked found there is a card the same save holds in its inventory.
+CARD_FOUND = {
+    "gun": [0xD6931DD1, 0x695AF668, 0x2378F558, 0x75CC390B, 0x295FD097, 0xA33D8F7C, 0x14F3D0E5, 0x91377FF2, 0x9816ED56, 0x2D7D2AE9, 0xF4454B5E, 0x2D893339],
+    "art": [0x2464D03A, 0x601CCED6, 0x42607646, 0xEBFC5CC3, 0xE204F27C, 0x0ADB94EF, 0xBA7A375D, 0x8B6162D7, 0x23A4FFB4, 0x339A6255, 0xE927C226, 0xB31801DC],
+    "lnd": [0xC2AB34BB, 0xB595E3BE, 0x6A55F51C, 0x8D12AB19, 0xC70ABC5F, 0x6E6DCB9D, 0xD7FF4616, 0x5DD159F3, 0x9D8EBF92, 0x01F6BAE4, 0xDDA54C64, 0x3FE059D4],
+    "grl": [0x123D9B9A, 0xE8FE3DEF, 0x55E87015, 0xD88A054C, 0xA8F40117, 0x00CADA37, 0xAE4B8B08, 0x1B70C8A7, 0x16C21D1D, 0xCD2E92B1, 0xE76318C8, 0x8F98F176],
+    "plt": [0xBCD42949, 0x1476CF31, 0xC66D6659, 0xB6D7FA0F, 0x4360E025, 0xD450C136, 0xB1DEFCA3, 0x163F17DF, 0x2304B46C, 0xD81A9DCF, 0x39487187, 0x67B70C11],
+    "act": [0xEF16D3D9, 0xEE5881D8, 0x8B18F931, 0x05F75559, 0xA84F8BFD, 0xAC7120BF, 0xE9F7E62D, 0xBC6DCD51, 0x34D200A7, 0xFB83AC57, 0x185F1AF9, 0xECB925CC],
+    "aml": [0xC38B3C1F, 0x15D4B717, 0x24965E9C, 0x2777CBEA, 0x213F56A3, 0xABB1AD81, 0x0C23AC84, 0x0D8938EA, 0xD4C427FF, 0xE39BE9C7, 0x0426EFDD, 0x03FE7448],
+    "veh": [0xAD37E1A8, 0xC4B6C07F, 0x89B67869, 0x780FFB0F, 0x1BA629B8, 0x8917C41A, 0x4DA59814, 0x7D167E62, 0xAEC25773, 0xCF5541BF, 0x8A07873E, 0x72EEAF81],
+    "spt": [0x2B49E327, 0xF00BAC35, 0xE932D3BF, 0xD75BE035, 0xD62F510A, 0x075735B0, 0x4D192CBC, 0x137DC7D4, 0x4936B502, 0x3054AA02, 0xE6CB5587, 0x7EE3DAE9],
+    "inv": [0x652DA67A, 0xE7B3400A, 0xB7C231CA, 0x1217512D, 0xF15F6C18, 0x6DAE597E, 0x6B8B1054, 0x1C6755EC, 0x26DDD421, 0xD179C035, 0xCF5B1BA7, 0xE249DB51],
+    "hor": [0x2D762C0E, 0x252DA872, 0xF33130E3, 0x1ADC6693, 0xF95AF899, 0x5A4B1A17, 0xB397B4C8, 0x5BB1A6FF, 0xBBD27EDC, 0x9C8825B5, 0x34A7C628, 0xC0BB9C86],
+    "pam": [0x99B8AA55, 0xB92C07EA, 0x3A8BD13D, 0xF051CD84, 0x4AAD1073, 0x9E654F25, 0x92FCDA4B, 0x42DD99FB, 0x14E18915, 0x32EA8311, 0x889E2180, 0xCDDF08E7],
+}
+# Card marker id prefix -> the game's set code.
 CARD_CODES = {
     "amazing-inventions": "inv", "artists-writers-poets": "art", "breeds-of-horses": "hor",
     "fairest-flowers-gems-of-beauty": "grl", "famous-gunslingers-outlaws": "gun",
@@ -146,14 +166,51 @@ CARD_CODES = {
     "prominent-americans": "pam", "stars-of-the-stage": "act", "the-world-s-champions": "spt",
     "vistas-scenery-cities-of-america": "lnd",
 }
+# Rock carvings: rock_<nn>_<region>. RDOMap lists them in the same order, two per region.
+CARVING_REGIONS = ["grz", "grz", "cml", "cml", "bgv", "bgv", "hrt", "hrt", "roa", "roa"]
+# Orchid marker prefix -> (the game's name, how many the game has). Kinds where RDOMap lists
+# more than the game (ghost, lady slipper, sparrow's egg) are not linked: their order can't be trusted.
+ORCHIDS = {
+    "acunas-star": ("acunas_star", 10), "cigar": ("cigar", 10), "clamshell": ("clamshell", 10),
+    "dragons-mouth": ("dragons", 10), "lady-of-the-night": ("lady_night", 20),
+    "moccasin-flower": ("moccasin", 20), "night-scented": ("night_scented", 10), "queens": ("queens", 10),
+    "rat-tail": ("rat_tail", 20), "spider": ("spider", 10),
+}
+WILDERNESS_CHESTS = 82  # the game has 82; RDOMap's 83rd is not linked
 
 
-def card_save(card_id: str) -> str | None:
-    """'famous-gunslingers-outlaws-08' -> 'item:document_cig_card_gun_8' (None for unconfirmed entries)."""
-    m = re.fullmatch(r"(.+)-(\d\d)", card_id)
-    if not m or m.group(1) not in CARD_CODES:
+def save_link(category: str, marker_id: str) -> str | None:
+    """The save fact for a marker, or None. Bones were checked one by one against the game's own
+    placements of bone_00 to bone_29; the rest follow RDOMap's order, which is the game's
+    (see docs/research/rdr2-save-format.md for how far each is confirmed)."""
+    m = re.fullmatch(r"(.+)-(\d\d)", marker_id)
+    if not m:
         return None
-    return f"item:document_cig_card_{CARD_CODES[m.group(1)]}_{int(m.group(2))}"
+    prefix, n = m.group(1), int(m.group(2))
+    if category == "cigarette_cards" and prefix in CARD_CODES and 1 <= n <= 12:
+        return f"found:0x{CARD_FOUND[CARD_CODES[prefix]][n - 1]:08x}"
+    if category == "dinosaur_bones" and prefix == "bone" and 1 <= n <= 30:
+        return f"found:bone_{n - 1:02d}"
+    if category == "rock_carvings" and prefix == "carving" and 1 <= n <= len(CARVING_REGIONS):
+        return f"found:rock_{n - 1:02d}_{CARVING_REGIONS[n - 1]}"
+    if category == "wilderness_chests" and prefix == "chest" and 1 <= n <= WILDERNESS_CHESTS:
+        return f"found:wilderness_chest_{n:02d}"
+    if category == "orchids" and prefix in ORCHIDS and 1 <= n <= ORCHIDS[prefix][1]:
+        return f"found:orchid_{ORCHIDS[prefix][0]}_{n:02d}"
+    return None
+
+
+def with_save_links(category: str, markers: list[dict]) -> list[dict]:
+    """Add save: to each marker that has one, after its position."""
+    out = []
+    for marker in markers:
+        link = save_link(category, marker["id"])
+        new = {k: v for k, v in marker.items() if k in ("id", "name", "pos")}
+        if link:
+            new["save"] = link
+        new.update((k, v) for k, v in marker.items() if k not in ("id", "name", "pos", "save"))
+        out.append(new)
+    return out
 
 
 def import_cards(src: Path, packs: Path) -> None:
@@ -174,12 +231,9 @@ def import_cards(src: Path, packs: Path) -> None:
             cards.append({"id": f"{cid}-unconfirmed", "name": f"{s} #{n}? (unconfirmed)", "pos": pos})
             continue
         seen.add(cid)
-        card = {"id": cid, "name": f"{s} #{n}", "pos": pos}
-        if card_save(cid):
-            card["save"] = card_save(cid)
-        else:
+        if not save_link("cigarette_cards", cid):
             sys.exit(f"no game set code for {cid}: add the set to CARD_CODES")
-        cards.append(card)
+        cards.append({"id": cid, "name": f"{s} #{n}", "pos": pos})
     cards.sort(key=lambda c: c["id"])
     by_set = Counter(c["name"].rsplit(" #", 1)[0] for c in cards)
     missing = [

@@ -96,7 +96,7 @@ categories:
   notes: On the ridge.        # optional
   links: [https://...]        # optional
   variant: "1"                # optional; one of the mode's variant values
-  save: item:document_cig_card_gun_8  # optional; save-file fact that marks this marker done (see below)
+  save: found:bone_02         # optional; save-file fact that marks this marker done (see below)
 ```
 
 Edits made in the app rewrite the whole category file, and comments in it are not kept.
@@ -173,4 +173,4 @@ Packs from the first release had `pack.yaml` at the top level and no game level.
 
 ## Sync sources (save files)
 
-A game with `platforms.save.format` can import progress from the player's save file. The format's reader (`cairn/saves.py`) turns the file into facts such as `mission:12`, and each checklist entry or marker whose `save:` matches a fact is marked done (a checklist entry together with its `implies`). The rules are the same as for Steam sync: it only adds marks, and it skips anything the player unticked. Formats that need a key read it from the server's environment (`CAIRN_RDR1_SAVE_KEY` for `rdr1`, `CAIRN_RDR2_SAVE_KEY` for `rdr2`). The `rdr2` format stores names only as hashes, so its facts are written with the game's own names (`mission:wnt1`, `item:document_cig_card_gun_8`) and hashed when compared. Save links on markers belong to the pack: when a player has edited a marker file, an update still brings the bundled `save:` links to their copies of the bundled markers. Without it, the UI says that import is not set up.
+A game with `platforms.save.format` can import progress from the player's save file. The format's reader (`cairn/saves.py`) turns the file into facts such as `mission:12`, and each checklist entry or marker whose `save:` matches a fact is marked done (a checklist entry together with its `implies`). The rules are the same as for Steam sync: it only adds marks, and it skips anything the player unticked. Formats that need a key read it from the server's environment (`CAIRN_RDR1_SAVE_KEY` for `rdr1`, `CAIRN_RDR2_SAVE_KEY` for `rdr2`). The `rdr2` format stores names only as hashes, so its facts are written with the game's own names (`mission:wnt1`, `found:bone_02`) and hashed when compared; `found:0x91377ff2` gives a hash directly where the name isn't known. Save links on markers belong to the pack: when a player has edited a marker file, an update still brings the bundled `save:` links to their copies of the bundled markers. Without it, the UI says that import is not set up.

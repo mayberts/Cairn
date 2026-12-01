@@ -21,7 +21,9 @@ rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       game; set CAIRN_RDR2_SAVE_KEY. Facts: "mission:<id>" for each mission the
       save lists as complete, where <id> is the game's own mission id (for
       example "wnt1" for Outlaws from the West), and "item:<name>" for each
-      item the player carries (cigarette cards: "document_cig_card_gun_8").
+      item the player carries (cigarette cards: "document_cig_card_gun_8"), and
+      "found:<name>" for each collectable the save marks found ("bone_02",
+      "rock_04_bgv", "wilderness_chest_12", "orchid_cigar_03").
       The save stores only hashes of the names, so packs write the names and
       FACT_KEYS hashes them for comparison.
 """
@@ -29,6 +31,7 @@ rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
 from __future__ import annotations
 
 import os
+import re
 import struct
 import zlib
 from typing import Callable
@@ -139,6 +142,9 @@ def joaat(text: str) -> int:
 RDR2_MISSIONS = joaat("missions")  # the field holding the mission list
 # One item the player carries (struct and field names are hashes; their names aren't known).
 RDR2_INVENTORY_ITEM, RDR2_ITEM, RDR2_COUNT = 0x8CE2CF3F, 0xF50C1B43, 0x02B6478E
+# Collectable records: a "key" (the collectable's name hash) and one of "found" (bool),
+# "state" (enum) or "foundCount". These field names hash case-sensitively.
+RDR2_KEY, RDR2_FOUND, RDR2_STATE, RDR2_FOUND_COUNT = 0xE9806307, 0x66593D26, 0x77A848C7, 0xD0D66478
 
 
 def rdr2_key() -> bytes | None:
@@ -282,15 +288,45 @@ def rdr2_inventory(data: bytes, key: bytes) -> dict[int, int]:
         raise SaveError("the save file is damaged or incomplete") from e
 
 
+def rdr2_collectables(data: bytes, key: bytes) -> dict[int, int]:
+    """{collectable name hash: how far along} for the collectables the save has found: 1 for found,
+    2 for found and turned in (dinosaur bones sent to Deborah), or the count for counted ones."""
+    pso = _Pso(data, key)
+    found: dict[int, int] = {}
+    try:
+        for name, (_size, fields) in pso.structs.items():
+            offsets = {f[0]: (f[1], f[2]) for f in fields}
+            if RDR2_KEY not in offsets or not ({RDR2_FOUND, RDR2_STATE, RDR2_FOUND_COUNT} & offsets.keys()):
+                continue
+            key_at = offsets[RDR2_KEY][1]
+            for start in pso.records(name):
+                (h,) = struct.unpack_from(">I", pso.p, start + key_at)
+                if RDR2_FOUND in offsets:      # a bool
+                    value = pso.p[start + offsets[RDR2_FOUND][1]]
+                elif RDR2_STATE in offsets:    # an enum: 0 not found, 1 found, 2 turned in
+                    (value,) = struct.unpack_from(">I", pso.p, start + offsets[RDR2_STATE][1])
+                else:
+                    (value,) = struct.unpack_from(">I", pso.p, start + offsets[RDR2_FOUND_COUNT][1])
+                if value:
+                    found[h] = max(value, found.get(h, 0))
+    except struct.error as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    return found
+
+
 def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     facts = {f"mission:0x{h:08x}" for h, state in rdr2_missions(data, key).items() if state >= RDR2_DONE}
-    return facts | {f"item:0x{h:08x}" for h in rdr2_inventory(data, key)}
+    facts |= {f"item:0x{h:08x}" for h in rdr2_inventory(data, key)}
+    return facts | {f"found:0x{h:08x}" for h in rdr2_collectables(data, key)}
 
 
 def rdr2_fact_key(fact: str) -> str:
-    """Packs name missions and items by the game's own names ("mission:wnt1",
-    "item:document_cig_card_gun_8"); the save stores their hashes."""
+    """Packs name missions, items and collectables by the game's own names ("mission:wnt1",
+    "item:document_cig_card_gun_8", "found:bone_02"), or by hash ("found:0x91377ff2") where
+    the name isn't known; the save stores only hashes."""
     kind, _, name = fact.partition(":")
+    if re.fullmatch(r"0x[0-9a-f]{8}", name):  # a hash whose name isn't known
+        return fact
     return f"{kind}:0x{joaat(name):08x}"
 
 
@@ -352,7 +388,7 @@ def describe(facts: set[str], name: str) -> str:
         listed = ", ".join(map(str, numbers[:12])) + (" …" if len(numbers) > 12 else "")
         parts.append(f"{labels.get(kind, kind)}s {listed}")
     for kind, n in sorted(hashed.items()):
-        label = {"item": "carried item"}.get(kind, kind)
+        label = {"item": "carried item", "found": "collectable"}.get(kind, kind)
         parts.append(f"{n} {label}{'s' if n != 1 else ''}")
     file = f"File {name!r}" if name else "The browser sent no file name, so this"
     return f"{file} was read as having {' and '.join(parts) or 'nothing'} done."
