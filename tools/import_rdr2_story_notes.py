@@ -11,6 +11,7 @@ Adds `notes` (and a wiki link) to:
     dinosaur_bones     where to find it, from the wiki "Dinosaur Bones" page
     dreamcatchers      where to find it, from the wiki "Dreamcatchers" page
     cigarette_cards    the card and where it is, from the wiki's 12 "... Card Set" pages
+    graves             where it is, from the wiki "Paying Respects" page, with no names
 
 Wiki text is CC BY-SA (https://www.fandom.com/licensing). Files that get wiki
 notes say so in their header and are shared under the same licence; their
@@ -79,6 +80,11 @@ BONES = {
 DREAMCATCHERS = {1: 3, 2: 4, 3: 1, 4: 2, 5: 10, 6: 9, 7: 12, 8: 5, 9: 8, 10: 7,
                  11: 19, 12: 17, 13: 18, 14: 16, 15: 15, 16: 13, 17: 11, 18: 6, 19: 20, 20: 14}
 
+# RDOMap grave keys end in the buried character's initials; the wiki lists graves by
+# name. Names are story spoilers, so they are used here only to match, never written.
+GRAVES = {"am": "Arthur Morgan", "dc": "Davey Callander", "ef": "Eagle Flies", "hm": "Hosea Matthews",
+          "jc": "Jenny Kirk", "kd": "Kieran Duffy", "ls": "Lenny Summers", "sg": "Susan Grimshaw",
+          "sm": "Sean MacGuire"}
 # Wiki card set pages -> our set names (Z-eus/RDR2-Cigarette-Card-Location's).
 CARD_SETS = {
     "Amazing Inventions Card Set": "Amazing Inventions",
@@ -318,6 +324,29 @@ def cigarette_cards(rdomap: Path, packs: Path, cache: Path | None) -> None:
     print(f"    no note (place unknown or does not fit): {', '.join(skipped)}")
 
 
+def graves(rdomap: Path, packs: Path, cache: Path | None) -> None:
+    text, rev = wiki("Paying Respects", cache)
+    section = text[text.index("== Locations =="):text.index("== Trivia ==")]
+    where = {plain(m.group(1)): plain(m.group(2))
+             for m in re.finditer(r"^\*\s*'''(.+?)'''\s*-\s*(.+)$", section, flags=re.M)}
+    if set(where) != set(GRAVES.values()):
+        raise SystemExit(f"Paying Respects no longer lists exactly the {len(GRAVES)} graves in GRAVES")
+    words = {w for name in GRAVES.values() for w in name.split()}
+    sp = json.loads((rdomap / "data" / "singleplayer.json").read_text(encoding="utf-8"))
+    order = [loc["text"].removeprefix("sp_grave_") for c in sp if c["key"] == "sp_graves" for loc in c["locations"]]
+    head, markers = load(packs, "graves")
+    if len(order) != len(markers):
+        raise SystemExit("graves: RDOMap and the pack disagree on the number of graves")
+    out = []
+    for m, key in zip(markers, order):  # import_rdr2_story_collectibles.py numbers graves in RDOMap's order
+        sentences = re.split(r"(?<=\.)\s+", where[GRAVES[key]])
+        note = " ".join(x for x in sentences if not any(re.search(rf"\b{re.escape(w)}\b", x) for w in words))
+        if key in ("hm", "ls"):
+            note += " Two graves lie together here; visit both."
+        out.append(with_note(m, note, None))  # no link: the wiki page names everyone
+    save(packs, "graves", head, out, f'"Paying Respects", revision {rev}, locations only')
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rdomap", type=Path)
@@ -331,6 +360,7 @@ def main() -> None:
     dinosaur_bones(args.packs, args.cache)
     dreamcatchers(args.packs, args.cache)
     cigarette_cards(args.rdomap, args.packs, args.cache)
+    graves(args.rdomap, args.packs, args.cache)
 
 
 if __name__ == "__main__":
