@@ -8,14 +8,17 @@ Adds `notes` (and a wiki link) to:
     legendary_animals  the animal's name and area, from the Red Dead Wiki "Legendary Animals" page
     legendary_fish     where it lives and its bait, from the wiki's legendary fish pages
     rock_carvings      where to find it, from the wiki "Rock Carvings" page
+    dinosaur_bones     where to find it, from the wiki "Dinosaur Bones" page
+    dreamcatchers      where to find it, from the wiki "Dreamcatchers" page
 
 Wiki text is CC BY-SA (https://www.fandom.com/licensing). Files that get wiki
 notes say so in their header and are shared under the same licence; their
 positions stay Unlicense. Rock carvings are matched by number: the wiki's
-order matches RDOMap's at every carving whose clue names a specific place
-(docs/research/rdr2-story-collectibles.md). Dinosaur bones and dreamcatchers
-are numbered differently in the two sources and could not be matched
-reliably, so they get no per-item notes.
+order matches RDOMap's at every carving whose clue names a specific place.
+Dinosaur bones and dreamcatchers are numbered differently in the two sources,
+so BONES and DREAMCATCHERS below map each wiki row to its marker. Each pair was
+checked by drawing the markers on Rockstar's map tiles and reading the clue
+against the map lettering it refers to (docs/research/rdr2-story-collectibles.md).
 """
 
 from __future__ import annotations
@@ -50,6 +53,24 @@ FISH = {
     "pike-northern": "Legendary Northern Pike", "salmon-sockeye": "Legendary Sockeye Salmon",
     "sturgeon-lake": "Legendary Lake Sturgeon", "trout-steelhead": "Legendary Steelhead Trout",
 }
+
+# Wiki "Dinosaur Bones": (state section, row number) -> marker id.
+BONES = {
+    ("Ambarino", 1): "bone-06", ("Ambarino", 2): "bone-14", ("Ambarino", 3): "bone-15",
+    ("Ambarino", 4): "bone-16", ("Ambarino", 5): "bone-17",
+    ("Lemoyne", 1): "bone-02", ("Lemoyne", 2): "bone-03",
+    ("New Hanover", 1): "bone-23", ("New Hanover", 2): "bone-07", ("New Hanover", 3): "bone-08",
+    ("New Hanover", 4): "bone-13", ("New Hanover", 5): "bone-19", ("New Hanover", 6): "bone-18",
+    ("New Hanover", 7): "bone-20", ("New Hanover", 8): "bone-21", ("New Hanover", 9): "bone-22",
+    ("New Hanover", 10): "bone-01", ("New Hanover", 11): "bone-25", ("New Hanover", 12): "bone-04",
+    ("West Elizabeth", 1): "bone-26", ("West Elizabeth", 2): "bone-05", ("West Elizabeth", 3): "bone-24",
+    ("New Austin", 1): "bone-11", ("New Austin", 2): "bone-12", ("New Austin", 3): "bone-09",
+    ("New Austin", 4): "bone-10", ("New Austin", 5): "bone-28", ("New Austin", 6): "bone-27",
+    ("New Austin", 7): "bone-29", ("New Austin", 8): "bone-30",
+}
+# Wiki "Dreamcatchers": row number -> marker number.
+DREAMCATCHERS = {1: 3, 2: 4, 3: 1, 4: 2, 5: 10, 6: 9, 7: 12, 8: 5, 9: 8, 10: 7,
+                 11: 19, 12: 17, 13: 18, 14: 16, 15: 15, 16: 13, 17: 11, 18: 6, 19: 20, 20: 14}
 
 
 def page_link(title: str) -> str:
@@ -181,6 +202,31 @@ def rock_carvings(packs: Path, cache: Path | None) -> None:
     save(packs, "rock_carvings", head, out, f'"Rock Carvings", revision {rev}')
 
 
+def matched(packs: Path, category: str, page: str, rev: int, clues: dict[str, str]) -> None:
+    head, markers = load(packs, category)
+    if set(clues) != {m["id"] for m in markers}:
+        raise SystemExit(f"{category}: the wiki rows no longer cover the markers one to one")
+    out = [with_note(m, clues[m["id"]], page_link(page)) for m in markers]
+    save(packs, category, head, out, f'"{page}", revision {rev}')
+
+
+def dinosaur_bones(packs: Path, cache: Path | None) -> None:
+    text, rev = wiki("Dinosaur Bones", cache)
+    clues = {}
+    for state, body in re.findall(r"^===\s*([^=]+?)\s*===\s*$(.*?)(?=^==|\Z)", text, flags=re.M | re.S):
+        for cells in table_rows(body):
+            if cells[0].isdigit():
+                clues[BONES[(state, int(cells[0]))]] = f"{plain(cells[1])}: {plain(cells[-1])}"
+    matched(packs, "dinosaur_bones", "Dinosaur Bones", rev, clues)
+
+
+def dreamcatchers(packs: Path, cache: Path | None) -> None:
+    text, rev = wiki("Dreamcatchers", cache)
+    rows = [c for c in table_rows(text[text.index("==Locations=="):]) if c and c[0].isdigit()]
+    clues = {f"dreamcatcher-{DREAMCATCHERS[int(c[0])]:02d}": f"{plain(c[1])}: {plain(c[-1])}" for c in rows}
+    matched(packs, "dreamcatchers", "Dreamcatchers", rev, clues)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rdomap", type=Path)
@@ -191,6 +237,8 @@ def main() -> None:
     legendary_animals(args.packs, args.cache)
     legendary_fish(args.packs, args.cache)
     rock_carvings(args.packs, args.cache)
+    dinosaur_bones(args.packs, args.cache)
+    dreamcatchers(args.packs, args.cache)
 
 
 if __name__ == "__main__":
