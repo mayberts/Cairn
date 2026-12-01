@@ -127,6 +127,25 @@ def available(fmt: str | None) -> bool:
         return False
 
 
+KEY_VARIABLES = {"rdr1": "CAIRN_RDR1_SAVE_KEY"}
+
+
+def problem(fmt: str | None) -> str | None:
+    """Why save import can't run for this format, in words for the player; None when it can."""
+    if not fmt:
+        return ("This game's game.yaml has no save format. If you keep your own copy of it, "
+                "add platforms.save.format (see the README, \"Save files\").")
+    if fmt not in READERS:
+        return f"Cairn can't read {fmt!r} saves."
+    variable = KEY_VARIABLES.get(fmt, "the save key")
+    try:
+        if READERS[fmt][1]() is None:
+            return f"{variable} is not set on the server. Add it to .env and restart Cairn."
+    except SaveError as e:
+        return f"{e}. Fix it in .env and restart Cairn."
+    return None
+
+
 def import_save(progress, profile: str, mode, data: bytes) -> dict:
     """Mark done every checklist entry whose save fact is in the file. Like Steam sync,
     this only adds marks and skips entries the player has unticked (ADR 0003)."""

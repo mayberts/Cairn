@@ -390,6 +390,8 @@ def create_app(
                 # The pack can link entries to a save file; set_up says the server has what it needs.
                 "available": bool(mode.save_items()),
                 "set_up": saves.available(mode.save_format()),
+                # Why import can't run yet, for the UI: None when it can.
+                "problem": saves.problem(mode.save_format()),
                 "last_import": json.loads(progress.get_setting(profile, mode, "save_last_import") or "null"),
             },
         }

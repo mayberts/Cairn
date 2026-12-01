@@ -646,16 +646,12 @@ function renderSave() {
   panel.hidden = !state.save.available;
   if (!state.save.available) return;
   const body = $("#save-body");
-  if (!state.save.set_up) {
-    body.replaceChildren(el("p", { class: "hint" },
-      "Save import is not set up on the server. See the README (save files)."));
-    return;
-  }
   const last = state.save.last_import;
-  const status = el("p", { class: "hint", id: "save-status" },
-    last ? `Last import ${new Date(last.at).toLocaleString()}: ${last.found} done in the save, ${last.added} newly ticked.`
+  const status = el("p", { class: state.save.problem ? "hint error" : "hint", id: "save-status" },
+    state.save.problem ? `Save import isn't set up yet: ${state.save.problem}`
+      : last ? `Last import ${new Date(last.at).toLocaleString()}: ${last.found} done in the save, ${last.added} newly ticked.`
       : "Pick your save file to tick off what it shows as done. Nothing is ever unticked.");
-  const file = el("input", { type: "file", "aria-label": "Save file", onchange: async (e) => {
+  const file = el("input", { type: "file", hidden: true, "aria-label": "Save file", onchange: async (e) => {
     const chosen = e.target.files[0];
     if (!chosen) return;
     status.textContent = "Reading the save…";
@@ -679,7 +675,8 @@ function renderSave() {
     }
     e.target.value = "";
   } });
-  body.replaceChildren(el("label", { class: "check" }, file), status);
+  const browse = el("button", { type: "button", class: "primary", onclick: () => file.click() }, "Upload save file…");
+  body.replaceChildren(file, el("div", { class: "buttons" }, browse), status);
 }
 
 // ---------- Steam sync ----------
