@@ -205,3 +205,13 @@ The checks above put converted card positions within about 0.3–1.3 units of th
 - **Cigarette cards:** 143 markers, converted with the formula above. A recount found **three** card numbers missing from the source, not two: Fairest Flowers & Gems of Beauty #1, Famous Gunslingers & Outlaws #1, and Flora of North America #10. Gunslingers #12 and Fauna #10 are each listed twice at different places, so each second entry is probably one of the missing cards. Those entries are kept as "unconfirmed" markers rather than dropped. The Apache-2.0 licence text is at `packs/rdr2/story/licenses/`.
 - The legendary fish total is corrected to 15, which the data and the wiki agree on.
 
+
+## Story treasure hunts (2026-12-01)
+
+Still no open source of exact positions. RDOMap's `singleplayer.json` and `discoverables.json` have no story treasure, and the Red Dead Wiki's RDR2 interactive maps (Ambarino, Lemoyne, New Austin, New Hanover, West Elizabeth, Guarma) have no treasure layer. Sites that do have them were ruled out: MapGenie / rdr2map.com, IGN, and [GTAside](https://gtaside.com/legal), whose terms say "Any reproduction, even partial, without prior authorisation is prohibited".
+
+What Cairn does instead (`tools/import_rdr2_treasure.py`):
+
+- **Checklist.** The 8 hunts the wiki's "Treasure Map" page (revision 468003) lists for RDR2: Jack Hall Gang, High Stakes, Poisonous Trail, Landmarks of Riches, Le Trésor des Morts (pre-order bonus), The Elemental Trail (after the epilogue, so behind the `ep2` spoiler level), the Mended Map, and the Sketched Map. That makes 29 steps, with clues adapted from each hunt's wiki page (CC BY-SA; revisions in the generated file).
+- **Approximate pins.** Each step names a place. Where RDOMap (Unlicense) has a position for that place, the step gets a pin there: an in-game label (`discoverables.json` text labels such as `landmark_face_rock`), a point of interest (`discoverable_obelisk`, `discoverable_serpent_mound`, `discoverable_hermit_woman`), or a Red Dead Online point named after the place (encounters, collector items, bounty areas, RDO treasure areas). Two anchors are averaged where both exist. That gives 21 pins, which were checked against the map labels on Rockstar's tiles. They mark the area to search, not the spot. The category is untracked, so progress is counted once, in the checklist.
+- **No pin** (no named position in RDOMap): Tiny Church, Mysterious Hill Home, Limpany, the Saint Denis docks passage and graveyard, Manito Glade, Reed Cottage, and the High Stakes random encounter, which roams between Diablo Ridge and Riggs Station.

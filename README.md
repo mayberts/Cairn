@@ -8,7 +8,7 @@ Included:
 
 | Game | Mode | Contents |
 |------|------|----------|
-| Red Dead Redemption 2 | Story | 123 story missions by chapter, with chapter spoiler hiding, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2) (CC BY-SA). Collectible positions: dinosaur bones, dreamcatchers, rock carvings, graves, wilderness chests, orchids, alligator eggs, and legendary animals and fish (approximate areas), from [jeanropke/RDOMap](https://github.com/jeanropke/RDOMap) (Unlicense). 143 cigarette cards from [Z-eus/RDR2-Cigarette-Card-Location](https://github.com/Z-eus/RDR2-Cigarette-Card-Location) (Apache-2.0). Treasure hunts have no open source; place them in the app as you find them. |
+| Red Dead Redemption 2 | Story | 123 story missions by chapter, with chapter spoiler hiding, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2) (CC BY-SA). Collectible positions: dinosaur bones, dreamcatchers, rock carvings, graves, wilderness chests, orchids, alligator eggs, and legendary animals and fish (approximate areas), from [jeanropke/RDOMap](https://github.com/jeanropke/RDOMap) (Unlicense). 143 cigarette cards from [Z-eus/RDR2-Cigarette-Card-Location](https://github.com/Z-eus/RDR2-Cigarette-Card-Location) (Apache-2.0). Story treasure hunts: a checklist of all 29 steps of the 8 hunts with clues adapted from the Red Dead Wiki (CC BY-SA), plus 21 approximate pins placed on the named places using RDOMap's place data; no open source has exact treasure positions. |
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 | Red Dead Redemption | Story | 41 Steam achievements (synced). 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). Checklists only for now: no openly licensed map source yet. |
 | Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions (Red Dead Wiki, CC BY-SA). |
@@ -190,6 +190,16 @@ uv run --with pillow python tools/import_jeanropke_rdr1.py /path/to/cairn-data/p
 Point it at the `packs` folder of your data volume, or build elsewhere and copy the resulting `rdr1` folder over `packs/rdr1` there, then restart Cairn. Saved progress is in the database and is not affected. Do not commit or publish the output. `--tiles-zoom 13` gives a sharper (7152×5364) map; `--tiles-zoom 0` skips the tiles.
 
 When a later Cairn update changes the bundled RDR1 pack, Cairn keeps your copy (and logs it as kept); re-run the importer to pick up the changes.
+
+Rebuild the RDR2 treasure-hunt checklist and its approximate pins (see `tools/import_rdr2_treasure.py`):
+
+```bash
+git clone --depth 1 https://github.com/jeanropke/RDOMap /tmp/RDOMap
+```
+
+```bash
+uv run python tools/import_rdr2_treasure.py /tmp/RDOMap packs
+```
 
 Re-import the Stardew Valley checklists from the Stardew Valley Wiki's API (see [docs/research/stardew-sources.md](docs/research/stardew-sources.md)):
 
