@@ -4,180 +4,330 @@
 # Positions converted from in-game world coordinates (see the importer).
 # Listed twice (second entry kept as unconfirmed): Famous Gunslingers & Outlaws #12, Fauna of North America #10.
 # Not in the source: Fairest Flowers & Gems of Beauty #1, Famous Gunslingers & Outlaws #1, Flora of North America #10.
+# Notes adapted from the Red Dead Wiki (card set pages Amazing Inventions (467036), Artists, Writers, & Poets (467030), Famous Gunslingers (466861), Fauna of America (467031), Flora of America (467040), Gems of Beauty (467028), Horses (467035), Marvels of Travel (467039), Prominent Americans (466863), Stars of the Stage (474201), Vistas of America (467037), World Champions (467032)), CC BY-SA; this file is shared under
+# the same licence (positions: as above). Added by tools/import_rdr2_story_notes.py.
 - id: amazing-inventions-01
   name: 'Amazing Inventions #1'
   pos: [-92.2365, 135.8992]
+  notes: 'Steam Locomotive 1814 - George Stephenson. Abandoned Church, Lemoyne: Due east of Bolger Glade
+    lies an abandoned church. On the upper landing, which requires sprinting and jumping, is a bird''s
+    nest containing the card.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-02
   name: 'Amazing Inventions #2'
   pos: [-81.0507, 153.5811]
+  notes: 'Camera 1814 - Joseph Nicephore Niepce. Saint Denis, Lemoyne: Found in the building just south
+    of the Photo Studio on the balcony.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-03
   name: 'Amazing Inventions #3'
   pos: [-52.4087, 77.431]
+  notes: 'Electrical Execution Apparatus 1888 - H.P. Brown A. Kennelly. Hanging Dog Ranch, West Elizabeth:
+    Under the upstairs bunk bed in the house.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-04
   name: 'Amazing Inventions #4'
   pos: [-84.0584, 96.4537]
+  notes: 'Typewriter 1829 - W.A. Burt. Blackwater, West Elizabeth: West of the Post Office, on a barrel
+    next to the west wall of the large barn.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-05
   name: 'Amazing Inventions #5'
   pos: [-43.1429, 157.1614]
+  notes: 'Revolver 1836 - Daniel Buck. Annesburg, New Hanover: In back of the gunsmith on a table. Note
+    this can only be acquired after accepting the "Smoking and Other Hobbies" mission.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-06
   name: 'Amazing Inventions #6'
   pos: [-53.921, 156.2947]
+  notes: 'Telegraph 1837 - Samuel Morse. Van Horn Trading Post, New Hanover: On a bench of the stagecoach
+    near the abandoned train station to the northwest.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-07
   name: 'Amazing Inventions #7'
   pos: [-84.446, 140.4826]
+  notes: 'Manned Glider 1893 - Charles Kinnear. Caliga Hall, Lemoyne: On a workbench in the middle of
+    the barn, centrally located in the area.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-08
   name: 'Amazing Inventions #8'
   pos: [-92.4768, 140.8285]
+  notes: 'Dynamite 1866 - Alfred Nobel. Shady Belle, Lemoyne: On the back porch of the mansion, on the
+    railing.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-09
   name: 'Amazing Inventions #9'
   pos: [-50.9969, 106.3958]
+  notes: 'Cylinder Phonograph 1877 - Thomas Edison. Valentine, New Hanover: At Smithfield''s Saloon, on
+    the windowsill facing the street,next to the piano.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-10
   name: 'Amazing Inventions #10'
   pos: [-82.8554, 152.1848]
+  notes: 'Player Piano 1829 - Edward Leveaux. Saint Denis, Lemoyne: On the piano inside the Bastille Saloon.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-11
   name: 'Amazing Inventions #11'
   pos: [-28.1206, 150.4663]
+  notes: 'Electric Light Bulb 1876 - Thomas Edison. Doverhill, New Hanover: On a crate near the back door
+    of the facility.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: amazing-inventions-12
   name: 'Amazing Inventions #12'
   pos: [-70.9016, 138.8396]
+  notes: 'Fountain Pen 1884 - Lewis Waterman. Pleasance, Lemoyne: On a desk in the abandoned schoolhouse.'
+  links: ['https://reddead.fandom.com/wiki/Amazing_Inventions_Card_Set']
 - id: artists-writers-poets-01
   name: 'Artists, Writers & Poets #1'
   pos: [-91.9566, 127.6328]
 - id: artists-writers-poets-02
   name: 'Artists, Writers & Poets #2'
   pos: [-69.3695, 83.0518]
+  notes: 'Elsie Rose. Strawberry, West Elizabeth: On the table at the top of the hotel''s stairwell.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-03
   name: 'Artists, Writers & Poets #3'
   pos: [-50.9661, 133.9264]
+  notes: 'W.G. Hoyt. Hani''s Bethel, New Hanover: On a table inside the cabin.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-04
   name: 'Artists, Writers & Poets #4'
   pos: [-89.1635, 97.6053]
+  notes: 'Aldous Bramley. Blackwater, West Elizabeth: Follow the telegraph wire out of Blackwater by the
+    South road. The blue-grey house with a white porch on the west side of the road is the target. The
+    card is on the front porch between the two chairs.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-05
   name: 'Artists, Writers & Poets #5'
   pos: [-42.1974, 156.6143]
+  notes: 'Preston T. Stephenson. Annesburg, New Hanover: In the office to the west of the railroad tracks.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-06
   name: 'Artists, Writers & Poets #6'
   pos: [-83.1367, 96.067]
+  notes: 'Evelyn Miller. Blackwater, West Elizabeth: Northwest of the warehouse, sitting on a table next
+    to the clothesline.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-07
   name: 'Artists, Writers & Poets #7'
   pos: [-59.2469, 155.1239]
+  notes: 'Slick Hutton. Van Horn Mansion, New Hanover: To the south-southwest of Van Horn Trading Post
+    is the Van Horn Mansion. On a crate on the northeast end of the balcony is the card.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-08
   name: 'Artists, Writers & Poets #8'
   pos: [-82.9214, 155.4654]
+  notes: 'Laurence Carson. Saint Denis, Lemoyne: In an alley opposite the Trapper is a table behind a
+    wooden wall. On the table is the card. The wood wall is in front of a red brick wall. The table is
+    at the end between these walls.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-09
   name: 'Artists, Writers & Poets #9'
   pos: [-68.5287, 147.4457]
+  notes: 'Miss Maud Delancey. Houseboat, Lemoyne: On a table inside.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-10
   name: 'Artists, Writers & Poets #10'
   pos: [-49.3297, 105.3443]
+  notes: 'Charles Châtenay. Valentine, New Hanover: On a small table on the front porch of Chadwick Farm
+    just to the northwest of Valentine. The halfway house of Mary Linton''s first mission.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-11
   name: 'Artists, Writers & Poets #11'
   pos: [-56.0606, 128.5971]
+  notes: 'George Dixie. Heartland Overflow, New Hanover: On one of the beds in the main house of Guthrie
+    Farm.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-12
   name: 'Artists, Writers & Poets #12'
   pos: [-79.6041, 151.6077]
+  notes: 'Richard McCullough. Saint Denis, Lemoyne: North up Rue de la Diligent and past the cemetery,
+    a gazebo can be found on the western side of the road. On a table to the southeast is the card.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: breeds-of-horses-01
   name: 'Breeds of Horses #1'
   pos: [-83.5709, 133.1699]
+  notes: 'American Paint. Rhodes, Lemoyne: Beneath the cotton mill on a crate to the east. Note that this
+    can only be acquired after accepting the "Smoking and Other Hobbies" mission.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-02
   name: 'Breeds of Horses #2'
   pos: [-88.0327, 150.8657]
+  notes: 'Appaloosa. Saint Denis, Lemoyne: On the south-central docks, sitting on a barrel.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-03
   name: 'Breeds of Horses #3'
   pos: [-64.742, 101.5646]
+  notes: 'Andalusian. Painted Sky, West Elizabeth: On a shelf inside the stable.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-04
   name: 'Breeds of Horses #4'
   pos: [-98.9458, 131.6993]
+  notes: 'American Standardbred. Catfish Jacksons, Lemoyne: Along the southern end of the road loop is
+    a house, Catfish Jacksons. Within the boy''s bedroom on the table.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-05
   name: 'Breeds of Horses #5'
   pos: [-84.6196, 131.64]
+  notes: 'Nokota. Rhodes, Lemoyne: On a workbench inside the stable, south of the gunsmith.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-06
   name: 'Breeds of Horses #6'
   pos: [-57.2592, 91.1351]
+  notes: 'Ardennes. Wallace Station, West Elizabeth: On the train platform''s middle shelf.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-07
   name: 'Breeds of Horses #7'
   pos: [-58.098, 98.5487]
+  notes: 'Dutch Warmblood. Downes Ranch, New Hanover: On the mantelpiece next to the bunk-bed in the cottage.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-08
   name: 'Breeds of Horses #8'
   pos: [-40.093, 137.8481]
 - id: breeds-of-horses-09
   name: 'Breeds of Horses #9'
   pos: [-103.2428, 54.1673]
+  notes: 'Hungarian Half-bred. Armadillo, New Austin: Through a hole in the blacksmith''s front door and
+    on the floor. The blacksmith is in the north end of town.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-10
   name: 'Breeds of Horses #10'
   pos: [-58.4194, 97.865]
+  notes: 'Mustang. Downes Ranch, New Hanover: Upper floor of the barn.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-11
   name: 'Breeds of Horses #11'
   pos: [-83.3937, 130.1072]
+  notes: 'Thoroughbred. Rhodes, Lemoyne: A wagon can be found northwest of the Post Office along the railroad
+    tracks. Next to the cotton bales is the card.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-12
   name: 'Breeds of Horses #12'
   pos: [-99.1018, 131.7656]
+  notes: 'Missouri Fox Trotter. Catfish Jacksons, Lemoyne: Along the southern end of the road loop is
+    a house, Catfish Jacksons. Within the boy''s bedroom on the table.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: fairest-flowers-gems-of-beauty-02
   name: 'Fairest Flowers & Gems of Beauty #2'
   pos: [-31.0616, 149.3526]
+  notes: 'Isabelle Barlow. Doverhill, New Hanover: Due south is the Abandoned Trading Post. On a wall
+    shelf inside.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-03
   name: 'Fairest Flowers & Gems of Beauty #3'
   pos: [-32.5679, 149.7226]
+  notes: 'Hattie Langtry. Doverhill, New Hanover: Southeast of the trading post is the Meteor House. Inside,
+    on a side table.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-04
   name: 'Fairest Flowers & Gems of Beauty #4'
   pos: [-43.1068, 154.0003]
+  notes: 'Isabelle Standish. Annesburg, New Hanover: Southwest in the mine. It is on the table in the
+    chamber to the left of the entrance.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-05
   name: 'Fairest Flowers & Gems of Beauty #5'
   pos: [-53.8659, 119.058]
+  notes: 'Maud Engel. Cornwall Kerosene & Tar, New Hanover: At a house in the center of the location.
+    Go south from the railroad, past the stack of logs, and down a small cliff. On a table is the card.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-06
   name: 'Fairest Flowers & Gems of Beauty #6'
   pos: [-84.5282, 98.4797]
+  notes: 'Sadie Russell. Blackwater, West Elizabeth: On a barrel in the chicken coop, near the Barber.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-07
   name: 'Fairest Flowers & Gems of Beauty #7'
   pos: [-52.3222, 76.882]
+  notes: 'Geraldine Emerson. Hanging Dog Ranch, West Elizabeth: On a crate in the upper floor of the barn.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-08
   name: 'Fairest Flowers & Gems of Beauty #8'
   pos: [-45.6919, 89.8012]
+  notes: 'Agnes Guyon. Millesani Claim, Ambarino: On a crate inside the shack.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-09
   name: 'Fairest Flowers & Gems of Beauty #9'
   pos: [-54.545, 157.0177]
+  notes: 'Jennie Willetts. Van Horn Trading Post, New Hanover: Just west from the Post Office in town,
+    across the main road, on the barrel in the backyard of the "Horse Shoeing" building.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-10
   name: 'Fairest Flowers & Gems of Beauty #10'
   pos: [-82.5622, 153.7344]
+  notes: 'Ilga Ulmer. Saint Denis, Lemoyne: On the old desk in the alley near the Doctor. Only after acquiring
+    "Smoking and Other Hobbies".'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-11
   name: 'Fairest Flowers & Gems of Beauty #11'
   pos: [-53.6844, 107.3521]
+  notes: 'Fay Delaro. Valentine, New Hanover: Upstairs in the southern most barn of the Auction Yard.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: fairest-flowers-gems-of-beauty-12
   name: 'Fairest Flowers & Gems of Beauty #12'
   pos: [-37.3836, 120.1798]
+  notes: 'Pauline Henderson. Bacchus Station, New Hanover: On a crate at the north end of the station.'
+  links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
 - id: famous-gunslingers-outlaws-02
   name: 'Famous Gunslingers & Outlaws #2'
   pos: [-44.462, 111.0373]
+  notes: 'Otis Miller Boys. Six Point Cabin, New Hanover: Southeast of the rope bridge at the Grizzlies
+    West/Cumberland Forest is Six Point Cabin. Can be found in the back of the blue wagon slightly to
+    the east.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-03
   name: 'Famous Gunslingers & Outlaws #3'
   pos: [-36.6982, 104.7084]
+  notes: 'Jack Hall Gang. Chez Porter, Ambarino: On the windowsill inside the western shack.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-04
   name: 'Famous Gunslingers & Outlaws #4'
   pos: [-51.8337, 150.9703]
+  notes: 'Butcher Brothers. Butcher Creek, New Hanover: On a barrel on the front porch of the southeastern-most
+    house. The house is red, but very dirty, and there are many animal skins hanging on one side of it.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-05
   name: 'Famous Gunslingers & Outlaws #5'
   pos: [-83.3576, 131.4053]
+  notes: 'Flaco Hernandez. Rhodes, Lemoyne: South of the Butcher is the bank. The card can be found on
+    the edge of the roof, accessible by ladder around back.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-06
   name: 'Famous Gunslingers & Outlaws #6'
   pos: [-29.5554, 135.9326]
 - id: famous-gunslingers-outlaws-07
   name: 'Famous Gunslingers & Outlaws #7'
   pos: [-104.3311, 54.7357]
+  notes: 'Landon Ricketts. Armadillo, New Austin: Behind the house that faces the undertaker. On a barrel
+    next to a discarded green shelf.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-08
   name: 'Famous Gunslingers & Outlaws #8'
   pos: [-83.1135, 100.0333]
+  notes: 'Black Belle. Blackwater, West Elizabeth: On a barrel at the river boat company. Facing the pier,
+    look to your right, walk past a parkbench and some crates.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-09
   name: 'Famous Gunslingers & Outlaws #9'
   pos: [-109.7159, 27.1175]
+  notes: 'Billy Midnight. Tumbleweed, New Austin: On the platform of the windmill to the east.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-10
   name: 'Famous Gunslingers & Outlaws #10'
   pos: [-70.1144, 149.9317]
 - id: famous-gunslingers-outlaws-11
   name: 'Famous Gunslingers & Outlaws #11'
   pos: [-79.9579, 153.3775]
+  notes: 'Jim "Boy" Calloway. Saint Denis, Lemoyne: In a mausoleum in the northwest quarter of the cemetery.
+    On the map it is "hollow". The mausoleum has a wrought iron gate, and has small pointy trees around
+    it.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-12
   name: 'Famous Gunslingers & Outlaws #12'
   pos: [-52.4994, 77.5168]
+  notes: 'Bart Love. Hanging Dog Ranch, West Elizabeth: On a combined wall-shelf next to the couch inside
+    the house.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-12-unconfirmed
   name: 'Famous Gunslingers & Outlaws #12? (unconfirmed)'
   pos: [-50.9007, 107.6901]
@@ -190,30 +340,51 @@
 - id: fauna-of-north-america-02
   name: 'Fauna of North America #2'
   pos: [-90.3837, 134.0287]
+  notes: 'Bloodhound. Bolger Glade, Lemoyne: In the ruins of a house. Just North of the "B" of "Bolger
+    Glade" on the map.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-03
   name: 'Fauna of North America #3'
   pos: [-53.9611, 142.4645]
+  notes: 'Bluejay. Clingman, New Hanover: Atop the tree platform southeast of the tower.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-04
   name: 'Fauna of North America #4'
   pos: [-82.4921, 146.4462]
+  notes: 'Catfish. Saint Denis, Lemoyne: On a barrel on the small docks behind Bronte''s house is the
+    Cigarette Card. North West part of the city.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-05
   name: 'Fauna of North America #5'
   pos: [-75.9832, 146.3453]
+  notes: 'Coral Snake. Lakay, Lemoyne: On a table inside the largest house to the south.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-06
   name: 'Fauna of North America #6'
   pos: [-73.1046, 143.9028]
+  notes: 'Grouper. Lagras, Lemoyne: On the back of the fishing boat at the western dock. Note this can
+    only be obtained after accepting the "Smoking and Other Hobbies" mission.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-07
   name: 'Fauna of North America #7'
   pos: [-73.9096, 116.6298]
+  notes: 'Large Mouth Bass. Gill Landing, New Hanover: Under the sofa inside.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-08
   name: 'Fauna of North America #8'
   pos: [-59.0979, 149.2609]
+  notes: 'Panther. Fort Brennand, New Hanover: Inside the hut.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-09
   name: 'Fauna of North America #9'
   pos: [-75.639, 140.3748]
+  notes: 'Parrot. Macomb''s End, Lemoyne: On a crate on the pier.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-10
   name: 'Fauna of North America #10'
   pos: [-54.2387, 142.6132]
+  notes: 'Pheasant. Clingman, New Hanover: Atop the tree platform southeast of the tower.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-10-unconfirmed
   name: 'Fauna of North America #10? (unconfirmed)'
   pos: [-82.8117, 139.6815]
@@ -223,150 +394,274 @@
 - id: fauna-of-north-america-11
   name: 'Fauna of North America #11'
   pos: [-48.3176, 114.6788]
+  notes: 'Snapping Turtle. Firwood Rise, New Hanover: Inside the house in a small crate under the dresser.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-12
   name: 'Fauna of North America #12'
   pos: [-55.9259, 157.4178]
+  notes: 'Turkey. Van Horn Trading Post, New Hanover: On the mantle upstairs in the burned-out sheriff''s
+    office.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: flora-of-north-america-01
   name: 'Flora of North America #1'
   pos: [-75.5299, 146.0379]
+  notes: 'Golden Currant. Lakay, Lemoyne: Roughly due north of the large house in the south is a shack.
+    On the shelf inside is the card.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-02
   name: 'Flora of North America #2'
   pos: [-52.5744, 153.4786]
+  notes: 'Hummingbird Sage. Van Horn Trading Post, New Hanover: On the table to the west side of the shack
+    northwest of the train station. The shack in question is out in the forest a bit. Check the map.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-03
   name: 'Flora of North America #3'
   pos: [-82.0557, 153.6776]
+  notes: 'Oleander Sage. Saint Denis, Lemoyne: On the map, between the E and the N in Saint Denis. Outdoors,
+    on an upstairs railing that is covered in vines. The card in behind the vines.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-04
   name: 'Flora of North America #4'
   pos: [-76.9415, 148.0629]
+  notes: 'Yarrow. Lakay, Lemoyne: A group of buildings lies to the southeast, almost to the border of
+    Saint Denis. On the south windowsill inside is the card. A word of caution: A Stranger may appear
+    on the porch of this house and invite you in for food. If you accept his invitation and enter his
+    house, he will knock the player out from behind, rob him, and dump him in the swamps.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-05
   name: 'Flora of North America #5'
   pos: [-76.9228, 148.1349]
+  notes: 'Indian Tobacco. Lakay, Lemoyne: A group of buildings lies to the southeast, almost to the border
+    of Saint Denis. On a crate west of the cabin is the card.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-06
   name: 'Flora of North America #6'
   pos: [-56.6207, 134.9267]
+  notes: 'Black Mangrove. Emerald Ranch, New Hanover: Under a bench at the train station.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-07
   name: 'Flora of North America #7'
   pos: [-43.2767, 153.536]
+  notes: 'Longleaf Pine. Annesburg, New Hanover: In the southwestern end of the mine is a shaft. At the
+    top of the first ladder on top of a crate.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-08
   name: 'Flora of North America #8'
   pos: [-109.3264, 24.1049]
+  notes: 'Desert Fan Palm. Tumbleweed, New Austin: On a table on the front porch of the mansion in the
+    west.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-09
   name: 'Flora of North America #9'
   pos: [-70.3663, 83.9087]
+  notes: 'Coastal Redwood. Strawberry, West Elizabeth: On the table in back of the house to the southeast.
+    Only acquired after accepting the mission "Smoking and Other Hobbies".'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-11
   name: 'Flora of North America #11'
   pos: [-56.1994, 74.502]
 - id: flora-of-north-america-12
   name: 'Flora of North America #12'
   pos: [-109.3843, 25.4666]
+  notes: 'Carolina Lupine. Tumbleweed, New Austin: On the roof of the sheriff''s office, behind the sign.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: marvels-of-travel-locomotion-01
   name: 'Marvels of Travel & Locomotion #1'
   pos: [-42.8679, 158.0904]
+  notes: 'Packet Ship. Annesburg, New Hanover: On a crate on the pier.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-02
   name: 'Marvels of Travel & Locomotion #2'
   pos: [-56.267, 157.7062]
+  notes: 'Schooner. Van Horn Trading Post, New Hanover: To the southeast, a schooner is docked at the
+    pier. Under the hammock at the top of the boat is the card.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-03
   name: 'Marvels of Travel & Locomotion #3'
   pos: [-84.2805, 132.2037]
+  notes: 'Camel Caravan. Rhodes, Lemoyne: On a table next to the clothesline east of the Gunsmith.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-04
   name: 'Marvels of Travel & Locomotion #4'
   pos: [-69.3463, 83.8633]
+  notes: 'Elephant Carriage. Strawberry, West Elizabeth: At the top of the staircase around the back of
+    the Trackers Hotel.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-05
   name: 'Marvels of Travel & Locomotion #5'
   pos: [-58.0613, 132.6064]
+  notes: 'Goat Carriage. Emerald Ranch, New Hanover: On the workbench within the stables to the northwest.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-06
   name: 'Marvels of Travel & Locomotion #6'
   pos: [-81.6178, 154.7061]
+  notes: 'Hot Air Balloon. Saint Denis, Lemoyne: On a shelf in the back of Doyle''s Tavern, to the east.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-07
   name: 'Marvels of Travel & Locomotion #7'
   pos: [-91.4271, 125.2721]
 - id: marvels-of-travel-locomotion-08
   name: 'Marvels of Travel & Locomotion #8'
   pos: [-87.8688, 152.8772]
+  notes: 'The Showboat. Saint Denis, Lemoyne: On the docks south of the Newspaper Seller. Only after acquiring
+    "Smoking and other Hobbies".'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-09
   name: 'Marvels of Travel & Locomotion #9'
   pos: [-85.5572, 155.2497]
+  notes: 'Balener Whaling Vessel. Saint Denis, Lemoyne: A blue booth can be found on one of the docks
+    north of the Maria Isabella. On the windowsill inside is the card.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-10
   name: 'Marvels of Travel & Locomotion #10'
   pos: [-72.5848, 94.2784]
+  notes: 'Stagecoach. Riggs Station, New Hanover: On a bench at the train platform.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-11
   name: 'Marvels of Travel & Locomotion #11'
   pos: [-78.7397, 123.0298]
+  notes: 'Steam Locomotive. Clemens Point, Lemoyne: To the north of Clemens point is a ruined and unnmamed
+    building, the Cigarette Card for the Steam Locomotive is inside that building.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-12
   name: 'Marvels of Travel & Locomotion #12'
   pos: [-80.9174, 149.9039]
+  notes: 'Velocipede. Saint Denis, Lemoyne: In the northwest part of town, the card can be found on the
+    table of a front porch.'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: prominent-americans-01
   name: 'Prominent Americans #1'
   pos: [-80.9878, 127.622]
 - id: prominent-americans-02
   name: 'Prominent Americans #2'
   pos: [-73.536, 144.3843]
+  notes: 'President Hardin. Lagras, Lemoyne: Southwest of the Bait & Tackle Shop is a railing near the
+    shack. Opposite two wagon wheels is the card.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-03
   name: 'Prominent Americans #3'
   pos: [-69.5753, 137.8011]
+  notes: 'Lillian Powell. Pleasance, Lemoyne: To the northwest of the schoolhouse is a shack. On the northeast
+    side of the shack in the bushes in a crate is the card.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-04
   name: 'Prominent Americans #4'
   pos: [-53.3056, 104.9956]
+  notes: 'Leviticus Cornwall. Valentine, New Hanover: On top of an upturned barrel in the front porch
+    of the wooden house, southwest of the show tent'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-05
   name: 'Prominent Americans #5'
   pos: [-85.3295, 133.2515]
+  notes: 'JD McKnight. Rhodes, Lemoyne: On a table inside the gazebo to the east of the Saloon.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-06
   name: 'Prominent Americans #6'
   pos: [-87.2423, 146.5963]
+  notes: 'Luther Covington. Saint Denis, Lemoyne: On a crate on the southwestern docks.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-07
   name: 'Prominent Americans #7'
   pos: [-86.1084, 147.9251]
+  notes: 'Harvey Griggs. Saint Denis, Lemoyne: On a workbench inside the freight hall - where railroad
+    tracks all converge. It is a brick building, and the words "Slow to Stop" are painted on the wall.
+    The card is on the left when entering.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-08
   name: 'Prominent Americans #8'
   pos: [-77.9661, 152.2059]
+  notes: 'Henrietta Beatrice Woods. Saint Denis, Lemoyne: North of the gazebo on the north east edge of
+    town.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-09
   name: 'Prominent Americans #9'
   pos: [-52.5972, 120.5226]
+  notes: 'General Quincy Harris. Cornwall Kerosene & Tar, New Hanover: At the base of the oil well tower
+    to the northeast.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-10
   name: 'Prominent Americans #10'
   pos: [-76.5897, 132.8861]
+  notes: 'General Cornelius Palmer. Hill Haven Ranch, Lemoyne: On the table at the shed to the northwest.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-11
   name: 'Prominent Americans #11'
   pos: [-69.2503, 136.5148]
+  notes: 'Senator Thaddeus Waxman. Pleasance, Lemoyne: A cabin can be found west of the shack, northwest
+    of the schoolhouse. On the mantle within is the card.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-12
   name: 'Prominent Americans #12'
   pos: [-91.7845, 143.7348]
+  notes: 'President Alfred MacAlister. Crawdad Willies, Lemoyne: On the southeast windowsill of the shack.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: stars-of-the-stage-01
   name: 'Stars of the Stage #1'
   pos: [-78.8058, 128.9641]
 - id: stars-of-the-stage-02
   name: 'Stars of the Stage #2'
   pos: [-55.3743, 154.4389]
+  notes: 'Louis Durand. Van Horn Trading Post, New Hanover: Due west of the saloon is an abandoned house
+    across the railroad tracks and a trail. On the east porch is the card.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-03
   name: 'Stars of the Stage #3'
   pos: [-108.2995, 25.7458]
+  notes: 'Jesse Raymond. Tumbleweed, New Austin: On the mantle inside the burned-out house to the north.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-04
   name: 'Stars of the Stage #4'
   pos: [-52.2305, 76.5604]
+  notes: 'Augusta Tremlow. Hanging Dog Ranch, West Elizabeth: On the top platform for the windmill.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-05
   name: 'Stars of the Stage #5'
   pos: [-84.0419, 151.064]
+  notes: 'Mabel Potter. Saint Denis, Lemoyne: In the Théâtre Râleur''s west corridor.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-06
   name: 'Stars of the Stage #6'
   pos: [-84.0493, 151.0797]
+  notes: 'Robin Koninsky. Saint Denis, Lemoyne: On a table on the Théâtre Râleur''s stage. You have to
+    get on to the stage and then walk off stage to the left beind the curtains. The Curtains will be a
+    little open if you can get it.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-07
   name: 'Stars of the Stage #7'
   pos: [-52.3072, 105.3834]
+  notes: 'Isadore Reid. Valentine, New Hanover: In the cluster of structures to the southwest are two
+    adjacent wagons. Found in the back of one.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-08
   name: 'Stars of the Stage #8'
   pos: [-101.3483, 72.5934]
+  notes: 'Irene Grubb. MacFarlane''s Ranch, New Austin: On a bench on the train platform.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-09
   name: 'Stars of the Stage #9'
   pos: [-52.814, 105.8746]
+  notes: 'Nettie Palmer. Valentine, New Hanover: At the Traveling Magic Lantern Show, inside the show
+    tent.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-10
   name: 'Stars of the Stage #10'
   pos: [-69.9371, 130.8001]
+  notes: 'Jim Cobb. Eris Field, Lemoyne: On the front porch of the abandoned house sitting on the west
+    bench.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-11
   name: 'Stars of the Stage #11'
   pos: [-59.5503, 125.316]
+  notes: 'Mittie Comstock. Larned Sod, New Hanover: At the house, the card can be found on a barrel in
+    front of the door.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-12
   name: 'Stars of the Stage #12'
   pos: [-81.27, 131.5523]
+  notes: 'Robert Elliot Patchen. Rhodes, Lemoyne: East of the Fence in the northern part of town is a
+    yellow hut. On a crate next to the hut. Note that this can only be acquired after accepting the "Smoking
+    and other Hobbies" mission.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: the-world-s-champions-01
   name: 'The World''s Champions #1'
   pos: [-52.7752, 150.7249]
@@ -376,66 +671,119 @@
 - id: the-world-s-champions-03
   name: 'The World''s Champions #3'
   pos: [-57.7876, 133.724]
+  notes: 'Pugilist - Theobaud Getzin. Emerald Ranch, New Hanover: On the shelf on the front porch of the
+    abandoned saloon in the north-central part of the ranch.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-04
   name: 'The World''s Champions #4'
   pos: [-70.1377, 150.0407]
+  notes: 'Oarsman - H.T. Slocum. Canebreak Manor, Lemoyne: Under the shack on a crate.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-05
   name: 'The World''s Champions #5'
   pos: [-65.8056, 145.9888]
+  notes: 'Cyclist - R.S. Harradon. MacLean''s House, New Hanover: On a table to the northwest side of
+    the shack.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-06
   name: 'The World''s Champions #6'
   pos: [-65.1946, 129.7119]
 - id: the-world-s-champions-07
   name: 'The World''s Champions #7'
   pos: [-80.1303, 154.8783]
+  notes: 'Lawn Tennis - Patsey Hill. Saint Denis, Lemoyne: On the back porch of a shack on Pandella Street.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-08
   name: 'The World''s Champions #8'
   pos: [-53.8649, 119.0377]
+  notes: 'Weightlifter - William Sleicher. Cornwall Kerosene & Tar, New Hanover: At a house in the center
+    of the location. Go south from the railroad, past the stack of logs, and down a small cliff. On a
+    table is the card.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-09
   name: 'The World''s Champions #9'
   pos: [-42.0686, 155.9682]
+  notes: 'Pigeon Shooting - Edwin Singerly. Annesburg, New Hanover: On the floor in the top of the tower.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-10
   name: 'The World''s Champions #10'
   pos: [-37.3216, 95.4594]
+  notes: 'Skater - Felix Hawley. Barrow Lagoon, Ambarino: On the table inside the cabin to the northwest
+    on the shore.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-11
   name: 'The World''s Champions #11'
   pos: [-47.4236, 100.6334]
 - id: the-world-s-champions-12
   name: 'The World''s Champions #12'
   pos: [-82.9522, 152.2119]
+  notes: 'Swinger - Axel McCormack. Saint Denis, Lemoyne: On a crate in the courtyard in the back of the
+    Bastille Saloon. Only after acquiring "Smoking and Other Hobbies".'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: vistas-scenery-cities-of-america-01
   name: 'Vistas, Scenery & Cities of America #1'
   pos: [-85.6797, 139.7457]
+  notes: 'New York. Caliga Hall, Lemoyne: To the south is a row of buildings. The second from the left,
+    when looking at the map, has the card on the front porch.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-02
   name: 'Vistas, Scenery & Cities of America #2'
   pos: [-85.2629, 154.0302]
+  notes: 'Saint Denis. Saint Denis, Lemoyne: On a small green luggage cart with red wheels near the Post
+    Office benches.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-03
   name: 'Vistas, Scenery & Cities of America #3'
   pos: [-83.567, 98.3457]
+  notes: 'Blackwater. Blackwater, West Elizabeth: Behind the Blackwater Grand Theatre is a ladder that
+    leads to the roof. On top of one of the chimneys.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-04
   name: 'Vistas, Scenery & Cities of America #4'
   pos: [-104.1357, 53.3434]
+  notes: 'Armadillo. Armadillo, New Austin: On a barrel inside the pig pen on the west side of town.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-05
   name: 'Vistas, Scenery & Cities of America #5'
   pos: [-68.7172, 106.2792]
+  notes: 'Rio Bravo. Flatneck Station, New Hanover: On the windmill tower''s top platform.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-06
   name: 'Vistas, Scenery & Cities of America #6'
   pos: [-110.3229, 56.1646]
+  notes: 'The Grizzlies. Armadillo, New Austin: Inside the shack at Venter''s Place. On the table. This
+    can only be acquired after accepting the "Smoking and Other Hobbies" mission.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-07
   name: 'Vistas, Scenery & Cities of America #7'
   pos: [-58.8482, 149.1773]
+  notes: 'San Francisco. Fort Brennand, New Hanover: At the southeast tower, up the ladder, on the windowsill.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-08
   name: 'Vistas, Scenery & Cities of America #8'
   pos: [-69.2834, 106.1463]
+  notes: 'Tall Trees. Flatneck Station, New Hanover: Behind the train station on a barrel between a stack
+    of firewood and a cotton bale.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-09
   name: 'Vistas, Scenery & Cities of America #9'
   pos: [-53.7842, 108.4758]
+  notes: 'Valentine. Valentine, New Hanover: On a table inside the train station.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-10
   name: 'Vistas, Scenery & Cities of America #10'
   pos: [-59.122, 133.8443]
+  notes: 'Chicago. Emerald Ranch, New Hanover: On the windmill tower platform.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-11
   name: 'Vistas, Scenery & Cities of America #11'
   pos: [-82.3589, 131.4976]
+  notes: 'Rhodes. Rhodes, Lemoyne: In the cemetery on the gravestone of William Willie Bowles. East side
+    of the church, in the back.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']
 - id: vistas-scenery-cities-of-america-12
   name: 'Vistas, Scenery & Cities of America #12'
   pos: [-42.2726, 155.4641]
+  notes: 'Annesburg. Annesburg, New Hanover: On the minecart tracks to the west is a barrel, on top of
+    the barrel.'
+  links: ['https://reddead.fandom.com/wiki/Vistas_of_America_Card_Set']

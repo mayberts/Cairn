@@ -10,6 +10,7 @@ Adds `notes` (and a wiki link) to:
     rock_carvings      where to find it, from the wiki "Rock Carvings" page
     dinosaur_bones     where to find it, from the wiki "Dinosaur Bones" page
     dreamcatchers      where to find it, from the wiki "Dreamcatchers" page
+    cigarette_cards    the card and where it is, from the wiki's 12 "... Card Set" pages
 
 Wiki text is CC BY-SA (https://www.fandom.com/licensing). Files that get wiki
 notes say so in their header and are shared under the same licence; their
@@ -19,6 +20,12 @@ Dinosaur bones and dreamcatchers are numbered differently in the two sources,
 so BONES and DREAMCATCHERS below map each wiki row to its marker. Each pair was
 checked by drawing the markers on Rockstar's map tiles and reading the clue
 against the map lettering it refers to (docs/research/rdr2-story-collectibles.md).
+
+Cigarette cards: each set page lists its 12 cards in card-number order with the
+place each is found. A card gets the wiki row's text only when both agree: row
+k is card #k, and card #k lies near the place that row names (positions from
+RDOMap and the settlements layer). Cards whose row names no place we can
+position, or whose position does not fit, get no note.
 """
 
 from __future__ import annotations
@@ -71,6 +78,28 @@ BONES = {
 # Wiki "Dreamcatchers": row number -> marker number.
 DREAMCATCHERS = {1: 3, 2: 4, 3: 1, 4: 2, 5: 10, 6: 9, 7: 12, 8: 5, 9: 8, 10: 7,
                  11: 19, 12: 17, 13: 18, 14: 16, 15: 15, 16: 13, 17: 11, 18: 6, 19: 20, 20: 14}
+
+# Wiki card set pages -> our set names (Z-eus/RDR2-Cigarette-Card-Location's).
+CARD_SETS = {
+    "Amazing Inventions Card Set": "Amazing Inventions",
+    "Artists, Writers, & Poets Card Set": "Artists, Writers & Poets",
+    "Famous Gunslingers Card Set": "Famous Gunslingers & Outlaws",
+    "Fauna of America Card Set": "Fauna of North America",
+    "Flora of America Card Set": "Flora of North America",
+    "Gems of Beauty Card Set": "Fairest Flowers & Gems of Beauty",
+    "Horses Card Set": "Breeds of Horses",
+    "Marvels of Travel Card Set": "Marvels of Travel & Locomotion",
+    "Prominent Americans Card Set": "Prominent Americans",
+    "Stars of the Stage Card Set": "Stars of the Stage",
+    "Vistas of America Card Set": "Vistas, Scenery & Cities of America",
+    "World Champions Card Set": "The World's Champions",
+}
+# Places whose first RDOMap match is a stray Online point: use these keys instead.
+PLACE_KEYS = {"emerald_ranch": "gfh_emerald_ranch_train_station", "fort_wallace": "mpgc_travel_visit_fort_wallace",
+              "wallace_station": "gfh_wallace_train_station"}
+TOWNS = {"saint_denis", "blackwater", "armadillo", "valentine", "rhodes", "annesburg", "strawberry",
+         "tumbleweed", "van_horn_trading_post"}
+NEAR, NEAR_TOWN = 6.5, 9.0  # map units (about 1.5 and 2 km)
 
 
 def page_link(title: str) -> str:
@@ -227,6 +256,68 @@ def dreamcatchers(packs: Path, cache: Path | None) -> None:
     matched(packs, "dreamcatchers", "Dreamcatchers", rev, clues)
 
 
+def place_index(rdomap: Path, packs: Path) -> dict[str, tuple[float, float]]:
+    """Lower-case key -> [lat, lng], from every RDOMap object with a position, plus settlements."""
+    index: dict[str, tuple[float, float]] = {}
+
+    def walk(x):
+        if isinstance(x, dict):
+            lat, lng = x.get("lat", x.get("x")), x.get("lng", x.get("y"))
+            if isinstance(lat, (int, float)) and isinstance(lng, (int, float)):
+                for v in x.values():
+                    if isinstance(v, str):
+                        index.setdefault(v.lower(), (float(lat), float(lng)))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    for f in sorted((rdomap / "data").glob("*.json")):
+        walk(json.loads(f.read_text(encoding="utf-8")))
+    for m in yaml.safe_load((packs / MARKERS / "settlements.yaml").read_text(encoding="utf-8")):
+        index[f"town:{slug(m['name'])}"] = tuple(m["pos"])
+    return index
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", text.lower().replace("'", "").replace("é", "e")).strip("_")
+
+
+def place(index: dict, name: str) -> tuple[float, float] | None:
+    s = slug(name)
+    if s in PLACE_KEYS:
+        return index.get(PLACE_KEYS[s])
+    for key in (f"town:{s}", f"fasttravel.{s}", f"landmark_{s}", f"settlement_{s}", f"homestead_{s}",
+                f"hideout_{s}", f"shack_{s}", f"discoverable_{s}", s, f"gfh_{s}", f"{s}_1"):
+        if key in index:
+            return index[key]
+    return None
+
+
+def cigarette_cards(rdomap: Path, packs: Path, cache: Path | None) -> None:
+    index = place_index(rdomap, packs)
+    head, markers = load(packs, "cigarette_cards")
+    by_name = {m["name"]: m for m in markers}
+    notes, revs, skipped = {}, [], []
+    for page, set_name in CARD_SETS.items():
+        text, rev = wiki(page, cache)
+        revs.append(f"{page.removesuffix(' Card Set')} ({rev})")
+        rows = [c for c in table_rows(text[text.index("{|"):]) if len(c) >= 4]
+        for number, (card, where, state, note) in enumerate((r[:4] for r in rows), 1):
+            m = by_name.get(f"{set_name} #{number}")
+            target = re.match(r"\s*\[\[([^\]|]+)", where)
+            spot = place(index, target.group(1) if target else plain(where))
+            limit = NEAR_TOWN if spot and slug(target.group(1) if target else plain(where)) in TOWNS else NEAR
+            if not m or not spot or ((m["pos"][0] - spot[0]) ** 2 + (m["pos"][1] - spot[1]) ** 2) ** 0.5 > limit:
+                skipped.append(f"{set_name} #{number}")
+                continue
+            notes[m["id"]] = (f"{plain(card)}. {plain(where)}, {plain(state)}: {plain(note)}", page_link(page))
+    out = [with_note(m, *notes[m["id"]]) if m["id"] in notes else m for m in markers]
+    save(packs, "cigarette_cards", head, out, "card set pages " + ", ".join(revs))
+    print(f"    no note (place unknown or does not fit): {', '.join(skipped)}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rdomap", type=Path)
@@ -239,6 +330,7 @@ def main() -> None:
     rock_carvings(args.packs, args.cache)
     dinosaur_bones(args.packs, args.cache)
     dreamcatchers(args.packs, args.cache)
+    cigarette_cards(args.rdomap, args.packs, args.cache)
 
 
 if __name__ == "__main__":
