@@ -80,6 +80,9 @@
 - id: artists-writers-poets-01
   name: 'Artists, Writers & Poets #1'
   pos: [-91.9566, 127.6328]
+  notes: 'Edith Corinne. Braithwaite Manor, Lemoyne: In the center of the town is a clothesline with a
+    table near it. Under the table is the card.'
+  links: ['https://reddead.fandom.com/wiki/Artists,_Writers,_%26_Poets_Card_Set']
 - id: artists-writers-poets-02
   name: 'Artists, Writers & Poets #2'
   pos: [-69.3695, 83.0518]
@@ -184,6 +187,10 @@
 - id: breeds-of-horses-08
   name: 'Breeds of Horses #8'
   pos: [-40.093, 137.8481]
+  notes: 'Turkoman. Fort Wallace, New Hanover: On a crate at the base of the northwest tower. Can only
+    be obtained from "The King''s Son" until the start of "Our Best Selves". Note: the wiki puts this
+    card here, but this pin is somewhere else and the two sources disagree; check in-game.'
+  links: ['https://reddead.fandom.com/wiki/Horses_Card_Set']
 - id: breeds-of-horses-09
   name: 'Breeds of Horses #9'
   pos: [-103.2428, 54.1673]
@@ -295,6 +302,8 @@
 - id: famous-gunslingers-outlaws-06
   name: 'Famous Gunslingers & Outlaws #6'
   pos: [-29.5554, 135.9326]
+  notes: 'Slim Grant. Fairvale Shanty, Ambarino: On a barrel.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-07
   name: 'Famous Gunslingers & Outlaws #7'
   pos: [-104.3311, 54.7357]
@@ -315,6 +324,10 @@
 - id: famous-gunslingers-outlaws-10
   name: 'Famous Gunslingers & Outlaws #10'
   pos: [-70.1144, 149.9317]
+  notes: 'Emmet Granger. Fort Wallace & Bluewater Marsh, New Hanover & Lemoyne: On the table in the lean-to
+    on the western side of the Fort. Can only be obtained from "The King''s Son" until the start of "Our
+    Best Selves".'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-11
   name: 'Famous Gunslingers & Outlaws #11'
   pos: [-79.9579, 153.3775]
@@ -337,6 +350,8 @@
 - id: fauna-of-north-america-01
   name: 'Fauna of North America #1'
   pos: [-56.2393, 74.5197]
+  notes: 'Black Widow Spider. Vetter''s Echo, West Elizabeth: In the cabin on the desk.'
+  links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
 - id: fauna-of-north-america-02
   name: 'Fauna of North America #2'
   pos: [-90.3837, 134.0287]
@@ -460,6 +475,8 @@
 - id: flora-of-north-america-11
   name: 'Flora of North America #11'
   pos: [-56.1994, 74.502]
+  notes: 'Blazing Star. Vetter''s Echo, West Elizabeth: In the cabin on the railing in front of the door.'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-12
   name: 'Flora of North America #12'
   pos: [-109.3843, 25.4666]
@@ -500,6 +517,8 @@
 - id: marvels-of-travel-locomotion-07
   name: 'Marvels of Travel & Locomotion #7'
   pos: [-91.4271, 125.2721]
+  notes: 'U.S. Frigate. Braithwaite Manor, Lemoyne: Inside the boathouse on a workbench next to a boat'
+  links: ['https://reddead.fandom.com/wiki/Marvels_of_Travel_Card_Set']
 - id: marvels-of-travel-locomotion-08
   name: 'Marvels of Travel & Locomotion #8'
   pos: [-87.8688, 152.8772]
@@ -532,6 +551,9 @@
 - id: prominent-americans-01
   name: 'Prominent Americans #1'
   pos: [-80.9878, 127.622]
+  notes: 'President Fisher. Southfield Flats, Lemoyne: Southwest of the larger pond is the Jansen Mills
+    building. On a barrel at the top of the loading ramp is the card.'
+  links: ['https://reddead.fandom.com/wiki/Prominent_Americans_Card_Set']
 - id: prominent-americans-02
   name: 'Prominent Americans #2'
   pos: [-73.536, 144.3843]
@@ -598,6 +620,8 @@
 - id: stars-of-the-stage-01
   name: 'Stars of the Stage #1'
   pos: [-78.8058, 128.9641]
+  notes: 'Laurence Dunn. Robard Farm, Lemoyne: On the mantle inside the farmhouse.'
+  links: ['https://reddead.fandom.com/wiki/Stars_of_the_Stage_Card_Set']
 - id: stars-of-the-stage-02
   name: 'Stars of the Stage #2'
   pos: [-55.3743, 154.4389]
@@ -665,9 +689,13 @@
 - id: the-world-s-champions-01
   name: 'The World''s Champions #1'
   pos: [-52.7752, 150.7249]
+  notes: 'Greco Roman Wrestler - Percy Wood. Huron Glen, New Hanover: On the well outside the shack.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-02
   name: 'The World''s Champions #2'
   pos: [-47.4236, 100.6334]
+  notes: 'Billiards - Edwin A. Rowe. Clawson''s Rest, Ambarino: On a windowsill inside the shack.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-03
   name: 'The World''s Champions #3'
   pos: [-57.7876, 133.724]
@@ -688,6 +716,9 @@
 - id: the-world-s-champions-06
   name: 'The World''s Champions #6'
   pos: [-65.1946, 129.7119]
+  notes: 'Walker - E.D. Ewing. Horse Shop, Lemoyne: To the north is the Old Trail Rise Shack. In the basement
+    on a shelf is the card.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-07
   name: 'The World''s Champions #7'
   pos: [-80.1303, 154.8783]
@@ -714,6 +745,8 @@
 - id: the-world-s-champions-11
   name: 'The World''s Champions #11'
   pos: [-47.4236, 100.6334]
+  notes: 'Hammer Thrower - Capt. Jack Page. Clawson''s Rest, Ambarino: On a windowsill inside the shack.'
+  links: ['https://reddead.fandom.com/wiki/World_Champions_Card_Set']
 - id: the-world-s-champions-12
   name: 'The World''s Champions #12'
   pos: [-82.9522, 152.2119]
