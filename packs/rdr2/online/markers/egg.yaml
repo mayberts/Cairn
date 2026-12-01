@@ -4,333 +4,399 @@
   name: Duck Egg
   pos: [-29.6803, 154.1126]
   variant: '1'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=50s']
 - id: c1-provision_eagle_egg_1
   name: Eagle Egg
   pos: [-29.5974, 80.9408]
   variant: '1'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=383s']
 - id: c1-provision_eagle_egg_2
   name: Eagle Egg
   pos: [-68.8918, 87.8066]
   variant: '1'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=308s']
 - id: c1-provision_egret_egg
   name: Egret Egg
   pos: [-67.8465, 149.7374]
   variant: '1'
   notes: This egg in particular can often get stuck in the tree. If that happens, try switching lobbies
-    or using a Bounty Wagon to climb up on.
+    or using a Bounty Wagon to climb up on. In a tree. Shoot down with varmint rifle or bow using small
+    game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=117s']
 - id: c1-provision_goose_egg
   name: Goose Egg
   pos: [-95.883, 136.9026]
   variant: '1'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=240s']
 - id: c1-provision_hawk_egg_1
   name: Hawk Egg
   pos: [-23.2882, 88.141]
   variant: '1'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=345s']
 - id: c1-provision_hawk_egg_2
   name: Hawk Egg
   pos: [-38.6536, 107.9417]
   variant: '1'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=272s']
 - id: c1-provision_heron_egg
   name: Heron Egg
   pos: [-79.0991, 138.0007]
   variant: '1'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=201s']
 - id: c1-provision_loon_egg
   name: Loon Egg
   pos: [-77.6584, 94.2437]
   variant: '1'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=421s']
 - id: c1-provision_spoonbill_egg
   name: Spoonbill Egg
   pos: [-74.3941, 154.799]
   variant: '1'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=158s']
 - id: c1-provision_vulture_egg
   name: Vulture Egg
   pos: [-36.3971, 152.4704]
   variant: '1'
+  notes: Inside a tree stump.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=81s']
 - id: c2-provision_duck_egg
   name: Duck Egg
   pos: [-40.1098, 113.3172]
   variant: '2'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=599s']
 - id: c2-provision_eagle_egg_1
   name: Eagle Egg
   pos: [-42.3373, 92.4292]
   variant: '2'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=759s']
 - id: c2-provision_eagle_egg_2
   name: Eagle Egg
   pos: [-72.2149, 76.8305]
   variant: '2'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=675s']
 - id: c2-provision_egret_egg
   name: Egret Egg
   pos: [-90.3276, 143.2289]
   variant: '2'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=530s']
 - id: c2-provision_goose_egg
   name: Goose Egg
   pos: [-94.8373, 88.6984]
   variant: '2'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=790s']
 - id: c2-provision_hawk_egg_1
   name: Hawk Egg
   pos: [-14.3354, 86.711]
   variant: '2'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=717s']
 - id: c2-provision_hawk_egg_2
   name: Hawk Egg
   pos: [-35.4527, 137.4559]
   variant: '2'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=631s']
 - id: c2-provision_heron_egg
   name: Heron Egg
   pos: [-71.0264, 144.3373]
   variant: '2'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=461s']
 - id: c2-provision_loon_egg
   name: Loon Egg
   pos: [-92.5631, 121.8896]
   variant: '2'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=557s']
 - id: c2-provision_spoonbill_egg
   name: Spoonbill Egg
   pos: [-85.7071, 143.183]
   variant: '2'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=497s']
 - id: c2-provision_vulture_egg
   name: Vulture Egg
   pos: [-99.1166, 66.0253]
   variant: '2'
+  notes: Inside a tree stump.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=821s']
 - id: c3-provision_duck_egg
   name: Duck Egg
   pos: [-48.272, 148.2364]
   variant: '3'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=859s']
 - id: c3-provision_eagle_egg_1
   name: Eagle Egg
   pos: [-39.8578, 96.0157]
   variant: '3'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1154s']
 - id: c3-provision_eagle_egg_2
   name: Eagle Egg
   pos: [-64.7479, 78.4874]
   variant: '3'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1231s']
 - id: c3-provision_egret_egg
   name: Egret Egg
   pos: [-76.939, 140.0815]
   variant: '3'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=889s']
 - id: c3-provision_goose_egg
   name: Goose Egg
   pos: [-75.4266, 114.0073]
   variant: '3'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1037s']
 - id: c3-provision_hawk_egg_1
   name: Hawk Egg
   pos: [-22.4707, 95.1546]
   variant: '3'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1195s']
 - id: c3-provision_hawk_egg_2
   name: Hawk Egg
   pos: [-32.5628, 123.9106]
   variant: '3'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1110s']
 - id: c3-provision_heron_egg
   name: Heron Egg
   pos: [-76.8991, 144.894]
   variant: '3'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=928s']
 - id: c3-provision_loon_egg
   name: Loon Egg
   pos: [-70.7932, 100.4302]
   variant: '3'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1075s']
 - id: c3-provision_spoonbill_egg
   name: Spoonbill Egg
   pos: [-73.3533, 148.3084]
   variant: '3'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=984s']
 - id: c3-provision_vulture_egg
   name: Vulture Egg
   pos: [-93.4831, 79.4004]
   variant: '3'
+  notes: Inside a tree stump.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1278s']
 - id: c4-provision_duck_egg
   name: Duck Egg
   pos: [-86.4606, 72.4837]
   variant: '4'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1703s']
 - id: c4-provision_eagle_egg_1
   name: Eagle Egg
   pos: [-31.1138, 92.9177]
   variant: '4'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1586s']
 - id: c4-provision_eagle_egg_2
   name: Eagle Egg
   pos: [-60.5947, 74.4438]
   variant: '4'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1664s']
 - id: c4-provision_egret_egg
   name: Egret Egg
   pos: [-69.0538, 140.0572]
   variant: '4'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1362s']
 - id: c4-provision_goose_egg
   name: Goose Egg
   pos: [-89.3606, 118.0438]
   variant: '4'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1482s']
 - id: c4-provision_hawk_egg_1
   name: Hawk Egg
   pos: [-19.4141, 100.181]
   variant: '4'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1629s']
 - id: c4-provision_hawk_egg_2
   name: Hawk Egg
   pos: [-37.1266, 112.6924]
   variant: '4'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1549s']
 - id: c4-provision_heron_egg
   name: Heron Egg
   pos: [-81.2943, 146.0496]
   variant: '4'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1402s']
 - id: c4-provision_loon_egg
   name: Loon Egg
   pos: [-73.9008, 118.3233]
   variant: '4'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1515s']
 - id: c4-provision_spoonbill_egg
   name: Spoonbill Egg
   pos: [-90.5939, 142.3189]
   variant: '4'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1442s']
 - id: c4-provision_vulture_egg
   name: Vulture Egg
   pos: [-41.0676, 147.8251]
   variant: '4'
+  notes: Inside a tree stump.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1328s']
 - id: c5-provision_duck_egg
   name: Duck Egg
   pos: [-71.8733, 73.3257]
   variant: '5'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2081s']
 - id: c5-provision_eagle_egg_1
   name: Eagle Egg
   pos: [-44.3483, 81.3212]
   variant: '5'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2037s']
 - id: c5-provision_eagle_egg_2
   name: Eagle Egg
   pos: [-67.3433, 82.1796]
   variant: '5'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2116s']
 - id: c5-provision_egret_egg
   name: Egret Egg
   pos: [-81.3133, 141.1619]
   variant: '5'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1850s']
 - id: c5-provision_goose_egg
   name: Goose Egg
   pos: [-80.7005, 105.5037]
   variant: '5'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1892s']
 - id: c5-provision_hawk_egg_1
   name: Hawk Egg
   pos: [-32.5452, 90.5517]
   variant: '5'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2001s']
 - id: c5-provision_hawk_egg_2
   name: Hawk Egg
   pos: [-38.3643, 118.2983]
   variant: '5'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1933s']
 - id: c5-provision_heron_egg
   name: Heron Egg
   pos: [-67.7025, 145.9029]
   variant: '5'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1776s']
 - id: c5-provision_loon_egg
   name: Loon Egg
   pos: [-54.4755, 97.897]
   variant: '5'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1970s']
 - id: c5-provision_spoonbill_egg
   name: Spoonbill Egg
   pos: [-77.7716, 135.647]
   variant: '5'
   notes: This egg in particular can often get stuck in the tree. If that happens, call for bounty wagon,
-    climb on top of it, then shot the nest and egg with varmint rifle using the scope.
+    climb on top of it, then shot the nest and egg with varmint rifle using the scope. In a tree. Shoot
+    down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1814s']
 - id: c5-provision_vulture_egg
   name: Vulture Egg
   pos: [-30.024, 153.5106]
   variant: '5'
+  notes: Inside a tree stump.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=1740s']
 - id: c6-provision_duck_egg
   name: Duck Egg
   pos: [-42.4071, 135.6962]
   variant: '6'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2291s']
 - id: c6-provision_eagle_egg_1
   name: Eagle Egg
   pos: [-47.2902, 93.1167]
   variant: '6'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2368s']
 - id: c6-provision_eagle_egg_2
   name: Eagle Egg
   pos: [-69.7379, 80.0854]
   variant: '6'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2459s']
 - id: c6-provision_egret_egg
   name: Egret Egg
   pos: [-76.8444, 147.5522]
   variant: '6'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2214s']
 - id: c6-provision_goose_egg
   name: Goose Egg
   pos: [-95.1558, 77.893]
   variant: '6'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2536s']
 - id: c6-provision_hawk_egg_1
   name: Hawk Egg
   pos: [-23.3506, 100.2285]
   variant: '6'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2408s']
 - id: c6-provision_hawk_egg_2
   name: Hawk Egg
   pos: [-39.6128, 132.2903]
   variant: '6'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2327s']
 - id: c6-provision_heron_egg
   name: Heron Egg
   pos: [-92.2119, 141.3431]
   variant: '6'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2253s']
 - id: c6-provision_loon_egg
   name: Loon Egg
   pos: [-80.6277, 81.6064]
   variant: '6'
+  notes: In a nest on the ground. Don't step on it or (some of) the eggs inside will be broken.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2502s']
 - id: c6-provision_spoonbill_egg
   name: Spoonbill Egg
   pos: [-72.2569, 138.6933]
   variant: '6'
+  notes: In a tree. Shoot down with varmint rifle or bow using small game arrows.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2170s']
 - id: c6-provision_vulture_egg
   name: Vulture Egg
   pos: [-109.4603, 72.0006]
   variant: '6'
+  notes: Inside a tree stump.
   links: ['https://www.youtube.com/watch?v=0hug79s8qa0&t=2579s']
