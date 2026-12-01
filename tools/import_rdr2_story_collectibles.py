@@ -177,6 +177,12 @@ ORCHIDS = {
     "rat-tail": ("rat_tail", 20), "spider": ("spider", 10),
 }
 WILDERNESS_CHESTS = 82  # the game has 82; RDOMap's 83rd is not linked
+# Graves, in RDOMap's order (sp_grave_<initials>). Visiting one sets a flag named after the
+# character, so the names would be spoilers: only the hashes are kept here. Each RDOMap
+# initials code pairs with one of the game's nine flags; the owner's before/after saves
+# for one grave set exactly that grave's flag.
+GRAVE_FLAGS = [0xB4BE7DBA, 0x23FAD594, 0x4BE08662, 0x8B0DFDC9, 0xB11D7ED2, 0xD4DBE7F5, 0x26E879DF,
+               0x3C5A2AA1, 0x592620AE]
 
 
 def save_link(category: str, marker_id: str) -> str | None:
@@ -195,6 +201,8 @@ def save_link(category: str, marker_id: str) -> str | None:
         return f"found:rock_{n - 1:02d}_{CARVING_REGIONS[n - 1]}"
     if category == "wilderness_chests" and prefix == "chest" and 1 <= n <= WILDERNESS_CHESTS:
         return f"found:wilderness_chest_{n:02d}"
+    if category == "graves" and prefix == "grave" and 1 <= n <= len(GRAVE_FLAGS):
+        return f"flag:0x{GRAVE_FLAGS[n - 1]:08x}"
     if category == "orchids" and prefix in ORCHIDS and 1 <= n <= ORCHIDS[prefix][1]:
         return f"found:orchid_{ORCHIDS[prefix][0]}_{n:02d}"
     return None

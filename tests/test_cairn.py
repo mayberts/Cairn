@@ -1208,7 +1208,8 @@ def test_save_name_can_come_from_the_query_string(tmp_path, monkeypatch):
 
 
 def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave) Test (1.0%)",
-                   items: dict[str, int] | None = None, collectables: dict[str | int, int] | None = None) -> bytes:
+                   items: dict[str, int] | None = None, collectables: dict[str | int, int] | None = None,
+                   flags: list[int] | None = None) -> bytes:
     """A minimal Red Dead Redemption 2 PC save in the real layout (docs/research/rdr2-save-format.md):
     {mission id: state}, where 2 and above means finished, {carried item: count}, and
     {collectable name or hash: state}, where 1 is found and 2 turned in."""
@@ -1216,7 +1217,8 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
 
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-    from cairn.saves import RDR2_COUNT, RDR2_INVENTORY_ITEM, RDR2_ITEM, RDR2_KEY, RDR2_MISSIONS, RDR2_STATE, joaat
+    from cairn.saves import (RDR2_COUNT, RDR2_FLAG_KEY, RDR2_FLAG_VALUE, RDR2_INVENTORY_ITEM, RDR2_ITEM, RDR2_KEY,
+                             RDR2_MISSIONS, RDR2_STATE, joaat)
 
     holder, item, enum = 0x8ABD2499, 0x03A83D72, 0x178A6A5F
 
@@ -1230,6 +1232,7 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         (RDR2_INVENTORY_ITEM, struct_def(48, [(0xD8CBE729, 31, 0, 8, 0), (RDR2_ITEM, 11, 7, 24, 0),
                                               (0x72F3252E, 6, 0, 28, 0), (RDR2_COUNT, 31, 0, 40, 0)])),
         (0x029A4C1D, struct_def(8, [(RDR2_KEY, 11, 7, 0, 0), (RDR2_STATE, 14, 1, 4, enum)])),
+        (0x2439CA20, struct_def(16, [(RDR2_FLAG_VALUE, 6, 0, 8, 0), (RDR2_FLAG_KEY, 11, 7, 12, 0)])),
     ]
     head = 12 + 8 * len(defs)
     index, body = b"", b""
@@ -1249,12 +1252,14 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         carried += bytes(rec)
     found = b"".join(struct.pack(">II", k if isinstance(k, int) else joaat(k), v)
                      for k, v in (collectables or {}).items())
-    psin = b"PSIN" + struct.pack(">I", 16 + 32 + len(records) + len(carried) + len(found)) + b"p" * 8 \
-        + bytes(holder_data) + records + carried + found
-    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 64, 1, 0, 4) \
+    flagged = b"".join(struct.pack(">QII", 0, 1, h) for h in flags or [])
+    psin = b"PSIN" + struct.pack(">I", 16 + 32 + len(records) + len(carried) + len(found) + len(flagged)) \
+        + b"p" * 8 + bytes(holder_data) + records + carried + found + flagged
+    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 80, 1, 0, 5) \
         + struct.pack(">IIII", holder, 16, 0, 32) + struct.pack(">IIII", item, 48, 0, len(records)) \
         + struct.pack(">IIII", RDR2_INVENTORY_ITEM, 48 + len(records), 0, len(carried)) \
-        + struct.pack(">IIII", 0x029A4C1D, 48 + len(records) + len(carried), 0, len(found))
+        + struct.pack(">IIII", 0x029A4C1D, 48 + len(records) + len(carried), 0, len(found)) \
+        + struct.pack(">IIII", 0x2439CA20, 48 + len(records) + len(carried) + len(found), 0, len(flagged))
     plain = bytearray(b"RSAV" + struct.pack("<IIII", 3, 0xB0, 0, 0))
     plain += bytes(0xB0 - len(plain)) + b"CODE" + bytes(12) + psin + pmap + psch + b"ENDS" + bytes(12)
     plain += bytes(-len(plain) % 16)
@@ -1327,13 +1332,14 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
     save = make_rdr2_save(key, {"wnt1": 5}, items={"consumable_coffee": 3}, collectables={
         "bone_02": 2, "bone_03": 0, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,
         0x91377FF2: 1,  # Famous Gunslingers card 8, known only by hash
-    })
+    }, flags=[0xD4DBE7F5, 0x12345678])  # a grave visited, and an unrelated flag
     r = c.post("/api/games/rdr2/modes/story/sync/save", content=save)
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == [
         "check:story/outlaws-from-the-west",
         "marker:cigarette_cards/famous-gunslingers-outlaws-08",
         "marker:dinosaur_bones/bone-03",
+        "marker:graves/grave-06",
         "marker:orchids/cigar-03",
         "marker:rock_carvings/carving-05",
         "marker:wilderness_chests/chest-12",
@@ -1350,6 +1356,9 @@ def test_rdr2_collectable_markers_name_their_game_entries():
     linked = {cat: sum(1 for m in ms if m.save) for cat, ms in by_cat.items()}
     assert linked["cigarette_cards"] == 141 and linked["dinosaur_bones"] == 30
     assert linked["rock_carvings"] == 10 and linked["wilderness_chests"] == 82 and linked["orchids"] == 130
+    assert linked["graves"] == 9
+    # Graves are linked by hash only: the flag names would name the characters (spoilers).
+    assert all(m.save.startswith("flag:0x") for m in by_cat["graves"])
     assert mode.save_items()["found:bone_00"].id == "bone-01"
     assert mode.save_items()["found:0x91377ff2"].id == "famous-gunslingers-outlaws-08"
 

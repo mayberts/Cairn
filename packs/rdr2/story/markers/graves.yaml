@@ -6,39 +6,48 @@
 - id: grave-01
   name: Grave 1
   pos: [-36.0469, 123.6172]
+  save: flag:0xb4be7dba
   notes: In Grizzlies East, southeast of the Mysterious Hill Home, at the top of a hill overlooking the
     surrounding area.
 - id: grave-02
   name: Grave 2
   pos: [-25.2835, 90.998]
+  save: flag:0x23fad594
   notes: At the church graveyard in Colter.
 - id: grave-03
   name: Grave 3
   pos: [-33.626, 119.1704]
+  save: flag:0x4be08662
   notes: At the western part of Donner Falls, after the waterfall on a cliff facing it.
 - id: grave-04
   name: Grave 4
   pos: [-73.2588, 151.1953]
+  save: flag:0x8b0dfdc9
   notes: In the southeastern part of Bluewater Marsh, under a small group of trees at the swamps. Two
     graves lie together here; visit both.
 - id: grave-05
   name: Grave 5
   pos: [-18.6587, 91.461]
+  save: flag:0xb11d7ed2
   notes: At the northwestern part of the map, east of Spider Gorge riverbank.
 - id: grave-06
   name: Grave 6
   pos: [-93.0079, 138.2207]
+  save: flag:0xd4dbe7f5
   notes: At the western part of Shady Belle and south of Bolger Glade, middle of the meadows.
 - id: grave-07
   name: Grave 7
   pos: [-73.3544, 151.3022]
+  save: flag:0x26e879df
   notes: In the southeastern part of Bluewater Marsh, under a small group of trees at the swamps. Two
     graves lie together here; visit both.
 - id: grave-08
   name: Grave 8
   pos: [-51.2592, 144.7747]
+  save: flag:0x3c5a2aa1
   notes: On top of the hill overlooking the railroad southwest of Elysian Pool.
 - id: grave-09
   name: Grave 9
   pos: [-78.7264, 121.7453]
+  save: flag:0x592620ae
   notes: At the Flat Iron Lake shoreline, above the cliffs facing the lake. North-west of Rhodes.
