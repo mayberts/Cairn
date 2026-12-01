@@ -59,13 +59,12 @@ NOTES = {
 }
 
 # The game's own id for each mission, which its PC saves record when a mission is done
-# (docs/research/rdr2-save-format.md). Ids come from the definitelynotcrab/rdr2_asl
-# autosplitter's mission table and from hashing candidate ids against the owner's
-# saves; every id here except "Of Men and Angels" was found in a finished save, in an
-# order that fits the story. Missions with no confirmed id are left out, so a save
-# never ticks them: Good, Honest, Snake Oil; Lost and Not Quite Found; Fatherhood and
-# Other Dreams; Archeology for Beginners; Honor, Amongst Thieves; The Landowning
-# Classes; The Best of Women.
+# (docs/research/rdr2-save-format.md). The game's text uses each id as the label of the
+# mission's title (WNT1 -> "Outlaws from the West"), so every id here was checked against the
+# game's own title for it, and all but "Of Men and Angels" were also found in the owner's
+# finished save. Ids first came from the definitelynotcrab/rdr2_asl autosplitter table,
+# which had a few wrong. Where the game splits a checklist mission into parts, the last part
+# is linked.
 SAVE_IDS = {
     # Chapter 1
     "Outlaws from the West": "wnt1", "Enter, Pursued by a Memory": "wnt2", "The Aftermath of Genesis": "rprsn",
@@ -76,7 +75,7 @@ SAVE_IDS = {
     "Pouring Forth Oil I": "rmud31", "Pouring Forth Oil II": "rmud32", "Pouring Forth Oil III": "rmud33",
     "Pouring Forth Oil IV": "mud6", "A Fisher of Men": "rabi1", "Americans at Rest": "mud2",
     "The First Shall Be Last": "sen1", "Paying a Social Call": "rdst2", "Money Lending and Other Sins I": "rdown1",
-    "We Loved Once and True I": "rmary1", "We Loved Once and True II": "rmary2", "We Loved Once and True III": "rmary3",
+    "We Loved Once and True I": "rmary1", "We Loved Once and True II": "rmary2", "We Loved Once and True III": "mry1",
     "Money Lending and Other Sins II": "rdown2", "Money Lending and Other Sins III": "rdown3", "A Quiet Time": "sal1",
     "Blessed are the Meek?": "utp1", "An American Pastoral Scene": "utp2",
     # Chapter 3
@@ -94,7 +93,8 @@ SAVE_IDS = {
     "Country Pursuits": "mob4", "Revenge is a Dish Best Eaten": "mob5", "Banking, The Old American Art": "nbd1",
     "The Gilded Cage": "ind1", "A Fine Night of Debauchery": "ind3", "American Fathers I": "rnatv1",
     "American Fathers II": "rnatv2", "Brothers and Sisters, One and All": "rcldn2",
-    "Money Lending and Other Sins V": "rstr2",
+    "Money Lending and Other Sins V": "rstr2", "Lost and Not Quite Found": "gua1",
+    "Fatherhood and Other Dreams": "mry3",  # part II; the game splits it in two (rmary3, mry3)
     # Chapter 5
     "Welcome to the New World": "gua2", "A Kind and Benevolent Despot": "fus1", "Savagery Unleashed": "fus2",
     "Hell Hath No Fury": "smg2", "Paradise Mercifully Departed": "gua3", "Dear Uncle Tacitus": "rgng02",
@@ -102,29 +102,29 @@ SAVE_IDS = {
     # Chapter 6
     "That's Murfree Country": "rdch3", "A Fork in the Road": "rdopn", "Icarus and Friends": "gng2",
     "The Course of True Love IV": "rbnp20", "Money Lending and Other Sins VI": "rstr31", "Visiting Hours": "gng3",
-    "The Course of True Love V": "rbnp21", "Money Lending and Other Sins VII": "rstr32",
+    "The Course of True Love V": "rbnp21", "Money Lending and Other Sins VII": "rstr33",
     "Just a Social Call": "trn1", "The Delights of Van Horn": "trn2", "A Rage Unleashed": "nts1",
     "Mrs. Sadie Adler, Widow I": "rdst61", "Mrs. Sadie Adler, Widow II": "rdst62", "The Bridge to Nowhere": "trn3",
     "My Last Boy": "ntv3", "Our Best Selves": "trn4", "Red Dead Redemption": "fin1", "Goodbye, Dear Friend": "dst5",
     "The Fine Art of Conversation": "ntv2", "Favored Sons": "nts2", "The King's Son": "nts3",
+    "Archeology for Beginners": "ntv1", "Honor, Amongst Thieves": "rmnr1",
     "Do Not Seek Absolution I": "redw21", "Do Not Seek Absolution II": "redw22",
     "Of Men and Angels I": "rcld21", "Of Men and Angels II": "rcld22",  # from the autosplitter only
     # Epilogue
     "The Wheel": "mar1", "Simple Pleasures": "mar5", "Farming, For Beginners": "mr52",
     "Fatherhood, For Beginners": "mr53", "Old Habits": "lar1", "Fatherhood, For Idiots": "mar2",
     "Jim Milton Rides, Again?": "mar4", "Motherhood": "ab21", "Gainful Employment": "sad2",
-    "Home of the Gentry?": "rbch12", "Bare Knuckle Friendships": "mar6", "An Honest Day's Labors": "sad5",
+    "Home of the Gentry?": "rbch12", "The Landowning Classes": "rbch11", "The Best of Women": "rabi22",
+    "Good, Honest, Snake Oil": "bou1", "Bare Knuckle Friendships": "mar6", "An Honest Day's Labors": "sad5",
     "Home Improvement for Beginners": "rbch21", "The Tool Box": "mar7", "A New Jerusalem": "be22",
     "A Quick Favor for an Old Friend": "sad3", "Uncle's Bad Day": "mar8", "Trying Again": "rjck2",
     "A Really Big Bastard": "sad4", "A New Future Imagined": "rabi3", "American Venom": "fin2",
 }
 
-# Stranger strands -> the game's id for each part, in order. From the same autosplitter
-# table; the ids the owner's saves contain all fit it (docs/research/rdr2-save-format.md).
-# None means no id is known for that part, and a save won't tick it. "The Ties That Bind Us"
-# has more ids in the saves than the wiki has parts, so only its first part is linked.
+# Stranger strands -> the game's id for each part, in order, checked against the game's own
+# titles ("The Ties That Bind Us - III"). None means no id is known, and a save won't tick it.
 STRANGER_IDS = {
-    "A Better World, A New Friend": ["rctax1", "rctax2"], "A Bright Bouncing Boy": ["rckpt1", "rckpt2"],
+    "A Better World, A New Friend": ["rctax1", "rctax2"], "A Bright Bouncing Boy": ["rckpt1", "rckpt2", "rckpt3"],
     "A Fine Night For It": ["rcraw"], "A Fisher of Fish": ["rcfsh1", "rcfsh2"],
     "A Test of Faith": ["rcdin1", "rcdin2"], "All That Glitters": ["reth"], "American Dreams": ["rsklr"],
     "Arcadia for Amateurs": ["rmasn1", "rmasn2", "rmasn3", "rmasn4", "rmasn5"],
@@ -136,12 +136,17 @@ STRANGER_IDS = {
     "The American Inferno, Burnt Out": ["rmllr1", "rmllr2", "rmllr3", "rmllr4", "rmllr5"],
     "The Artist’s Way": ["rfma1", "rfma2", "rfma3", "rfma4"], "The Iniquities of History": ["rslvc1", "rslvc2"],
     "The Mercies of Knowledge": ["rrtl1", "rrtl2", "rrtl3", "rrtl4", "rrtl5", "rrtl6", "rrtl7"],
-    "The Noblest of Men, and a Woman": ["rcal11"],
+    "The Noblest of Men, and a Woman": ["rcal11", "rcal1b", "rcal12", "rcal13"],
     "Emmet Granger": ["rgun12"], "Flaco Hernandez": ["rgun2"], "Billy Midnight": ["rgun3"], "Black Belle": ["rgun5"],
-    "The Smell of the Grease Paint": ["roddf1", "roddf2"], "The Ties That Bind Us": ["rbwcg1", None, None, None],
+    "The Smell of the Grease Paint": ["roddf1", "roddf2"], "The Ties That Bind Us": ["rbwcg1", "rbwcg3", "rbwcg4", "rbwcg6", "rbwcg7"],
+    "To the Ends of the Earth": ["rehec2"],
     "The Veteran": ["rwarv1", "rwarv2", "rwarv3", "rwarv4"],
     "The Wisdom of the Elders": ["rhntn1", "rhntn2", "rhntn3", "rhntn4", "rhntn5"],
 }
+# The game's titles show more parts than the wiki lists for these strands.
+GAME_PARTS = {"A Bright Bouncing Boy": 3, "The Ties That Bind Us": 5, "The Noblest of Men, and a Woman": 4}
+# Strands whose first part keeps its unnumbered checklist entry (its id predates the extra parts).
+FIRST_UNNUMBERED = {"The Noblest of Men, and a Woman"}
 PARTS = {"Two": 2, "Three": 3, "Four": 4, "Five": 5, "Six": 6, "Seven": 7}
 NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII"]
 
@@ -247,12 +252,10 @@ def build_strangers(wikitext: str) -> list[dict]:
             continue
         target, name, rest = m.group(2).strip(), (m.group(3) or m.group(2)).strip(), m.group(4)
         count = re.search(r"(Two|Three|Four|Five|Six|Seven)[ -]parts?", rest, re.I)
-        n = PARTS[count.group(1).title()] if count else 1
-        if name == "The Noblest of Men, and a Woman":
-            n = 1  # its four parts are the four gunslingers listed under it
+        n = max(PARTS[count.group(1).title()] if count else 1, GAME_PARTS.get(name, 0))
         ids = STRANGER_IDS.get(name, [])
         for part in range(n):
-            title = f"{name} {NUMERALS[part]}" if n > 1 else name
+            title = f"{name} {NUMERALS[part]}" if n > 1 and not (part == 0 and name in FIRST_UNNUMBERED) else name
             item = {"id": slug(title), "name": title}
             if part < len(ids) and ids[part]:
                 item["save"] = f"mission:{ids[part]}"

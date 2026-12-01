@@ -77,6 +77,7 @@ sections:
     - https://reddead.fandom.com/wiki/Polite_Society,_Valentine_Style
   - id: good-honest-snake-oil
     name: Good, Honest, Snake Oil
+    save: mission:bou1
     links:
     - https://reddead.fandom.com/wiki/Good,_Honest,_Snake_Oil
   - id: pouring-forth-oil-i
@@ -136,7 +137,7 @@ sections:
   - id: we-loved-once-and-true-iii
     name: We Loved Once and True III
     notes: Optional.
-    save: mission:rmary3
+    save: mission:mry1
     links:
     - https://reddead.fandom.com/wiki/We_Loved_Once_and_True_III
   - id: money-lending-and-other-sins-ii
@@ -317,6 +318,7 @@ sections:
   - id: lost-and-not-quite-found
     name: Lost and Not Quite Found
     notes: Cutscene.
+    save: mission:gua1
     links:
     - https://reddead.fandom.com/wiki/Lost_and_Not_Quite_Found
   - id: the-gilded-cage
@@ -326,6 +328,7 @@ sections:
     - https://reddead.fandom.com/wiki/The_Gilded_Cage
   - id: fatherhood-and-other-dreams
     name: Fatherhood and Other Dreams
+    save: mission:mry3
     links:
     - https://reddead.fandom.com/wiki/Fatherhood_and_Other_Dreams
   - id: a-fine-night-of-debauchery
@@ -437,7 +440,7 @@ sections:
   - id: money-lending-and-other-sins-vii
     name: Money Lending and Other Sins VII
     notes: Honor mission.
-    save: mission:rstr32
+    save: mission:rstr33
   - id: just-a-social-call
     name: Just a Social Call
     save: mission:trn1
@@ -490,6 +493,7 @@ sections:
     - https://reddead.fandom.com/wiki/Goodbye,_Dear_Friend
   - id: archeology-for-beginners
     name: Archeology for Beginners
+    save: mission:ntv1
     links:
     - https://reddead.fandom.com/wiki/Archeology_for_Beginners
   - id: the-fine-art-of-conversation
@@ -509,6 +513,7 @@ sections:
     - https://reddead.fandom.com/wiki/The_King's_Son
   - id: honor-amongst-thieves
     name: Honor, Amongst Thieves
+    save: mission:rmnr1
     links:
     - https://reddead.fandom.com/wiki/Honor,_Amongst_Thieves
   - id: do-not-seek-absolution-i
@@ -584,6 +589,7 @@ sections:
     - https://reddead.fandom.com/wiki/Gainful_Employment
   - id: the-landowning-classes
     name: The Landowning Classes
+    save: mission:rbch11
     links:
     - https://reddead.fandom.com/wiki/The_Landowning_Classes
   - id: home-of-the-gentry
@@ -633,6 +639,7 @@ sections:
   - id: the-best-of-women
     name: The Best of Women
     notes: Cutscene.
+    save: mission:rabi22
     links:
     - https://reddead.fandom.com/wiki/The_Best_of_Women
   - id: trying-again

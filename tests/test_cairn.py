@@ -1307,8 +1307,8 @@ def test_rdr2_save_import_ticks_story_missions(tmp_path, monkeypatch):
     c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
     base = "/api/games/rdr2/modes/story"
     assert c.get(base + "/progress").json()["save"]["set_up"]
-    # A Stranger mission (rabi22) that the checklist doesn't list is ignored.
-    save = make_rdr2_save(key, {"wnt1": 5, "wnt2": 3, "fin2": 4, "rabi22": 2})
+    # A mission the checklists don't list (rhmrb, "Social Calls With Mr. Macguire") is ignored.
+    save = make_rdr2_save(key, {"wnt1": 5, "wnt2": 3, "fin2": 4, "rhmrb": 2})
     c.put(base + "/progress", json={"item": "check:story/american-venom", "done": True})
     c.put(base + "/progress", json={"item": "check:story/american-venom", "done": False})
     r = c.post(base + "/sync/save", content=save, headers={"X-Save-Name": "SRDR30015"})
@@ -1316,7 +1316,7 @@ def test_rdr2_save_import_ticks_story_missions(tmp_path, monkeypatch):
     assert r.json()["found"] == 3
     assert sorted(r.json()["added"]) == ["check:story/enter-pursued-by-a-memory", "check:story/outlaws-from-the-west"]
     # A save with only unlisted missions says what it found.
-    r = c.post(base + "/sync/save", content=make_rdr2_save(key, {"rabi22": 2}), headers={"X-Save-Name": "SRDR30001"})
+    r = c.post(base + "/sync/save", content=make_rdr2_save(key, {"rhmrb": 2}), headers={"X-Save-Name": "SRDR30001"})
     assert r.status_code == 400 and "1 mission done" in r.json()["detail"]
 
 
@@ -1330,7 +1330,7 @@ def test_rdr2_mission_save_ids_are_unique_and_known():
     linked = load_game(REPO_PACKS / "rdr2").modes["story"].save_items()
     strangers = {i for ids in m.STRANGER_IDS.values() for i in ids if i}
     assert {fact.split(":", 1)[1] for fact in linked if fact.startswith("mission:")} == set(m.SAVE_IDS.values()) | strangers
-    assert len(set(m.SAVE_IDS.values())) == len(m.SAVE_IDS) == 116
+    assert len(set(m.SAVE_IDS.values())) == len(m.SAVE_IDS) == 123
     assert not strangers & set(m.SAVE_IDS.values())
 
 
