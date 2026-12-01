@@ -91,6 +91,7 @@ Sessions last 30 days and are stored on the server (hashed), so signing out ends
 | `CAIRN_DB` | `./data/cairn.db` (image: `/data/cairn.db`) | SQLite progress database. |
 | `CAIRN_WEB_DIR` | `./web` | Static UI files. |
 | `STEAM_API_KEY` | unset | Steam Web API key (https://steamcommunity.com/dev/apikey). Turns on Steam achievement sync. Keep it out of the repo. |
+| `CAIRN_RDR1_SAVE_KEY` | unset | 64 hex digits. Turns on Red Dead Redemption (PC) save import: upload a save to tick off finished story missions. The key is built into the game and Cairn does not ship it; see "Save files". Keep it out of the repo. |
 | `CAIRN_AUTH` | `none` | `steam` requires everyone to sign in through Steam (see "Sharing with friends"). `none` is for a single user on a trusted network: no accounts. |
 | `CAIRN_PUBLIC_URL` | unset | The address people open Cairn at. Required with `CAIRN_AUTH=steam`, because Steam returns to it after sign-in. |
 | `CAIRN_ADMINS` | unset | Comma-separated SteamID64s that may sign in and edit markers when sign-in is on. The first one takes over pre-sign-in progress. |
@@ -99,6 +100,18 @@ Sessions last 30 days and are stored on the server (hashed), so signing out ends
 | `CAIRN_HOST` / `CAIRN_PORT` | `127.0.0.1` / `8000` | Listen address. |
 
 Progress is kept per profile, game and mode (`?profile=name` on the progress API, default `default`). The UI uses the default profile.
+
+## Save files
+
+Some games can read progress straight from a save file. Pick the file in the **Save file** panel and Cairn ticks off everything the save shows as done. Like Steam sync, it only ever adds ticks, and it never re-ticks something you unticked (ADR 0003). The file is read and thrown away, not stored.
+
+**Red Dead Redemption (PC).** Saves are `RDR2SAVE<n>.SAV` in `Documents\Rockstar Games\Red Dead Redemption\Profiles\<id>\` (`RDR2EXTRAS.SAV` holds cheats, not progress). Story missions are read so far; more will follow as their save records are mapped. The saves are encrypted with a key built into the game, which Cairn does not distribute. Set `CAIRN_RDR1_SAVE_KEY` to it, then check it against one of your saves:
+
+```bash
+CAIRN_RDR1_SAVE_KEY=... uv run python tools/check_rdr1_save_key.py RDR2SAVE0.SAV
+```
+
+The format is described in [docs/research/rdr1-save-format.md](docs/research/rdr1-save-format.md).
 
 ## Using the map
 

@@ -34,6 +34,7 @@ def host_of(value: str) -> str:
         if netloc.endswith(default):
             netloc = netloc[: -len(default)]
     return netloc
+from . import saves
 from .steam import STEAM_ID_RE, Fetcher, SteamError, can_sync, fetch_summary, fetch_unlocked, sync_mode
 
 log = logging.getLogger("cairn")
@@ -332,7 +333,8 @@ def create_app(
 
     @app.get("/api/config")
     def config() -> dict:
-        return {"editing": editing, "steam": bool(steam_key), "auth": auth}
+        return {"editing": editing, "steam": bool(steam_key), "auth": auth,
+                "saves": sorted(f for f in saves.READERS if saves.available(f))}
 
     @app.get("/api/profile")
     def get_profile(user: User = Depends(current_user)) -> dict:
@@ -384,6 +386,12 @@ def create_app(
                 "available": can_sync(mode),
                 "last_sync": json.loads(progress.get_setting(profile, mode, "steam_last_sync") or "null"),
             },
+            "save": {
+                # The pack can link entries to a save file; set_up says the server has what it needs.
+                "available": bool(mode.save_items()),
+                "set_up": saves.available(mode.save_format()),
+                "last_import": json.loads(progress.get_setting(profile, mode, "save_last_import") or "null"),
+            },
         }
 
     @app.put(base + "/progress")
@@ -430,6 +438,28 @@ def create_app(
             log.warning("Steam sync %s %s/%s failed: %s", profile, game_id, mode_id, exc)
             raise HTTPException(502, str(exc))
         return {**result.to_api(), "summary": summarise(mode, progress.done(profile, mode)),
+                "reveal": progress.reveal(profile, mode)}
+
+    @app.post(base + "/sync/save")
+    async def sync_save(game_id: str, mode_id: str, request: Request, user: User = Depends(current_user)) -> dict:
+        """Import progress from a save file, sent as the raw request body."""
+        mode = get_mode(game_id, mode_id)
+        if not mode.save_items():
+            raise HTTPException(400, "this mode has nothing to import from a save")
+        if not saves.available(mode.save_format()):
+            raise HTTPException(400, "save import is not set up on the server")
+        length = request.headers.get("content-length")
+        if length is not None and (not length.isdigit() or int(length) > saves.MAX_SAVE_BYTES):
+            raise HTTPException(413, "that file is too big to be a save")
+        data = await request.body()
+        if len(data) > saves.MAX_SAVE_BYTES:
+            raise HTTPException(413, "that file is too big to be a save")
+        profile = user.profile
+        try:
+            result = saves.import_save(progress, profile, mode, data)
+        except saves.SaveError as exc:
+            raise HTTPException(400, str(exc))
+        return {**result, "summary": summarise(mode, progress.done(profile, mode)),
                 "reveal": progress.reveal(profile, mode)}
 
     @app.post(base + "/markers", status_code=201)

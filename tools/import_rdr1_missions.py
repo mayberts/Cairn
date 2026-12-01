@@ -105,6 +105,15 @@ def main(src: Path, packs: Path) -> None:
             sec = story.setdefault(sid, {"id": sid, "name": name, "spoiler": level, "items": []})
             sec["items"].append(item(target, display, f"Given by {giver}." if giver else ""))
     order = ["new-austin", "nuevo-paraiso", "west-elizabeth", "beechers-hope", "finale"]
+    # The game's save numbers story missions 1-57 in this same order (docs/research/rdr1-save-format.md):
+    # its four mission groups end exactly after entries 24, 41, 48 and 57 of this list.
+    number = 0
+    for sid in order:
+        for entry in story[sid]["items"]:
+            number += 1
+            entry["save"] = f"mission:{number}"
+    if number != 57:
+        sys.exit(f"expected 57 story missions to number for save import, found {number}")
     write(packs / "rdr1" / "story" / "checklists" / "story.yaml", revid,
           {"name": "Story missions", "group": "Story", "order": 10, "sections": [story[s] for s in order]})
 

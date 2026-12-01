@@ -24,6 +24,7 @@ id: rdr2
 name: Red Dead Redemption 2
 platforms:                     # optional; used by sync adapters
   steam: {app_id: 1174180}
+  save: {format: rdr1}         # optional; this game's save files can be imported (formats: cairn/saves.py)
 sources:                       # optional; shown in the UI footer
   - {name: ..., url: ..., licence: ...}
 
@@ -116,6 +117,7 @@ sections:
         notes: ...             # optional
         links: [https://...]   # optional
         steam: Achievement12   # optional; Steam achievement API name that marks this done when synced
+        save: mission:12       # optional; save-file fact that marks this done when a save is imported
         implies: [check:story/x, marker:graves/grave-01]   # optional; items certainly done once this is
         secret: true           # optional; like a hidden achievement, name and notes stay hidden until done
 ```
@@ -167,3 +169,7 @@ Packs from the first release had `pack.yaml` at the top level and no game level.
 2. seeds the bundled packs (Docker image);
 3. merges any markers from the old pack that the new mode lacks (for example ones placed in the app) into the mode whose `previous_ids` lists the old pack id, then renames the old folder to `<id>.merged`;
 4. copies saved progress to the new keys, keeping the old table as `found_v0`.
+
+## Sync sources (save files)
+
+A game with `platforms.save.format` can import progress from the player's save file. The format's reader (`cairn/saves.py`) turns the file into facts such as `mission:12`, and each checklist entry whose `save:` matches a fact is marked done, together with its `implies`. The rules are the same as for Steam sync: it only adds marks, and it skips anything the player unticked. Formats that need a key read it from the server's environment (for `rdr1`, `CAIRN_RDR1_SAVE_KEY`). Without it, the UI says that import is not set up.
