@@ -34,6 +34,7 @@
 - id: egg-11
   name: Alligator egg 11
   pos: [-75.8491, 135.8334]
+  save: found:gator_egg_nest_12
 - id: egg-12
   name: Alligator egg 12
   pos: [-74.2637, 144.9788]

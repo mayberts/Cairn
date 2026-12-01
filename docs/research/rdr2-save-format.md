@@ -87,7 +87,7 @@ Cairn reads all three arrays by their field names and reports `found:<hash>` for
 - **Orchids (130 of 187, by order).** Ten kinds have as many RDOMap markers as the game has entries, and these are linked in RDOMap's order. Ghost (11 vs 10), lady slipper (16 vs 15) and sparrow's egg (30 vs 25) are not linked: RDOMap lists extra spots, so its order can't be trusted for them.
 
 **Not linked.**
-- **Alligator egg nests:** the game has 19 nests and RDOMap 20 spots.
+- **Alligator egg nests (one linked):** the game has 19 nests (`gator_egg_nest_01`–`_19`) and RDOMap 20 spots. The owner's before/after saves around one egg (2026-12-01) set `gator_egg_nest_12` to found and raised the `gator_eggs` count from 2 to 3. Both saves record the player beside RDOMap's egg 11 (about 3 m away). So RDOMap's numbering is off by one somewhere before 11, and pins are linked only as saves confirm them (`EGG_PINS`). The owner's finished save also has nests 17 and 19 found; their pins aren't known.
 - **Treasure hunts:** 24 loot entries against 21 checklist entries, which can't be matched.
 - **Legendary fish, taxidermy and exotics:** no markers here to match.
 - **Dreamcatchers:** most aren't linked yet; see "Dreamcatchers" below.
