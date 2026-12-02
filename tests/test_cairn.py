@@ -1142,11 +1142,11 @@ def test_save_import_endpoint(tmp_path, monkeypatch):
     base = "/api/games/rdr1/modes/story"
     save = make_rdr1_save(key, [1, 2, 3])
     # Not set up: no key on the server.
-    assert c.get("/api/config").json()["saves"] == []
+    assert "rdr1" not in c.get("/api/config").json()["saves"]
     assert c.post(base + "/sync/save", content=save).status_code == 400
 
     monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
-    assert c.get("/api/config").json()["saves"] == ["rdr1"]
+    assert "rdr1" in c.get("/api/config").json()["saves"]
     # The player unticked mission 2 earlier; the import must not tick it again.
     first, second = "check:story/exodus-in-america", "check:story/new-friends-old-problems"
     c.put(base + "/progress", json={"item": second, "done": True})
@@ -1521,3 +1521,78 @@ def test_owned_marker_category_must_not_be_counted(tmp_path):
         "  - id: treasure\n    name: Treasure hunts\n    group: Collectibles\n    colour: \"#f2d024\"\n    tracked: true"))
     with pytest.raises(PackError, match="must have tracked: false"):
         load_game(packs / "rdr2")
+
+
+def make_stardew_save(fish=(), cooked=(), crafted=(), museum=(), bundles=None) -> bytes:
+    """A cut-down Stardew Valley save: the parts cairn/saves.py reads, laid out as the game writes them.
+    bundles: {"Room/index": ("Name/reward/id count quality .../...", [true/false per ingredient])}."""
+    xsi = 'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
+
+    def entries(pairs, key_type="string", value=lambda v: f"<int>{v}</int>"):
+        return "".join(f"<item><key><{key_type}>{k}</{key_type}></key><value>{value(v)}</value></item>" for k, v in pairs)
+
+    bundles = bundles or {}
+    data = "".join(f"<item><key><string>{k}</string></key><value><string>{v[0]}</string></value></item>"
+                   for k, v in bundles.items())
+    flags = "".join(
+        f"<item><key><int>{k.split('/')[1]}</int></key><value><ArrayOfBoolean>"
+        + "".join(f"<boolean>{'true' if f else 'false'}</boolean>" for f in v[1])
+        + "</ArrayOfBoolean></value></item>"
+        for k, v in bundles.items())
+    return (
+        f'<?xml version="1.0" encoding="utf-8"?><SaveGame {xsi}><player><name>Test</name>'
+        f'<fishCaught>{entries([(f, "<ArrayOfInt><int>1</int></ArrayOfInt>") for f in fish], value=lambda v: v)}</fishCaught>'
+        f"<recipesCooked>{entries([(c, 1) for c in cooked])}</recipesCooked>"
+        f"<craftingRecipes>{entries(list(crafted.items()) if isinstance(crafted, dict) else [])}</craftingRecipes>"
+        "</player><locations>"
+        f'<GameLocation xsi:type="LibraryMuseum"><museumPieces>'
+        + "".join(f"<item><key><Vector2><X>{i}</X><Y>9</Y></Vector2></key><value><string>{m}</string></value></item>"
+                  for i, m in enumerate(museum))
+        + "</museumPieces></GameLocation>"
+        f'<GameLocation xsi:type="CommunityCenter"><bundles>{flags}</bundles></GameLocation>'
+        f"</locations><bundleData>{data}</bundleData></SaveGame>"
+    ).encode()
+
+
+def test_stardew_save_reader():
+    from cairn import saves
+
+    save = make_stardew_save(
+        fish=["(O)128", "131"], cooked=["194"], crafted={"Cherry Bomb": 2, "Wood Fence": 0, "Spring Seeds": 1},
+        museum=["(O)96"],
+        bundles={"Crafts Room/13": ("Construction/O 495 30/388 99 0 388 99 0 390 99 0 709 10 0/14",
+                                    [False, True, True, False]),
+                 "Vault/23": ("2,500g/O 220 3/-1 2500 2500/4/5", [True])})
+    facts = saves.stardew_facts(save, b"")
+    assert facts == {"fish:128", "fish:131", "cooked:194", "crafted:cherrybomb", "crafted:springseeds",
+                     "museum:96", "bundle:construction:388#2", "bundle:construction:390", "bundle:g2500:-1"}
+    assert "kinds of fish caught: 2" in saves.describe(facts, "Test_1")
+    with pytest.raises(saves.SaveError, match="SaveGameInfo"):
+        saves.stardew_facts(b'<?xml version="1.0"?><Farmer><name>Test</name></Farmer>', b"")
+    with pytest.raises(saves.SaveError, match="entities"):
+        saves.stardew_facts(b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "b">]><SaveGame/>', b"")
+    with pytest.raises(saves.SaveError):
+        saves.stardew_facts(b"<SaveGame><player>", b"")
+
+
+def test_stardew_save_import_ticks_checklists(tmp_path):
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    assert "stardew" in c.get("/api/config").json()["saves"]
+    base = "/api/games/stardew/modes/main"
+    save = make_stardew_save(
+        fish=["(O)128"], cooked=["194"], crafted={"Cherry Bomb": 1, "Grass Starter": 0},
+        museum=["126"],
+        bundles={"Crafts Room/13": ("Construction/O 495 30/388 99 0 388 99 0 390 99 0 709 10 0/14",
+                                    [False, True, False, False])})
+    r = c.post(base + "/sync/save?name=Test_1", content=save)
+    assert r.status_code == 200, r.text
+    added = set(r.json()["added"])
+    assert {"check:fish/pufferfish", "check:cooking/fried-egg", "check:crafting/cherry-bomb",
+            "check:museum/strange-doll-green"} <= added
+    assert "check:crafting/grass-starter" not in added  # learned, never crafted
+    construction = {k for k in added if "construction" in k}
+    assert construction == {"check:bundles/construction-bundle-wood-2"}
+    # Saves are big XML files: more than the 2 MB other formats allow is fine.
+    big = save.replace(b"<name>Test</name>", b"<name>Test</name>" + b"<x/>" * 800_000)
+    assert len(big) > 2 * 1024 * 1024
+    assert c.post(base + "/sync/save", content=big).status_code == 200

@@ -4,9 +4,15 @@ Usage:
     for p in Bundles Artifacts Minerals Fish Cooking Crafting; do
       curl -s "https://stardewvalleywiki.com/mediawiki/api.php?action=parse&page=$p&prop=wikitext|revid&format=json" > /tmp/sdv/$p.json
     done
-    uv run python tools/import_stardew.py /tmp/sdv packs
+    uv run python tools/import_stardew.py /tmp/sdv packs   # with /tmp/sdv/objects.json, below
 
 Writes packs/stardew/main/checklists/{bundles,museum,fish,cooking,crafting}.yaml.
+
+Save links (cairn/saves.py, format "stardew") need the game's object ids. They
+come from the last wiki revision of Modding:Objects that lists them (130790):
+    curl -s "https://stardewvalleywiki.com/mediawiki/api.php?action=query&revids=130790&prop=revisions&rvprop=content&rvslots=main&format=json" > /tmp/sdv/objects.json
+To add or refresh only the save links in the committed files:
+    uv run python tools/import_stardew.py --link /tmp/sdv/objects.json packs
 
 Stardew Valley Wiki text is licensed CC BY-NC-SA 3.0
 (https://creativecommons.org/licenses/by-nc-sa/3.0/). The generated files are
@@ -168,7 +174,93 @@ def cooking(text: str) -> list[dict]:
     return [{"id": slug(n), "name": n.strip(), "links": [link(n)]} for n in dict.fromkeys(names)]
 
 
+# ---- save links ----
+
+# Names the object table spells differently, or shares between two objects.
+OBJECT_NAMES = {
+    "stone": "390",
+    "strange doll (green)": "126",
+    "strange doll (yellow)": "127",
+    "egg": "176",
+    "brown egg": "180",
+    "large egg": "174",
+    "large brown egg": "182",
+    "goat milk": "436",
+    "large goat milk": "438",
+}
+# Crafting recipes whose save name differs from the wiki's.
+RECIPE_NAMES = {"Wild Seeds (Sp)": "Spring Seeds", "Wild Seeds (Su)": "Summer Seeds",
+                "Wild Seeds (Fa)": "Fall Seeds", "Wild Seeds (Wi)": "Winter Seeds"}
+
+
+def object_ids(path: Path) -> dict[str, str]:
+    """Lower-cased object name -> id, from the Modding:Objects revision's ObjectInformation listing.
+    Where two objects share a name the lower id wins, unless OBJECT_NAMES says otherwise."""
+    page = next(iter(json.loads(path.read_text(encoding="utf-8"))["query"]["pages"].values()))
+    text = page["revisions"][0]["slots"]["main"]["*"]
+    ids: dict[str, str] = {}
+    for num, info in re.findall(r'^\s*"(\d+)":\s*"([^"]*)"', text, flags=re.M):
+        ids.setdefault(info.split("/")[0].lower(), num)
+    ids.update(OBJECT_NAMES)
+    return ids
+
+
+def norm(name: str) -> str:
+    """The same loose comparison as cairn.saves.stardew_norm."""
+    n = re.sub(r"[^a-z0-9]", "", name.lower())
+    return "g" + n[:-1] if re.fullmatch(r"\d+g", n) else n
+
+
+def bundle_name(section: str) -> str:
+    """'Crafts Room: Spring Foraging Bundle (any 5 of 9)' -> 'springforaging'; 'Vault: g2500 Bundle' -> 'g2500'."""
+    name = re.sub(r"\s*\(any \d+ of \d+\)$", "", section.split(": ", 1)[-1])
+    return norm(re.sub(r"\s*Bundle$", "", name))
+
+
+def save_fact(file: str, section: dict, item: dict, ids: dict[str, str]) -> str | None:
+    name = re.sub(r"\s*×\d+$", "", item["name"]).strip()
+    if file == "crafting":
+        return f"crafted:{norm(RECIPE_NAMES.get(name, name))}"
+    if file == "bundles":
+        if re.fullmatch(r"\d+g", name):
+            return f"bundle:{bundle_name(section['name'])}:-1"
+        obj = ids.get(name.lower())
+        return obj and f"bundle:{bundle_name(section['name'])}:{obj}"
+    prefix = {"fish": "fish", "museum": "museum", "cooking": "cooked"}.get(file)
+    obj = ids.get(name.lower())
+    return prefix and obj and f"{prefix}:{obj}"
+
+
+def add_save_links(file: str, body: dict, ids: dict[str, str]) -> None:
+    """Sets each item's save: fact; items with no known id, or whose fact an
+    earlier item already has, are left unlinked (and listed)."""
+    seen, missing = set(), []
+    for section in body["sections"]:
+        for item in section["items"]:
+            item.pop("save", None)
+            fact = save_fact(file, section, item, ids)
+            if fact and file == "bundles" and fact in seen:  # the same ingredient twice: Wood ×99, Wood ×99
+                fact = f"{fact}#{sum(1 for f in seen if f == fact or f.startswith(fact + '#')) + 1}"
+            if fact and fact not in seen:
+                seen.add(fact)
+                # save: goes after the name, as in the other packs
+                ordered = {"id": item["id"], "name": item["name"], "save": fact}
+                ordered.update((k, v) for k, v in item.items() if k not in ordered)
+                item.clear()
+                item.update(ordered)
+            else:
+                missing.append(item["name"])
+    if missing:
+        print(f"  {file}: no save link for {', '.join(missing)}")
+
+
+LINKED = ("bundles", "museum", "fish", "cooking", "crafting")
+OBJECT_IDS: dict[str, str] = {}  # set by main() from the objects file
+
+
 def write(path: Path, page: str, revid, body: dict) -> int:
+    if path.stem in LINKED and OBJECT_IDS:
+        add_save_links(path.stem, body, OBJECT_IDS)
     path.parent.mkdir(parents=True, exist_ok=True)
     header = (
         f"# Generated by tools/import_stardew.py from the Stardew Valley Wiki page(s) {page},\n"
@@ -182,8 +274,22 @@ def write(path: Path, page: str, revid, body: dict) -> int:
     return n
 
 
+def relink(objects: Path, packs: Path) -> None:
+    """Adds save links to the committed checklists, keeping their header."""
+    ids = object_ids(objects)
+    for name in LINKED:
+        path = packs / "stardew" / "main" / "checklists" / f"{name}.yaml"
+        text = path.read_text(encoding="utf-8")
+        header = "".join(line for line in text.splitlines(keepends=True) if line.startswith("#"))
+        body = yaml.safe_load(text)
+        add_save_links(name, body, ids)
+        path.write_text(header + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+
+
 def main(src: Path, packs: Path) -> None:
     out = packs / "stardew" / "main" / "checklists"
+    if (src / "objects.json").exists():
+        OBJECT_IDS.update(object_ids(src / "objects.json"))
 
     text, rev = load(src, "Bundles")
     write(out / "bundles.yaml", '"Bundles"', rev,
@@ -220,6 +326,9 @@ def main(src: Path, packs: Path) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) == 4 and sys.argv[1] == "--link":
+        relink(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif len(sys.argv) == 3:
+        main(Path(sys.argv[1]), Path(sys.argv[2]))
+    else:
         sys.exit(__doc__)
-    main(Path(sys.argv[1]), Path(sys.argv[2]))

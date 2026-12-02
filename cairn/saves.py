@@ -18,6 +18,12 @@ rdr1  Red Dead Redemption (PC, 2024) story saves, RDR2SAVE<n>.SAV. See
       state 6) are "quest:<n>", or "undead-quest:<n>" in Undead Nightmare,
       where they hold its mission strands.
 
+stardew  Stardew Valley saves: the main file in Saves/<Name>_<id>/ (plain XML,
+      no key). Facts: "fish:<id>" caught, "museum:<id>" donated, "cooked:<id>"
+      dishes cooked, "crafted:<recipe>" recipes crafted at least once, and
+      "bundle:<bundle>:<id>" ingredients in Community Center bundles, with
+      object ids as in the game data and names compared loosely (stardew_norm).
+
 rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       docs/research/rdr2-save-format.md. AES-256-ECB with a key built into the
       game; set CAIRN_RDR2_SAVE_KEY. Facts: "mission:<id>" for each mission the
@@ -438,6 +444,102 @@ def rdr2_fact_key(fact: str) -> str:
     return f"{kind}:0x{joaat(name):08x}"
 
 
+# ---- stardew ----
+
+STARDEW_MAX_BYTES = 50 * 1024 * 1024  # late-game saves run to tens of megabytes
+XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
+
+
+# fact kind -> what describe() calls one of them
+STARDEW_KINDS = {"fish": "kinds of fish caught", "museum": "museum donations", "cooked": "dishes cooked",
+                 "crafted": "recipes crafted", "bundle": "bundle ingredients"}
+
+
+def stardew_norm(name: str) -> str:
+    """Bundle and recipe names compared loosely: 'Blacksmith's' = 'Blacksmiths', '2,500g' = 'g2500'."""
+    n = re.sub(r"[^a-z0-9]", "", name.lower())
+    if re.fullmatch(r"\d+g", n):
+        n = "g" + n[:-1]
+    return n
+
+
+def stardew_id(text: str | None) -> str:
+    """'(O)128' or '128' -> '128' (object ids; 1.6 qualifies them with a type)."""
+    return re.sub(r"^\([A-Za-z]+\)", "", (text or "").strip())
+
+
+def stardew_key(item) -> str | None:
+    """The key of a serialized dictionary entry: <item><key><string|int>...</></key>...</item>."""
+    key = item.find("key")
+    if key is None or not len(key):
+        return None
+    return key[0].text
+
+
+def stardew_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
+    import xml.etree.ElementTree as ET
+
+    head = data[:4096]
+    if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
+        raise SaveError("not a Stardew Valley save (it declares XML entities)")
+    if b"<SaveGame" not in head:
+        if b"<Farmer" in head:
+            raise SaveError("that's the SaveGameInfo file: pick the other file in the save folder, "
+                            "the one named like the folder (Name_123456789)")
+        raise SaveError("not a Stardew Valley save")
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    player = root.find("player")
+    if player is None:
+        raise SaveError("this save has no player")
+    facts: set[str] = set()
+    for item in player.findall("fishCaught/item"):
+        if (k := stardew_key(item)) is not None:
+            facts.add(f"fish:{stardew_id(k)}")
+    for item in player.findall("recipesCooked/item"):
+        if (k := stardew_key(item)) is not None:
+            facts.add(f"cooked:{stardew_id(k)}")
+    for item in player.findall("craftingRecipes/item"):
+        k, value = stardew_key(item), item.find("value")
+        if k and value is not None and len(value) and (value[0].text or "0").strip() not in ("0", ""):
+            facts.add(f"crafted:{stardew_norm(k)}")
+    locations = root.findall("locations/GameLocation")
+    for loc in locations:
+        if loc.get(XSI_TYPE) == "LibraryMuseum":
+            for item in loc.findall("museumPieces/item"):
+                value = item.find("value")
+                if value is not None and len(value):
+                    facts.add(f"museum:{stardew_id(value[0].text)}")
+    # Bundles: bundleData names each bundle ("Pantry/0" -> "Spring Crops/<reward>/<id count quality ...>/...");
+    # the Community Center's bundles say which of its ingredients are in.
+    names: dict[str, tuple[str, list[str]]] = {}
+    for item in root.findall("bundleData/item"):
+        k, value = stardew_key(item), item.find("value")
+        if not k or "/" not in k or value is None or not len(value):
+            continue
+        fields = (value[0].text or "").split("/")
+        if len(fields) < 3:
+            continue
+        parts = fields[2].split()
+        names[k.split("/", 1)[1]] = (stardew_norm(fields[0]), [stardew_id(p) for p in parts[0::3]])
+    for loc in locations:
+        if loc.get(XSI_TYPE) != "CommunityCenter":
+            continue
+        for item in loc.findall("bundles/item"):
+            index, value = stardew_key(item), item.find("value")
+            if index not in names or value is None or not len(value):
+                continue
+            bundle, ingredients = names[index]
+            for i, flag in enumerate(value[0]):
+                if (flag.text or "").strip() == "true" and i < len(ingredients):
+                    # a bundle can ask for the same item twice (Construction: Wood, Wood): the second is "<id>#2"
+                    n = ingredients[:i].count(ingredients[i])
+                    facts.add(f"bundle:{bundle}:{ingredients[i]}" + (f"#{n + 1}" if n else ""))
+    return facts
+
+
 # ---- registry ----
 
 # format name -> (reads facts from a file, returns the key or None when it is not configured)
@@ -445,7 +547,14 @@ def rdr2_fact_key(fact: str) -> str:
 READERS: dict[str, tuple[Callable[[bytes, bytes, str], set[str]], Callable[[], bytes | None]]] = {
     "rdr1": (rdr1_facts, rdr1_key),
     "rdr2": (rdr2_facts, rdr2_key),
+    "stardew": (stardew_facts, lambda: b""),  # plain XML: no key needed
 }
+# Largest upload each format accepts.
+MAX_BYTES = {"stardew": STARDEW_MAX_BYTES}
+
+
+def max_bytes(fmt: str | None) -> int:
+    return MAX_BYTES.get(fmt or "", MAX_SAVE_BYTES)
 # How a pack's save: value is turned into what the reader produces, where the two differ.
 FACT_KEYS: dict[str, Callable[[str], str]] = {"rdr2": rdr2_fact_key}
 
@@ -485,7 +594,10 @@ def describe(facts: set[str], name: str) -> str:
     hashed: dict[str, int] = {}
     for fact in facts:
         kind, _, number = fact.rpartition(":")
-        if number.isdigit():
+        if fact.split(":", 1)[0] in STARDEW_KINDS:  # counted, not listed: ids mean nothing to a player
+            kind = fact.split(":", 1)[0]
+            hashed[kind] = hashed.get(kind, 0) + 1
+        elif number.isdigit():
             kinds.setdefault(kind, []).append(int(number))
         else:
             hashed[kind] = hashed.get(kind, 0) + 1
@@ -499,6 +611,9 @@ def describe(facts: set[str], name: str) -> str:
         listed = ", ".join(map(str, numbers[:12])) + (" …" if len(numbers) > 12 else "")
         parts.append(f"{labels.get(kind, kind)}s {listed}")
     for kind, n in sorted(hashed.items()):
+        if kind in STARDEW_KINDS:
+            parts.append(f"{STARDEW_KINDS[kind]}: {n}")
+            continue
         label = {"item": "carried item", "found": "collectable", "discovered": "discovered place"}.get(kind, kind)
         parts.append(f"{n} {label}{'s' if n != 1 else ''}")
     file = f"File {name!r}" if name else "The browser sent no file name, so this"

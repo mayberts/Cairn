@@ -11,170 +11,212 @@ sections:
   items:
   - id: dwarf-scroll-i
     name: Dwarf Scroll I
+    save: museum:96
     links:
     - https://stardewvalleywiki.com/Dwarf_Scroll_I
   - id: dwarf-scroll-ii
     name: Dwarf Scroll II
+    save: museum:97
     links:
     - https://stardewvalleywiki.com/Dwarf_Scroll_II
   - id: dwarf-scroll-iii
     name: Dwarf Scroll III
+    save: museum:98
     links:
     - https://stardewvalleywiki.com/Dwarf_Scroll_III
   - id: dwarf-scroll-iv
     name: Dwarf Scroll IV
+    save: museum:99
     links:
     - https://stardewvalleywiki.com/Dwarf_Scroll_IV
   - id: chipped-amphora
     name: Chipped Amphora
+    save: museum:100
     links:
     - https://stardewvalleywiki.com/Chipped_Amphora
   - id: arrowhead
     name: Arrowhead
+    save: museum:101
     links:
     - https://stardewvalleywiki.com/Arrowhead
   - id: ancient-doll
     name: Ancient Doll
+    save: museum:103
     links:
     - https://stardewvalleywiki.com/Ancient_Doll
   - id: elvish-jewelry
     name: Elvish Jewelry
+    save: museum:104
     links:
     - https://stardewvalleywiki.com/Elvish_Jewelry
   - id: chewing-stick
     name: Chewing Stick
+    save: museum:105
     links:
     - https://stardewvalleywiki.com/Chewing_Stick
   - id: ornamental-fan
     name: Ornamental Fan
+    save: museum:106
     links:
     - https://stardewvalleywiki.com/Ornamental_Fan
   - id: dinosaur-egg
     name: Dinosaur Egg
+    save: museum:107
     links:
     - https://stardewvalleywiki.com/Dinosaur_Egg
   - id: rare-disc
     name: Rare Disc
+    save: museum:108
     links:
     - https://stardewvalleywiki.com/Rare_Disc
   - id: ancient-sword
     name: Ancient Sword
+    save: museum:109
     links:
     - https://stardewvalleywiki.com/Ancient_Sword
   - id: rusty-spoon
     name: Rusty Spoon
+    save: museum:110
     links:
     - https://stardewvalleywiki.com/Rusty_Spoon
   - id: rusty-spur
     name: Rusty Spur
+    save: museum:111
     links:
     - https://stardewvalleywiki.com/Rusty_Spur
   - id: rusty-cog
     name: Rusty Cog
+    save: museum:112
     links:
     - https://stardewvalleywiki.com/Rusty_Cog
   - id: chicken-statue
     name: Chicken Statue
+    save: museum:113
     links:
     - https://stardewvalleywiki.com/Chicken_Statue
   - id: ancient-seed
     name: Ancient Seed
+    save: museum:114
     links:
     - https://stardewvalleywiki.com/Ancient_Seed
   - id: prehistoric-tool
     name: Prehistoric Tool
+    save: museum:115
     links:
     - https://stardewvalleywiki.com/Prehistoric_Tool
   - id: dried-starfish
     name: Dried Starfish
+    save: museum:116
     links:
     - https://stardewvalleywiki.com/Dried_Starfish
   - id: anchor
     name: Anchor
+    save: museum:117
     links:
     - https://stardewvalleywiki.com/Anchor
   - id: glass-shards
     name: Glass Shards
+    save: museum:118
     links:
     - https://stardewvalleywiki.com/Glass_Shards
   - id: bone-flute
     name: Bone Flute
+    save: museum:119
     links:
     - https://stardewvalleywiki.com/Bone_Flute
   - id: prehistoric-handaxe
     name: Prehistoric Handaxe
+    save: museum:120
     links:
     - https://stardewvalleywiki.com/Prehistoric_Handaxe
   - id: dwarvish-helm
     name: Dwarvish Helm
+    save: museum:121
     links:
     - https://stardewvalleywiki.com/Dwarvish_Helm
   - id: dwarf-gadget
     name: Dwarf Gadget
+    save: museum:122
     links:
     - https://stardewvalleywiki.com/Dwarf_Gadget
   - id: ancient-drum
     name: Ancient Drum
+    save: museum:123
     links:
     - https://stardewvalleywiki.com/Ancient_Drum
   - id: golden-mask
     name: Golden Mask
+    save: museum:124
     links:
     - https://stardewvalleywiki.com/Golden_Mask
   - id: golden-relic
     name: Golden Relic
+    save: museum:125
     links:
     - https://stardewvalleywiki.com/Golden_Relic
   - id: strange-doll-green
     name: Strange Doll (green)
+    save: museum:126
     links:
     - https://stardewvalleywiki.com/Strange_Doll_(green)
   - id: strange-doll-yellow
     name: Strange Doll (yellow)
+    save: museum:127
     links:
     - https://stardewvalleywiki.com/Strange_Doll_(yellow)
   - id: prehistoric-scapula
     name: Prehistoric Scapula
+    save: museum:579
     links:
     - https://stardewvalleywiki.com/Prehistoric_Scapula
   - id: prehistoric-tibia
     name: Prehistoric Tibia
+    save: museum:580
     links:
     - https://stardewvalleywiki.com/Prehistoric_Tibia
   - id: prehistoric-skull
     name: Prehistoric Skull
+    save: museum:581
     links:
     - https://stardewvalleywiki.com/Prehistoric_Skull
   - id: skeletal-hand
     name: Skeletal Hand
+    save: museum:582
     links:
     - https://stardewvalleywiki.com/Skeletal_Hand
   - id: prehistoric-rib
     name: Prehistoric Rib
+    save: museum:583
     links:
     - https://stardewvalleywiki.com/Prehistoric_Rib
   - id: prehistoric-vertebra
     name: Prehistoric Vertebra
+    save: museum:584
     links:
     - https://stardewvalleywiki.com/Prehistoric_Vertebra
   - id: skeletal-tail
     name: Skeletal Tail
+    save: museum:585
     links:
     - https://stardewvalleywiki.com/Skeletal_Tail
   - id: nautilus-fossil
     name: Nautilus Fossil
+    save: museum:586
     links:
     - https://stardewvalleywiki.com/Nautilus_Fossil
   - id: amphibian-fossil
     name: Amphibian Fossil
+    save: museum:587
     links:
     - https://stardewvalleywiki.com/Amphibian_Fossil
   - id: palm-fossil
     name: Palm Fossil
+    save: museum:588
     links:
     - https://stardewvalleywiki.com/Palm_Fossil
   - id: trilobite
     name: Trilobite
+    save: museum:589
     links:
     - https://stardewvalleywiki.com/Trilobite
 - id: foraged-minerals
@@ -182,18 +224,22 @@ sections:
   items:
   - id: quartz
     name: Quartz
+    save: museum:80
     links:
     - https://stardewvalleywiki.com/Quartz
   - id: earth-crystal
     name: Earth Crystal
+    save: museum:86
     links:
     - https://stardewvalleywiki.com/Earth_Crystal
   - id: frozen-tear
     name: Frozen Tear
+    save: museum:84
     links:
     - https://stardewvalleywiki.com/Frozen_Tear
   - id: fire-quartz
     name: Fire Quartz
+    save: museum:82
     links:
     - https://stardewvalleywiki.com/Fire_Quartz
 - id: gems
@@ -201,34 +247,42 @@ sections:
   items:
   - id: emerald
     name: Emerald
+    save: museum:60
     links:
     - https://stardewvalleywiki.com/Emerald
   - id: aquamarine
     name: Aquamarine
+    save: museum:62
     links:
     - https://stardewvalleywiki.com/Aquamarine
   - id: ruby
     name: Ruby
+    save: museum:64
     links:
     - https://stardewvalleywiki.com/Ruby
   - id: amethyst
     name: Amethyst
+    save: museum:66
     links:
     - https://stardewvalleywiki.com/Amethyst
   - id: topaz
     name: Topaz
+    save: museum:68
     links:
     - https://stardewvalleywiki.com/Topaz
   - id: jade
     name: Jade
+    save: museum:70
     links:
     - https://stardewvalleywiki.com/Jade
   - id: diamond
     name: Diamond
+    save: museum:72
     links:
     - https://stardewvalleywiki.com/Diamond
   - id: prismatic-shard
     name: Prismatic Shard
+    save: museum:74
     links:
     - https://stardewvalleywiki.com/Prismatic_Shard
 - id: geode-minerals
@@ -236,165 +290,206 @@ sections:
   items:
   - id: tigerseye
     name: Tigerseye
+    save: museum:562
     links:
     - https://stardewvalleywiki.com/Tigerseye
   - id: opal
     name: Opal
+    save: museum:564
     links:
     - https://stardewvalleywiki.com/Opal
   - id: fire-opal
     name: Fire Opal
+    save: museum:565
     links:
     - https://stardewvalleywiki.com/Fire_Opal
   - id: alamite
     name: Alamite
+    save: museum:538
     links:
     - https://stardewvalleywiki.com/Alamite
   - id: bixite
     name: Bixite
+    save: museum:539
     links:
     - https://stardewvalleywiki.com/Bixite
   - id: baryte
     name: Baryte
+    save: museum:540
     links:
     - https://stardewvalleywiki.com/Baryte
   - id: aerinite
     name: Aerinite
+    save: museum:541
     links:
     - https://stardewvalleywiki.com/Aerinite
   - id: calcite
     name: Calcite
+    save: museum:542
     links:
     - https://stardewvalleywiki.com/Calcite
   - id: dolomite
     name: Dolomite
+    save: museum:543
     links:
     - https://stardewvalleywiki.com/Dolomite
   - id: esperite
     name: Esperite
+    save: museum:544
     links:
     - https://stardewvalleywiki.com/Esperite
   - id: fluorapatite
     name: Fluorapatite
+    save: museum:545
     links:
     - https://stardewvalleywiki.com/Fluorapatite
   - id: geminite
     name: Geminite
+    save: museum:546
     links:
     - https://stardewvalleywiki.com/Geminite
   - id: helvite
     name: Helvite
+    save: museum:547
     links:
     - https://stardewvalleywiki.com/Helvite
   - id: jamborite
     name: Jamborite
+    save: museum:548
     links:
     - https://stardewvalleywiki.com/Jamborite
   - id: jagoite
     name: Jagoite
+    save: museum:549
     links:
     - https://stardewvalleywiki.com/Jagoite
   - id: kyanite
     name: Kyanite
+    save: museum:550
     links:
     - https://stardewvalleywiki.com/Kyanite
   - id: lunarite
     name: Lunarite
+    save: museum:551
     links:
     - https://stardewvalleywiki.com/Lunarite
   - id: malachite
     name: Malachite
+    save: museum:552
     links:
     - https://stardewvalleywiki.com/Malachite
   - id: neptunite
     name: Neptunite
+    save: museum:553
     links:
     - https://stardewvalleywiki.com/Neptunite
   - id: lemon-stone
     name: Lemon Stone
+    save: museum:554
     links:
     - https://stardewvalleywiki.com/Lemon_Stone
   - id: nekoite
     name: Nekoite
+    save: museum:555
     links:
     - https://stardewvalleywiki.com/Nekoite
   - id: orpiment
     name: Orpiment
+    save: museum:556
     links:
     - https://stardewvalleywiki.com/Orpiment
   - id: petrified-slime
     name: Petrified Slime
+    save: museum:557
     links:
     - https://stardewvalleywiki.com/Petrified_Slime
   - id: thunder-egg
     name: Thunder Egg
+    save: museum:558
     links:
     - https://stardewvalleywiki.com/Thunder_Egg
   - id: pyrite
     name: Pyrite
+    save: museum:559
     links:
     - https://stardewvalleywiki.com/Pyrite
   - id: ocean-stone
     name: Ocean Stone
+    save: museum:560
     links:
     - https://stardewvalleywiki.com/Ocean_Stone
   - id: ghost-crystal
     name: Ghost Crystal
+    save: museum:561
     links:
     - https://stardewvalleywiki.com/Ghost_Crystal
   - id: jasper
     name: Jasper
+    save: museum:563
     links:
     - https://stardewvalleywiki.com/Jasper
   - id: celestine
     name: Celestine
+    save: museum:566
     links:
     - https://stardewvalleywiki.com/Celestine
   - id: marble
     name: Marble
+    save: museum:567
     links:
     - https://stardewvalleywiki.com/Marble
   - id: sandstone
     name: Sandstone
+    save: museum:568
     links:
     - https://stardewvalleywiki.com/Sandstone
   - id: granite
     name: Granite
+    save: museum:569
     links:
     - https://stardewvalleywiki.com/Granite
   - id: basalt
     name: Basalt
+    save: museum:570
     links:
     - https://stardewvalleywiki.com/Basalt
   - id: limestone
     name: Limestone
+    save: museum:571
     links:
     - https://stardewvalleywiki.com/Limestone
   - id: soapstone
     name: Soapstone
+    save: museum:572
     links:
     - https://stardewvalleywiki.com/Soapstone
   - id: hematite
     name: Hematite
+    save: museum:573
     links:
     - https://stardewvalleywiki.com/Hematite
   - id: mudstone
     name: Mudstone
+    save: museum:574
     links:
     - https://stardewvalleywiki.com/Mudstone
   - id: obsidian
     name: Obsidian
+    save: museum:575
     links:
     - https://stardewvalleywiki.com/Obsidian
   - id: slate
     name: Slate
+    save: museum:576
     links:
     - https://stardewvalleywiki.com/Slate
   - id: fairy-stone
     name: Fairy Stone
+    save: museum:577
     links:
     - https://stardewvalleywiki.com/Fairy_Stone
   - id: star-shards
     name: Star Shards
+    save: museum:578
     links:
     - https://stardewvalleywiki.com/Star_Shards
