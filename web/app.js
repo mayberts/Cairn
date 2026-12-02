@@ -146,9 +146,20 @@ function setupMap() {
   map.on("click", onMapClick);
 }
 
+// A checklist can own a marker category: its pins are the checklist's items, so a pin is
+// found when its item is done, and marking the pin found ticks the item.
+function ownerOf(categoryId) {
+  return state.pack.checklists.find((l) => l.markers === categoryId) || null;
+}
+
+function doneKey(marker) {
+  const owner = ownerOf(marker.category);
+  return owner ? `check:${owner.id}/${marker.id}` : marker.key;
+}
+
 function markerStyle(marker) {
   const cat = state.categories.get(marker.category);
-  const found = state.found.has(marker.key);
+  const found = state.found.has(doneKey(marker));
   return {
     radius: cat.tracked ? 6 : 5,
     color: found ? "#000" : "#111",
@@ -163,7 +174,7 @@ function isShown(marker) {
   if (marker.map !== state.mapId) return false;
   if (!state.visible.has(marker.category)) return false;
   if (state.variant && marker.variant !== null && marker.variant !== state.variant) return false;
-  if (state.hideFound && state.found.has(marker.key)) return false;
+  if (state.hideFound && state.found.has(doneKey(marker))) return false;
   return true;
 }
 
@@ -196,12 +207,12 @@ function refreshMarker(marker) {
 
 function popupFor(marker) {
   const cat = state.categories.get(marker.category);
-  const found = state.found.has(marker.key);
+  const found = state.found.has(doneKey(marker));
   const variantLabel = state.pack.variant ? state.pack.variant.label : "Variant";
   const links = marker.links.map(safeUrl).filter(Boolean);
 
   const actions = el("div", { class: "actions" });
-  if (cat.tracked) {
+  if (cat.tracked || ownerOf(cat.id)) {
     actions.append(el("button", {
       type: "button",
       class: found ? "" : "primary",
@@ -233,15 +244,18 @@ function popupFor(marker) {
 // ---------- progress ----------
 
 async function toggleFound(marker) {
-  const nowFound = !state.found.has(marker.key);
+  const key = doneKey(marker);
+  const nowFound = !state.found.has(key);
   try {
-    state.summary = await api("PUT", `${modeUrl()}/progress`, { item: marker.key, done: nowFound });
+    const r = await api("PUT", `${modeUrl()}/progress`, { item: key, done: nowFound });
+    state.summary = r;
+    if (r.reveal) state.reveal = r.reveal;
   } catch (err) {
     alert(`Could not save: ${err.message}`);
     return;
   }
-  if (nowFound) state.found.add(marker.key);
-  else state.found.delete(marker.key);
+  if (nowFound) state.found.add(key);
+  else state.found.delete(key);
   map.closePopup();
   refreshMarker(marker);
   renderProgress();
@@ -280,6 +294,27 @@ function renderSidebar() {
   for (const [group, cats] of groups) {
     nav.append(el("h2", {}, group));
     for (const cat of cats) {
+      const owner = ownerOf(cat.id);
+      if (owner) {  // one row: the checklist's count, the category's pins
+        nav.append(el("div", {
+          class: `cat${state.visible.has(cat.id) ? "" : " off"}`,
+          "data-id": cat.id,
+          "data-list": owner.id,
+          role: "checkbox",
+          tabindex: "0",
+          "aria-checked": String(state.visible.has(cat.id)),
+          title: "Show or hide the pins; the Checklist tab lists every step",
+          onclick: () => toggleCategory(cat.id),
+          onkeydown: (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleCategory(cat.id); } },
+        },
+          el("span", { class: "dot", style: `background:${cat.colour}` }),
+          el("span", {}, ""),
+          el("span", {}, owner.name),
+          el("span", { class: "count" }, ""),
+          el("div", { class: "bar" }, el("div")),
+        ));
+        continue;
+      }
       const row = el("div", {
         class: `cat${state.visible.has(cat.id) ? "" : " off"}`,
         "data-id": cat.id,
@@ -302,6 +337,7 @@ function renderSidebar() {
   const lists = state.pack.checklists;
   const listGroups = new Map();
   for (const list of lists) {
+    if (list.markers && state.categories.has(list.markers)) continue;  // shown with its category above
     if (!listGroups.has(list.group)) listGroups.set(list.group, []);
     listGroups.get(list.group).push(list);
   }
@@ -599,6 +635,7 @@ async function toggleItem(item, done) {
   if (done) state.found.add(item.key);
   else state.found.delete(item.key);
   delete state.sources[item.key];
+  if (map) renderMarkers();  // pins of a category this checklist owns
   if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
   renderProgress();
   renderChecklists();

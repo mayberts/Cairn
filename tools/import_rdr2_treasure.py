@@ -195,7 +195,7 @@ def main(rdomap: Path, packs: Path) -> None:
         "# CC BY-SA (https://www.fandom.com/licensing), pages and revisions:\n"
         f"# {revs}.\n"
         "# This file is shared under the same licence. Re-running the importer overwrites it.\n"
-        + yaml.safe_dump({"name": "Treasure hunts", "group": "Treasure", "order": 30, "sections": sections},
+        + yaml.safe_dump({"name": "Treasure hunts", "group": "Collectibles", "order": 30, "markers": "treasure", "sections": sections},
                          sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
     (out / "markers").mkdir(parents=True, exist_ok=True)
     (out / "markers" / "treasure.yaml").write_text(

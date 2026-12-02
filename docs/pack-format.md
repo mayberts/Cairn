@@ -107,6 +107,7 @@ Edits made in the app rewrite the whole category file, and comments in it are no
 name: Story missions
 group: Story                   # sidebar heading; default "Checklists"
 order: 10                      # optional; lists show by order (default 100), then id
+markers: treasure              # optional; a category (tracked: false) whose pins are this list's items
 sections:
   - id: ch2                    # unique within the checklist
     name: "Chapter 2: Horseshoe Overlook"   # hidden while the section's level is hidden
@@ -127,6 +128,13 @@ sections:
 
 Sections and entries without a spoiler level are always shown.
 
+
+**A checklist that owns a marker category** (`markers: <category id>`). Use it when the map pins
+only approximate a list of steps, such as RDR2's treasure hunts, where some steps have no position.
+A pin whose id equals an item id is that item: it shows as found when the item is done, and marking
+it found ticks the item. The sidebar shows one row, in the category's group, with the checklist's
+count and the category's colour; clicking the row shows or hides the pins. The category must be
+`tracked: false`, so nothing is counted twice.
 ## Spoiler hiding
 
 Each profile has a **reveal level** per mode, which starts at the first level. Sections and entries whose level comes after it are hidden in the UI: a hidden section shows only its level name and entry count, and a hidden entry shows only "Hidden until <level>".

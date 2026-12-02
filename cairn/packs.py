@@ -179,6 +179,10 @@ class Checklist:
     group: str
     sections: list[ChecklistSection]
     order: int = 100  # lists are shown by order, then id
+    # A marker category this checklist owns: the category's pins are this checklist's items
+    # (marker id = item id), shown as found when the item is done, and the sidebar lists the
+    # checklist in the category's place. For pins that only approximate a list of steps.
+    markers: str | None = None
 
     def items(self) -> list[ChecklistItem]:
         return [i for s in self.sections for i in s.items]
@@ -188,6 +192,7 @@ class Checklist:
             "id": self.id,
             "name": self.name,
             "group": self.group,
+            "markers": self.markers,
             "sections": [
                 {"id": s.id, "name": s.name, "spoiler": s.spoiler, "items": [i.to_api() for i in s.items]}
                 for s in self.sections
@@ -470,6 +475,7 @@ def _load_checklist(path: Path, spoiler_ids: list[str], errors: list[str]) -> Ch
     return Checklist(
         id=list_id, name=str(raw.get("name") or list_id), group=str(raw.get("group") or "Checklists"),
         sections=sections, order=int(raw.get("order", 100)),
+        markers=str(raw["markers"]) if raw.get("markers") else None,
     )
 
 
@@ -609,6 +615,15 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                 continue
             mode.markers[marker.key] = marker
 
+    for checklist in mode.checklists.values():
+        if checklist.markers is None:
+            continue
+        cat = mode.categories.get(checklist.markers)
+        if cat is None:
+            errors.append(f"checklists/{checklist.id}: markers: unknown category {checklist.markers!r}")
+        elif cat.tracked:
+            errors.append(f"checklists/{checklist.id}: markers: category {checklist.markers!r} must have "
+                          "tracked: false (the checklist does the counting)")
     for marker in mode.markers.values():
         if marker.save:
             if marker.save in save_seen:

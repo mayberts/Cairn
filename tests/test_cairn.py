@@ -1488,3 +1488,33 @@ def test_rdr1_collectable_facts(tmp_path, monkeypatch):
     save = make_rdr1_save(key, [1], extra={"gAmbientMissions": bytes(ambient)})
     facts = saves.read_facts("rdr1", save, "RDR2SAVE0.SAV")
     assert "undead-mission:1" in facts and "undead-treasure:5" in facts and "mission:1" not in facts
+
+
+def test_checklist_can_own_a_marker_category(tmp_path):
+    """RDR2 treasure: one counted checklist; its pins share item ids and are not counted twice."""
+    mode = load_game(REPO_PACKS / "rdr2").modes["story"]
+    treasure = mode.checklists["treasure"]
+    assert treasure.markers == "treasure" and treasure.group == "Collectibles"
+    assert not mode.categories["treasure"].tracked
+    items = {i.id for i in treasure.items()}
+    pins = {m.id for m in mode.markers.values() if m.category == "treasure"}
+    assert pins <= items  # every pin is a step
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    pack = c.get("/api/games/rdr2/modes/story").json()
+    assert next(l for l in pack["checklists"] if l["id"] == "treasure")["markers"] == "treasure"
+    # Ticking the step is what the pin shows; the total counts it once.
+    before = c.get("/api/games/rdr2/modes/story/progress").json()["summary"]["total"]
+    c.put("/api/games/rdr2/modes/story/progress", json={"item": "check:treasure/jack-hall-gang-map-2", "done": True})
+    after = c.get("/api/games/rdr2/modes/story/progress").json()["summary"]
+    assert after["total"] == before and after["checklists"]["treasure"]["done"] == 1
+
+
+def test_owned_marker_category_must_not_be_counted(tmp_path):
+    packs = tmp_path / "packs"
+    shutil.copytree(REPO_PACKS / "rdr2", packs / "rdr2")
+    mode_file = packs / "rdr2" / "story" / "mode.yaml"
+    mode_file.write_text(mode_file.read_text().replace(
+        "  - id: treasure\n    name: Treasure hunts\n    group: Collectibles\n    colour: \"#f2d024\"\n    tracked: false",
+        "  - id: treasure\n    name: Treasure hunts\n    group: Collectibles\n    colour: \"#f2d024\"\n    tracked: true"))
+    with pytest.raises(PackError, match="must have tracked: false"):
+        load_game(packs / "rdr2")
