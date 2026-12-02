@@ -23,6 +23,11 @@ CDN. That step needs Pillow: `uv run --with pillow python tools/...`.
 
 --cache DIR keeps the downloaded data files (and reads them from there if
 present), so a re-run works offline.
+
+Markers also get save links (save:), so uploading a save ticks them: treasure hunts,
+gang hideouts, bounties and outfit scraps, and in Undead Nightmare cemeteries, towns,
+treasure and outfit scraps. Which save record means which marker comes from RDRMap's
+own save import, read at run time like its other data.
 """
 
 from __future__ import annotations
@@ -120,11 +125,46 @@ def fetch(path: str, cache: Path | None) -> bytes:
     return data
 
 
+def save_table(cache: Path | None) -> dict[str, dict[str, dict]]:
+    """RDRMap's own table of which save record marks each of its markers done ({mode: {key: rule}}),
+    read from the site's save-import script, so it stays with RDRMap's data (personal use, like
+    the markers). Empty, with a warning, if the site's layout has changed."""
+    try:
+        page = fetch("index.html", cache).decode("utf-8", "replace")
+        bundle_path = re.search(r"assets/index-[A-Za-z0-9_-]+\.js", page).group(0)
+        bundle = fetch(bundle_path, cache).decode("utf-8", "replace")
+        service = re.search(r"RdrSaveImportService-[A-Za-z0-9_-]+\.js", bundle).group(0)
+        script = fetch(f"assets/{service}", cache).decode("utf-8", "replace")
+        table = json.loads(re.search(r'JSON\.parse\(`(\{"base":\s*\{"entries".*?)`\)', script, re.S).group(1))
+        return {mode: {e["key"]: e for e in table[mode]["entries"]} for mode in table}
+    except (AttributeError, KeyError, ValueError, OSError) as e:
+        print(f"  no save links: could not read RDRMap's save table ({e})")
+        return {}
+
+
+def save_fact(rule: dict | None, mode: str) -> str | None:
+    """Cairn's save fact (cairn/saves.py, format rdr1) for one rule of RDRMap's table, or None.
+    Count-based rules (missing person rescues) don't say which marker, so they are left out."""
+    if not rule:
+        return None
+    u = "undead-" if mode == "undead" else ""
+    if rule["kind"] == "bit":
+        return f"bit:{rule['groupIndex']}:{rule['bit']}"
+    if rule["kind"] == "treasure":
+        return f"{u}treasure:{rule['rank']}"
+    if rule["kind"] == "outfit_scrap" and len(rule.get("outfitIds", [])) == 1 and rule["mask"] & (rule["mask"] - 1) == 0:
+        return f"scrap:{rule['outfitIds'][0]}:{rule['mask'].bit_length() - 1}"
+    return None
+
+
 def build_markers(cache: Path | None) -> dict[str, dict[str, dict]]:
     """{cairn mode: {category id: {"category": {...}, "markers": [...]}}}"""
     index = json.loads(fetch("data/datasets.json", cache))["datasets"]
     names = json.loads(fetch("locales/en.json", cache))
     out: dict[str, dict[str, dict]] = {m: {} for m in MODES.values()}
+    rules = save_table(cache)
+    linked = 0
+    used: dict[str, set[str]] = {m: set() for m in MODES}  # a save fact may link only one marker per mode
     unknown = []
     for ds in index:
         if ds["id"] not in CATEGORIES:
@@ -160,9 +200,17 @@ def build_markers(cache: Path | None) -> dict[str, dict[str, dict]]:
                     marker = {"id": mid, "name": name, "pos": [round(-m["y"], 2), round(m["x"], 2)]}
                     if desc:
                         marker["notes"] = desc
+                    # The table names Undead Nightmare markers with an "undead_" prefix.
+                    rule_key = m["key"] if mode == "base" else f"undead_{m['key']}"
+                    fact = save_fact(rules.get(mode, {}).get(rule_key), mode) if tracked else None
+                    if fact and fact not in used[mode]:
+                        used[mode].add(fact)
+                        marker["save"] = fact
+                        linked += 1
                     bucket["markers"].append(marker)
     if unknown:
         print(f"  skipped datasets with no category mapping: {', '.join(unknown)}")
+    print(f"  save links (from RDRMap's save table): {linked} markers")
     return out
 
 

@@ -56,6 +56,14 @@ RDR1_ROUNDS = 16          # the data is AES-ECB encrypted 16 times over with the
 RDR1_DEED_SIZE = 56       # gDeed: u32 count, u32 pad, then count records of 56 bytes
 RDR1_DONE = 3             # deed state for "completed"
 RDR1_QUEST_SIZE = 48      # gaQuestData: u32 count, u32 pad, then count records of 48 bytes
+# gPlayerData holds 16 groups of "social club" bits (u32 count 16 at 260, groups every 8 bytes
+# from 268): gang hideouts, bounties, Undead Nightmare cemeteries and towns, among others.
+RDR1_BITS_COUNT_AT, RDR1_BITS_AT, RDR1_BITS_STRIDE, RDR1_BIT_GROUPS = 260, 268, 8, 16
+RDR1_OUTFIT_SIZE, RDR1_OUTFITS = 72, 31       # gOutfits: u32 31, u32 pad, 31 records; scraps found at +4
+RDR1_TREASURE_STAT = 357                      # gRDR2_Stats: treasure hunts done (story), a float
+RDR1_AMBIENT_SIZE = 144                       # gAmbientMissions: u32 4, u32 pad, 4 challenge records
+# Challenge names at +16 of each record tell the two modes apart; Undead Nightmare's are AMZ*.
+RDR1_UNDEAD_CHALLENGES = ("AMZSS", "AMZMH", "AMZFH", "AMZTH")
 RDR1_QUEST_DONE = 6       # quest slot state for "completed" (1 is untouched)
 # Story mission deeds: id = (mission number << 12) | group, one group per part of the story.
 RDR1_MISSION_GROUPS = {0x01, 0x11, 0x21, 0x31}
@@ -107,28 +115,64 @@ def rdr1_blocks(data: bytes, key: bytes) -> dict[str, bytes]:
     return blocks
 
 
+def rdr1_is_undead(blocks: dict[str, bytes], name: str = "") -> bool:
+    """Undead Nightmare save? Its challenge records say so; older guesses went by the file name."""
+    ambient = blocks.get("gAmbientMissions", b"")
+    names = []
+    for i in range(4):
+        start = 8 + i * RDR1_AMBIENT_SIZE + 16
+        names.append(ambient[start:start + 6].split(b"\0")[0].decode("ascii", "replace"))
+    if all(names):
+        return tuple(names) == RDR1_UNDEAD_CHALLENGES
+    return "ZOMBIE" in name.upper()
+
+
 def rdr1_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     blocks = rdr1_blocks(data, key)
     deeds = blocks.get("gDeed")
     if deeds is None:
         raise SaveError("this save has no story progress (no gDeed block)")
-    (count,) = struct.unpack_from("<I", deeds, 0)
-    zombie = "ZOMBIE" in name.upper()
-    prefix = "undead-mission" if zombie else "mission"
+    zombie = rdr1_is_undead(blocks, name)
+    u = "undead-" if zombie else ""
     facts = set()
+    (count,) = struct.unpack_from("<I", deeds, 0)
     for i in range(min(count, (len(deeds) - 8) // RDR1_DEED_SIZE)):
         deed_id, state = struct.unpack_from("<II", deeds, 8 + i * RDR1_DEED_SIZE)
         if state == RDR1_DONE and deed_id & 0xFFF in RDR1_MISSION_GROUPS:
-            facts.add(f"{prefix}:{deed_id >> 12}")
+            facts.add(f"{u}mission:{deed_id >> 12}")
     # Quest slots: u32 count, u32 0, then 48-byte records whose first u32 is the state.
-    quests = blocks.get("gaQuestData")
-    if quests is not None and len(quests) >= 8:
+    quests = blocks.get("gaQuestData", b"")
+    if len(quests) >= 8:
         (count,) = struct.unpack_from("<I", quests, 0)
-        qprefix = "undead-quest" if zombie else "quest"
         for i in range(min(count, (len(quests) - 8) // RDR1_QUEST_SIZE)):
-            (state,) = struct.unpack_from("<I", quests, 8 + i * RDR1_QUEST_SIZE)
-            if state == RDR1_QUEST_DONE:
-                facts.add(f"{qprefix}:{i}")
+            if struct.unpack_from("<I", quests, 8 + i * RDR1_QUEST_SIZE)[0] == RDR1_QUEST_DONE:
+                facts.add(f"{u}quest:{i}")
+    # Social club bits ("bit:<group>:<bit>"): the same groups in both modes.
+    player = blocks.get("gPlayerData", b"")
+    if len(player) >= RDR1_BITS_AT + RDR1_BIT_GROUPS * RDR1_BITS_STRIDE \
+            and struct.unpack_from("<I", player, RDR1_BITS_COUNT_AT)[0] == RDR1_BIT_GROUPS:
+        for g in range(RDR1_BIT_GROUPS):
+            (word,) = struct.unpack_from("<I", player, RDR1_BITS_AT + g * RDR1_BITS_STRIDE)
+            facts.update(f"bit:{g}:{b}" for b in range(32) if word >> b & 1)
+    # Outfit scraps found ("scrap:<outfit>:<bit>").
+    outfits = blocks.get("gOutfits", b"")
+    if len(outfits) >= 8 + RDR1_OUTFITS * RDR1_OUTFIT_SIZE and struct.unpack_from("<I", outfits, 0)[0] == RDR1_OUTFITS:
+        for o in range(RDR1_OUTFITS):
+            (scraps,) = struct.unpack_from("<I", outfits, 8 + o * RDR1_OUTFIT_SIZE + 4)
+            facts.update(f"scrap:{o}:{b}" for b in range(32) if scraps >> b & 1)
+    # Treasure hunts: done in order, so a rank of n means treasures 1..n.
+    rank = 0
+    if zombie:
+        ambient = blocks.get("gAmbientMissions", b"")
+        if len(ambient) >= 8 + 4 * RDR1_AMBIENT_SIZE:
+            rank = struct.unpack_from("<I", ambient, 8 + 3 * RDR1_AMBIENT_SIZE + 8)[0]
+            rank = 5 if rank == 10 else rank  # 10 is the game's "all done"
+    else:
+        stats = blocks.get("gRDR2_Stats", b"")
+        if len(stats) >= 8 + (RDR1_TREASURE_STAT + 1) * 8:
+            value = struct.unpack_from("<f", stats, 8 + RDR1_TREASURE_STAT * 8)[0]
+            rank = int(value) if value == value and 0 <= value <= 9 else 0
+    facts.update(f"{u}treasure:{n}" for n in range(1, min(rank, 9) + 1))
     return facts
 
 
@@ -445,7 +489,9 @@ def describe(facts: set[str], name: str) -> str:
         else:
             hashed[kind] = hashed.get(kind, 0) + 1
     labels = {"mission": "story mission", "undead-mission": "Undead Nightmare mission",
-              "quest": "quest slot", "undead-quest": "Undead Nightmare quest slot"}
+              "quest": "quest slot", "undead-quest": "Undead Nightmare quest slot",
+              "treasure": "treasure hunt", "undead-treasure": "Undead Nightmare treasure hunt",
+              "bit": "progress flag", "scrap": "outfit scrap"}
     parts = []
     for kind, numbers in sorted(kinds.items()):
         numbers.sort()
