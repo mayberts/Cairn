@@ -396,6 +396,18 @@ def create_app(
             },
         }
 
+    @app.get(base + "/history")
+    def get_history(game_id: str, mode_id: str, limit: int = 500, user: User = Depends(current_user)) -> dict:
+        """When each done item was marked and by what ("user", "steam", "save"), newest first."""
+        mode = get_mode(game_id, mode_id)
+        tracked = mode.tracked_keys()
+        rows = [r for r in progress.history(user.profile, mode) if r[0] in tracked]
+        limit = max(1, min(limit, 5000))
+        return {
+            "total": len(rows),
+            "entries": [{"item": item, "at": at, "source": source} for item, at, source in rows[:limit]],
+        }
+
     @app.put(base + "/progress")
     def set_progress(game_id: str, mode_id: str, body: DoneIn, user: User = Depends(current_user)) -> dict:
         mode = get_mode(game_id, mode_id)

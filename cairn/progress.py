@@ -135,6 +135,16 @@ class ProgressStore:
             )
         return added
 
+    def history(self, profile: str, mode: Mode, limit: int | None = None) -> list[tuple[str, str, str]]:
+        """(item, done_at, source) for done items, newest first. Unticking deletes the
+        row, so this is when each item still done was marked, not a log of changes."""
+        with self._lock:
+            return self._conn.execute(
+                "SELECT item, done_at, source FROM done WHERE profile = ? AND game = ? AND mode = ?"
+                " ORDER BY done_at DESC, item LIMIT ?",
+                (profile, mode.game.id, mode.id, -1 if limit is None else limit),
+            ).fetchall()
+
     def sources(self, profile: str, mode: Mode) -> dict[str, str]:
         """Done items that were marked by a sync source, with that source."""
         with self._lock:
