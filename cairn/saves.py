@@ -14,7 +14,9 @@ rdr1  Red Dead Redemption (PC, 2024) story saves, RDR2SAVE<n>.SAV. See
       completed story mission, numbered as in the game (1-57). Undead
       Nightmare saves (RDR2ZOMBIESAVE<n>.SAV) use the same records; nothing
       inside the file tells the two apart, so the file name does, and their
-      facts are "undead-mission:<n>".
+      facts are "undead-mission:<n>". Finished quest slots (gaQuestData,
+      state 6) are "quest:<n>", or "undead-quest:<n>" in Undead Nightmare,
+      where they hold its mission strands.
 
 rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       docs/research/rdr2-save-format.md. AES-256-ECB with a key built into the
@@ -53,6 +55,8 @@ RDR1_DATA = 1344          # u16 save version at 1336, u16 block type at 1338, u3
 RDR1_ROUNDS = 16          # the data is AES-ECB encrypted 16 times over with the same key
 RDR1_DEED_SIZE = 56       # gDeed: u32 count, u32 pad, then count records of 56 bytes
 RDR1_DONE = 3             # deed state for "completed"
+RDR1_QUEST_SIZE = 48      # gaQuestData: u32 count, u32 pad, then count records of 48 bytes
+RDR1_QUEST_DONE = 6       # quest slot state for "completed" (1 is untouched)
 # Story mission deeds: id = (mission number << 12) | group, one group per part of the story.
 RDR1_MISSION_GROUPS = {0x01, 0x11, 0x21, 0x31}
 
@@ -109,12 +113,22 @@ def rdr1_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     if deeds is None:
         raise SaveError("this save has no story progress (no gDeed block)")
     (count,) = struct.unpack_from("<I", deeds, 0)
-    prefix = "undead-mission" if "ZOMBIE" in name.upper() else "mission"
+    zombie = "ZOMBIE" in name.upper()
+    prefix = "undead-mission" if zombie else "mission"
     facts = set()
     for i in range(min(count, (len(deeds) - 8) // RDR1_DEED_SIZE)):
         deed_id, state = struct.unpack_from("<II", deeds, 8 + i * RDR1_DEED_SIZE)
         if state == RDR1_DONE and deed_id & 0xFFF in RDR1_MISSION_GROUPS:
             facts.add(f"{prefix}:{deed_id >> 12}")
+    # Quest slots: u32 count, u32 0, then 48-byte records whose first u32 is the state.
+    quests = blocks.get("gaQuestData")
+    if quests is not None and len(quests) >= 8:
+        (count,) = struct.unpack_from("<I", quests, 0)
+        qprefix = "undead-quest" if zombie else "quest"
+        for i in range(min(count, (len(quests) - 8) // RDR1_QUEST_SIZE)):
+            (state,) = struct.unpack_from("<I", quests, 8 + i * RDR1_QUEST_SIZE)
+            if state == RDR1_QUEST_DONE:
+                facts.add(f"{qprefix}:{i}")
     return facts
 
 
@@ -430,7 +444,8 @@ def describe(facts: set[str], name: str) -> str:
             kinds.setdefault(kind, []).append(int(number))
         else:
             hashed[kind] = hashed.get(kind, 0) + 1
-    labels = {"mission": "story mission", "undead-mission": "Undead Nightmare mission"}
+    labels = {"mission": "story mission", "undead-mission": "Undead Nightmare mission",
+              "quest": "quest slot", "undead-quest": "Undead Nightmare quest slot"}
     parts = []
     for kind, numbers in sorted(kinds.items()):
         numbers.sort()

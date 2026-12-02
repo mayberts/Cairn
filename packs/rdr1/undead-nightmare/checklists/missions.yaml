@@ -19,30 +19,37 @@ sections:
     name: Curious Tales from Blackwater
     links:
     - https://reddead.fandom.com/wiki/Curious_Tales_from_Blackwater
+    save: undead-quest:5
   - id: get-back-in-that-hole-partner
     name: Get Back in That Hole, Partner
     links:
     - https://reddead.fandom.com/wiki/Get_Back_in_That_Hole,_Partner
+    save: undead-quest:7
   - id: a-cure-for-most-of-what-ails-you
     name: A Cure for Most of What Ails You
     links:
     - https://reddead.fandom.com/wiki/A_Cure_for_Most_of_What_Ails_You
+    save: undead-quest:11
   - id: american-imperialism
     name: American Imperialism
     links:
     - https://reddead.fandom.com/wiki/American_Imperialism
+    save: undead-mission:2
   - id: mother-superior-blues
     name: Mother Superior Blues
     links:
     - https://reddead.fandom.com/wiki/Mother_Superior_Blues
+    save: undead-quest:27
   - id: a-civilized-man
     name: A Civilized Man
     links:
     - https://reddead.fandom.com/wiki/A_Civilized_Man
+    save: undead-mission:3
   - id: on-a-pale-horse
     name: On a Pale Horse
     links:
     - https://reddead.fandom.com/wiki/On_a_Pale_Horse
+    save: undead-mission:4
 - id: side
   name: Side missions
   items:
@@ -50,23 +57,29 @@ sections:
     name: Birth of the Conservation Movement
     links:
     - https://reddead.fandom.com/wiki/Birth_of_the_Conservation_Movement
+    save: undead-quest:37
   - id: paternal-pride
     name: Paternal Pride
     links:
     - https://reddead.fandom.com/wiki/Paternal_Pride
+    save: undead-quest:14
   - id: dinner-for-two
     name: Dinner for Two
     links:
     - https://reddead.fandom.com/wiki/Dinner_for_Two
+    save: undead-quest:18
   - id: missing-souls
     name: Missing Souls
     links:
     - https://reddead.fandom.com/wiki/Missing_Souls
+    save: undead-quest:21
   - id: filth-and-other-entertainment
     name: Filth and Other Entertainment
     links:
     - https://reddead.fandom.com/wiki/Filth_and_Other_Entertainment
+    save: undead-quest:1
   - id: biographies-and-lies
     name: Biographies and Lies
     links:
     - https://reddead.fandom.com/wiki/Biographies_and_Lies
+    save: undead-quest:23
