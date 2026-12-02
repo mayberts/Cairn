@@ -11,250 +11,297 @@ sections:
   items:
   - id: pufferfish
     name: Pufferfish
+    save: fish:128
     notes: 'Where: Ocean, Ginger Island Oceans. Season: Summer, (All Seasons on Ginger Island). Time:
       12pm – 4pm. Weather: Sun.'
     links:
     - https://stardewvalleywiki.com/Pufferfish
   - id: anchovy
     name: Anchovy
+    save: fish:129
     notes: 'Where: Ocean. Season: Spring, Fall. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Anchovy
   - id: tuna
     name: Tuna
+    save: fish:130
     notes: 'Where: Ocean, Ginger Island Oceans. Season: Summer, Winter, (All Seasons on Ginger Island).
       Time: 6am – 7pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Tuna
   - id: sardine
     name: Sardine
+    save: fish:131
     notes: 'Where: Ocean. Season: Spring, Fall, Winter. Time: 6am – 7pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Sardine
   - id: bream
     name: Bream
+    save: fish:132
     notes: 'Where: Town River, Forest River. Season: All Seasons. Time: 6pm – 2am. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Bream
   - id: largemouth-bass
     name: Largemouth Bass
+    save: fish:136
     notes: 'Where: Mountain Lake. Season: All Seasons. Time: 6am – 7pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Largemouth_Bass
   - id: smallmouth-bass
     name: Smallmouth Bass
+    save: fish:137
     notes: 'Where: Town River, Forest Pond. Season: Spring, Fall. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Smallmouth_Bass
   - id: rainbow-trout
     name: Rainbow Trout
+    save: fish:138
     notes: 'Where: Town River, Forest River, Mountain Lake. Season: Summer. Time: 6am – 7pm. Weather:
       Sun.'
     links:
     - https://stardewvalleywiki.com/Rainbow_Trout
   - id: salmon
     name: Salmon
+    save: fish:139
     notes: 'Where: Town River, Forest River, Forest Waterfalls. Season: Fall. Time: 6am – 7pm. Weather:
       Any.'
     links:
     - https://stardewvalleywiki.com/Salmon
   - id: walleye
     name: Walleye
+    save: fish:140
     notes: 'Where: Town River, Forest River, Forest Pond, Mountain Lake. Season: Fall, Winter with Rain
       Totem. Time: 12pm – 2am. Weather: Rain.'
     links:
     - https://stardewvalleywiki.com/Walleye
   - id: perch
     name: Perch
+    save: fish:141
     notes: 'Where: Town River, Forest River, Forest Pond, Mountain Lake. Season: Winter. Time: Anytime.
       Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Perch
   - id: carp
     name: Carp
+    save: fish:142
     notes: 'Where: Mountain Lake, Secret Woods, Sewers, Mutant Bug Lair. Season: All Seasons. Time: Anytime.
       Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Carp
   - id: catfish
     name: Catfish
+    save: fish:143
     notes: 'Where: Town River, Forest River, Secret Woods, Witch''s Swamp. Season: Spring, Fall, (Spring
       &amp;, Summer in Secret Woods Pond), Winter with Rain Totem. Time: 6am – 12am. Weather: Rain.'
     links:
     - https://stardewvalleywiki.com/Catfish
   - id: pike
     name: Pike
+    save: fish:144
     notes: 'Where: Town River, Forest River, Forest Pond. Season: Summer, Winter. Time: Anytime. Weather:
       Any.'
     links:
     - https://stardewvalleywiki.com/Pike
   - id: sunfish
     name: Sunfish
+    save: fish:145
     notes: 'Where: Town River, Forest River. Season: Spring, Summer. Time: 6am – 7pm. Weather: Sun, Springwind.'
     links:
     - https://stardewvalleywiki.com/Sunfish
   - id: red-mullet
     name: Red Mullet
+    save: fish:146
     notes: 'Where: Ocean. Season: Summer, Winter. Time: 6am – 7pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Red_Mullet
   - id: herring
     name: Herring
+    save: fish:147
     notes: 'Where: Ocean. Season: Spring, Winter. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Herring
   - id: eel
     name: Eel
+    save: fish:148
     notes: 'Where: Ocean. Season: Spring, Fall. Time: 4pm – 2am. Weather: Rain.'
     links:
     - https://stardewvalleywiki.com/Eel
   - id: octopus
     name: Octopus
+    save: fish:149
     notes: 'Where: Ocean, Ginger Island Oceans. Season: Summer, (All Seasons on Ginger Island). Time:
       6am – 1pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Octopus
   - id: red-snapper
     name: Red Snapper
+    save: fish:150
     notes: 'Where: Ocean. Season: Summer, Fall, Winter with Rain Totem. Time: 6am – 7pm. Weather: Rain.'
     links:
     - https://stardewvalleywiki.com/Red_Snapper
   - id: squid
     name: Squid
+    save: fish:151
     notes: 'Where: Ocean. Season: Winter. Time: 6pm – 2am. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Squid
   - id: sea-cucumber
     name: Sea Cucumber
+    save: fish:154
     notes: 'Where: Ocean. Season: Fall, Winter. Time: 6am – 7pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Sea_Cucumber
   - id: super-cucumber
     name: Super Cucumber
+    save: fish:155
     notes: 'Where: Ocean, Ginger Island Oceans. Season: Summer, Fall, (All Seasons on Ginger Island).
       Time: 6pm – 2am. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Super_Cucumber
   - id: ghostfish
     name: Ghostfish
+    save: fish:156
     notes: 'Where: Mines (Floors 20 & 60), Ghost Drops. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Ghostfish
   - id: stonefish
     name: Stonefish
+    save: fish:158
     notes: 'Where: Mines (Floor 20). Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Stonefish
   - id: ice-pip
     name: Ice Pip
+    save: fish:161
     notes: 'Where: Mines (Floor 60). Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Ice_Pip
   - id: lava-eel
     name: Lava Eel
+    save: fish:162
     notes: 'Where: Mines (Floor 100), Volcano Caldera. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Lava_Eel
   - id: sandfish
     name: Sandfish
+    save: fish:164
     notes: 'Where: Desert. Season: All Seasons. Time: 6am – 8pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Sandfish
   - id: scorpion-carp
     name: Scorpion Carp
+    save: fish:165
     notes: 'Where: Desert, Requires fishing level 4. Season: All Seasons. Time: 6am – 8pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Scorpion_Carp
   - id: flounder
     name: Flounder
+    save: fish:267
     notes: 'Where: Ocean, Ginger Island Oceans. Season: Spring, Summer, (All Seasons on Ginger Island).
       Time: 6am – 8pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Flounder
   - id: midnight-carp
     name: Midnight Carp
+    save: fish:269
     notes: 'Where: Forest Pond, Mountain Lake, Ginger Island Rivers. Season: Fall, Winter, (All Seasons
       on Ginger Island). Time: 10pm – 2am. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Midnight_Carp
   - id: sturgeon
     name: Sturgeon
+    save: fish:698
     notes: 'Where: Mountain Lake. Season: Summer, Winter. Time: 6am – 7pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Sturgeon
   - id: tiger-trout
     name: Tiger Trout
+    save: fish:699
     notes: 'Where: Town River, Forest River. Season: Fall, Winter. Time: 6am – 7pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Tiger_Trout
   - id: bullhead
     name: Bullhead
+    save: fish:700
     notes: 'Where: Mountain Lake. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Bullhead
   - id: tilapia
     name: Tilapia
+    save: fish:701
     notes: 'Where: Ocean, Ginger Island Rivers. Season: Summer, Fall, (All Seasons on Ginger Island).
       Time: 6am – 2pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Tilapia
   - id: chub
     name: Chub
+    save: fish:702
     notes: 'Where: Forest River, Mountain Lake. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Chub
   - id: dorado
     name: Dorado
+    save: fish:704
     notes: 'Where: Forest River. Season: Summer. Time: 6am – 7pm. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Dorado
   - id: albacore
     name: Albacore
+    save: fish:705
     notes: 'Where: Ocean. Season: Fall, Winter. Time: 6am – 11am, 6pm – 2am. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Albacore
   - id: shad
     name: Shad
+    save: fish:706
     notes: 'Where: Town River, Forest River. Season: Spring, Summer, Fall. Time: 9am – 2am. Weather: Rain.'
     links:
     - https://stardewvalleywiki.com/Shad
   - id: lingcod
     name: Lingcod
+    save: fish:707
     notes: 'Where: Town River, Forest River, Mountain Lake. Season: Winter. Time: Any time. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Lingcod
   - id: halibut
     name: Halibut
+    save: fish:708
     notes: 'Where: Ocean. Season: Spring, Summer, Winter. Time: 6am – 11am, 7pm – 2am. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Halibut
   - id: woodskip
     name: Woodskip
+    save: fish:734
     notes: 'Where: Secret Woods, Forest Farm. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Woodskip
   - id: void-salmon
     name: Void Salmon
+    save: fish:795
     notes: 'Where: Witch''s Swamp. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Void_Salmon
   - id: slimejack
     name: Slimejack
+    save: fish:796
     notes: 'Where: Mutant Bug Lair. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Slimejack
   - id: stingray
     name: Stingray
+    save: fish:836
     notes: 'Where: Pirate Cove (Ginger Island). Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Stingray
   - id: lionfish
     name: Lionfish
+    save: fish:837
     notes: 'Where: Ginger Island Oceans. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Lionfish
   - id: blue-discus
     name: Blue Discus
+    save: fish:838
     notes: 'Where: Ginger Island Rivers. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Blue_Discus
@@ -268,14 +315,17 @@ sections:
   items:
   - id: midnight-squid
     name: Midnight Squid
+    save: fish:798
     links:
     - https://stardewvalleywiki.com/Midnight_Squid
   - id: spook-fish
     name: Spook Fish
+    save: fish:799
     links:
     - https://stardewvalleywiki.com/Spook_Fish
   - id: blobfish
     name: Blobfish
+    save: fish:800
     links:
     - https://stardewvalleywiki.com/Blobfish
 - id: legendary-fish
@@ -283,30 +333,35 @@ sections:
   items:
   - id: crimsonfish
     name: Crimsonfish
+    save: fish:159
     notes: 'Where: East Pier on The Beach. Requires level 5 fishing.. Season: Summer. Time: Any. Weather:
       Any.'
     links:
     - https://stardewvalleywiki.com/Crimsonfish
   - id: angler
     name: Angler
+    save: fish:160
     notes: 'Where: Near the waterfall north of JojaMart. Requires level 3 fishing.. Season: Fall. Time:
       Any. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Angler
   - id: legend
     name: Legend
+    save: fish:163
     notes: 'Where: The Mountain Lake near the log. Requires level 10 fishing.. Season: Spring. Time: Any.
       Weather: Rain.'
     links:
     - https://stardewvalleywiki.com/Legend
   - id: glacierfish
     name: Glacierfish
+    save: fish:775
     notes: 'Where: South end of Arrowhead Island in Cindersap Forest. Requires level 6 fishing.. Season:
       Winter. Time: Any. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Glacierfish
   - id: mutant-carp
     name: Mutant Carp
+    save: fish:682
     notes: 'Where: The Sewers. Season: All Seasons. Time: Any. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Mutant_Carp
@@ -315,30 +370,35 @@ sections:
   items:
   - id: son-of-crimsonfish
     name: Son of Crimsonfish
+    save: fish:898
     notes: 'Where: East Pier on The Beach. Requires level 5 fishing.. Season: All Seasons. Time: Any.
       Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Son_of_Crimsonfish
   - id: ms-angler
     name: Ms. Angler
+    save: fish:899
     notes: 'Where: Near the waterfall north of JojaMart. Requires level 3 fishing.. Season: All Seasons.
       Time: Any. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Ms._Angler
   - id: legend-ii
     name: Legend II
+    save: fish:900
     notes: 'Where: The Mountain Lake near the log. Requires level 10 fishing.. Season: All Seasons. Time:
       Any. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Legend_II
   - id: glacierfish-jr
     name: Glacierfish Jr.
+    save: fish:902
     notes: 'Where: South end of Arrowhead Island in Cindersap Forest. Requires level 6 fishing.. Season:
       All Seasons. Time: Any. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Glacierfish_Jr.
   - id: radioactive-carp
     name: Radioactive Carp
+    save: fish:901
     notes: 'Where: The Sewers. Season: All Seasons. Time: Any. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Radioactive_Carp
@@ -347,51 +407,61 @@ sections:
   items:
   - id: clam
     name: Clam
+    save: fish:372
     notes: 'Where: Ocean.'
     links:
     - https://stardewvalleywiki.com/Clam
   - id: lobster
     name: Lobster
+    save: fish:715
     notes: 'Where: Ocean.'
     links:
     - https://stardewvalleywiki.com/Lobster
   - id: crayfish
     name: Crayfish
+    save: fish:716
     notes: 'Where: Freshwater.'
     links:
     - https://stardewvalleywiki.com/Crayfish
   - id: crab
     name: Crab
+    save: fish:717
     notes: 'Where: Ocean.'
     links:
     - https://stardewvalleywiki.com/Crab
   - id: cockle
     name: Cockle
+    save: fish:718
     notes: 'Where: Ocean.'
     links:
     - https://stardewvalleywiki.com/Cockle
   - id: mussel
     name: Mussel
+    save: fish:719
     notes: 'Where: Ocean.'
     links:
     - https://stardewvalleywiki.com/Mussel
   - id: shrimp
     name: Shrimp
+    save: fish:720
     notes: 'Where: Ocean.'
     links:
     - https://stardewvalleywiki.com/Shrimp
   - id: snail
     name: Snail
+    save: fish:721
     notes: 'Where: Freshwater.'
     links:
     - https://stardewvalleywiki.com/Snail
   - id: periwinkle
     name: Periwinkle
+    save: fish:722
     notes: 'Where: Freshwater.'
     links:
     - https://stardewvalleywiki.com/Periwinkle
   - id: oyster
     name: Oyster
+    save: fish:723
     notes: 'Where: Ocean.'
     links:
     - https://stardewvalleywiki.com/Oyster

@@ -11,16 +11,19 @@ sections:
   items:
   - id: cherry-bomb
     name: Cherry Bomb
+    save: crafted:cherrybomb
     notes: 'Recipe from: Mining Level 1.'
     links:
     - https://stardewvalleywiki.com/Cherry_Bomb
   - id: bomb
     name: Bomb
+    save: crafted:bomb
     notes: 'Recipe from: Mining Level 6.'
     links:
     - https://stardewvalleywiki.com/Bomb
   - id: mega-bomb
     name: Mega Bomb
+    save: crafted:megabomb
     notes: 'Recipe from: Mining Level 8.'
     links:
     - https://stardewvalleywiki.com/Mega_Bomb
@@ -29,26 +32,31 @@ sections:
   items:
   - id: gate
     name: Gate
+    save: crafted:gate
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Gate
   - id: wood-fence
     name: Wood Fence
+    save: crafted:woodfence
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Wood_Fence
   - id: stone-fence
     name: Stone Fence
+    save: crafted:stonefence
     notes: 'Recipe from: Farming Level 2.'
     links:
     - https://stardewvalleywiki.com/Stone_Fence
   - id: iron-fence
     name: Iron Fence
+    save: crafted:ironfence
     notes: 'Recipe from: Farming Level 4.'
     links:
     - https://stardewvalleywiki.com/Iron_Fence
   - id: hardwood-fence
     name: Hardwood Fence
+    save: crafted:hardwoodfence
     notes: 'Recipe from: Farming Level 6.'
     links:
     - https://stardewvalleywiki.com/Hardwood_Fence
@@ -57,16 +65,19 @@ sections:
   items:
   - id: sprinkler
     name: Sprinkler
+    save: crafted:sprinkler
     notes: 'Recipe from: Farming Level 2.'
     links:
     - https://stardewvalleywiki.com/Sprinkler
   - id: quality-sprinkler
     name: Quality Sprinkler
+    save: crafted:qualitysprinkler
     notes: 'Recipe from: Farming Level 6.'
     links:
     - https://stardewvalleywiki.com/Quality_Sprinkler
   - id: iridium-sprinkler
     name: Iridium Sprinkler
+    save: crafted:iridiumsprinkler
     notes: 'Recipe from: Farming Level 9.'
     links:
     - https://stardewvalleywiki.com/Iridium_Sprinkler
@@ -75,46 +86,55 @@ sections:
   items:
   - id: bee-house
     name: Bee House
+    save: crafted:beehouse
     notes: 'Recipe from: Farming Level 3.'
     links:
     - https://stardewvalleywiki.com/Bee_House
   - id: preserves-jar
     name: Preserves Jar
+    save: crafted:preservesjar
     notes: 'Recipe from: Farming Level 4.'
     links:
     - https://stardewvalleywiki.com/Preserves_Jar
   - id: cheese-press
     name: Cheese Press
+    save: crafted:cheesepress
     notes: 'Recipe from: Farming Level 6.'
     links:
     - https://stardewvalleywiki.com/Cheese_Press
   - id: loom
     name: Loom
+    save: crafted:loom
     notes: 'Recipe from: Farming Level 7.'
     links:
     - https://stardewvalleywiki.com/Loom
   - id: keg
     name: Keg
+    save: crafted:keg
     notes: 'Recipe from: Farming Level 8.'
     links:
     - https://stardewvalleywiki.com/Keg
   - id: oil-maker
     name: Oil Maker
+    save: crafted:oilmaker
     notes: 'Recipe from: Farming Level 8.'
     links:
     - https://stardewvalleywiki.com/Oil_Maker
   - id: cask
     name: Cask
+    save: crafted:cask
     notes: 'Recipe from: Farmhouse cellar upgrade.'
     links:
     - https://stardewvalleywiki.com/Cask
   - id: fish-smoker
     name: Fish Smoker
+    save: crafted:fishsmoker
     notes: 'Recipe from: Fish Shop for 10000.'
     links:
     - https://stardewvalleywiki.com/Fish_Smoker
   - id: dehydrator
     name: Dehydrator
+    save: crafted:dehydrator
     notes: 'Recipe from: Pierre''s for 10000.'
     links:
     - https://stardewvalleywiki.com/Dehydrator
@@ -123,51 +143,61 @@ sections:
   items:
   - id: basic-fertilizer
     name: Basic Fertilizer
+    save: crafted:basicfertilizer
     notes: 'Recipe from: Farming Level 1.'
     links:
     - https://stardewvalleywiki.com/Basic_Fertilizer
   - id: quality-fertilizer
     name: Quality Fertilizer
+    save: crafted:qualityfertilizer
     notes: 'Recipe from: Farming Level 9.'
     links:
     - https://stardewvalleywiki.com/Quality_Fertilizer
   - id: deluxe-fertilizer
     name: Deluxe Fertilizer
+    save: crafted:deluxefertilizer
     notes: 'Recipe from: Purchase from Mr Qi for 20.'
     links:
     - https://stardewvalleywiki.com/Deluxe_Fertilizer
   - id: speed-gro
     name: Speed-Gro
+    save: crafted:speedgro
     notes: 'Recipe from: Farming Level 3.'
     links:
     - https://stardewvalleywiki.com/Speed-Gro
   - id: deluxe-speed-gro
     name: Deluxe Speed-Gro
+    save: crafted:deluxespeedgro
     notes: 'Recipe from: Farming Level 8.'
     links:
     - https://stardewvalleywiki.com/Deluxe_Speed-Gro
   - id: hyper-speed-gro
     name: Hyper Speed-Gro
+    save: crafted:hyperspeedgro
     notes: 'Recipe from: Purchase from Mr Qi for 30.'
     links:
     - https://stardewvalleywiki.com/Hyper_Speed-Gro
   - id: basic-retaining-soil
     name: Basic Retaining Soil
+    save: crafted:basicretainingsoil
     notes: 'Recipe from: Farming Level 4.'
     links:
     - https://stardewvalleywiki.com/Basic_Retaining_Soil
   - id: quality-retaining-soil
     name: Quality Retaining Soil
+    save: crafted:qualityretainingsoil
     notes: 'Recipe from: Farming Level 7.'
     links:
     - https://stardewvalleywiki.com/Quality_Retaining_Soil
   - id: deluxe-retaining-soil
     name: Deluxe Retaining Soil
+    save: crafted:deluxeretainingsoil
     notes: 'Recipe from: Purchase from Island Trader for Cinder Shard.'
     links:
     - https://stardewvalleywiki.com/Deluxe_Retaining_Soil
   - id: tree-fertilizer
     name: Tree Fertilizer
+    save: crafted:treefertilizer
     notes: 'Recipe from: Foraging Level 7.'
     links:
     - https://stardewvalleywiki.com/Tree_Fertilizer
@@ -176,31 +206,37 @@ sections:
   items:
   - id: ancient-seeds
     name: Ancient Seeds
+    save: crafted:ancientseeds
     notes: 'Recipe from: Donating Ancient Seed to museum.'
     links:
     - https://stardewvalleywiki.com/Ancient_Seeds
   - id: grass-starter
     name: Grass Starter
+    save: crafted:grassstarter
     notes: 'Recipe from: Purchase from Pierre''s for 1000.'
     links:
     - https://stardewvalleywiki.com/Grass_Starter
   - id: blue-grass-starter
     name: Blue Grass Starter
+    save: crafted:bluegrassstarter
     notes: 'Recipe from: Qi''s Walnut Room for 40.'
     links:
     - https://stardewvalleywiki.com/Blue_Grass_Starter
   - id: tea-sapling
     name: Tea Sapling
+    save: crafted:teasapling
     notes: 'Recipe from: Mail the day after Caroline''s 2-heart event.'
     links:
     - https://stardewvalleywiki.com/Tea_Sapling
   - id: fiber-seeds
     name: Fiber Seeds
+    save: crafted:fiberseeds
     notes: 'Recipe from: Linus.'
     links:
     - https://stardewvalleywiki.com/Fiber_Seeds
   - id: mystic-tree-seed
     name: Mystic Tree Seed
+    save: crafted:mystictreeseed
     notes: 'Recipe from: Foraging Mastery.'
     links:
     - https://stardewvalleywiki.com/Mystic_Tree_Seed
@@ -209,64 +245,77 @@ sections:
   items:
   - id: wood-floor
     name: Wood Floor
+    save: crafted:woodfloor
     notes: 'Recipe from: Carpenter''s Shop for 100.'
     links:
     - https://stardewvalleywiki.com/Wood_Floor
   - id: rustic-plank-floor
     name: Rustic Plank Floor
+    save: crafted:rusticplankfloor
     notes: 'Recipe from: Carpenter''s Shop for 200.'
     links:
     - https://stardewvalleywiki.com/Rustic_Plank_Floor
   - id: straw-floor
     name: Straw Floor
+    save: crafted:strawfloor
     notes: 'Recipe from: Carpenter''s Shop for 200.'
     links:
     - https://stardewvalleywiki.com/Straw_Floor
   - id: weathered-floor
     name: Weathered Floor
+    save: crafted:weatheredfloor
     links:
     - https://stardewvalleywiki.com/Weathered_Floor
   - id: crystal-floor
     name: Crystal Floor
+    save: crafted:crystalfloor
     links:
     - https://stardewvalleywiki.com/Crystal_Floor
   - id: stone-floor
     name: Stone Floor
+    save: crafted:stonefloor
     notes: 'Recipe from: Carpenter''s Shop for 100.'
     links:
     - https://stardewvalleywiki.com/Stone_Floor
   - id: stone-walkway-floor
     name: Stone Walkway Floor
+    save: crafted:stonewalkwayfloor
     notes: 'Recipe from: Carpenter''s Shop for 200.'
     links:
     - https://stardewvalleywiki.com/Stone_Walkway_Floor
   - id: brick-floor
     name: Brick Floor
+    save: crafted:brickfloor
     notes: 'Recipe from: Carpenter''s Shop for 500.'
     links:
     - https://stardewvalleywiki.com/Brick_Floor
   - id: wood-path
     name: Wood Path
+    save: crafted:woodpath
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Wood_Path
   - id: gravel-path
     name: Gravel Path
+    save: crafted:gravelpath
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Gravel_Path
   - id: cobblestone-path
     name: Cobblestone Path
+    save: crafted:cobblestonepath
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Cobblestone_Path
   - id: stepping-stone-path
     name: Stepping Stone Path
+    save: crafted:steppingstonepath
     notes: 'Recipe from: Carpenter''s Shop for 100.'
     links:
     - https://stardewvalleywiki.com/Stepping_Stone_Path
   - id: crystal-path
     name: Crystal Path
+    save: crafted:crystalpath
     notes: 'Recipe from: Carpenter''s Shop for 200.'
     links:
     - https://stardewvalleywiki.com/Crystal_Path
@@ -275,76 +324,91 @@ sections:
   items:
   - id: spinner
     name: Spinner
+    save: crafted:spinner
     notes: 'Recipe from: Fishing Level 6.'
     links:
     - https://stardewvalleywiki.com/Spinner
   - id: trap-bobber
     name: Trap Bobber
+    save: crafted:trapbobber
     notes: 'Recipe from: Fishing Level 6.'
     links:
     - https://stardewvalleywiki.com/Trap_Bobber
   - id: sonar-bobber
     name: Sonar Bobber
+    save: crafted:sonarbobber
     notes: 'Recipe from: Fishing Level 6.'
     links:
     - https://stardewvalleywiki.com/Sonar_Bobber
   - id: cork-bobber
     name: Cork Bobber
+    save: crafted:corkbobber
     notes: 'Recipe from: Fishing Level 7.'
     links:
     - https://stardewvalleywiki.com/Cork_Bobber
   - id: quality-bobber
     name: Quality Bobber
+    save: crafted:qualitybobber
     notes: 'Recipe from: Willy.'
     links:
     - https://stardewvalleywiki.com/Quality_Bobber
   - id: treasure-hunter
     name: Treasure Hunter
+    save: crafted:treasurehunter
     notes: 'Recipe from: Fishing Level 7.'
     links:
     - https://stardewvalleywiki.com/Treasure_Hunter
   - id: dressed-spinner
     name: Dressed Spinner
+    save: crafted:dressedspinner
     notes: 'Recipe from: Fishing Level 8.'
     links:
     - https://stardewvalleywiki.com/Dressed_Spinner
   - id: barbed-hook
     name: Barbed Hook
+    save: crafted:barbedhook
     notes: 'Recipe from: Fishing Level 8.'
     links:
     - https://stardewvalleywiki.com/Barbed_Hook
   - id: magnet
     name: Magnet
+    save: crafted:magnet
     notes: 'Recipe from: Fishing Level 9.'
     links:
     - https://stardewvalleywiki.com/Magnet
   - id: bait-item
     name: Bait (item)
+    save: crafted:baititem
     notes: 'Recipe from: Fishing Level 2.'
     links:
     - https://stardewvalleywiki.com/Bait_(item)
   - id: deluxe-bait
     name: Deluxe Bait
+    save: crafted:deluxebait
     notes: 'Recipe from: Fishing Level 4.'
     links:
     - https://stardewvalleywiki.com/Deluxe_Bait
   - id: wild-bait
     name: Wild Bait
+    save: crafted:wildbait
     notes: 'Recipe from: Linus 4-heart event.'
     links:
     - https://stardewvalleywiki.com/Wild_Bait
   - id: magic-bait
     name: Magic Bait
+    save: crafted:magicbait
     notes: 'Recipe from: Purchase from Mr Qi for 20.'
     links:
     - https://stardewvalleywiki.com/Magic_Bait
   - id: challenge-bait
     name: Challenge Bait
+    save: crafted:challengebait
     notes: 'Recipe from: Fishing Mastery.'
     links:
     - https://stardewvalleywiki.com/Challenge_Bait
   - id: crab-pot
     name: Crab Pot
+    save: crafted:crabpot
     notes: 'Recipe from: Fishing Level 3.'
     links:
     - https://stardewvalleywiki.com/Crab_Pot
@@ -353,36 +417,43 @@ sections:
   items:
   - id: sturdy-ring
     name: Sturdy Ring
+    save: crafted:sturdyring
     notes: 'Recipe from: Combat Level 1.'
     links:
     - https://stardewvalleywiki.com/Sturdy_Ring
   - id: warrior-ring
     name: Warrior Ring
+    save: crafted:warriorring
     notes: 'Recipe from: Combat Level 4.'
     links:
     - https://stardewvalleywiki.com/Warrior_Ring
   - id: ring-of-yoba
     name: Ring of Yoba
+    save: crafted:ringofyoba
     notes: 'Recipe from: Combat Level 7.'
     links:
     - https://stardewvalleywiki.com/Ring_of_Yoba
   - id: thorns-ring
     name: Thorns Ring
+    save: crafted:thornsring
     notes: 'Recipe from: Combat Level 7.'
     links:
     - https://stardewvalleywiki.com/Thorns_Ring
   - id: glowstone-ring
     name: Glowstone Ring
+    save: crafted:glowstonering
     notes: 'Recipe from: Mining Level 4.'
     links:
     - https://stardewvalleywiki.com/Glowstone_Ring
   - id: iridium-band
     name: Iridium Band
+    save: crafted:iridiumband
     notes: 'Recipe from: Combat Level 9.'
     links:
     - https://stardewvalleywiki.com/Iridium_Band
   - id: wedding-ring
     name: Wedding Ring
+    save: crafted:weddingring
     notes: 'Recipe from: Traveling Cart for 500.'
     links:
     - https://stardewvalleywiki.com/Wedding_Ring
@@ -391,21 +462,25 @@ sections:
   items:
   - id: field-snack
     name: Field Snack
+    save: crafted:fieldsnack
     notes: 'Recipe from: Foraging Level 1.'
     links:
     - https://stardewvalleywiki.com/Field_Snack
   - id: bug-steak
     name: Bug Steak
+    save: crafted:bugsteak
     notes: 'Recipe from: Combat Level 1.'
     links:
     - https://stardewvalleywiki.com/Bug_Steak
   - id: life-elixir
     name: Life Elixir
+    save: crafted:lifeelixir
     notes: 'Recipe from: Combat Level 2.'
     links:
     - https://stardewvalleywiki.com/Life_Elixir
   - id: oil-of-garlic
     name: Oil of Garlic
+    save: crafted:oilofgarlic
     notes: 'Recipe from: Combat Level 6.'
     links:
     - https://stardewvalleywiki.com/Oil_of_Garlic
@@ -414,46 +489,55 @@ sections:
   items:
   - id: monster-musk
     name: Monster Musk
+    save: crafted:monstermusk
     notes: 'Recipe from: Wizard.'
     links:
     - https://stardewvalleywiki.com/Monster_Musk
   - id: fairy-dust
     name: Fairy Dust
+    save: crafted:fairydust
     notes: 'Recipe from: The Pirate''s Wife Quest.'
     links:
     - https://stardewvalleywiki.com/Fairy_Dust
   - id: warp-totem-beach
     name: 'Warp Totem: Beach'
+    save: crafted:warptotembeach
     notes: 'Recipe from: Foraging Level 6.'
     links:
     - https://stardewvalleywiki.com/Warp_Totem:_Beach
   - id: warp-totem-mountains
     name: 'Warp Totem: Mountains'
+    save: crafted:warptotemmountains
     notes: 'Recipe from: Foraging Level 7.'
     links:
     - https://stardewvalleywiki.com/Warp_Totem:_Mountains
   - id: warp-totem-farm
     name: 'Warp Totem: Farm'
+    save: crafted:warptotemfarm
     notes: 'Recipe from: Foraging Level 8.'
     links:
     - https://stardewvalleywiki.com/Warp_Totem:_Farm
   - id: warp-totem-desert
     name: 'Warp Totem: Desert'
+    save: crafted:warptotemdesert
     notes: 'Recipe from: Desert Trader for Iridium Bar.'
     links:
     - https://stardewvalleywiki.com/Warp_Totem:_Desert
   - id: warp-totem-island
     name: 'Warp Totem: Island'
+    save: crafted:warptotemisland
     notes: 'Recipe from: Volcano Dwarf shop for 10000.'
     links:
     - https://stardewvalleywiki.com/Warp_Totem:_Island
   - id: rain-totem
     name: Rain Totem
+    save: crafted:raintotem
     notes: 'Recipe from: Foraging Level 9.'
     links:
     - https://stardewvalleywiki.com/Rain_Totem
   - id: treasure-totem
     name: Treasure Totem
+    save: crafted:treasuretotem
     notes: 'Recipe from: Foraging Mastery.'
     links:
     - https://stardewvalleywiki.com/Treasure_Totem
@@ -462,66 +546,79 @@ sections:
   items:
   - id: torch
     name: Torch
+    save: crafted:torch
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Torch
   - id: campfire
     name: Campfire
+    save: crafted:campfire
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Campfire
   - id: wooden-brazier
     name: Wooden Brazier
+    save: crafted:woodenbrazier
     notes: 'Recipe from: Carpenter''s Shop for 250.'
     links:
     - https://stardewvalleywiki.com/Wooden_Brazier
   - id: stone-brazier
     name: Stone Brazier
+    save: crafted:stonebrazier
     notes: 'Recipe from: Carpenter''s Shop for 400.'
     links:
     - https://stardewvalleywiki.com/Stone_Brazier
   - id: gold-brazier
     name: Gold Brazier
+    save: crafted:goldbrazier
     notes: 'Recipe from: Carpenter''s Shop for 1000.'
     links:
     - https://stardewvalleywiki.com/Gold_Brazier
   - id: carved-brazier
     name: Carved Brazier
+    save: crafted:carvedbrazier
     notes: 'Recipe from: Carpenter''s Shop for 2000.'
     links:
     - https://stardewvalleywiki.com/Carved_Brazier
   - id: stump-brazier
     name: Stump Brazier
+    save: crafted:stumpbrazier
     notes: 'Recipe from: Carpenter''s Shop for 800.'
     links:
     - https://stardewvalleywiki.com/Stump_Brazier
   - id: barrel-brazier
     name: Barrel Brazier
+    save: crafted:barrelbrazier
     notes: 'Recipe from: Carpenter''s Shop for 800.'
     links:
     - https://stardewvalleywiki.com/Barrel_Brazier
   - id: skull-brazier
     name: Skull Brazier
+    save: crafted:skullbrazier
     notes: 'Recipe from: Carpenter''s Shop for 3000.'
     links:
     - https://stardewvalleywiki.com/Skull_Brazier
   - id: marble-brazier
     name: Marble Brazier
+    save: crafted:marblebrazier
     notes: 'Recipe from: Carpenter''s Shop for 5000.'
     links:
     - https://stardewvalleywiki.com/Marble_Brazier
   - id: wood-lamp-post
     name: Wood Lamp-post
+    save: crafted:woodlamppost
     notes: 'Recipe from: Carpenter''s Shop for 500.'
     links:
     - https://stardewvalleywiki.com/Wood_Lamp-post
   - id: iron-lamp-post
     name: Iron Lamp-post
+    save: crafted:ironlamppost
     notes: 'Recipe from: Carpenter''s Shop for 1000.'
     links:
     - https://stardewvalleywiki.com/Iron_Lamp-post
   - id: jack-o-lantern
     name: Jack-O-Lantern
+    save: crafted:jackolantern
     notes: 'Recipe from: Pierre''s stand at Spirit''s Eve festival (2000).'
     links:
     - https://stardewvalleywiki.com/Jack-O-Lantern
@@ -530,96 +627,115 @@ sections:
   items:
   - id: charcoal-kiln
     name: Charcoal Kiln
+    save: crafted:charcoalkiln
     notes: 'Recipe from: Foraging Level 2.'
     links:
     - https://stardewvalleywiki.com/Charcoal_Kiln
   - id: crystalarium
     name: Crystalarium
+    save: crafted:crystalarium
     notes: 'Recipe from: Mining Level 9.'
     links:
     - https://stardewvalleywiki.com/Crystalarium
   - id: furnace
     name: Furnace
+    save: crafted:furnace
     notes: 'Recipe from: Clint (Morning after collecting 1+ Copper Ore).'
     links:
     - https://stardewvalleywiki.com/Furnace
   - id: heavy-furnace
     name: Heavy Furnace
+    save: crafted:heavyfurnace
     notes: 'Recipe from: Mining Mastery.'
     links:
     - https://stardewvalleywiki.com/Heavy_Furnace
   - id: lightning-rod
     name: Lightning Rod
+    save: crafted:lightningrod
     notes: 'Recipe from: Foraging Level 6.'
     links:
     - https://stardewvalleywiki.com/Lightning_Rod
   - id: solar-panel
     name: Solar Panel
+    save: crafted:solarpanel
     notes: 'Recipe from: Caroline.'
     links:
     - https://stardewvalleywiki.com/Solar_Panel
   - id: recycling-machine
     name: Recycling Machine
+    save: crafted:recyclingmachine
     notes: 'Recipe from: Fishing Level 4.'
     links:
     - https://stardewvalleywiki.com/Recycling_Machine
   - id: seed-maker
     name: Seed Maker
+    save: crafted:seedmaker
     notes: 'Recipe from: Farming Level 9.'
     links:
     - https://stardewvalleywiki.com/Seed_Maker
   - id: slime-incubator
     name: Slime Incubator
+    save: crafted:slimeincubator
     notes: 'Recipe from: Combat Level 8.'
     links:
     - https://stardewvalleywiki.com/Slime_Incubator
   - id: ostrich-incubator
     name: Ostrich Incubator
+    save: crafted:ostrichincubator
     notes: 'Recipe from: Complete the Island Field Office Collection.'
     links:
     - https://stardewvalleywiki.com/Ostrich_Incubator
   - id: slime-egg-press
     name: Slime Egg-Press
+    save: crafted:slimeeggpress
     notes: 'Recipe from: Combat Level 6.'
     links:
     - https://stardewvalleywiki.com/Slime_Egg-Press
   - id: tapper
     name: Tapper
+    save: crafted:tapper
     notes: 'Recipe from: Foraging Level 4.'
     links:
     - https://stardewvalleywiki.com/Tapper
   - id: heavy-tapper
     name: Heavy Tapper
+    save: crafted:heavytapper
     notes: 'Recipe from: Purchase from Mr Qi for 20.'
     links:
     - https://stardewvalleywiki.com/Heavy_Tapper
   - id: worm-bin
     name: Worm Bin
+    save: crafted:wormbin
     notes: 'Recipe from: Fishing Level 4.'
     links:
     - https://stardewvalleywiki.com/Worm_Bin
   - id: deluxe-worm-bin
     name: Deluxe Worm Bin
+    save: crafted:deluxewormbin
     notes: 'Recipe from: Fishing Level 8.'
     links:
     - https://stardewvalleywiki.com/Deluxe_Worm_Bin
   - id: bone-mill
     name: Bone Mill
+    save: crafted:bonemill
     notes: 'Recipe from: Gunther.'
     links:
     - https://stardewvalleywiki.com/Bone_Mill
   - id: geode-crusher
     name: Geode Crusher
+    save: crafted:geodecrusher
     notes: 'Recipe from: Clint.'
     links:
     - https://stardewvalleywiki.com/Geode_Crusher
   - id: mushroom-log
     name: Mushroom Log
+    save: crafted:mushroomlog
     notes: 'Recipe from: Foraging Skill Icon.'
     links:
     - https://stardewvalleywiki.com/Mushroom_Log
   - id: bait-maker
     name: Bait Maker
+    save: crafted:baitmaker
     notes: 'Recipe from: Fishing Skill Icon.'
     links:
     - https://stardewvalleywiki.com/Bait_Maker
@@ -628,21 +744,25 @@ sections:
   items:
   - id: tub-o-flowers
     name: Tub o' Flowers
+    save: crafted:tuboflowers
     notes: 'Recipe from: Pierre''s stand at Flower Dance (1000).'
     links:
     - https://stardewvalleywiki.com/Tub_o'_Flowers
   - id: wicked-statue
     name: Wicked Statue
+    save: crafted:wickedstatue
     notes: 'Recipe from: Krobus'' Shop (1000).'
     links:
     - https://stardewvalleywiki.com/Wicked_Statue
   - id: flute-block
     name: Flute Block
+    save: crafted:fluteblock
     notes: 'Recipe from: Robin 6-heart event.'
     links:
     - https://stardewvalleywiki.com/Flute_Block
   - id: drum-block
     name: Drum Block
+    save: crafted:drumblock
     notes: 'Recipe from: Robin 6-heart event.'
     links:
     - https://stardewvalleywiki.com/Drum_Block
@@ -651,21 +771,25 @@ sections:
   items:
   - id: chest
     name: Chest
+    save: crafted:chest
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Chest
   - id: stone-chest
     name: Stone Chest
+    save: crafted:stonechest
     notes: 'Recipe from: Robin special order.'
     links:
     - https://stardewvalleywiki.com/Stone_Chest
   - id: big-chest
     name: Big Chest
+    save: crafted:bigchest
     notes: 'Recipe from: Carpenter''s Shop for 5000.'
     links:
     - https://stardewvalleywiki.com/Big_Chest
   - id: big-stone-chest
     name: Big Stone Chest
+    save: crafted:bigstonechest
     links:
     - https://stardewvalleywiki.com/Big_Stone_Chest
 - id: signs
@@ -673,21 +797,25 @@ sections:
   items:
   - id: wood-sign
     name: Wood Sign
+    save: crafted:woodsign
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Wood_Sign
   - id: stone-sign
     name: Stone Sign
+    save: crafted:stonesign
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Stone_Sign
   - id: dark-sign
     name: Dark Sign
+    save: crafted:darksign
     notes: 'Recipe from: Krobus.'
     links:
     - https://stardewvalleywiki.com/Dark_Sign
   - id: text-sign
     name: Text Sign
+    save: crafted:textsign
     notes: 'Recipe from: Starter.'
     links:
     - https://stardewvalleywiki.com/Text_Sign
@@ -696,76 +824,91 @@ sections:
   items:
   - id: garden-pot
     name: Garden Pot
+    save: crafted:gardenpot
     notes: 'Recipe from: Evelyn cutscene after completing the Greenhouse.'
     links:
     - https://stardewvalleywiki.com/Garden_Pot
   - id: scarecrow
     name: Scarecrow
+    save: crafted:scarecrow
     notes: 'Recipe from: Farming Level 1.'
     links:
     - https://stardewvalleywiki.com/Scarecrow
   - id: deluxe-scarecrow
     name: Deluxe Scarecrow
+    save: crafted:deluxescarecrow
     notes: 'Recipe from: Mail the day after collecting all rarecrows.'
     links:
     - https://stardewvalleywiki.com/Deluxe_Scarecrow
   - id: staircase
     name: Staircase
+    save: crafted:staircase
     notes: 'Recipe from: Mining Level 2.'
     links:
     - https://stardewvalleywiki.com/Staircase
   - id: explosive-ammo
     name: Explosive Ammo
+    save: crafted:explosiveammo
     notes: 'Recipe from: Combat Level 8.'
     links:
     - https://stardewvalleywiki.com/Explosive_Ammo
   - id: mini-jukebox
     name: Mini-Jukebox
+    save: crafted:minijukebox
     notes: 'Recipe from: Gus 5-Heart Event.'
     links:
     - https://stardewvalleywiki.com/Mini-Jukebox
   - id: mini-obelisk
     name: Mini-Obelisk
+    save: crafted:miniobelisk
     notes: 'Recipe from: Wizard special order.'
     links:
     - https://stardewvalleywiki.com/Mini-Obelisk
   - id: farm-computer
     name: Farm Computer
+    save: crafted:farmcomputer
     notes: 'Recipe from: Demetrius special order.'
     links:
     - https://stardewvalleywiki.com/Farm_Computer
   - id: hopper
     name: Hopper
+    save: crafted:hopper
     notes: 'Recipe from: Purchase from Mr Qi for 50.'
     links:
     - https://stardewvalleywiki.com/Hopper
   - id: cookout-kit
     name: Cookout Kit
+    save: crafted:cookoutkit
     notes: 'Recipe from: Foraging Level 3.'
     links:
     - https://stardewvalleywiki.com/Cookout_Kit
   - id: tent-kit
     name: Tent Kit
+    save: crafted:tentkit
     notes: 'Recipe from: Foraging Level 8.'
     links:
     - https://stardewvalleywiki.com/Tent_Kit
   - id: statue-of-the-dwarf-king
     name: Statue Of The Dwarf King
+    save: crafted:statueofthedwarfking
     notes: 'Recipe from: Mining Mastery.'
     links:
     - https://stardewvalleywiki.com/Statue_Of_The_Dwarf_King
   - id: statue-of-blessings
     name: Statue Of Blessings
+    save: crafted:statueofblessings
     notes: 'Recipe from: Farming Mastery.'
     links:
     - https://stardewvalleywiki.com/Statue_Of_Blessings
   - id: anvil
     name: Anvil
+    save: crafted:anvil
     notes: 'Recipe from: Combat Mastery.'
     links:
     - https://stardewvalleywiki.com/Anvil
   - id: mini-forge
     name: Mini-Forge
+    save: crafted:miniforge
     notes: 'Recipe from: Combat Mastery.'
     links:
     - https://stardewvalleywiki.com/Mini-Forge

@@ -451,10 +451,11 @@ def create_app(
         if not saves.available(mode.save_format()):
             raise HTTPException(400, "save import is not set up on the server")
         length = request.headers.get("content-length")
-        if length is not None and (not length.isdigit() or int(length) > saves.MAX_SAVE_BYTES):
+        limit = saves.max_bytes(mode.save_format())
+        if length is not None and (not length.isdigit() or int(length) > limit):
             raise HTTPException(413, "that file is too big to be a save")
         data = await request.body()
-        if len(data) > saves.MAX_SAVE_BYTES:
+        if len(data) > limit:
             raise HTTPException(413, "that file is too big to be a save")
         profile = user.profile
         try:

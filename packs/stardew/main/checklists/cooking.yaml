@@ -11,322 +11,402 @@ sections:
   items:
   - id: fried-egg
     name: Fried Egg
+    save: cooked:194
     links:
     - https://stardewvalleywiki.com/Fried_Egg
   - id: omelet
     name: Omelet
+    save: cooked:195
     links:
     - https://stardewvalleywiki.com/Omelet
   - id: salad
     name: Salad
+    save: cooked:196
     links:
     - https://stardewvalleywiki.com/Salad
   - id: cheese-cauliflower
     name: Cheese Cauliflower
+    save: cooked:197
     links:
     - https://stardewvalleywiki.com/Cheese_Cauliflower
   - id: baked-fish
     name: Baked Fish
+    save: cooked:198
     links:
     - https://stardewvalleywiki.com/Baked_Fish
   - id: parsnip-soup
     name: Parsnip Soup
+    save: cooked:199
     links:
     - https://stardewvalleywiki.com/Parsnip_Soup
   - id: vegetable-medley
     name: Vegetable Medley
+    save: cooked:200
     links:
     - https://stardewvalleywiki.com/Vegetable_Medley
   - id: complete-breakfast
     name: Complete Breakfast
+    save: cooked:201
     links:
     - https://stardewvalleywiki.com/Complete_Breakfast
   - id: fried-calamari
     name: Fried Calamari
+    save: cooked:202
     links:
     - https://stardewvalleywiki.com/Fried_Calamari
   - id: strange-bun
     name: Strange Bun
+    save: cooked:203
     links:
     - https://stardewvalleywiki.com/Strange_Bun
   - id: lucky-lunch
     name: Lucky Lunch
+    save: cooked:204
     links:
     - https://stardewvalleywiki.com/Lucky_Lunch
   - id: fried-mushroom
     name: Fried Mushroom
+    save: cooked:205
     links:
     - https://stardewvalleywiki.com/Fried_Mushroom
   - id: pizza
     name: Pizza
+    save: cooked:206
     links:
     - https://stardewvalleywiki.com/Pizza
   - id: bean-hotpot
     name: Bean Hotpot
+    save: cooked:207
     links:
     - https://stardewvalleywiki.com/Bean_Hotpot
   - id: glazed-yams
     name: Glazed Yams
+    save: cooked:208
     links:
     - https://stardewvalleywiki.com/Glazed_Yams
   - id: carp-surprise
     name: Carp Surprise
+    save: cooked:209
     links:
     - https://stardewvalleywiki.com/Carp_Surprise
   - id: hashbrowns
     name: Hashbrowns
+    save: cooked:210
     links:
     - https://stardewvalleywiki.com/Hashbrowns
   - id: pancakes
     name: Pancakes
+    save: cooked:211
     links:
     - https://stardewvalleywiki.com/Pancakes
   - id: salmon-dinner
     name: Salmon Dinner
+    save: cooked:212
     links:
     - https://stardewvalleywiki.com/Salmon_Dinner
   - id: fish-taco
     name: Fish Taco
+    save: cooked:213
     links:
     - https://stardewvalleywiki.com/Fish_Taco
   - id: crispy-bass
     name: Crispy Bass
+    save: cooked:214
     links:
     - https://stardewvalleywiki.com/Crispy_Bass
   - id: pepper-poppers
     name: Pepper Poppers
+    save: cooked:215
     links:
     - https://stardewvalleywiki.com/Pepper_Poppers
   - id: bread
     name: Bread
+    save: cooked:216
     links:
     - https://stardewvalleywiki.com/Bread
   - id: tom-kha-soup
     name: Tom Kha Soup
+    save: cooked:218
     links:
     - https://stardewvalleywiki.com/Tom_Kha_Soup
   - id: trout-soup
     name: Trout Soup
+    save: cooked:219
     links:
     - https://stardewvalleywiki.com/Trout_Soup
   - id: chocolate-cake
     name: Chocolate Cake
+    save: cooked:220
     links:
     - https://stardewvalleywiki.com/Chocolate_Cake
   - id: pink-cake
     name: Pink Cake
+    save: cooked:221
     links:
     - https://stardewvalleywiki.com/Pink_Cake
   - id: rhubarb-pie
     name: Rhubarb Pie
+    save: cooked:222
     links:
     - https://stardewvalleywiki.com/Rhubarb_Pie
   - id: cookie
     name: Cookie
+    save: cooked:223
     links:
     - https://stardewvalleywiki.com/Cookie
   - id: spaghetti
     name: Spaghetti
+    save: cooked:224
     links:
     - https://stardewvalleywiki.com/Spaghetti
   - id: fried-eel
     name: Fried Eel
+    save: cooked:225
     links:
     - https://stardewvalleywiki.com/Fried_Eel
   - id: spicy-eel
     name: Spicy Eel
+    save: cooked:226
     links:
     - https://stardewvalleywiki.com/Spicy_Eel
   - id: sashimi
     name: Sashimi
+    save: cooked:227
     links:
     - https://stardewvalleywiki.com/Sashimi
   - id: maki-roll
     name: Maki Roll
+    save: cooked:228
     links:
     - https://stardewvalleywiki.com/Maki_Roll
   - id: tortilla
     name: Tortilla
+    save: cooked:229
     links:
     - https://stardewvalleywiki.com/Tortilla
   - id: red-plate
     name: Red Plate
+    save: cooked:230
     links:
     - https://stardewvalleywiki.com/Red_Plate
   - id: eggplant-parmesan
     name: Eggplant Parmesan
+    save: cooked:231
     links:
     - https://stardewvalleywiki.com/Eggplant_Parmesan
   - id: rice-pudding
     name: Rice Pudding
+    save: cooked:232
     links:
     - https://stardewvalleywiki.com/Rice_Pudding
   - id: ice-cream
     name: Ice Cream
+    save: cooked:233
     links:
     - https://stardewvalleywiki.com/Ice_Cream
   - id: blueberry-tart
     name: Blueberry Tart
+    save: cooked:234
     links:
     - https://stardewvalleywiki.com/Blueberry_Tart
   - id: autumns-bounty
     name: Autumn's Bounty
+    save: cooked:235
     links:
     - https://stardewvalleywiki.com/Autumn's_Bounty
   - id: pumpkin-soup
     name: Pumpkin Soup
+    save: cooked:236
     links:
     - https://stardewvalleywiki.com/Pumpkin_Soup
   - id: super-meal
     name: Super Meal
+    save: cooked:237
     links:
     - https://stardewvalleywiki.com/Super_Meal
   - id: cranberry-sauce
     name: Cranberry Sauce
+    save: cooked:238
     links:
     - https://stardewvalleywiki.com/Cranberry_Sauce
   - id: stuffing
     name: Stuffing
+    save: cooked:239
     links:
     - https://stardewvalleywiki.com/Stuffing
   - id: farmers-lunch
     name: Farmer's Lunch
+    save: cooked:240
     links:
     - https://stardewvalleywiki.com/Farmer's_Lunch
   - id: survival-burger
     name: Survival Burger
+    save: cooked:241
     links:
     - https://stardewvalleywiki.com/Survival_Burger
   - id: dish-o-the-sea
     name: Dish O' The Sea
+    save: cooked:242
     links:
     - https://stardewvalleywiki.com/Dish_O'_The_Sea
   - id: miners-treat
     name: Miner's Treat
+    save: cooked:243
     links:
     - https://stardewvalleywiki.com/Miner's_Treat
   - id: roots-platter
     name: Roots Platter
+    save: cooked:244
     links:
     - https://stardewvalleywiki.com/Roots_Platter
   - id: triple-shot-espresso
     name: Triple Shot Espresso
+    save: cooked:253
     links:
     - https://stardewvalleywiki.com/Triple_Shot_Espresso
   - id: seafoam-pudding
     name: Seafoam Pudding
+    save: cooked:265
     links:
     - https://stardewvalleywiki.com/Seafoam_Pudding
   - id: algae-soup
     name: Algae Soup
+    save: cooked:456
     links:
     - https://stardewvalleywiki.com/Algae_Soup
   - id: pale-broth
     name: Pale Broth
+    save: cooked:457
     links:
     - https://stardewvalleywiki.com/Pale_Broth
   - id: plum-pudding
     name: Plum Pudding
+    save: cooked:604
     links:
     - https://stardewvalleywiki.com/Plum_Pudding
   - id: artichoke-dip
     name: Artichoke Dip
+    save: cooked:605
     links:
     - https://stardewvalleywiki.com/Artichoke_Dip
   - id: stir-fry
     name: Stir Fry
+    save: cooked:606
     links:
     - https://stardewvalleywiki.com/Stir_Fry
   - id: roasted-hazelnuts
     name: Roasted Hazelnuts
+    save: cooked:607
     links:
     - https://stardewvalleywiki.com/Roasted_Hazelnuts
   - id: pumpkin-pie
     name: Pumpkin Pie
+    save: cooked:608
     links:
     - https://stardewvalleywiki.com/Pumpkin_Pie
   - id: radish-salad
     name: Radish Salad
+    save: cooked:609
     links:
     - https://stardewvalleywiki.com/Radish_Salad
   - id: fruit-salad
     name: Fruit Salad
+    save: cooked:610
     links:
     - https://stardewvalleywiki.com/Fruit_Salad
   - id: blackberry-cobbler
     name: Blackberry Cobbler
+    save: cooked:611
     links:
     - https://stardewvalleywiki.com/Blackberry_Cobbler
   - id: cranberry-candy
     name: Cranberry Candy
+    save: cooked:612
     links:
     - https://stardewvalleywiki.com/Cranberry_Candy
   - id: bruschetta
     name: Bruschetta
+    save: cooked:618
     links:
     - https://stardewvalleywiki.com/Bruschetta
   - id: coleslaw
     name: Coleslaw
+    save: cooked:648
     links:
     - https://stardewvalleywiki.com/Coleslaw
   - id: fiddlehead-risotto
     name: Fiddlehead Risotto
+    save: cooked:649
     links:
     - https://stardewvalleywiki.com/Fiddlehead_Risotto
   - id: poppyseed-muffin
     name: Poppyseed Muffin
+    save: cooked:651
     links:
     - https://stardewvalleywiki.com/Poppyseed_Muffin
   - id: chowder
     name: Chowder
+    save: cooked:727
     links:
     - https://stardewvalleywiki.com/Chowder
   - id: fish-stew
     name: Fish Stew
+    save: cooked:728
     links:
     - https://stardewvalleywiki.com/Fish_Stew
   - id: escargot
     name: Escargot
+    save: cooked:729
     links:
     - https://stardewvalleywiki.com/Escargot
   - id: lobster-bisque
     name: Lobster Bisque
+    save: cooked:730
     links:
     - https://stardewvalleywiki.com/Lobster_Bisque
   - id: maple-bar
     name: Maple Bar
+    save: cooked:731
     links:
     - https://stardewvalleywiki.com/Maple_Bar
   - id: crab-cakes
     name: Crab Cakes
+    save: cooked:732
     links:
     - https://stardewvalleywiki.com/Crab_Cakes
   - id: shrimp-cocktail
     name: Shrimp Cocktail
+    save: cooked:733
     links:
     - https://stardewvalleywiki.com/Shrimp_Cocktail
   - id: ginger-ale
     name: Ginger Ale
+    save: cooked:903
     links:
     - https://stardewvalleywiki.com/Ginger_Ale
   - id: banana-pudding
     name: Banana Pudding
+    save: cooked:904
     links:
     - https://stardewvalleywiki.com/Banana_Pudding
   - id: mango-sticky-rice
     name: Mango Sticky Rice
+    save: cooked:905
     links:
     - https://stardewvalleywiki.com/Mango_Sticky_Rice
   - id: poi
     name: Poi
+    save: cooked:906
     links:
     - https://stardewvalleywiki.com/Poi
   - id: tropical-curry
     name: Tropical Curry
+    save: cooked:907
     links:
     - https://stardewvalleywiki.com/Tropical_Curry
   - id: squid-ink-ravioli
     name: Squid Ink Ravioli
+    save: cooked:921
     links:
     - https://stardewvalleywiki.com/Squid_Ink_Ravioli
   - id: moss-soup

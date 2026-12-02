@@ -4,6 +4,8 @@ name: Stardew Valley
 platforms:
   steam:
     app_id: 413150
+  save:
+    format: stardew   # cairn/saves.py; plain XML, nothing to configure
 
 sources:
   - name: Stardew Valley Wiki

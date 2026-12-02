@@ -35,3 +35,5 @@ What was taken:
 49 achievements (2 hidden) from Steam's `GetSchemaForGame` for app 413150, generated with
 `tools/import_steam_achievements.py packs/stardew/main` (no filter: the game has one mode). API
 names are mostly bare numbers (`a0`, `1`, ... `44`), so their item ids are too.
+
+Save links use object ids from the Modding:Objects page, revision 130790 (same licence; ids are facts about the game). See [stardew-save-format.md](stardew-save-format.md).

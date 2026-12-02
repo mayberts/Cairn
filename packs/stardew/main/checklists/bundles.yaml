@@ -11,18 +11,22 @@ sections:
   items:
   - id: spring-foraging-bundle-wild-horseradish
     name: Wild Horseradish
+    save: bundle:springforaging:16
     links:
     - https://stardewvalleywiki.com/Wild_Horseradish
   - id: spring-foraging-bundle-daffodil
     name: Daffodil
+    save: bundle:springforaging:18
     links:
     - https://stardewvalleywiki.com/Daffodil
   - id: spring-foraging-bundle-leek
     name: Leek
+    save: bundle:springforaging:20
     links:
     - https://stardewvalleywiki.com/Leek
   - id: spring-foraging-bundle-dandelion
     name: Dandelion
+    save: bundle:springforaging:22
     links:
     - https://stardewvalleywiki.com/Dandelion
 - id: summer-foraging-bundle
@@ -30,14 +34,17 @@ sections:
   items:
   - id: summer-foraging-bundle-grape
     name: Grape
+    save: bundle:summerforaging:398
     links:
     - https://stardewvalleywiki.com/Grape
   - id: summer-foraging-bundle-spice-berry
     name: Spice Berry
+    save: bundle:summerforaging:396
     links:
     - https://stardewvalleywiki.com/Spice_Berry
   - id: summer-foraging-bundle-sweet-pea
     name: Sweet Pea
+    save: bundle:summerforaging:402
     links:
     - https://stardewvalleywiki.com/Sweet_Pea
 - id: fall-foraging-bundle
@@ -45,18 +52,22 @@ sections:
   items:
   - id: fall-foraging-bundle-common-mushroom
     name: Common Mushroom
+    save: bundle:fallforaging:404
     links:
     - https://stardewvalleywiki.com/Common_Mushroom
   - id: fall-foraging-bundle-wild-plum
     name: Wild Plum
+    save: bundle:fallforaging:406
     links:
     - https://stardewvalleywiki.com/Wild_Plum
   - id: fall-foraging-bundle-hazelnut
     name: Hazelnut
+    save: bundle:fallforaging:408
     links:
     - https://stardewvalleywiki.com/Hazelnut
   - id: fall-foraging-bundle-blackberry
     name: Blackberry
+    save: bundle:fallforaging:410
     links:
     - https://stardewvalleywiki.com/Blackberry
 - id: winter-foraging-bundle
@@ -64,18 +75,22 @@ sections:
   items:
   - id: winter-foraging-bundle-winter-root
     name: Winter Root
+    save: bundle:winterforaging:412
     links:
     - https://stardewvalleywiki.com/Winter_Root
   - id: winter-foraging-bundle-crystal-fruit
     name: Crystal Fruit
+    save: bundle:winterforaging:414
     links:
     - https://stardewvalleywiki.com/Crystal_Fruit
   - id: winter-foraging-bundle-snow-yam
     name: Snow Yam
+    save: bundle:winterforaging:416
     links:
     - https://stardewvalleywiki.com/Snow_Yam
   - id: winter-foraging-bundle-crocus
     name: Crocus
+    save: bundle:winterforaging:418
     links:
     - https://stardewvalleywiki.com/Crocus
 - id: construction-bundle
@@ -83,18 +98,22 @@ sections:
   items:
   - id: construction-bundle-wood
     name: Wood ×99
+    save: bundle:construction:388
     links:
     - https://stardewvalleywiki.com/Wood
   - id: construction-bundle-wood-2
     name: Wood ×99
+    save: bundle:construction:388#2
     links:
     - https://stardewvalleywiki.com/Wood
   - id: construction-bundle-stone
     name: Stone ×99
+    save: bundle:construction:390
     links:
     - https://stardewvalleywiki.com/Stone
   - id: construction-bundle-hardwood
     name: Hardwood ×10
+    save: bundle:construction:709
     links:
     - https://stardewvalleywiki.com/Hardwood
 - id: exotic-foraging-bundle
@@ -102,38 +121,47 @@ sections:
   items:
   - id: exotic-foraging-bundle-coconut
     name: Coconut
+    save: bundle:exoticforaging:88
     links:
     - https://stardewvalleywiki.com/Coconut
   - id: exotic-foraging-bundle-cactus-fruit
     name: Cactus Fruit
+    save: bundle:exoticforaging:90
     links:
     - https://stardewvalleywiki.com/Cactus_Fruit
   - id: exotic-foraging-bundle-cave-carrot
     name: Cave Carrot
+    save: bundle:exoticforaging:78
     links:
     - https://stardewvalleywiki.com/Cave_Carrot
   - id: exotic-foraging-bundle-red-mushroom
     name: Red Mushroom
+    save: bundle:exoticforaging:420
     links:
     - https://stardewvalleywiki.com/Red_Mushroom
   - id: exotic-foraging-bundle-purple-mushroom
     name: Purple Mushroom
+    save: bundle:exoticforaging:422
     links:
     - https://stardewvalleywiki.com/Purple_Mushroom
   - id: exotic-foraging-bundle-maple-syrup
     name: Maple Syrup
+    save: bundle:exoticforaging:724
     links:
     - https://stardewvalleywiki.com/Maple_Syrup
   - id: exotic-foraging-bundle-oak-resin
     name: Oak Resin
+    save: bundle:exoticforaging:725
     links:
     - https://stardewvalleywiki.com/Oak_Resin
   - id: exotic-foraging-bundle-pine-tar
     name: Pine Tar
+    save: bundle:exoticforaging:726
     links:
     - https://stardewvalleywiki.com/Pine_Tar
   - id: exotic-foraging-bundle-morel
     name: Morel
+    save: bundle:exoticforaging:257
     links:
     - https://stardewvalleywiki.com/Morel
 - id: spring-crops-bundle
@@ -141,18 +169,22 @@ sections:
   items:
   - id: spring-crops-bundle-parsnip
     name: Parsnip
+    save: bundle:springcrops:24
     links:
     - https://stardewvalleywiki.com/Parsnip
   - id: spring-crops-bundle-green-bean
     name: Green Bean
+    save: bundle:springcrops:188
     links:
     - https://stardewvalleywiki.com/Green_Bean
   - id: spring-crops-bundle-cauliflower
     name: Cauliflower
+    save: bundle:springcrops:190
     links:
     - https://stardewvalleywiki.com/Cauliflower
   - id: spring-crops-bundle-potato
     name: Potato
+    save: bundle:springcrops:192
     links:
     - https://stardewvalleywiki.com/Potato
 - id: summer-crops-bundle
@@ -160,18 +192,22 @@ sections:
   items:
   - id: summer-crops-bundle-tomato
     name: Tomato
+    save: bundle:summercrops:256
     links:
     - https://stardewvalleywiki.com/Tomato
   - id: summer-crops-bundle-hot-pepper
     name: Hot Pepper
+    save: bundle:summercrops:260
     links:
     - https://stardewvalleywiki.com/Hot_Pepper
   - id: summer-crops-bundle-blueberry
     name: Blueberry
+    save: bundle:summercrops:258
     links:
     - https://stardewvalleywiki.com/Blueberry
   - id: summer-crops-bundle-melon
     name: Melon
+    save: bundle:summercrops:254
     links:
     - https://stardewvalleywiki.com/Melon
 - id: fall-crops-bundle
@@ -179,18 +215,22 @@ sections:
   items:
   - id: fall-crops-bundle-corn
     name: Corn
+    save: bundle:fallcrops:270
     links:
     - https://stardewvalleywiki.com/Corn
   - id: fall-crops-bundle-eggplant
     name: Eggplant
+    save: bundle:fallcrops:272
     links:
     - https://stardewvalleywiki.com/Eggplant
   - id: fall-crops-bundle-pumpkin
     name: Pumpkin
+    save: bundle:fallcrops:276
     links:
     - https://stardewvalleywiki.com/Pumpkin
   - id: fall-crops-bundle-yam
     name: Yam
+    save: bundle:fallcrops:280
     links:
     - https://stardewvalleywiki.com/Yam
 - id: animal-bundle
@@ -198,26 +238,32 @@ sections:
   items:
   - id: animal-bundle-large-milk
     name: Large Milk
+    save: bundle:animal:186
     links:
     - https://stardewvalleywiki.com/Large_Milk
   - id: animal-bundle-large-brown-egg
     name: Large Brown Egg
+    save: bundle:animal:182
     links:
     - https://stardewvalleywiki.com/Large_Brown_Egg
   - id: animal-bundle-large-egg
     name: Large Egg
+    save: bundle:animal:174
     links:
     - https://stardewvalleywiki.com/Large_Egg
   - id: animal-bundle-large-goat-milk
     name: Large Goat Milk
+    save: bundle:animal:438
     links:
     - https://stardewvalleywiki.com/Large_Goat_Milk
   - id: animal-bundle-wool
     name: Wool
+    save: bundle:animal:440
     links:
     - https://stardewvalleywiki.com/Wool
   - id: animal-bundle-duck-egg
     name: Duck Egg
+    save: bundle:animal:442
     links:
     - https://stardewvalleywiki.com/Duck_Egg
 - id: artisan-bundle
@@ -225,50 +271,62 @@ sections:
   items:
   - id: artisan-bundle-truffle-oil
     name: Truffle Oil
+    save: bundle:artisan:432
     links:
     - https://stardewvalleywiki.com/Truffle_Oil
   - id: artisan-bundle-cloth
     name: Cloth
+    save: bundle:artisan:428
     links:
     - https://stardewvalleywiki.com/Cloth
   - id: artisan-bundle-goat-cheese
     name: Goat Cheese
+    save: bundle:artisan:426
     links:
     - https://stardewvalleywiki.com/Goat_Cheese
   - id: artisan-bundle-cheese
     name: Cheese
+    save: bundle:artisan:424
     links:
     - https://stardewvalleywiki.com/Cheese
   - id: artisan-bundle-honey
     name: Honey
+    save: bundle:artisan:340
     links:
     - https://stardewvalleywiki.com/Honey
   - id: artisan-bundle-jelly
     name: Jelly
+    save: bundle:artisan:344
     links:
     - https://stardewvalleywiki.com/Jelly
   - id: artisan-bundle-apple
     name: Apple
+    save: bundle:artisan:613
     links:
     - https://stardewvalleywiki.com/Apple
   - id: artisan-bundle-apricot
     name: Apricot
+    save: bundle:artisan:634
     links:
     - https://stardewvalleywiki.com/Apricot
   - id: artisan-bundle-orange
     name: Orange
+    save: bundle:artisan:635
     links:
     - https://stardewvalleywiki.com/Orange
   - id: artisan-bundle-peach
     name: Peach
+    save: bundle:artisan:636
     links:
     - https://stardewvalleywiki.com/Peach
   - id: artisan-bundle-pomegranate
     name: Pomegranate
+    save: bundle:artisan:637
     links:
     - https://stardewvalleywiki.com/Pomegranate
   - id: artisan-bundle-cherry
     name: Cherry
+    save: bundle:artisan:638
     links:
     - https://stardewvalleywiki.com/Cherry
 - id: river-fish-bundle
@@ -276,18 +334,22 @@ sections:
   items:
   - id: river-fish-bundle-sunfish
     name: Sunfish
+    save: bundle:riverfish:145
     links:
     - https://stardewvalleywiki.com/Sunfish
   - id: river-fish-bundle-catfish
     name: Catfish
+    save: bundle:riverfish:143
     links:
     - https://stardewvalleywiki.com/Catfish
   - id: river-fish-bundle-shad
     name: Shad
+    save: bundle:riverfish:706
     links:
     - https://stardewvalleywiki.com/Shad
   - id: river-fish-bundle-tiger-trout
     name: Tiger Trout
+    save: bundle:riverfish:699
     links:
     - https://stardewvalleywiki.com/Tiger_Trout
 - id: lake-fish-bundle
@@ -295,18 +357,22 @@ sections:
   items:
   - id: lake-fish-bundle-largemouth-bass
     name: Largemouth Bass
+    save: bundle:lakefish:136
     links:
     - https://stardewvalleywiki.com/Largemouth_Bass
   - id: lake-fish-bundle-carp
     name: Carp
+    save: bundle:lakefish:142
     links:
     - https://stardewvalleywiki.com/Carp
   - id: lake-fish-bundle-bullhead
     name: Bullhead
+    save: bundle:lakefish:700
     links:
     - https://stardewvalleywiki.com/Bullhead
   - id: lake-fish-bundle-sturgeon
     name: Sturgeon
+    save: bundle:lakefish:698
     links:
     - https://stardewvalleywiki.com/Sturgeon
 - id: ocean-fish-bundle
@@ -314,18 +380,22 @@ sections:
   items:
   - id: ocean-fish-bundle-sardine
     name: Sardine
+    save: bundle:oceanfish:131
     links:
     - https://stardewvalleywiki.com/Sardine
   - id: ocean-fish-bundle-tuna
     name: Tuna
+    save: bundle:oceanfish:130
     links:
     - https://stardewvalleywiki.com/Tuna
   - id: ocean-fish-bundle-red-snapper
     name: Red Snapper
+    save: bundle:oceanfish:150
     links:
     - https://stardewvalleywiki.com/Red_Snapper
   - id: ocean-fish-bundle-tilapia
     name: Tilapia
+    save: bundle:oceanfish:701
     links:
     - https://stardewvalleywiki.com/Tilapia
 - id: night-fishing-bundle
@@ -333,14 +403,17 @@ sections:
   items:
   - id: night-fishing-bundle-walleye
     name: Walleye
+    save: bundle:nightfishing:140
     links:
     - https://stardewvalleywiki.com/Walleye
   - id: night-fishing-bundle-bream
     name: Bream
+    save: bundle:nightfishing:132
     links:
     - https://stardewvalleywiki.com/Bream
   - id: night-fishing-bundle-eel
     name: Eel
+    save: bundle:nightfishing:148
     links:
     - https://stardewvalleywiki.com/Eel
 - id: crab-pot-bundle
@@ -348,42 +421,52 @@ sections:
   items:
   - id: crab-pot-bundle-lobster
     name: Lobster
+    save: bundle:crabpot:715
     links:
     - https://stardewvalleywiki.com/Lobster
   - id: crab-pot-bundle-crayfish
     name: Crayfish
+    save: bundle:crabpot:716
     links:
     - https://stardewvalleywiki.com/Crayfish
   - id: crab-pot-bundle-crab
     name: Crab
+    save: bundle:crabpot:717
     links:
     - https://stardewvalleywiki.com/Crab
   - id: crab-pot-bundle-cockle
     name: Cockle
+    save: bundle:crabpot:718
     links:
     - https://stardewvalleywiki.com/Cockle
   - id: crab-pot-bundle-mussel
     name: Mussel
+    save: bundle:crabpot:719
     links:
     - https://stardewvalleywiki.com/Mussel
   - id: crab-pot-bundle-shrimp
     name: Shrimp
+    save: bundle:crabpot:720
     links:
     - https://stardewvalleywiki.com/Shrimp
   - id: crab-pot-bundle-snail
     name: Snail
+    save: bundle:crabpot:721
     links:
     - https://stardewvalleywiki.com/Snail
   - id: crab-pot-bundle-periwinkle
     name: Periwinkle
+    save: bundle:crabpot:722
     links:
     - https://stardewvalleywiki.com/Periwinkle
   - id: crab-pot-bundle-oyster
     name: Oyster
+    save: bundle:crabpot:723
     links:
     - https://stardewvalleywiki.com/Oyster
   - id: crab-pot-bundle-clam
     name: Clam
+    save: bundle:crabpot:372
     links:
     - https://stardewvalleywiki.com/Clam
 - id: specialty-fish-bundle
@@ -391,18 +474,22 @@ sections:
   items:
   - id: specialty-fish-bundle-pufferfish
     name: Pufferfish
+    save: bundle:specialtyfish:128
     links:
     - https://stardewvalleywiki.com/Pufferfish
   - id: specialty-fish-bundle-ghostfish
     name: Ghostfish
+    save: bundle:specialtyfish:156
     links:
     - https://stardewvalleywiki.com/Ghostfish
   - id: specialty-fish-bundle-sandfish
     name: Sandfish
+    save: bundle:specialtyfish:164
     links:
     - https://stardewvalleywiki.com/Sandfish
   - id: specialty-fish-bundle-woodskip
     name: Woodskip
+    save: bundle:specialtyfish:734
     links:
     - https://stardewvalleywiki.com/Woodskip
 - id: blacksmiths-bundle
@@ -410,14 +497,17 @@ sections:
   items:
   - id: blacksmiths-bundle-copper-bar
     name: Copper Bar
+    save: bundle:blacksmiths:334
     links:
     - https://stardewvalleywiki.com/Copper_Bar
   - id: blacksmiths-bundle-iron-bar
     name: Iron Bar
+    save: bundle:blacksmiths:335
     links:
     - https://stardewvalleywiki.com/Iron_Bar
   - id: blacksmiths-bundle-gold-bar
     name: Gold Bar
+    save: bundle:blacksmiths:336
     links:
     - https://stardewvalleywiki.com/Gold_Bar
 - id: geologists-bundle
@@ -425,18 +515,22 @@ sections:
   items:
   - id: geologists-bundle-quartz
     name: Quartz
+    save: bundle:geologists:80
     links:
     - https://stardewvalleywiki.com/Quartz
   - id: geologists-bundle-earth-crystal
     name: Earth Crystal
+    save: bundle:geologists:86
     links:
     - https://stardewvalleywiki.com/Earth_Crystal
   - id: geologists-bundle-frozen-tear
     name: Frozen Tear
+    save: bundle:geologists:84
     links:
     - https://stardewvalleywiki.com/Frozen_Tear
   - id: geologists-bundle-fire-quartz
     name: Fire Quartz
+    save: bundle:geologists:82
     links:
     - https://stardewvalleywiki.com/Fire_Quartz
 - id: adventurers-bundle
@@ -444,18 +538,22 @@ sections:
   items:
   - id: adventurers-bundle-slime
     name: Slime ×99
+    save: bundle:adventurers:766
     links:
     - https://stardewvalleywiki.com/Slime
   - id: adventurers-bundle-bat-wing
     name: Bat Wing ×10
+    save: bundle:adventurers:767
     links:
     - https://stardewvalleywiki.com/Bat_Wing
   - id: adventurers-bundle-solar-essence
     name: Solar Essence
+    save: bundle:adventurers:768
     links:
     - https://stardewvalleywiki.com/Solar_Essence
   - id: adventurers-bundle-void-essence
     name: Void Essence
+    save: bundle:adventurers:769
     links:
     - https://stardewvalleywiki.com/Void_Essence
 - id: chefs-bundle
@@ -463,26 +561,32 @@ sections:
   items:
   - id: chefs-bundle-maple-syrup
     name: Maple Syrup
+    save: bundle:chefs:724
     links:
     - https://stardewvalleywiki.com/Maple_Syrup
   - id: chefs-bundle-fiddlehead-fern
     name: Fiddlehead Fern
+    save: bundle:chefs:259
     links:
     - https://stardewvalleywiki.com/Fiddlehead_Fern
   - id: chefs-bundle-truffle
     name: Truffle
+    save: bundle:chefs:430
     links:
     - https://stardewvalleywiki.com/Truffle
   - id: chefs-bundle-poppy
     name: Poppy
+    save: bundle:chefs:376
     links:
     - https://stardewvalleywiki.com/Poppy
   - id: chefs-bundle-maki-roll
     name: Maki Roll
+    save: bundle:chefs:228
     links:
     - https://stardewvalleywiki.com/Maki_Roll
   - id: chefs-bundle-fried-egg
     name: Fried Egg
+    save: bundle:chefs:194
     links:
     - https://stardewvalleywiki.com/Fried_Egg
 - id: dye-bundle
@@ -490,26 +594,32 @@ sections:
   items:
   - id: dye-bundle-red-mushroom
     name: Red Mushroom
+    save: bundle:dye:420
     links:
     - https://stardewvalleywiki.com/Red_Mushroom
   - id: dye-bundle-sea-urchin
     name: Sea Urchin
+    save: bundle:dye:397
     links:
     - https://stardewvalleywiki.com/Sea_Urchin
   - id: dye-bundle-sunflower
     name: Sunflower
+    save: bundle:dye:421
     links:
     - https://stardewvalleywiki.com/Sunflower
   - id: dye-bundle-duck-feather
     name: Duck Feather
+    save: bundle:dye:444
     links:
     - https://stardewvalleywiki.com/Duck_Feather
   - id: dye-bundle-aquamarine
     name: Aquamarine
+    save: bundle:dye:62
     links:
     - https://stardewvalleywiki.com/Aquamarine
   - id: dye-bundle-red-cabbage
     name: Red Cabbage
+    save: bundle:dye:266
     links:
     - https://stardewvalleywiki.com/Red_Cabbage
 - id: field-research-bundle
@@ -517,18 +627,22 @@ sections:
   items:
   - id: field-research-bundle-purple-mushroom
     name: Purple Mushroom
+    save: bundle:fieldresearch:422
     links:
     - https://stardewvalleywiki.com/Purple_Mushroom
   - id: field-research-bundle-nautilus-shell
     name: Nautilus Shell
+    save: bundle:fieldresearch:392
     links:
     - https://stardewvalleywiki.com/Nautilus_Shell
   - id: field-research-bundle-chub
     name: Chub
+    save: bundle:fieldresearch:702
     links:
     - https://stardewvalleywiki.com/Chub
   - id: field-research-bundle-frozen-geode
     name: Frozen Geode
+    save: bundle:fieldresearch:536
     links:
     - https://stardewvalleywiki.com/Frozen_Geode
 - id: fodder-bundle
@@ -536,14 +650,17 @@ sections:
   items:
   - id: fodder-bundle-wheat
     name: Wheat ×10
+    save: bundle:fodder:262
     links:
     - https://stardewvalleywiki.com/Wheat
   - id: fodder-bundle-hay
     name: Hay ×10
+    save: bundle:fodder:178
     links:
     - https://stardewvalleywiki.com/Hay
   - id: fodder-bundle-apple
     name: Apple ×3
+    save: bundle:fodder:613
     links:
     - https://stardewvalleywiki.com/Apple
 - id: enchanters-bundle
@@ -551,18 +668,22 @@ sections:
   items:
   - id: enchanters-bundle-oak-resin
     name: Oak Resin
+    save: bundle:enchanters:725
     links:
     - https://stardewvalleywiki.com/Oak_Resin
   - id: enchanters-bundle-wine
     name: Wine
+    save: bundle:enchanters:348
     links:
     - https://stardewvalleywiki.com/Wine
   - id: enchanters-bundle-rabbits-foot
     name: Rabbit's Foot
+    save: bundle:enchanters:446
     links:
     - https://stardewvalleywiki.com/Rabbit's_Foot
   - id: enchanters-bundle-pomegranate
     name: Pomegranate
+    save: bundle:enchanters:637
     links:
     - https://stardewvalleywiki.com/Pomegranate
 - id: g2500-bundle
@@ -570,18 +691,22 @@ sections:
   items:
   - id: g2500-bundle-2500g
     name: 2500g
+    save: bundle:g2500:-1
 - id: g5000-bundle
   name: 'Vault: g5000 Bundle'
   items:
   - id: g5000-bundle-5000g
     name: 5000g
+    save: bundle:g5000:-1
 - id: g10000-bundle
   name: 'Vault: g10000 Bundle'
   items:
   - id: g10000-bundle-10000g
     name: 10000g
+    save: bundle:g10000:-1
 - id: g25000-bundle
   name: 'Vault: g25000 Bundle'
   items:
   - id: g25000-bundle-25000g
     name: 25000g
+    save: bundle:g25000:-1
