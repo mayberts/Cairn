@@ -40,6 +40,13 @@ maps:                          # optional; a game with no maps is checklist-only
     zoom: 3
     min_zoom: 2
     max_zoom: 7
+    styles:                    # optional, tile maps only: other looks for the same pyramid,
+      - id: sepia              # picked under the map controls ("Default" is the tiles above)
+        name: Sepia
+        background: "#2b2419"  # optional: shown where there are no tiles
+        tiles:
+          url: https://.../sepia/{z}/{x}/{y}.png   # or a path inside assets/
+          attribution: ...
 
   - id: farm
     name: Farm
@@ -54,6 +61,20 @@ Positions use Leaflet's `CRS.Simple` and are written `[lat, lng]` in the map's o
 
 - **Tile maps:** the tile pyramid's units. For RDR2 these match jeanropke's data.
 - **Image maps:** pixels with the origin at the image's top-left corner, written `[-y, x]`. The image spans `[[-height, 0], [0, width]]`.
+
+### map-styles.yaml (local only)
+
+A game folder in a server's data volume can also hold `map-styles.yaml`: more styles for its tile maps, for tiles that are fine to use at home but not to publish. Pack upgrades never ship or replace it, and a mistake in it is logged and skipped rather than stopping the game from loading. It maps a map id to a list of styles in the format above:
+
+```yaml
+world:
+  - id: dark
+    name: Dark
+    background: "#3d3d3d"
+    tiles: {url: "rdomap/darkmode/{z}/{x}_{y}.webp", attribution: "..."}
+```
+
+`tools/add_rdomap_styles.py` writes one for RDR2. Never commit these files (`.gitignore` covers `packs/*/map-styles.yaml` and `packs/*/assets/rdomap/`).
 
 Image files for commercial games are usually copyrighted. Leave them out of the repo: add them to `assets/` in your own data volume, or point at a URL you are allowed to use.
 

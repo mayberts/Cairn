@@ -64,6 +64,8 @@ class MapDef:
     max_zoom: float
     attribution: str = ""
     tile_bounds: list[list[float]] | None = None  # tiles only: area that has tiles
+    # tiles only: other looks for the same map, picked in the UI ({id, name, url, attribution, background})
+    styles: list[dict[str, str]] = field(default_factory=list)
 
     def contains(self, lat: float, lng: float) -> bool:
         (s, w), (n, e) = self.bounds
@@ -283,9 +285,64 @@ class Game:
 
 def _map_api(game: Game, m: MapDef) -> dict[str, Any]:
     d = asdict(m)
-    if m.kind == "image" and not re.match(r"^https?://", m.url):
+    if not re.match(r"^https?://", m.url):
         d["url"] = f"/api/games/{game.id}/assets/{m.url}"
+    d["styles"] = [{**s, "url": s["url"] if re.match(r"^https?://", s["url"]) else f"/api/games/{game.id}/assets/{s['url']}"}
+                   for s in m.styles]
     return d
+
+
+STYLE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+
+
+def _load_style(raw: Any, where: str) -> tuple[dict[str, str] | None, str | None]:
+    """One map style: ({id, name, url, attribution, background}, None) or (None, problem)."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("id"), str) or not STYLE_ID_RE.match(raw["id"]):
+        return None, f"{where}: a style needs an id (lower case letters, digits, - or _)"
+    tiles = raw.get("tiles")
+    if not isinstance(tiles, dict) or not isinstance(tiles.get("url"), str):
+        return None, f"{where} style {raw['id']!r}: tiles.url is required"
+    url = tiles["url"]
+    if not re.match(r"^https?://", url) and (url.startswith("/") or ".." in Path(url).parts):
+        return None, f"{where} style {raw['id']!r}: tiles.url must be http(s) or a path inside assets/"
+    background = str(raw.get("background") or "")
+    if background and not re.fullmatch(r"#[0-9a-fA-F]{3,8}", background):
+        return None, f"{where} style {raw['id']!r}: background must be a #hex colour"
+    return {"id": raw["id"], "name": str(raw.get("name") or raw["id"]), "url": url,
+            "attribution": str(tiles.get("attribution") or ""), "background": background}, None
+
+
+LOCAL_STYLES_FILE = "map-styles.yaml"
+
+
+def _add_local_styles(path: Path, maps: dict[str, "MapDef"]) -> None:
+    """Map styles from the game's map-styles.yaml: a file only the server's own data
+    volume has (pack upgrades never ship or replace it), for tiles that are fine to use
+    at home but not to publish. Problems are logged and skipped, never fatal."""
+    file = path / LOCAL_STYLES_FILE
+    if not file.is_file():
+        return
+    try:
+        raw = _read_yaml(file) or {}
+    except yaml.YAMLError as e:
+        log.warning("%s: not valid YAML, ignored: %s", file, e)
+        return
+    if not isinstance(raw, dict):
+        log.warning("%s: must map a map id to a list of styles; ignored", file)
+        return
+    for map_id, styles in raw.items():
+        m = maps.get(map_id)
+        if m is None or m.kind != "tiles" or not isinstance(styles, list):
+            log.warning("%s: %r is not a tiled map of this game (or has no style list); skipped", file, map_id)
+            continue
+        for s in styles:
+            style, problem = _load_style(s, f"{file.name} map {map_id!r}")
+            if problem:
+                log.warning("%s", problem)
+            elif style["id"] in {"default", *(x["id"] for x in m.styles)}:
+                log.warning("%s: map %r already has a style %r; skipped", file, map_id, style["id"])
+            else:
+                m.styles.append(style)
 
 
 # ---------------------------------------------------------------- loading
@@ -338,6 +395,15 @@ def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
         if tile_bounds is not None and not _is_bounds(tile_bounds):
             problems.append(f"{where}: tiles.bounds must be [[lat, lng], [lat, lng]]")
             return None
+        styles = []
+        for s in raw.get("styles") or []:
+            style, problem = _load_style(s, where)
+            if problem:
+                problems.append(problem)
+            elif style["id"] == "default" or style["id"] in {x["id"] for x in styles}:
+                problems.append(f"{where}: duplicate style id {style['id']!r}")
+            else:
+                styles.append(style)
         return MapDef(
             id=mid,
             name=name,
@@ -350,6 +416,7 @@ def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
             zoom=raw.get("zoom", 0),
             min_zoom=raw.get("min_zoom", 0),
             max_zoom=raw.get("max_zoom", 5),
+            styles=styles,
         )
 
     # Single image. Positions are pixels with the origin at the top-left:
@@ -672,6 +739,7 @@ def load_game(path: Path) -> Game:
             problems.append(f"duplicate map id {m.id!r}")
         else:
             maps[m.id] = m
+    _add_local_styles(path, maps)
 
     game = Game(
         id=str(game_id),
