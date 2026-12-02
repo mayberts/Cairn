@@ -16,7 +16,10 @@
 <body>
   <aside id="sidebar">
     <header>
-      <h1><img class="logo" src="icons/logo-mark.svg" alt="" width="20" height="27">Cairn</h1>
+      <div class="brand">
+        <h1><img class="logo" src="icons/logo-mark.svg" alt="" width="20" height="27">Cairn</h1>
+        <button type="button" id="sidebar-hide" aria-label="Hide the sidebar" title="Hide the sidebar" aria-controls="sidebar">«</button>
+      </div>
       <div id="me" hidden>
         <img id="me-avatar" alt="" width="24" height="24">
         <span id="me-name"></span>
@@ -92,7 +95,7 @@
       <div id="sources"></div>
     </footer>
   </aside>
-  <button type="button" id="sidebar-toggle" aria-label="Toggle sidebar" aria-controls="sidebar">☰</button>
+  <button type="button" id="sidebar-toggle" aria-label="Show the sidebar" aria-controls="sidebar">☰</button>
   <main id="map"></main>
   <main id="no-map" hidden>
     <p>This game has no map. Its progress is tracked in the sidebar.</p>

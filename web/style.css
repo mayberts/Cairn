@@ -40,8 +40,10 @@ body { display: flex; }
 #no-map { flex: 1; display: grid; place-items: center; color: var(--muted); padding: 16px; text-align: center; }
 #map.editing, #map.editing .leaflet-interactive { cursor: crosshair; }
 
+header .brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+#sidebar-hide { padding: 2px 9px; font-size: 16px; line-height: 1.2; }
 header h1 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 20px;
   letter-spacing: .08em;
   color: var(--accent);
@@ -209,8 +211,13 @@ footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
   line-height: 1.2;
   box-shadow: 0 1px 4px #0008;
 }
+/* The floating button only shows while the sidebar is hidden; the sidebar has its own « button. */
 @media (min-width: 701px) {
   body.sidebar-collapsed #sidebar { display: none; }
+  body:not(.sidebar-collapsed) #sidebar-toggle { display: none; }
+}
+@media (max-width: 700px) {
+  body.sidebar-open #sidebar-toggle { display: none; }
 }
 
 /* Leaflet popups */
