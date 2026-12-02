@@ -7,8 +7,8 @@ Checked 2026-11-30 against a shallow clone of https://github.com/jeanropke/RDR2C
 - `LICENSE` is the Unlicense, a public domain dedication covering the repository, including `data/` (coordinates) and `langs/` (strings). Cairn imports only those.
 - **Map tiles are not covered.** `assets/js/map.js` defines four tile layers:
   - default: `https://s.rsg.sc/sc/images/games/RDR2/map/game/{z}/{x}/{y}.jpg`, Rockstar's own web map tiles, credited to Rockstar Games;
-  - "detailed": hosted on a jeanropke CDN but credited to rdr2map.com (MapGenie), which is proprietary. **Do not use.**
-  - "dark" and "black": community tiles credited to TDLCTV and AdamNortonUK, licence unknown. RDOMap's README offers them for download in one archive (`https://map-tiles.b-cdn.net/files/rdr3%20tiles%20-%20webp.zip`, 120 MB: `webp/{black,darkmode,detailed}/{z}/{x}_{y}.webp`, zoom 1-7, 9,729 tiles each). `tools/add_rdomap_styles.py` copies only `darkmode` and `black` into one server's data volume, for personal use, and never `detailed`; nothing from the archive is committed.
+  - "detailed": hosted on a jeanropke CDN but credited to rdr2map.com (MapGenie), which is proprietary. **Never commit or publish.** At the owner's decision (2026-12-02), `tools/add_rdomap_styles.py --detailed` may copy them into one server's own data volume for personal use, credited to rdr2map.com; off by default.
+  - "dark" and "black": community tiles credited to TDLCTV and AdamNortonUK, licence unknown. RDOMap's README offers them for download in one archive (`https://map-tiles.b-cdn.net/files/rdr3%20tiles%20-%20webp.zip`, 120 MB: `webp/{black,darkmode,detailed}/{z}/{x}_{y}.webp`, zoom 1-7, 9,729 tiles each). `tools/add_rdomap_styles.py` copies `darkmode` and `black` (and `detailed` only with `--detailed`) into one server's data volume, for personal use; nothing from the archive is committed.
 - Cairn links to Rockstar's tiles at runtime and stores none in the repo.
 
 ## Coverage: Red Dead Online, not story mode

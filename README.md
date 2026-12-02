@@ -160,7 +160,9 @@ The RDR2 packs load Rockstar's own web map tiles from `s.rsg.sc` in your browser
 uv run python tools/add_rdomap_styles.py /path/to/cairn-data/packs --cache /tmp/rdomap-cache
 ```
 
-Restart Cairn afterwards. The tiles and `rdr2/map-styles.yaml` stay in your data volume; pack upgrades leave them alone. Never commit or publish them. The archive's "Detailed" tiles are rdr2map.com's and are never copied.
+Restart Cairn afterwards. The tiles and `rdr2/map-styles.yaml` stay in your data volume; pack upgrades leave them alone. Never commit or publish them.
+
+Add `--detailed` to also copy the archive's **Detailed** tiles. Those are rdr2map.com's (MapGenie), whose terms don't allow reuse, so this is your own call, for your own server only; the style is credited to rdr2map.com on the map. Running the tool again without `--detailed` removes them.
 
 ## Development
 
