@@ -1429,3 +1429,14 @@ def test_undead_nightmare_quest_slots_tick_its_missions(tmp_path, monkeypatch):
         "check:missions/american-imperialism", "check:missions/birth-of-the-conservation-movement",
         "check:missions/love-in-the-time-of-plague", "check:missions/paternal-pride",
     ]
+
+
+def test_rdr1_strangers_tick_from_quest_slots(tmp_path, monkeypatch):
+    """A Stranger ticks once its strand's last quest slot is done, not before."""
+    key = bytes(range(32, 64))
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    save = make_rdr1_save(key, [1], quests=[43, 44, 45, 46])  # Jenny's strand done; Eva in Peril half done
+    r = c.post("/api/games/rdr1/modes/story/sync/save", content=save, headers={"X-Save-Name": "RDR2SAVE0.SAV"})
+    assert r.status_code == 200, r.text
+    assert sorted(r.json()["added"]) == ["check:story/exodus-in-america", "check:strangers/jennys-faith"]

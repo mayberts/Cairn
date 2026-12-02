@@ -108,8 +108,8 @@ The decompiled Xbox 360 Game of the Year scripts (Red-Mods/RDR2-Decompiled-Scrip
   - **Confirmed by a save:** only "Love in the Time of Plague".
   - **Read from the game's logic:** the strand slots.
   - **Inferred from that order:** deeds 2–4.
-- **Story saves** have the same quest slots. Cairn reports them as `quest:<n>` for mapping Strangers later; they aren't linked yet.
+- **Story saves** have the same quest slots (`quest:<n>`). The story's quest table (in `rdr2init`, the same global) holds the 19 Strangers as strands over slots 0–76. Each strand's giver and subject match exactly one wiki Stranger: CANNIBAL is American Appetites, HORSELOVE is Who Are You to Judge? (Jeb's "love" is his horse), KILLERPIMP is Eva in Peril, ABANDONED is Flowers for a Lady. Each is linked by its last slot (`STRANGER_SAVE` in `tools/import_rdr1_missions.py`). None is confirmed by a save yet: the owner's story saves have no Strangers done.
 
 ## Not done yet
 
-Strangers, the rest of Undead Nightmare, outfits, gang hideouts, bounties, treasure, herbs and challenges. The way to map each is the same: compare saves from before and after a known event.
+Outfits, gang hideouts, bounties, treasure, herbs and challenges. The way to map each is the same: compare saves from before and after a known event.

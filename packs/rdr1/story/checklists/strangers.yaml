@@ -12,78 +12,97 @@ sections:
   items:
   - id: american-appetites
     name: American Appetites
+    save: quest:20
     links:
     - https://reddead.fandom.com/wiki/American_Appetites
   - id: american-lobbyist
     name: American Lobbyist
+    save: quest:59
     links:
     - https://reddead.fandom.com/wiki/American_Lobbyist
   - id: aztec-gold
     name: Aztec Gold
+    save: quest:9
     links:
     - https://reddead.fandom.com/wiki/Aztec_Gold
   - id: california
     name: California
+    save: quest:14
     links:
     - https://reddead.fandom.com/wiki/California
   - id: deadalus-and-son
     name: Deadalus and Son
+    save: quest:37
     links:
     - https://reddead.fandom.com/wiki/Deadalus_and_Son
   - id: eva-in-peril
     name: Eva in Peril
+    save: quest:48
     links:
     - https://reddead.fandom.com/wiki/Eva_in_Peril
   - id: flowers-for-a-lady
     name: Flowers for a Lady
+    save: quest:3
     links:
     - https://reddead.fandom.com/wiki/Flowers_for_a_Lady
   - id: funny-man
     name: Funny Man
+    save: quest:31
     links:
     - https://reddead.fandom.com/wiki/Funny_Man
   - id: i-know-you
     name: I Know You
     notes: Not needed for 100% completion (per the wiki).
+    save: quest:42
     links:
     - https://reddead.fandom.com/wiki/I_Know_You
   - id: jennys-faith
     name: Jenny's Faith
+    save: quest:44
     links:
     - https://reddead.fandom.com/wiki/Jenny's_Faith
   - id: let-no-man-put-asunder
     name: Let No Man Put Asunder
+    save: quest:22
     links:
     - https://reddead.fandom.com/wiki/Let_No_Man_Put_Asunder
   - id: lights-camera-action
     name: Lights, Camera, Action
+    save: quest:53
     links:
     - https://reddead.fandom.com/wiki/Lights,_Camera,_Action
   - id: love-is-the-opiate
     name: Love is the Opiate
+    save: quest:56
     links:
     - https://reddead.fandom.com/wiki/Love_is_the_Opiate
   - id: poppycock
     name: Poppycock
+    save: quest:27
     links:
     - https://reddead.fandom.com/wiki/Poppycock
   - id: the-prohibitionist
     name: The Prohibitionist
+    save: quest:63
     links:
     - https://reddead.fandom.com/wiki/The_Prohibitionist
   - id: remember-my-family
     name: Remember My Family
+    save: quest:67
     links:
     - https://reddead.fandom.com/wiki/Remember_My_Family
   - id: water-and-honesty
     name: Water and Honesty
+    save: quest:71
     links:
     - https://reddead.fandom.com/wiki/Water_and_Honesty
   - id: who-are-you-to-judge
     name: Who Are You to Judge?
+    save: quest:34
     links:
     - https://reddead.fandom.com/wiki/Who_Are_You_to_Judge%3F
   - id: the-wronged-woman
     name: The Wronged Woman
+    save: quest:76
     links:
     - https://reddead.fandom.com/wiki/The_Wronged_Woman
