@@ -426,11 +426,47 @@ def rdr2_discovered(data: bytes, key: bytes) -> set[int]:
     return found
 
 
+# Compendium (docs/research/rdr2-save-format.md): seven lists of {Name hash, flags}, one per
+# section. A list is recognised by its flag field; the entry counts when that flag is set.
+RDR2_NAME = 0xE6E17F14            # field "Name"
+RDR2_COMPENDIUM_FLAGS = {
+    0x1C495A94: "discovered",     # animals, fish, plants, horses ("discovered" in the menu's count)
+    0xD46AA2A6: "used",           # weapons
+    0x4B93008B: "owned",          # equipment (field "owned")
+}
+# Gangs keep four counters and no flag; a gang counts once any of them is above zero.
+RDR2_GANG_COUNTERS = (0x5FC13848, 0x29521227, 0xC31E113A, 0x5EA4FBD2)
+
+
+def rdr2_compendium(data: bytes, key: bytes) -> set[int]:
+    """Name hashes (the entries' own text labels) of the compendium entries the save counts."""
+    pso = _Pso(data, key)
+    found: set[int] = set()
+    try:
+        for name, (_size, fields) in pso.structs.items():
+            if not fields or fields[0][0] != RDR2_NAME:
+                continue
+            flags = [f[2] for f in fields if f[0] in RDR2_COMPENDIUM_FLAGS and f[1] in (0, 2)]
+            counters = [f[2] for f in fields if f[0] in RDR2_GANG_COUNTERS and f[1] == 6]
+            if not flags and len(counters) != len(RDR2_GANG_COUNTERS):
+                continue
+            for start in pso.records(name):
+                (h,) = struct.unpack_from(">I", pso.p, start + fields[0][2])
+                if flags and pso.p[start + flags[0]]:
+                    found.add(h)
+                elif not flags and any(struct.unpack_from(">I", pso.p, start + c)[0] for c in counters):
+                    found.add(h)
+    except (struct.error, IndexError) as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    return found
+
+
 def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     facts = {f"mission:0x{h:08x}" for h, state in rdr2_missions(data, key).items() if state >= RDR2_DONE}
     facts |= {f"item:0x{h:08x}" for h in rdr2_inventory(data, key)}
     facts |= {f"found:0x{h:08x}" for h in rdr2_collectables(data, key)}
     facts |= {f"flag:0x{h:08x}" for h in rdr2_flags(data, key)}
+    facts |= {f"compendium:0x{h:08x}" for h in rdr2_compendium(data, key)}
     return facts | {f"discovered:0x{h:08x}" for h in rdr2_discovered(data, key)}
 
 
@@ -614,8 +650,10 @@ def describe(facts: set[str], name: str) -> str:
         if kind in STARDEW_KINDS:
             parts.append(f"{STARDEW_KINDS[kind]}: {n}")
             continue
-        label = {"item": "carried item", "found": "collectable", "discovered": "discovered place"}.get(kind, kind)
-        parts.append(f"{n} {label}{'s' if n != 1 else ''}")
+        label = {"item": "carried item", "found": "collectable", "discovered": "discovered place",
+                 "compendium": "compendium entry"}.get(kind, kind)
+        plural = label[:-1] + "ies" if label.endswith("y") else label + "s"
+        parts.append(f"{n} {label if n == 1 else plural}")
     file = f"File {name!r}" if name else "The browser sent no file name, so this"
     return f"{file} was read as having {' and '.join(parts) or 'nothing'} done."
 
