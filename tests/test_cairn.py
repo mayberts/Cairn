@@ -1332,6 +1332,9 @@ def test_rdr2_save_import_ticks_story_missions(tmp_path, monkeypatch):
     assert r.status_code == 200, r.text
     assert r.json()["found"] == 3
     assert sorted(r.json()["added"]) == ["check:story/enter-pursued-by-a-memory", "check:story/outlaws-from-the-west"]
+    # The panel can list what the import ticked, after a reload too.
+    last = c.get(base + "/progress").json()["save"]["last_import"]
+    assert sorted(last["ticked"]) == sorted(r.json()["added"])
     # A save with only unlisted missions says what it found.
     r = c.post(base + "/sync/save", content=make_rdr2_save(key, {"rhmrb": 2}), headers={"X-Save-Name": "SRDR30001"})
     assert r.status_code == 400 and "1 mission done" in r.json()["detail"]

@@ -41,6 +41,7 @@ import zlib
 from typing import Callable
 
 MAX_SAVE_BYTES = 2 * 1024 * 1024
+TICKED_KEPT = 1000  # how many newly ticked keys an import remembers for the panel
 
 
 class SaveError(ValueError):
@@ -535,6 +536,7 @@ def import_save(progress, profile: str, mode, data: bytes, name: str = "") -> di
             progress.reveal_at_least(profile, mode, items[k].spoiler)
     progress.set_setting(profile, mode, "save_last_import", json.dumps({
         "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "found": hits, "added": len(added),
+        "ticked": added[:TICKED_KEPT],  # so the panel can list them after a reload
     }))
     return {"found": hits, "linked": len(linked), "added": added}
 

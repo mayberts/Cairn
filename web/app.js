@@ -741,7 +741,48 @@ function renderSave() {
     e.target.value = "";
   } });
   const browse = el("button", { type: "button", class: "primary", onclick: () => file.click() }, "Upload save file…");
-  body.replaceChildren(file, el("div", { class: "buttons" }, browse), status);
+  body.replaceChildren(file, el("div", { class: "buttons" }, browse), status, last ? tickedList(last.ticked) : null);
+}
+
+// What a save import or Steam sync ticked: a list under its status line, by checklist or
+// map category. A pin opens on the map; a checklist entry opens its list.
+function tickedList(keys) {
+  if (!keys || !keys.length) return null;
+  const lists = new Map(state.pack.checklists.map((l) => [l.id, l]));
+  const items = new Map();
+  for (const l of state.pack.checklists) for (const s of l.sections) for (const i of s.items) items.set(i.key, [l, i]);
+  const markers = new Map(state.pack.markers.map((m) => [m.key, m]));
+  const groups = new Map();
+  const add = (label, entry) => { if (!groups.has(label)) groups.set(label, []); groups.get(label).push(entry); };
+  for (const key of keys) {
+    if (items.has(key)) {
+      const [list, item] = items.get(key);
+      add(list.name, el("li", {}, el("button", { type: "button", class: "link", onclick: () => openChecklist(list.id) }, item.name)));
+    } else if (markers.has(key)) {
+      const m = markers.get(key);
+      const cat = state.categories.get(m.category);
+      add(cat ? cat.name : m.category, el("li", {}, el("button", { type: "button", class: "link", onclick: () => showMarker(m) }, m.name)));
+    }
+  }
+  if (!groups.size) return null;
+  return el("details", { class: "ticked" },
+    el("summary", {}, `Show what was ticked (${keys.length})`),
+    ...[...groups].map(([label, entries]) => el("div", {}, el("h3", {}, `${label} (${entries.length})`), el("ul", {}, entries))));
+}
+
+function showMarker(marker) {
+  if (state.view !== "map") setView("map");
+  if (!state.visible.has(marker.category)) toggleCategory(marker.category);
+  if (marker.map !== state.mapId) {
+    $("#map-select").value = marker.map;
+    $("#map-select").dispatchEvent(new Event("change"));
+  }
+  document.body.classList.remove("sidebar-open");
+  setTimeout(() => {
+    map.setView([marker.lat, marker.lng], Math.max(map.getZoom(), map.getMaxZoom() - 2));
+    const layer = state.layers.get(marker.key);
+    if (layer) layer.openPopup();
+  }, 50);
 }
 
 // ---------- Steam sync ----------
@@ -792,7 +833,7 @@ function renderSteam() {
     signedIn
       ? el("p", { class: "hint" }, `Syncing achievements for ${state.me ? state.me.name : "your account"}.`)
       : el("div", { class: "steam-row" }, input, save),
-    el("div", { class: "buttons" }, sync), status);
+    el("div", { class: "buttons" }, sync), status, last ? tickedList(last.ticked) : null);
 }
 
 async function loadPack(ref) {

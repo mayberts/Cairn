@@ -120,5 +120,6 @@ def sync_mode(
                 progress.reveal_at_least(profile, mode, items[k].spoiler)
     progress.set_setting(profile, mode, "steam_last_sync", json.dumps({
         "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "unlocked": hits, "added": len(added),
+        "ticked": added[:1000],  # so the panel can list them after a reload
     }))
     return SyncResult(unlocked=hits, linked=len(linked), added=added)
