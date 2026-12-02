@@ -539,6 +539,34 @@ function applyView() {
   if (showList) renderChecklists();
 }
 
+// The sidebar toggle: on a narrow screen it slides the sidebar over the map; on a wide one it
+// collapses the sidebar so the map or checklist gets the whole window, and that is remembered.
+function setupSidebarToggle() {
+  const button = $("#sidebar-toggle");
+  const narrow = window.matchMedia("(max-width: 700px)");
+  const key = "cairn:sidebar-collapsed";
+  const update = () => {
+    const open = narrow.matches
+      ? document.body.classList.contains("sidebar-open")
+      : !document.body.classList.contains("sidebar-collapsed");
+    button.setAttribute("aria-expanded", String(open));
+    button.title = open ? "Hide the sidebar" : "Show the sidebar";
+    if (map) setTimeout(() => map.invalidateSize(), 0);
+  };
+  try { document.body.classList.toggle("sidebar-collapsed", localStorage.getItem(key) === "1"); } catch (_) { /* ignore */ }
+  button.addEventListener("click", () => {
+    if (narrow.matches) {
+      document.body.classList.toggle("sidebar-open");
+    } else {
+      const collapsed = document.body.classList.toggle("sidebar-collapsed");
+      try { localStorage.setItem(key, collapsed ? "1" : "0"); } catch (_) { /* ignore */ }
+    }
+    update();
+  });
+  narrow.addEventListener("change", update);
+  update();
+}
+
 function openChecklist(id) {
   if (state.view !== "checklist") setView("checklist");
   const target = document.getElementById(`list-${id}`);
@@ -871,7 +899,7 @@ async function init() {
     if (map) map.closePopup();
     $("#map").classList.toggle("editing", state.editMode);
   });
-  $("#sidebar-toggle").addEventListener("click", () => document.body.classList.toggle("sidebar-open"));
+  setupSidebarToggle();
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && state.moving) { state.moving = null; setHint(null); }
   });

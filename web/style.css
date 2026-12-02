@@ -184,7 +184,22 @@ footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 #sources { font-size: 11px; color: var(--muted); }
 #sources a { color: var(--muted); }
 
-#sidebar-toggle { display: none; }
+/* The sidebar collapses on any screen: on a wide one it hides so the map or checklist
+   fills the window (remembered); on a narrow one it slides over the map (below). */
+#sidebar-toggle {
+  position: fixed;
+  z-index: 1200;
+  top: 10px;
+  right: 10px;
+  min-width: 34px;
+  padding: 4px 9px;
+  font-size: 16px;
+  line-height: 1.2;
+  box-shadow: 0 1px 4px #0008;
+}
+@media (min-width: 701px) {
+  body.sidebar-collapsed #sidebar { display: none; }
+}
 
 /* Leaflet popups */
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--text); }
@@ -236,11 +251,4 @@ footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
   }
   body.sidebar-open #sidebar { transform: none; }
   #checklist { padding: 56px 16px 48px; }
-  #sidebar-toggle {
-    display: block;
-    position: fixed;
-    z-index: 1200;
-    top: 10px;
-    right: 10px;
-  }
 }
