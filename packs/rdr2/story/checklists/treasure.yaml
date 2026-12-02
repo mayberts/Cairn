@@ -3,8 +3,9 @@
 # Jack_Hall_Gang_Map (468401), High_Stakes_Treasure_Map (466880), Poisonous_Trail_Treasure_Map (466956), Landmarks_of_Riches_Map (467025), Le_Tresor_des_Morts_Map (466961), The_Elemental_Trail_Map (468390), Mended_Map (466867), Sketched_Map (470182).
 # This file is shared under the same licence. Re-running the importer overwrites it.
 name: Treasure hunts
-group: Treasure
+group: Collectibles
 order: 30
+markers: treasure
 sections:
 - id: jack-hall-gang
   name: Jack Hall Gang

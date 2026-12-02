@@ -58,10 +58,11 @@ categories:
     colour: "#a0703c"
     # From jeanropke/RDOMap langs/en.json (Unlicense).
     description: Holds an assortment of items. If a chest is missing, come back later in the story; some only appear as the story progresses.
-  # Approximate pins for the story treasure hunts; progress is ticked in the
-  # Treasure hunts checklist, so these are not counted (see tools/import_rdr2_treasure.py).
+  # Approximate pins for the story treasure hunts. The Treasure hunts checklist owns them
+  # (its markers: treasure), so the sidebar shows one counted row and a pin is found when its
+  # step is done; not counted here (see tools/import_rdr2_treasure.py).
   - id: treasure
-    name: Treasure hunts (approximate)
+    name: Treasure hunts
     group: Collectibles
     colour: "#f2d024"
     tracked: false
