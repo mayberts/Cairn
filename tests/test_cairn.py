@@ -1228,11 +1228,13 @@ def test_save_name_can_come_from_the_query_string(tmp_path, monkeypatch):
 def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave) Test (1.0%)",
                    items: dict[str, int] | None = None, collectables: dict[str | int, int] | None = None,
                    flags: list[int] | None = None, discovered: list[int] | None = None,
-                   compendium: dict[int, int] | None = None, gangs: dict[int, int] | None = None) -> bytes:
+                   compendium: dict[int, int] | None = None, gangs: dict[int, int] | None = None,
+                   stats: list[int] | None = None) -> bytes:
     """A minimal Red Dead Redemption 2 PC save in the real layout (docs/research/rdr2-save-format.md):
     {mission id: state}, where 2 and above means finished, {carried item: count}, and
     {collectable name or hash: state}, where 1 is found and 2 turned in. compendium is
-    {entry hash: discovered flag} in a plants-style list; gangs {gang hash: kill count}."""
+    {entry hash: discovered flag} in a plants-style list; gangs {gang hash: kill count}; stats,
+    subject hashes with a stat of 1 in the stats table."""
     import struct
 
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -1257,6 +1259,7 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         (0x30BDF895, struct_def(8, [(0xE6E17F14, 11, 7, 0, 0), (0x1C495A94, 0, 0, 4, 0)])),
         (0x4DB6CA74, struct_def(56, [(0xE6E17F14, 11, 7, 0, 0), (0x5FC13848, 6, 0, 40, 0), (0x29521227, 6, 0, 44, 0),
                                      (0xC31E113A, 6, 0, 48, 0), (0x5EA4FBD2, 6, 0, 52, 0)])),
+        (0x83125968, struct_def(12, [(0xD8D74974, 12, 0, 0, 0xD5A34B41), (0xB411FA7E, 5, 0, 8, 0)])),
     ]
     head = 12 + 8 * len(defs)
     index, body = b"", b""
@@ -1290,18 +1293,20 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         struct.pack_into(">I", rec, 52, kills)
         gang_rows += bytes(rec)
     tail = 48 + len(records) + len(carried) + len(found) + len(flagged)
+    stat_rows = b"".join(struct.pack(">IIi", 0x12345678, h, 1) for h in stats or [])
     more = tail + 40 + len(places)
-    psin = b"PSIN" + struct.pack(">I", more + len(plants) + len(gang_rows)) \
+    psin = b"PSIN" + struct.pack(">I", more + len(plants) + len(gang_rows) + len(stat_rows)) \
         + b"p" * 8 + bytes(holder_data) + records + carried + found + flagged + bytes(disc_holder) + places \
-        + plants + gang_rows
-    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 144, 1, 0, 9) \
+        + plants + gang_rows + stat_rows
+    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 160, 1, 0, 10) \
         + struct.pack(">IIII", holder, 16, 0, 32) + struct.pack(">IIII", item, 48, 0, len(records)) \
         + struct.pack(">IIII", RDR2_INVENTORY_ITEM, 48 + len(records), 0, len(carried)) \
         + struct.pack(">IIII", 0x029A4C1D, 48 + len(records) + len(carried), 0, len(found)) \
         + struct.pack(">IIII", 0x2439CA20, 48 + len(records) + len(carried) + len(found), 0, len(flagged)) \
         + struct.pack(">IIII", 0xABB312BA, tail, 0, 40) + struct.pack(">IIII", 6, tail + 40, 0, len(places)) \
         + struct.pack(">IIII", 0x30BDF895, more, 0, len(plants)) \
-        + struct.pack(">IIII", 0x4DB6CA74, more + len(plants), 0, len(gang_rows))
+        + struct.pack(">IIII", 0x4DB6CA74, more + len(plants), 0, len(gang_rows)) \
+        + struct.pack(">IIII", 0x83125968, more + len(plants) + len(gang_rows), 0, len(stat_rows))
     plain = bytearray(b"RSAV" + struct.pack("<IIII", 3, 0xB0, 0, 0))
     plain += bytes(0xB0 - len(plain)) + b"CODE" + bytes(12) + psin + pmap + psch + b"ENDS" + bytes(12)
     plain += bytes(-len(plain) % 16)
@@ -1703,18 +1708,19 @@ def test_rdr2_save_import_ticks_the_compendium(tmp_path, monkeypatch):
     mode = load_game(REPO_PACKS / "rdr2").modes["story"]
     items = mode.checklists["compendium"]
     by_name = {i.name: i for i in items.items()}
-    ginseng, oregano = by_name["Alaskan Ginseng"], by_name["Oregano"]
+    ginseng, oregano, blackberry = by_name["Alaskan Ginseng"], by_name["Oregano"], by_name["Blackberry"]
     raiders, laramie = by_name["Lemoyne Raiders"], by_name["The Laramie Gang"]
     h = lambda item: int(item.save.split(":")[1], 16)  # noqa: E731
-    save = make_rdr2_save(key, {}, compendium={h(ginseng): 1, h(oregano): 0},
-                          gangs={h(raiders): 151, h(laramie): 0})
+    # Blackberry's flag is 0, but a stat about it counts it, as in the game's own menu.
+    save = make_rdr2_save(key, {}, compendium={h(ginseng): 1, h(oregano): 0, h(blackberry): 0},
+                          gangs={h(raiders): 151, h(laramie): 0}, stats=[h(blackberry)])
     facts = saves.rdr2_facts(save, key)
-    assert {f for f in facts if f.startswith("compendium:")} == {ginseng.save, raiders.save}
-    assert "2 compendium entries" in saves.describe(facts, "SRDR30000")
+    assert {f for f in facts if f.startswith("compendium:")} == {ginseng.save, raiders.save, blackberry.save}
+    assert "3 compendium entries" in saves.describe(facts, "SRDR30000")
     c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
     r = c.post("/api/games/rdr2/modes/story/sync/save?name=SRDR30000", content=save)
     assert r.status_code == 200, r.text
-    assert set(r.json()["added"]) == {ginseng.key, raiders.key}
+    assert set(r.json()["added"]) == {ginseng.key, raiders.key, blackberry.key}
 
 
 def test_rdr2_compendium_checklist_is_complete_and_unique():
