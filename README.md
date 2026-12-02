@@ -139,7 +139,7 @@ For a full server backup, copy the database file (`CAIRN_DB`, `data/cairn.db` by
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
 - The **⌖** button under the zoom buttons jumps to the nearest unfound marker to the middle of the map, among the categories shown, and opens it. Press it again for the next nearest; dragging the map starts over from where you are.
 - Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
-- **«** at the top of the sidebar hides it, so the map or checklist fills the window; **☰** in the top right brings it back. On a wide screen Cairn remembers which you chose.
+- **«** at the top left of the sidebar hides it, so the map or checklist fills the window; **»** in the same corner brings it back. On a wide screen Cairn remembers which you chose.
 - **History** (next to Map and Checklist) lists everything done in the mode, newest first, grouped by day, with when it was ticked and whether Steam or a save file did it. Click an entry to open it. Unticking an entry removes it from the list.
 - Games with more than one map show a **Map** picker.
 - **Steam sync:** enter your SteamID64 in the sidebar's Steam panel and press **Sync now**, or let it run in the background. Unlocked achievements are ticked in the Achievements checklist, and hidden achievements stay hidden until you unlock them. Sync never unticks anything, and if you untick something it stays unticked. Your Steam profile's game details must be public.
