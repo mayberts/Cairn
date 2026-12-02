@@ -1816,9 +1816,13 @@ def test_map_styles_from_the_pack_and_the_local_file(tmp_path, caplog):
     with zipfile.ZipFile(archive, "w") as z:
         for style in ("darkmode", "black", "detailed"):
             z.writestr(f"webp/{style}/3/2_2.webp", b"RIFF....WEBP")
+    detailed = packs / "rdr2" / "assets" / "rdomap" / "detailed"
+    # Only with --detailed (the owner's own choice), and a re-run without it takes them away.
+    assert tool.extract(archive, packs / "rdr2", detailed=True) == {"darkmode": 1, "black": 1, "detailed": 1}
+    assert detailed.is_dir() and "rdr2map.com" in tool.styles_yaml(detailed=True)
     counts = tool.extract(archive, packs / "rdr2")
     assert counts == {"darkmode": 1, "black": 1}
-    assert not (packs / "rdr2" / "assets" / "rdomap" / "detailed").exists()
+    assert not detailed.exists() and "detailed" not in tool.styles_yaml()
     (packs / "rdr2" / "map-styles.yaml").write_text(tool.styles_yaml() + "nowhere:\n  - {id: x, tiles: {url: a.png}}\n")
     c = TestClient(create_app(packs, tmp_path / "db.sqlite"))
     world = c.get("/api/games/rdr2/modes/story").json()["maps"][0]
