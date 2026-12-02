@@ -14,13 +14,13 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.routing import get_route_path
 from pydantic import BaseModel, Field
 
 from .packs import Mode, PackStore, seed_packs, set_aside_legacy_packs
-from .progress import ProgressStore, summarise
+from .progress import BACKUP_FORMAT, BackupError, ProgressStore, check_backup, summarise
 from .auth import (
     SESSION_DAYS, STATE_MINUTES, AuthError, AuthStore, Verifier, ask_steam, login_url, new_state, normalise_origin,
     profile_for,
@@ -351,6 +351,34 @@ def create_app(
         progress.set_profile_setting(profile, "steam_id", steam_id)
         return {"steam_id": steam_id}
 
+    @app.get("/api/backup")
+    def download_backup(user: User = Depends(current_user)) -> Response:
+        """All of the signed-in profile's progress, every game and mode, as a JSON file."""
+        from datetime import datetime, timezone
+
+        now = datetime.now(timezone.utc)
+        body = {"cairn_backup": BACKUP_FORMAT, "exported_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                **progress.export_profile(user.profile)}
+        return Response(json.dumps(body, indent=1), media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="cairn-backup-{now:%Y-%m-%d}.json"'})
+
+    @app.post("/api/backup")
+    async def restore_backup(request: Request, user: User = Depends(current_user)) -> dict:
+        """Adds a backup file's progress to the signed-in profile; removes nothing."""
+        limit = 50 * 1024 * 1024
+        length = request.headers.get("content-length")
+        if length is not None and (not length.isdigit() or int(length) > limit):
+            raise HTTPException(413, "that file is too big to be a Cairn backup")
+        data = await request.body()
+        if len(data) > limit:
+            raise HTTPException(413, "that file is too big to be a Cairn backup")
+        try:
+            backup = check_backup(json.loads(data))
+        except (ValueError, UnicodeDecodeError) as exc:  # BackupError and JSONDecodeError are ValueErrors
+            raise HTTPException(400, str(exc) if isinstance(exc, BackupError) else "that file isn't a Cairn backup")
+        added = progress.restore_profile(user.profile, backup)
+        return {"added": added, "in_file": len(backup["done"])}
+
     @app.get("/api/games")
     def list_games() -> list[dict]:
         return [g.summary() for g in store.games.values()]
@@ -407,6 +435,42 @@ def create_app(
             "total": len(rows),
             "entries": [{"item": item, "at": at, "source": source} for item, at, source in rows[:limit]],
         }
+
+    @app.get(base + "/export.csv")
+    def export_csv(game_id: str, mode_id: str, user: User = Depends(current_user)) -> Response:
+        """Every tracked entry in the mode, done or not, as a spreadsheet. Entries past
+        the reveal level that aren't done yet are named "Hidden entry"."""
+        import csv
+        import io
+
+        mode = get_mode(game_id, mode_id)
+        profile = user.profile
+        when = {item: (at, source) for item, at, source in progress.history(profile, mode)}
+        levels = mode.spoiler_ids()
+        reveal = progress.reveal(profile, mode)
+        shown = levels[: levels.index(reveal) + 1] if reveal in levels else levels
+
+        def row(key: str, kind: str, group: str, name: str, spoiler: str | None) -> list[str]:
+            at, source = when.get(key, ("", ""))
+            if spoiler is not None and spoiler not in shown and not at:
+                name = "Hidden entry"
+            return [kind, group, name, "yes" if at else "no", at, source if source != "user" else ("you" if at else ""), key]
+
+        out = io.StringIO()
+        w = csv.writer(out)
+        w.writerow(["type", "group", "name", "done", "done_at", "ticked_by", "key"])
+        for checklist in sorted(mode.checklists.values(), key=lambda c: (c.order, c.id)):
+            for section in checklist.sections:
+                for item in section.items:
+                    w.writerow(row(item.key, "checklist", f"{checklist.name} / {section.name}", item.name,
+                                   item.spoiler or section.spoiler))
+        tracked = mode.tracked_keys()
+        for marker in sorted(mode.markers.values(), key=lambda m: (m.category, m.name, m.id)):
+            if marker.key in tracked:
+                w.writerow(row(marker.key, "marker", mode.categories[marker.category].name, marker.name, None))
+        name = f"cairn-{mode.game.id}-{mode.id}.csv"
+        return Response(out.getvalue(), media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
     @app.put(base + "/progress")
     def set_progress(game_id: str, mode_id: str, body: DoneIn, user: User = Depends(current_user)) -> dict:

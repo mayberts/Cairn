@@ -10,6 +10,7 @@ totals behind.
 from __future__ import annotations
 
 import logging
+import re
 import sqlite3
 import threading
 from collections.abc import Callable
@@ -154,6 +155,57 @@ class ProgressStore:
             ).fetchall()
         return dict(rows)
 
+    # ---- backup ----
+
+    def export_profile(self, profile: str) -> dict:
+        """All of a profile's progress, every game and mode, as plain data (BACKUP_FORMAT)."""
+        with self._lock:
+            done = self._conn.execute(
+                "SELECT game, mode, item, done_at, source FROM done WHERE profile = ? ORDER BY game, mode, done_at, item",
+                (profile,),
+            ).fetchall()
+            dismissed = self._conn.execute(
+                "SELECT game, mode, item FROM dismissed WHERE profile = ? ORDER BY game, mode, item", (profile,)
+            ).fetchall()
+            settings = self._conn.execute(
+                "SELECT game, mode, key, value FROM settings WHERE profile = ? AND game != '' AND key IN ("
+                + ",".join("?" * len(BACKUP_SETTINGS)) + ") ORDER BY game, mode, key",
+                (profile, *BACKUP_SETTINGS),
+            ).fetchall()
+        return {
+            "done": [dict(zip(("game", "mode", "item", "done_at", "source"), r)) for r in done],
+            "dismissed": [dict(zip(("game", "mode", "item"), r)) for r in dismissed],
+            "settings": [dict(zip(("game", "mode", "key", "value"), r)) for r in settings],
+        }
+
+    def restore_profile(self, profile: str, data: dict) -> dict[str, int]:
+        """Adds a backup's progress to a profile. Nothing is removed or unticked: entries
+        already done keep their date, an untick in the backup only applies to entries
+        that aren't done here, and settings here win. Returns how many rows were added.
+        `data` must already be checked (check_backup)."""
+        added = {"done": 0, "dismissed": 0, "settings": 0}
+        with self._lock, self._conn:
+            for r in data["done"]:
+                cur = self._conn.execute(
+                    "INSERT OR IGNORE INTO done (profile, game, mode, item, done_at, source) VALUES (?, ?, ?, ?, ?, ?)",
+                    (profile, r["game"], r["mode"], r["item"], r["done_at"], r["source"]),
+                )
+                added["done"] += cur.rowcount
+            for r in data["dismissed"]:
+                ids = (profile, r["game"], r["mode"], r["item"])
+                if self._conn.execute(
+                    "SELECT 1 FROM done WHERE profile = ? AND game = ? AND mode = ? AND item = ?", ids
+                ).fetchone():
+                    continue
+                added["dismissed"] += self._conn.execute("INSERT OR IGNORE INTO dismissed VALUES (?, ?, ?, ?)", ids).rowcount
+            for r in data["settings"]:
+                cur = self._conn.execute(
+                    "INSERT OR IGNORE INTO settings (profile, game, mode, key, value) VALUES (?, ?, ?, ?, ?)",
+                    (profile, r["game"], r["mode"], r["key"], r["value"]),
+                )
+                added["settings"] += cur.rowcount
+        return added
+
     def get_profile_setting(self, profile: str, key: str) -> str | None:
         with self._lock:
             row = self._conn.execute(
@@ -239,6 +291,45 @@ class ProgressStore:
             return
         if levels.index(level) > levels.index(self.reveal(profile, mode)):
             self.set_setting(profile, mode, "reveal", level)
+
+
+BACKUP_FORMAT = 1
+# Mode settings a backup carries: the spoiler reveal level. Sync records ("last import")
+# describe this server's runs and stay behind.
+BACKUP_SETTINGS = ("reveal",)
+BACKUP_MAX_ROWS = 200_000
+_TEXT = re.compile(r"[\x20-\x7e]{1,200}")  # ids and keys: short printable ASCII
+_WHEN = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
+
+
+class BackupError(ValueError):
+    pass
+
+
+def check_backup(data: object) -> dict:
+    """A parsed backup file, checked field by field; raises BackupError saying what's wrong."""
+    if not isinstance(data, dict) or data.get("cairn_backup") != BACKUP_FORMAT:
+        raise BackupError("not a Cairn backup (or from a newer version of Cairn)")
+    out: dict[str, list[dict]] = {}
+    fields = {
+        "done": ("game", "mode", "item", "done_at", "source"),
+        "dismissed": ("game", "mode", "item"),
+        "settings": ("game", "mode", "key", "value"),
+    }
+    for part, names in fields.items():
+        rows = data.get(part, [])
+        if not isinstance(rows, list) or len(rows) > BACKUP_MAX_ROWS:
+            raise BackupError(f"{part!r} must be a list of at most {BACKUP_MAX_ROWS} rows")
+        out[part] = []
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict) or not all(isinstance(row.get(n), str) and _TEXT.fullmatch(row[n]) for n in names):
+                raise BackupError(f"{part} row {i + 1} is incomplete or has a field that isn't short text")
+            if part == "done" and not _WHEN.fullmatch(row["done_at"]):
+                raise BackupError(f"done row {i + 1}: done_at must look like 2026-01-31T12:00:00Z")
+            if part == "settings" and row["key"] not in BACKUP_SETTINGS:
+                continue
+            out[part].append({n: row[n] for n in names})
+    return out
 
 
 def summarise(mode: Mode, done: set[str]) -> dict:

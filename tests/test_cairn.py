@@ -1617,3 +1617,59 @@ def test_history_lists_done_entries_newest_first(tmp_path):
     assert [e["item"] for e in body["entries"]] == [second, first]
     assert body["entries"][1] == {"item": first, "at": "2026-01-01T10:00:00Z", "source": "user"}
     assert len(c.get(base + "/history?limit=1").json()["entries"]) == 1
+
+
+def test_backup_round_trip_and_restore_only_adds(tmp_path):
+    src = TestClient(create_app(REPO_PACKS, tmp_path / "a.sqlite"))
+    stardew, rdr2 = "/api/games/stardew/modes/main", "/api/games/rdr2/modes/story"
+    src.put(stardew + "/progress", json={"item": "check:fish/pufferfish", "done": True})
+    src.put(stardew + "/progress", json={"item": "check:fish/tuna", "done": True})
+    src.put(stardew + "/progress", json={"item": "check:fish/tuna", "done": False})  # unticked
+    src.put(rdr2 + "/progress", json={"item": "check:story/outlaws-from-the-west", "done": True})
+    src.put(rdr2 + "/settings", json={"reveal": "ch2"})
+    r = src.get("/api/backup")
+    assert r.status_code == 200 and "attachment" in r.headers["content-disposition"]
+    backup = r.json()
+    assert backup["cairn_backup"] == 1
+    assert {(d["game"], d["item"]) for d in backup["done"]} == {
+        ("stardew", "check:fish/pufferfish"), ("rdr2", "check:story/outlaws-from-the-west")}
+    assert backup["dismissed"] == [{"game": "stardew", "mode": "main", "item": "check:fish/tuna"}]
+    # Another server, where the player has already done other things (and tuna).
+    dst = TestClient(create_app(REPO_PACKS, tmp_path / "b.sqlite"))
+    dst.put(stardew + "/progress", json={"item": "check:fish/anchovy", "done": True})
+    dst.put(stardew + "/progress", json={"item": "check:fish/tuna", "done": True})
+    r = dst.post("/api/backup", content=json.dumps(backup))
+    assert r.status_code == 200, r.text
+    assert r.json()["added"] == {"done": 2, "dismissed": 0, "settings": 1}
+    done = set(dst.get(stardew + "/progress").json()["done"])
+    assert done == {"check:fish/pufferfish", "check:fish/anchovy", "check:fish/tuna"}  # nothing removed
+    history = dst.get(stardew + "/history").json()["entries"]
+    kept = next(e for e in history if e["item"] == "check:fish/pufferfish")
+    assert kept["at"] == next(d["done_at"] for d in backup["done"] if d["item"] == "check:fish/pufferfish")
+    assert "check:story/outlaws-from-the-west" in dst.get(rdr2 + "/progress").json()["done"]
+    assert dst.get(rdr2 + "/progress").json()["reveal"] == "ch2"
+    # Again: nothing new.
+    assert dst.post("/api/backup", content=json.dumps(backup)).json()["added"]["done"] == 0
+    # Not a backup.
+    for bad in (b"nope", b"{}", json.dumps({"cairn_backup": 1, "done": [{"game": "x"}]}).encode(),
+                json.dumps({"cairn_backup": 1, "done": [{"game": "x", "mode": "y", "item": "z",
+                                                         "done_at": "yesterday", "source": "user"}]}).encode()):
+        assert dst.post("/api/backup", content=bad).status_code == 400
+
+
+def test_mode_exports_as_csv(tmp_path):
+    import csv
+    import io
+
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    base = "/api/games/rdr2/modes/story"
+    c.put(base + "/progress", json={"item": "check:story/outlaws-from-the-west", "done": True})
+    r = c.get(base + "/export.csv")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/csv")
+    rows = list(csv.DictReader(io.StringIO(r.text)))
+    by_key = {row["key"]: row for row in rows}
+    first = by_key["check:story/outlaws-from-the-west"]
+    assert first["done"] == "yes" and first["ticked_by"] == "you" and first["name"] == "Outlaws from the West"
+    assert any(row["type"] == "marker" for row in rows)
+    # Later chapters stay hidden until revealed.
+    assert any(row["name"] == "Hidden entry" and row["done"] == "no" for row in rows)

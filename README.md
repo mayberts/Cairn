@@ -124,6 +124,16 @@ The format is described in [docs/research/rdr2-save-format.md](docs/research/rdr
 
 **Stardew Valley.** Nothing to set up: saves are plain XML. Upload the main file in `%AppData%\StardewValley\Saves\<Name>_<number>\` (Windows), `~/.config/StardewValley/Saves/` (Linux) or `~/.local/share/StardewValley/Saves/` (macOS): the one named like the folder, not `SaveGameInfo`. Cairn ticks off fish caught, museum donations, dishes cooked, recipes crafted at least once and Community Center bundle ingredients (standard bundles; a remixed bundle that isn't in the checklist is skipped). Saves can be large, so up to 50 MB is accepted. See [docs/research/stardew-save-format.md](docs/research/stardew-save-format.md).
 
+## Backup and export
+
+The **Backup** panel at the bottom of the sidebar:
+
+- **Download backup** saves all your progress, every game and mode, as a JSON file: what's done, when and by what (you, Steam or a save file), what you unticked, and your spoiler reveal level. Steam links and sign-in aren't included.
+- **Restore…** adds a backup's progress to yours, on this server or another. It never removes or unticks anything: entries already done keep their date, and a reveal level you've already set stays. Restoring the same file twice adds nothing.
+- **Export this mode as a spreadsheet (CSV)** lists every entry in the mode with done, when and who ticked it. Entries past your reveal level that aren't done are named "Hidden entry".
+
+For a full server backup, copy the database file (`CAIRN_DB`, `data/cairn.db` by default) while Cairn is stopped.
+
 ## Using the map
 
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
