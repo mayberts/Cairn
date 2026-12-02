@@ -127,6 +127,7 @@ The format is described in [docs/research/rdr2-save-format.md](docs/research/rdr
 ## Using the map
 
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
+- The **⌖** button under the zoom buttons jumps to the nearest unfound marker to the middle of the map, among the categories shown, and opens it. Press it again for the next nearest; dragging the map starts over from where you are.
 - Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
 - Games with more than one map show a **Map** picker.
 - **Steam sync:** enter your SteamID64 in the sidebar's Steam panel and press **Sync now**, or let it run in the background. Unlocked achievements are ticked in the Achievements checklist, and hidden achievements stay hidden until you unlock them. Sync never unticks anything, and if you untick something it stays unticked. Your Steam profile's game details must be public.

@@ -144,6 +144,68 @@ function setupMap() {
 
   markerLayer = L.layerGroup().addTo(map);
   map.on("click", onMapClick);
+  nearestControl().addTo(map);
+  nearestVisited = new Set();
+  map.on("dragstart", () => nearestVisited.clear());
+}
+
+// ---------- Nearest unfound ----------
+
+// Markers already jumped to since the map was last dragged: pressing again moves on to the next nearest.
+let nearestVisited = new Set();
+
+function canBeFound(marker) {
+  const cat = state.categories.get(marker.category);
+  return Boolean(cat && (cat.tracked || ownerOf(marker.category)));
+}
+
+function nearestUnfound() {
+  const centre = map.getCenter();
+  let best = null;
+  let bestDistance = Infinity;
+  for (const marker of state.pack.markers) {
+    if (!isShown(marker) || !canBeFound(marker) || state.found.has(doneKey(marker))) continue;
+    if (nearestVisited.has(marker.key)) continue;
+    const d = (marker.lat - centre.lat) ** 2 + (marker.lng - centre.lng) ** 2;
+    if (d < bestDistance) { best = marker; bestDistance = d; }
+  }
+  return best;
+}
+
+function goToNearestUnfound() {
+  if (!map) return;
+  let marker = nearestUnfound();
+  if (!marker && nearestVisited.size) {  // been round them all: start again from here
+    nearestVisited.clear();
+    marker = nearestUnfound();
+  }
+  if (!marker) {
+    setHint("Nothing left to find among the markers shown.");
+    const shown = hintEl;
+    setTimeout(() => { if (hintEl === shown) setHint(null); }, 3000);
+    return;
+  }
+  nearestVisited.add(marker.key);
+  map.closePopup();
+  map.setView([marker.lat, marker.lng], Math.max(map.getZoom(), map.getMaxZoom() - 2));
+  const layer = state.layers.get(marker.key);
+  if (layer) layer.openPopup();
+}
+
+function nearestControl() {
+  const control = L.control({ position: "topleft" });
+  control.onAdd = () => {
+    const bar = L.DomUtil.create("div", "leaflet-bar nearest-control");
+    const button = el("a", {
+      href: "#", role: "button", title: "Nearest unfound marker to the middle of the map (press again for the next)",
+      "aria-label": "Nearest unfound marker",
+      onclick: (e) => { e.preventDefault(); goToNearestUnfound(); },
+    }, "⌖");
+    bar.append(button);
+    L.DomEvent.disableClickPropagation(bar);
+    return bar;
+  };
+  return control;
 }
 
 // A checklist can own a marker category: its pins are the checklist's items, so a pin is
