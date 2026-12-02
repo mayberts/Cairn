@@ -654,10 +654,11 @@ function setupSidebarToggle() {
       : !document.body.classList.contains("sidebar-collapsed");
     button.setAttribute("aria-expanded", String(open));
     button.title = open ? "Hide the sidebar" : "Show the sidebar";
+    $("#sidebar-hide").setAttribute("aria-expanded", String(open));
     if (map) setTimeout(() => map.invalidateSize(), 0);
   };
   try { document.body.classList.toggle("sidebar-collapsed", localStorage.getItem(key) === "1"); } catch (_) { /* ignore */ }
-  button.addEventListener("click", () => {
+  const toggle = () => {
     if (narrow.matches) {
       document.body.classList.toggle("sidebar-open");
     } else {
@@ -665,7 +666,9 @@ function setupSidebarToggle() {
       try { localStorage.setItem(key, collapsed ? "1" : "0"); } catch (_) { /* ignore */ }
     }
     update();
-  });
+  };
+  button.addEventListener("click", toggle);
+  $("#sidebar-hide").addEventListener("click", () => { toggle(); button.focus(); });
   narrow.addEventListener("change", update);
   update();
 }
