@@ -119,9 +119,15 @@ class ProgressStore:
                 )
                 self._conn.execute("INSERT OR IGNORE INTO dismissed VALUES (?, ?, ?, ?)", ids)
 
-    def apply_sync(self, profile: str, mode: Mode, items: set[str], source: str) -> list[str]:
+    def apply_sync(self, profile: str, mode: Mode, items: set[str], source: str,
+                   when: dict[str, str] | None = None) -> list[str]:
         """Mark items done on behalf of a sync source. Never unticks anything and
-        skips items the player has unticked. Returns the keys newly marked."""
+        skips items the player has unticked. Returns the keys newly marked.
+
+        `when` gives the real time an item was done, where the source knows it
+        ("2026-01-31T12:00:00Z": a Steam unlock time, a save's date). New marks
+        get it instead of now, and a mark made later than it moves back to it."""
+        when = when or {}
         with self._lock, self._conn:
             params = (profile, mode.game.id, mode.id)
             skip = {r[0] for r in self._conn.execute(
@@ -130,9 +136,14 @@ class ProgressStore:
                 params + params,
             )}
             added = sorted(items - skip)
+            now = self._conn.execute("SELECT strftime('%Y-%m-%dT%H:%M:%SZ', 'now')").fetchone()[0]
             self._conn.executemany(
-                "INSERT INTO done (profile, game, mode, item, source) VALUES (?, ?, ?, ?, ?)",
-                [(*params, key, source) for key in added],
+                "INSERT INTO done (profile, game, mode, item, source, done_at) VALUES (?, ?, ?, ?, ?, ?)",
+                [(*params, key, source, min(when.get(key, now), now)) for key in added],
+            )
+            self._conn.executemany(
+                "UPDATE done SET done_at = ? WHERE profile = ? AND game = ? AND mode = ? AND item = ? AND done_at > ?",
+                [(at, *params, key, at) for key, at in when.items() if key in items and key not in added],
             )
         return added
 

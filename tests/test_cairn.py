@@ -1725,3 +1725,38 @@ def test_rdr2_compendium_checklist_is_complete_and_unique():
     assert len(set(links)) == len(links) and all(re.fullmatch(r"compendium:0x[0-9a-f]{8}", x) for x in links)
     by_name = {i.name: i for i in compendium.items()}
     assert by_name["Micah's Revolver"].spoiler == "ep2"  # the ending stays hidden
+
+
+def test_steam_ticks_carry_the_unlock_time(steam_app):
+    c, fake = steam_app
+    c.put("/api/profile", json={"steam_id": STEAM_ID})
+    # The player ticked the implied entry by hand today; Steam knows it happened in 2023.
+    c.put(BASE + "/progress", json={"item": "check:story/move-in", "done": True})
+    c.post(BASE + "/sync/steam")
+    when = {e["item"]: e["at"] for e in c.get(BASE + "/history").json()["entries"]}
+    assert when["check:achievements/first"] == "2023-11-14T22:13:20Z"  # unlocktime 1700000000
+    assert when["check:story/move-in"] == "2023-11-14T22:13:20Z"  # moved back, still the player's tick
+    assert c.get(BASE + "/progress").json()["sources"] == {"check:achievements/first": "steam"}
+    # A later unlock time never moves a date forward.
+    fake.unlocked = {"ACH_1": 1800000000}
+    c.post(BASE + "/sync/steam")
+    assert {e["item"]: e["at"] for e in c.get(BASE + "/history").json()["entries"]}["check:story/move-in"] \
+        == "2023-11-14T22:13:20Z"
+
+
+def test_rdr2_save_ticks_are_dated_by_the_save(tmp_path, monkeypatch):
+    from cairn import saves
+
+    key = bytes(range(32, 64))
+    monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
+    save = make_rdr2_save(key, {"wnt1": 2}, title="(Autosave) Outlaws from the West (1.0%) - 07/17/21 22:47:38")
+    assert saves.rdr2_saved_at(save).isoformat() == "2021-07-17T22:47:38"
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    base = "/api/games/rdr2/modes/story"
+    # getTimezoneOffset() is -60 an hour ahead of UTC (UTC+1), so 22:47 local is 21:47 UTC.
+    r = c.post(base + "/sync/save?name=SRDR30000&tz=-60", content=save)
+    assert r.status_code == 200, r.text
+    entry = c.get(base + "/history").json()["entries"][0]
+    assert entry == {"item": "check:story/outlaws-from-the-west", "at": "2021-07-17T21:47:38Z", "source": "save"}
+    # A title without a date gives no date (the import then uses now).
+    assert saves.rdr2_saved_at(make_rdr2_save(key, {}, title="Test")) is None

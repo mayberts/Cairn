@@ -238,6 +238,23 @@ def rdr2_title(data: bytes) -> str:
     return data[4:RDR2_HEADER].decode("utf-16-le", errors="ignore").split("\x00")[0].strip()
 
 
+def rdr2_saved_at(data: bytes):
+    """When the save was written, from its title ("... - 07/17/21 22:47:38"): the PC's local
+    time, month first, as a naive datetime; None when the title has no date."""
+    from datetime import datetime
+
+    m = re.search(r"(\d\d)/(\d\d)/(\d\d) (\d\d):(\d\d):(\d\d)$", rdr2_title(data))
+    if not m:
+        return None
+    month, day, year, hour, minute, second = map(int, m.groups())
+    if month > 12 >= day:  # a day-first title
+        month, day = day, month
+    try:
+        return datetime(2000 + year, month, day, hour, minute, second)
+    except ValueError:
+        return None
+
+
 def rdr2_code(data: bytes, key: bytes) -> tuple[bytes, dict[bytes, int]]:
     """Decrypt an RDR2 PC save and find its CODE section: (decrypted bytes, {part tag: offset})."""
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -591,6 +608,8 @@ MAX_BYTES = {"stardew": STARDEW_MAX_BYTES}
 
 def max_bytes(fmt: str | None) -> int:
     return MAX_BYTES.get(fmt or "", MAX_SAVE_BYTES)
+# Formats whose files say when they were saved: data -> naive local datetime or None.
+SAVED_AT: dict[str, Callable[[bytes], object]] = {"rdr2": rdr2_saved_at}
 # How a pack's save: value is turned into what the reader produces, where the two differ.
 FACT_KEYS: dict[str, Callable[[str], str]] = {"rdr2": rdr2_fact_key}
 
@@ -658,11 +677,14 @@ def describe(facts: set[str], name: str) -> str:
     return f"{file} was read as having {' and '.join(parts) or 'nothing'} done."
 
 
-def import_save(progress, profile: str, mode, data: bytes, name: str = "") -> dict:
+def import_save(progress, profile: str, mode, data: bytes, name: str = "", tz_offset: int | None = None) -> dict:
     """Mark done every checklist entry whose save fact is in the file. Like Steam sync,
-    this only adds marks and skips entries the player has unticked (ADR 0003)."""
+    this only adds marks and skips entries the player has unticked (ADR 0003).
+
+    Where the save says when it was written, its entries are dated then (they were done
+    by that time); tz_offset is the browser's getTimezoneOffset(), minutes behind UTC."""
     import json
-    from datetime import datetime, timezone
+    from datetime import datetime, timedelta, timezone
 
     fmt = mode.save_format()
     linked = mode.save_items()
@@ -682,7 +704,13 @@ def import_save(progress, profile: str, mode, data: bytes, name: str = "") -> di
         # Say what was found, so a wrong page or a lost file name is easy to spot.
         raise SaveError(f"none of this save's progress belongs on this page. {describe(facts, name)} "
                         f"Is it a save for another mode (for example an Undead Nightmare save, RDR2ZOMBIESAVE…)?")
-    added = progress.apply_sync(profile, mode, keys, "save")
+    when: dict[str, str] = {}
+    saved = SAVED_AT[fmt](data) if fmt in SAVED_AT else None
+    if saved is not None:
+        utc = saved + timedelta(minutes=tz_offset if tz_offset is not None and abs(tz_offset) <= 14 * 60 else 0)
+        if utc <= datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(days=1):  # not a clock gone wrong
+            when = dict.fromkeys(keys, utc.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    added = progress.apply_sync(profile, mode, keys, "save", when)
     items = mode.checklist_items()
     for k in added:
         if k in items:

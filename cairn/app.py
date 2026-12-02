@@ -538,7 +538,10 @@ def create_app(
             # The browser sends the file's name: some formats tell modes apart by it.
             # Also in the query string, in case a proxy drops the custom header.
             name = (request.headers.get("x-save-name") or request.query_params.get("name") or "")[:200]
-            result = saves.import_save(progress, profile, mode, data, name)
+            # The browser's time zone, so a save's local timestamp can be stored in UTC.
+            tz = request.query_params.get("tz", "")
+            tz_offset = int(tz) if re.fullmatch(r"-?\d{1,4}", tz) else None
+            result = saves.import_save(progress, profile, mode, data, name, tz_offset)
         except saves.SaveError as exc:
             raise HTTPException(400, str(exc))
         return {**result, "summary": summarise(mode, progress.done(profile, mode)),
