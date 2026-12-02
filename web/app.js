@@ -12,6 +12,7 @@ const state = {
   view: "map", // "map" or "checklist"
   reveal: null, // furthest spoiler level id shown
   sources: {}, // item key -> sync source ("steam") for items a sync ticked
+  notes: {}, // item key -> the player's own note
   steam: { available: false, last_sync: null },
   steamId: null,
   me: null, // signed-in player when sign-in is on
@@ -299,6 +300,7 @@ function popupFor(marker) {
     cat.description ? el("p", { class: "meta" }, cat.description) : null,
     links.length ? el("p", {}, links.map((u, i) =>
       el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, links.length > 1 ? `Link ${i + 1} ` : "Video / link"))) : null,
+    noteBox(doneKey(marker)),
     actions,
   );
 }
@@ -673,11 +675,137 @@ function setupSidebarToggle() {
   update();
 }
 
-function openChecklist(id) {
+function openChecklist(id, itemKey = null) {
   if (state.view !== "checklist") setView("checklist");
-  const target = document.getElementById(`list-${id}`);
-  if (target) target.scrollIntoView({ block: "start" });
+  let target = document.getElementById(`list-${id}`);
+  const row = itemKey && target && target.querySelector(`[data-item="${CSS.escape(itemKey)}"]`);
+  if (row) {
+    const section = row.closest("details");
+    if (section) section.open = true;
+    row.classList.remove("flash");
+    void row.offsetWidth;  // restart the highlight
+    row.classList.add("flash");
+    target = row;
+  }
+  if (target) target.scrollIntoView({ block: row ? "center" : "start" });
   document.body.classList.remove("sidebar-open");
+}
+
+// ---------- the player's own notes ----------
+
+// Shows a note under an entry or in a marker popup, with a link to add or edit it.
+function noteBox(key) {
+  const box = el("div", { class: "my-note" });
+  const show = () => {
+    const text = state.notes[key];
+    box.replaceChildren(
+      text ? el("p", { class: "note-text" }, text) : "",
+      el("button", { type: "button", class: "link note-edit", onclick: edit }, text ? "Edit note" : "Add a note"));
+  };
+  const edit = () => {
+    const area = el("textarea", { rows: 3, maxlength: 2000, "aria-label": "Your note", placeholder: "Came back at night, need a better bow…" });
+    area.value = state.notes[key] || "";
+    const status = el("span", { class: "hint" });
+    const save = async () => {
+      status.textContent = "Saving…";
+      try {
+        const r = await api("PUT", `${modeUrl()}/notes`, { item: key, text: area.value });
+        if (r.text) state.notes[key] = r.text; else delete state.notes[key];
+        show();
+      } catch (err) {
+        status.textContent = `Not saved: ${err.message}`;
+      }
+    };
+    area.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) save();
+      if (e.key === "Escape") { e.stopPropagation(); show(); }
+    });
+    box.replaceChildren(area, el("div", { class: "note-actions" },
+      el("button", { type: "button", class: "primary", onclick: save }, "Save"),
+      el("button", { type: "button", onclick: show }, "Cancel"), status));
+    area.focus();
+  };
+  show();
+  return box;
+}
+
+// ---------- search ----------
+
+// Everything in the mode that can be looked up by name: checklist entries and markers.
+function searchIndex() {
+  const out = [];
+  for (const l of state.pack.checklists) {
+    for (const s of l.sections) {
+      if (isHidden(s.spoiler)) continue;
+      for (const i of s.items) {
+        if (isHidden(i.spoiler) || (i.secret && !state.found.has(i.key))) continue;
+        out.push({ name: i.name, where: `${l.name} · ${s.name}`, key: i.key, open: () => openChecklist(l.id, i.key) });
+      }
+    }
+  }
+  const maps = new Map(state.pack.maps.map((m) => [m.id, m.name]));
+  for (const m of state.pack.markers) {
+    if (ownerOf(m.category)) continue;  // its checklist entry is listed already
+    const cat = state.categories.get(m.category);
+    const where = (cat ? cat.name : m.category) + (maps.size > 1 ? ` · ${maps.get(m.map) || m.map}` : "");
+    out.push({ name: m.name, where, key: m.key, open: () => showMarker(m) });
+  }
+  return out;
+}
+
+function fold(text) {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function setupSearch() {
+  const input = $("#search");
+  const list = $("#search-results");
+  let results = [];
+  const close = () => { list.hidden = true; list.replaceChildren(); input.setAttribute("aria-expanded", "false"); };
+  const choose = (r) => { input.value = ""; close(); r.open(); };
+  const run = () => {
+    const words = fold(input.value).split(/\s+/).filter(Boolean);
+    if (!words.length || !state.pack) { close(); return; }
+    results = [];
+    for (const r of searchIndex()) {
+      const note = state.notes[r.key] || "";
+      const name = fold(r.name);
+      const hay = `${name} ${fold(r.where)} ${fold(note)}`;
+      if (!words.every((w) => hay.includes(w))) continue;
+      // Names that start with the query first, then names that contain it, then other matches.
+      const rank = name.startsWith(words.join(" ")) ? 0 : words.every((w) => name.includes(w)) ? 1 : 2;
+      results.push({ ...r, rank, note });
+    }
+    results.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
+    const shown = results.slice(0, 40);
+    list.replaceChildren(...(shown.length ? shown.map((r, i) => el("li", { role: "option", id: `search-${i}` },
+      el("button", { type: "button", onclick: () => choose(r) },
+        el("span", { class: "result-name" }, r.name, state.found.has(r.key) ? el("span", { class: "result-done" }, " ✓") : ""),
+        el("span", { class: "result-where" }, r.where),
+        r.note && r.rank === 2 ? el("span", { class: "result-where" }, `Note: ${r.note}`) : ""))) : [el("li", { class: "hint" }, "Nothing found")]),
+      ...(results.length > shown.length ? [el("li", { class: "hint" }, `${results.length - shown.length} more: keep typing to narrow it down`)] : []));
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  };
+  input.addEventListener("input", run);
+  input.addEventListener("focus", run);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && results.length) { e.preventDefault(); choose(results[0]); }
+    if (e.key === "Escape") { input.value = ""; close(); input.blur(); }
+    if (e.key === "ArrowDown") { const first = list.querySelector("button"); if (first) { e.preventDefault(); first.focus(); } }
+  });
+  list.addEventListener("keydown", (e) => {
+    const buttons = [...list.querySelectorAll("button")];
+    const i = buttons.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" && i < buttons.length - 1) { e.preventDefault(); buttons[i + 1].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? buttons[i - 1] : input).focus(); }
+    if (e.key === "Escape") { input.focus(); close(); }
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".search")) close(); });
+  // "/" jumps to the search box, as on many sites, unless you're typing somewhere.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+  });
 }
 
 async function setReveal(levelId) {
@@ -749,14 +877,15 @@ function renderChecklists() {
             // Like a hidden achievement: keep name and notes back until done.
             const secret = item.secret && !done;
             const source = state.sources[item.key];
-            return el("li", { class: `item${done ? " done" : ""}${secret ? " secret" : ""}` },
+            return el("li", { class: `item${done ? " done" : ""}${secret ? " secret" : ""}`, "data-item": item.key },
               el("label", {},
                 el("input", { type: "checkbox", checked: done, onchange: (e) => toggleItem(item, e.target.checked) }),
                 el("span", { class: "item-name" }, secret ? "Hidden achievement" : item.name),
                 source ? el("span", { class: "badge", title: `Ticked by ${source} sync` }, source) : null),
               item.notes && !secret ? el("p", { class: "notes" }, item.notes) : null,
               links.length ? el("p", { class: "notes" }, links.map((u, i) =>
-                el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, `${new URL(u).hostname}${links.length > 1 ? ` (${i + 1})` : ""} `))) : null);
+                el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, `${new URL(u).hostname}${links.length > 1 ? ` (${i + 1})` : ""} `))) : null,
+              secret ? null : noteBox(item.key));
           })));
       }));
   }));
@@ -770,6 +899,7 @@ async function reloadProgress() {
   state.summary = p.summary;
   state.reveal = p.reveal;
   state.sources = p.sources || {};
+  state.notes = p.notes || {};
   state.steam = p.steam || { available: false, last_sync: null };
   state.save = p.save || { available: false, set_up: false, last_import: null };
 }
@@ -1112,6 +1242,7 @@ async function init() {
   $("#show-all").addEventListener("click", () => { state.visible = new Set(state.categories.keys()); saveView(); renderSidebar(); renderProgress(); renderMarkers(); });
   $("#show-none").addEventListener("click", () => { state.visible = new Set(); saveView(); renderSidebar(); renderProgress(); renderMarkers(); });
   setupBackup();
+  setupSearch();
   $("#reset").addEventListener("click", async () => {
     if (!confirm(`Reset all progress for ${sel.selectedOptions[0].textContent}?`)) return;
     state.summary = await api("DELETE", `${modeUrl()}/progress`);

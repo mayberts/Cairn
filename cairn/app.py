@@ -20,7 +20,7 @@ from starlette.routing import get_route_path
 from pydantic import BaseModel, Field
 
 from .packs import Mode, PackStore, seed_packs, set_aside_legacy_packs
-from .progress import BACKUP_FORMAT, BackupError, ProgressStore, check_backup, summarise
+from .progress import BACKUP_FORMAT, NOTE_MAX, BackupError, ProgressStore, check_backup, summarise
 from .auth import (
     SESSION_DAYS, STATE_MINUTES, AuthError, AuthStore, Verifier, ask_steam, login_url, new_state, normalise_origin,
     profile_for,
@@ -54,6 +54,11 @@ class User:
 class DoneIn(BaseModel):
     item: str
     done: bool
+
+
+class NoteIn(BaseModel):
+    item: str = Field(max_length=200)
+    text: str = Field(max_length=NOTE_MAX)  # empty deletes the note
 
 
 class SettingsIn(BaseModel):
@@ -410,6 +415,7 @@ def create_app(
             "summary": summarise(mode, done),
             "reveal": progress.reveal(profile, mode),
             "sources": progress.sources(profile, mode),
+            "notes": progress.notes(profile, mode),
             "steam": {
                 "available": can_sync(mode),
                 "last_sync": json.loads(progress.get_setting(profile, mode, "steam_last_sync") or "null"),
@@ -446,6 +452,7 @@ def create_app(
         mode = get_mode(game_id, mode_id)
         profile = user.profile
         when = {item: (at, source) for item, at, source in progress.history(profile, mode)}
+        notes = progress.notes(profile, mode)
         levels = mode.spoiler_ids()
         reveal = progress.reveal(profile, mode)
         shown = levels[: levels.index(reveal) + 1] if reveal in levels else levels
@@ -454,11 +461,12 @@ def create_app(
             at, source = when.get(key, ("", ""))
             if spoiler is not None and spoiler not in shown and not at:
                 name = "Hidden entry"
-            return [kind, group, name, "yes" if at else "no", at, source if source != "user" else ("you" if at else ""), key]
+            note = notes.get(key, "") if name != "Hidden entry" else ""
+            return [kind, group, name, "yes" if at else "no", at, source if source != "user" else ("you" if at else ""), note, key]
 
         out = io.StringIO()
         w = csv.writer(out)
-        w.writerow(["type", "group", "name", "done", "done_at", "ticked_by", "key"])
+        w.writerow(["type", "group", "name", "done", "done_at", "ticked_by", "my_note", "key"])
         for checklist in sorted(mode.checklists.values(), key=lambda c: (c.order, c.id)):
             for section in checklist.sections:
                 for item in section.items:
@@ -482,6 +490,16 @@ def create_app(
         if body.done and (item := mode.checklist_items().get(body.item)):
             progress.reveal_at_least(profile, mode, item.spoiler)
         return {**summarise(mode, progress.done(profile, mode)), "reveal": progress.reveal(profile, mode)}
+
+    @app.put(base + "/notes")
+    def set_note(game_id: str, mode_id: str, body: NoteIn, user: User = Depends(current_user)) -> dict:
+        """The player's own note on an entry or marker (landmarks too); empty text deletes it."""
+        mode = get_mode(game_id, mode_id)
+        if body.item not in mode.tracked_keys() and body.item not in {m.key for m in mode.markers.values()}:
+            raise HTTPException(400, f"{body.item!r} is not an item in this mode")
+        text = body.text.strip()
+        progress.set_note(user.profile, mode, body.item, text)
+        return {"item": body.item, "text": text}
 
     @app.delete(base + "/progress")
     def reset_progress(game_id: str, mode_id: str, user: User = Depends(current_user)) -> dict:

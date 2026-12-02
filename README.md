@@ -128,7 +128,7 @@ The format is described in [docs/research/rdr2-save-format.md](docs/research/rdr
 
 The **Backup** panel at the bottom of the sidebar:
 
-- **Download backup** saves all your progress, every game and mode, as a JSON file: what's done, when and by what (you, Steam or a save file), what you unticked, and your spoiler reveal level. Steam links and sign-in aren't included.
+- **Download backup** saves all your progress, every game and mode, as a JSON file: what's done, when and by what (you, Steam or a save file), what you unticked, your notes and your spoiler reveal level. Steam links and sign-in aren't included.
 - **Restore…** adds a backup's progress to yours, on this server or another. It never removes or unticks anything: entries already done keep their date, and a reveal level you've already set stays. Restoring the same file twice adds nothing.
 - **Export this mode as a spreadsheet (CSV)** lists every entry in the mode with done, when and who ticked it. Entries past your reveal level that aren't done are named "Hidden entry".
 
@@ -139,6 +139,8 @@ For a full server backup, copy the database file (`CAIRN_DB`, `data/cairn.db` by
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
 - The **⌖** button under the zoom buttons jumps to the nearest unfound marker to the middle of the map, among the categories shown, and opens it. Press it again for the next nearest; dragging the map starts over from where you are.
 - Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
+- **Search** (under the game picker, or press **/**) finds any checklist entry or map marker by name, or by your note, and opens it. Entries behind your reveal level aren't searched.
+- **Add a note** under any checklist entry or in a marker's popup to keep your own notes ("came back at night", "need a better bow"). Notes belong to your profile, show up in search, the CSV export and backups, and are kept when you reset progress.
 - **«** at the top left of the sidebar hides it, so the map or checklist fills the window; **»** in the same corner brings it back. On a wide screen Cairn remembers which you chose.
 - **History** (next to Map and Checklist) lists everything done in the mode, newest first, grouped by day, with when it was ticked and whether Steam or a save file did it. Steam ticks are dated when the achievement was unlocked, and Red Dead Redemption 2 save ticks when the save was made; a later sync or import moves an earlier tick back to that date if it's earlier. (RDR2 saves also time each mission, but on the game's own clock, not a real date.) Click an entry to open it. Unticking an entry removes it from the list.
 - Games with more than one map show a **Map** picker.

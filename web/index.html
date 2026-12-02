@@ -26,6 +26,11 @@
         <button type="button" id="signout">Sign out</button>
       </div>
       <select id="pack-select" aria-label="Game and mode"></select>
+      <div class="search">
+        <input type="search" id="search" placeholder="Search missions, collectables, notes…  ( / )" aria-label="Search"
+               autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results">
+        <ul id="search-results" role="listbox" hidden></ul>
+      </div>
     </header>
 
     <section id="overall" aria-live="polite">

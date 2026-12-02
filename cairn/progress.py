@@ -20,7 +20,7 @@ from .packs import Mode
 
 log = logging.getLogger("cairn")
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS done (
@@ -29,6 +29,15 @@ CREATE TABLE IF NOT EXISTS done (
     mode     TEXT NOT NULL,
     item     TEXT NOT NULL,
     done_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    PRIMARY KEY (profile, game, mode, item)
+);
+CREATE TABLE IF NOT EXISTS notes (
+    profile  TEXT NOT NULL,
+    game     TEXT NOT NULL,
+    mode     TEXT NOT NULL,
+    item     TEXT NOT NULL,
+    text     TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
     PRIMARY KEY (profile, game, mode, item)
 );
 CREATE TABLE IF NOT EXISTS settings (
@@ -64,6 +73,9 @@ class ProgressStore:
                     "CREATE TABLE IF NOT EXISTS dismissed (profile TEXT NOT NULL, game TEXT NOT NULL,"
                     " mode TEXT NOT NULL, item TEXT NOT NULL, PRIMARY KEY (profile, game, mode, item))"
                 )
+                self._conn.execute("PRAGMA user_version = 2")
+            if self._version() < 3:
+                # The player's own notes on items: created by SCHEMA above.
                 self._conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def _version(self) -> int:
@@ -157,6 +169,29 @@ class ProgressStore:
                 (profile, mode.game.id, mode.id, -1 if limit is None else limit),
             ).fetchall()
 
+    def notes(self, profile: str, mode: Mode) -> dict[str, str]:
+        """The player's own notes, by item key."""
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT item, text FROM notes WHERE profile = ? AND game = ? AND mode = ?",
+                (profile, mode.game.id, mode.id),
+            ).fetchall()
+        return dict(rows)
+
+    def set_note(self, profile: str, mode: Mode, item: str, text: str) -> None:
+        """Saves a note; an empty one deletes it."""
+        ids = (profile, mode.game.id, mode.id, item)
+        with self._lock, self._conn:
+            if text:
+                self._conn.execute(
+                    "INSERT INTO notes (profile, game, mode, item, text) VALUES (?, ?, ?, ?, ?)"
+                    " ON CONFLICT (profile, game, mode, item) DO UPDATE SET text = excluded.text,"
+                    " updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')",
+                    (*ids, text),
+                )
+            else:
+                self._conn.execute("DELETE FROM notes WHERE profile = ? AND game = ? AND mode = ? AND item = ?", ids)
+
     def sources(self, profile: str, mode: Mode) -> dict[str, str]:
         """Done items that were marked by a sync source, with that source."""
         with self._lock:
@@ -178,6 +213,9 @@ class ProgressStore:
             dismissed = self._conn.execute(
                 "SELECT game, mode, item FROM dismissed WHERE profile = ? ORDER BY game, mode, item", (profile,)
             ).fetchall()
+            notes = self._conn.execute(
+                "SELECT game, mode, item, text FROM notes WHERE profile = ? ORDER BY game, mode, item", (profile,)
+            ).fetchall()
             settings = self._conn.execute(
                 "SELECT game, mode, key, value FROM settings WHERE profile = ? AND game != '' AND key IN ("
                 + ",".join("?" * len(BACKUP_SETTINGS)) + ") ORDER BY game, mode, key",
@@ -187,6 +225,7 @@ class ProgressStore:
             "done": [dict(zip(("game", "mode", "item", "done_at", "source"), r)) for r in done],
             "dismissed": [dict(zip(("game", "mode", "item"), r)) for r in dismissed],
             "settings": [dict(zip(("game", "mode", "key", "value"), r)) for r in settings],
+            "notes": [dict(zip(("game", "mode", "item", "text"), r)) for r in notes],
         }
 
     def restore_profile(self, profile: str, data: dict) -> dict[str, int]:
@@ -194,7 +233,7 @@ class ProgressStore:
         already done keep their date, an untick in the backup only applies to entries
         that aren't done here, and settings here win. Returns how many rows were added.
         `data` must already be checked (check_backup)."""
-        added = {"done": 0, "dismissed": 0, "settings": 0}
+        added = {"done": 0, "dismissed": 0, "settings": 0, "notes": 0}
         with self._lock, self._conn:
             for r in data["done"]:
                 cur = self._conn.execute(
@@ -215,6 +254,12 @@ class ProgressStore:
                     (profile, r["game"], r["mode"], r["key"], r["value"]),
                 )
                 added["settings"] += cur.rowcount
+            for r in data["notes"]:
+                cur = self._conn.execute(  # a note already here wins
+                    "INSERT OR IGNORE INTO notes (profile, game, mode, item, text) VALUES (?, ?, ?, ?, ?)",
+                    (profile, r["game"], r["mode"], r["item"], r["text"]),
+                )
+                added["notes"] += cur.rowcount
         return added
 
     def get_profile_setting(self, profile: str, key: str) -> str | None:
@@ -242,7 +287,7 @@ class ProgressStore:
         """Give all of src's progress to dst, but only if dst has none yet. Checked
         and moved in one transaction so two concurrent calls can't both move it.
         Returns whether anything moved."""
-        tables = ("done", "settings", "dismissed")
+        tables = ("done", "settings", "dismissed", "notes")
         with self._lock, self._conn:
             def has(profile: str) -> bool:
                 return any(self._conn.execute(f"SELECT 1 FROM {t} WHERE profile = ? LIMIT 1", (profile,)).fetchone()
@@ -262,9 +307,9 @@ class ProgressStore:
         return dict(rows)
 
     def reset(self, profile: str, mode: Mode) -> None:
-        """Clear done items and the spoiler reveal level."""
+        """Clear done items and the spoiler reveal level. The player's notes stay."""
         with self._lock, self._conn:
-            for table in ("done", "settings", "dismissed"):
+            for table in ("done", "settings", "dismissed"):  # notes are kept: they aren't progress
                 self._conn.execute(
                     f"DELETE FROM {table} WHERE profile = ? AND game = ? AND mode = ?",
                     (profile, mode.game.id, mode.id),
@@ -309,6 +354,7 @@ BACKUP_FORMAT = 1
 # describe this server's runs and stay behind.
 BACKUP_SETTINGS = ("reveal",)
 BACKUP_MAX_ROWS = 200_000
+NOTE_MAX = 2000  # characters in one note
 _TEXT = re.compile(r"[\x20-\x7e]{1,200}")  # ids and keys: short printable ASCII
 _WHEN = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
 
@@ -326,6 +372,7 @@ def check_backup(data: object) -> dict:
         "done": ("game", "mode", "item", "done_at", "source"),
         "dismissed": ("game", "mode", "item"),
         "settings": ("game", "mode", "key", "value"),
+        "notes": ("game", "mode", "item", "text"),
     }
     for part, names in fields.items():
         rows = data.get(part, [])
@@ -333,7 +380,9 @@ def check_backup(data: object) -> dict:
             raise BackupError(f"{part!r} must be a list of at most {BACKUP_MAX_ROWS} rows")
         out[part] = []
         for i, row in enumerate(rows):
-            if not isinstance(row, dict) or not all(isinstance(row.get(n), str) and _TEXT.fullmatch(row[n]) for n in names):
+            short = [n for n in names if n != "text"]
+            if not isinstance(row, dict) or not all(isinstance(row.get(n), str) and _TEXT.fullmatch(row[n]) for n in short) \
+                    or ("text" in names and not (isinstance(row.get("text"), str) and 0 < len(row["text"]) <= NOTE_MAX)):
                 raise BackupError(f"{part} row {i + 1} is incomplete or has a field that isn't short text")
             if part == "done" and not _WHEN.fullmatch(row["done_at"]):
                 raise BackupError(f"done row {i + 1}: done_at must look like 2026-01-31T12:00:00Z")
