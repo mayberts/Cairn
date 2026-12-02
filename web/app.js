@@ -729,6 +729,26 @@ function noteBox(key) {
   return box;
 }
 
+// ---------- install as an app ----------
+
+function setupInstall() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => { /* not over HTTPS, or blocked: the page works anyway */ });
+  }
+  // Chrome and Edge offer their own prompt; keep it for the button. (Safari: Share > Add to Home Screen.)
+  let prompt = null;
+  const button = $("#install");
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; button.hidden = false; });
+  window.addEventListener("appinstalled", () => { button.hidden = true; prompt = null; });
+  button.addEventListener("click", async () => {
+    if (!prompt) return;
+    prompt.prompt();
+    await prompt.userChoice;
+    prompt = null;
+    button.hidden = true;
+  });
+}
+
 // ---------- search ----------
 
 // Everything in the mode that can be looked up by name: checklist entries and markers.
@@ -994,19 +1014,121 @@ function describeKey(key) {
   return { name: m.name, where: cat ? cat.name : m.category, open: () => showMarker(m) };
 }
 
+// ---------- progress over time ----------
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svg(tag, attrs = {}, ...children) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  node.append(...children);
+  return node;
+}
+
+// Which chart scopes a done key counts towards: its checklist, or its marker category.
+function scopesOf(key) {
+  const out = ["all"];
+  if (key.startsWith("check:")) out.push(`list:${key.slice(6).split("/")[0]}`);
+  else if (key.startsWith("marker:")) out.push(`cat:${key.slice(7).split("/")[0]}`);
+  return out;
+}
+
+function historyScopes() {
+  const s = state.summary || { done: 0, total: 0, checklists: {}, categories: {} };
+  const scopes = [{ id: "all", name: "Everything", total: s.total }];
+  for (const l of state.pack.checklists) scopes.push({ id: `list:${l.id}`, name: l.name, total: (s.checklists[l.id] || {}).total || 0 });
+  for (const c of state.pack.categories) {
+    if (c.tracked && !ownerOf(c.id)) scopes.push({ id: `cat:${c.id}`, name: c.name, total: (s.categories[c.id] || {}).total || 0 });
+  }
+  return scopes;
+}
+
+let chartScope = "all";
+
+// A step line of how many entries were done over time, from the history's dates.
+function progressChart(entries) {
+  const scopes = historyScopes();
+  if (!scopes.some((s) => s.id === chartScope)) chartScope = "all";
+  const scope = scopes.find((s) => s.id === chartScope);
+  const times = entries.filter((e) => scopesOf(e.item).includes(chartScope)).map((e) => Date.parse(e.at)).sort((a, b) => a - b);
+  const select = el("select", { "aria-label": "Show progress for", onchange: (e) => {
+    chartScope = e.target.value;
+    $("#progress-chart").replaceWith(progressChart(entries));
+  } }, scopes.map((s) => el("option", { value: s.id }, s.name)));
+  select.value = chartScope;
+  const head = el("div", { class: "chart-head" },
+    el("h3", {}, `${times.length} of ${scope.total} done`), select);
+  if (times.length < 2) {
+    return el("div", { id: "progress-chart", class: "chart" }, head,
+      el("p", { class: "hint" }, times.length ? "One entry done so far: the chart starts with the second." : "Nothing done here yet."));
+  }
+  // Points: (time, done count after it), one per distinct time.
+  const pts = [];
+  times.forEach((t, i) => { if (pts.length && pts[pts.length - 1].t === t) pts[pts.length - 1].n = i + 1; else pts.push({ t, n: i + 1 }); });
+  const W = 720, H = 220, L = 44, R = 14, T = 12, B = 28;
+  const t0 = pts[0].t, t1 = Math.max(Date.now(), pts[pts.length - 1].t + 3600e3);
+  const nice = (v) => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map((m) => m * p).find((x) => x >= v); };
+  const yMax = nice(Math.max(pts[pts.length - 1].n, 4));
+  const x = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R);
+  const y = (n) => T + (1 - n / yMax) * (H - T - B);
+  let d = `M${x(t0)},${y(0)}`;
+  for (const p of pts) d += `H${x(p.t).toFixed(1)}V${y(p.n).toFixed(1)}`;
+  d += `H${x(t1)}`;
+  const grid = [];
+  for (let i = 0; i <= 4; i++) {
+    const n = (yMax / 4) * i;
+    grid.push(svg("line", { x1: L, x2: W - R, y1: y(n), y2: y(n), class: i ? "grid" : "axis" }),
+      svg("text", { x: L - 6, y: y(n) + 4, "text-anchor": "end", class: "tick" }, String(Math.round(n))));
+  }
+  const fmt = (t, opts) => new Date(t).toLocaleDateString(undefined, opts);
+  const span = t1 - t0 > 300 * 86400e3 ? { year: "numeric", month: "short" } : { day: "numeric", month: "short" };
+  const xTicks = [t0, (t0 + t1) / 2, t1].map((t, i) =>
+    svg("text", { x: x(t), y: H - 8, "text-anchor": ["start", "middle", "end"][i], class: "tick" }, i === 2 ? "Now" : fmt(t, span)));
+  const cross = svg("line", { y1: T, y2: H - B, class: "cross", visibility: "hidden" });
+  const dot = svg("circle", { r: 4.5, class: "dot", visibility: "hidden" });
+  const area = svg("path", { d: `${d}V${y(0)}Z`, class: "area" });
+  const line = svg("path", { d, class: "line" });
+  const hit = svg("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" });
+  const chart = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+    "aria-label": `${scope.name}: ${times.length} done, from ${fmt(t0, { day: "numeric", month: "short", year: "numeric" })} to now` },
+    ...grid, area, line, ...xTicks, cross, dot, hit);
+  const tip = el("div", { class: "chart-tip", hidden: true });
+  const show = (clientX) => {
+    const box = chart.getBoundingClientRect();
+    const t = t0 + ((clientX - box.left) / box.width * W - L) / (W - L - R) * (t1 - t0);
+    let i = pts.findIndex((p) => p.t > t) - 1;
+    if (i === -2) i = pts.length - 1;
+    if (i < 0) { hide(); return; }
+    const p = pts[i];
+    const added = p.n - (i ? pts[i - 1].n : 0);
+    for (const [k, v] of [["x1", x(p.t)], ["x2", x(p.t)]]) cross.setAttribute(k, v);
+    dot.setAttribute("cx", x(p.t)); dot.setAttribute("cy", y(p.n));
+    cross.setAttribute("visibility", "visible"); dot.setAttribute("visibility", "visible");
+    tip.textContent = `${new Date(p.t).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}: ${p.n} done (+${added})`;
+    tip.hidden = false;
+    tip.style.left = `${(x(p.t) / W) * 100}%`;
+    tip.style.top = `${(y(p.n) / H) * 100}%`;
+  };
+  const hide = () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); };
+  hit.addEventListener("pointermove", (e) => show(e.clientX));
+  hit.addEventListener("pointerdown", (e) => show(e.clientX));
+  hit.addEventListener("pointerleave", hide);
+  return el("div", { id: "progress-chart", class: "chart" }, head, el("div", { class: "chart-plot" }, chart, tip));
+}
+
 async function renderHistory() {
   const box = $("#history");
   const ref = modeRef();
   let data;
   try {
-    data = await api("GET", `${modeUrl()}/history`);
+    data = await api("GET", `${modeUrl()}/history?limit=5000`);
   } catch (e) {
     box.replaceChildren(el("p", { class: "hint error" }, `Couldn't load the history: ${e.message}`));
     return;
   }
   if (modeRef() !== ref || state.view !== "history") return;  // switched away meanwhile
   const days = new Map();
-  for (const entry of data.entries) {
+  const LISTED = 500;
+  for (const entry of data.entries.slice(0, LISTED)) {
     const info = describeKey(entry.item);
     if (!info) continue;
     const at = new Date(entry.at);
@@ -1021,10 +1143,10 @@ async function renderHistory() {
   }
   const intro = el("p", { class: "hint" },
     data.total ? `When each of the ${data.total} done ${data.total === 1 ? "entry was" : "entries were"} ticked, newest first.`
-      + (data.total > data.entries.length ? ` Showing the latest ${data.entries.length}.` : "")
+      + (data.total > LISTED ? ` Showing the latest ${LISTED}.` : "")
       + " Unticking an entry removes it from here."
       : "Nothing ticked yet. Entries you tick, and those Steam or a save file tick, show up here with when.");
-  box.replaceChildren(el("div", { class: "list" }, el("h2", {}, "History"), intro,
+  box.replaceChildren(el("div", { class: "list" }, el("h2", {}, "History"), data.total ? progressChart(data.entries) : "", intro,
     ...[...days].map(([day, entries]) => el("section", { class: "day" },
       el("h3", {}, `${day} `, el("span", { class: "count" }, `(${entries.length})`)), el("ul", {}, entries)))));
 }
@@ -1243,6 +1365,7 @@ async function init() {
   $("#show-none").addEventListener("click", () => { state.visible = new Set(); saveView(); renderSidebar(); renderProgress(); renderMarkers(); });
   setupBackup();
   setupSearch();
+  setupInstall();
   $("#reset").addEventListener("click", async () => {
     if (!confirm(`Reset all progress for ${sel.selectedOptions[0].textContent}?`)) return;
     state.summary = await api("DELETE", `${modeUrl()}/progress`);

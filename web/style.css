@@ -328,3 +328,23 @@ button.link:hover { color: var(--accent); }
   border: 1px solid var(--border); border-radius: 4px; padding: 6px; }
 .note-actions { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
 .note-actions .hint { font-size: 11px; color: var(--muted); }
+
+/* Progress over time (History) */
+.chart { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin: 8px 0 16px; }
+.chart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#history .chart-head h3 { margin: 0; font-size: 14px; color: var(--text); font-weight: 600; }
+.chart-head select { width: auto; max-width: 55%; }
+.chart-plot { position: relative; margin-top: 8px; }
+.chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.chart .grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 4; }
+.chart .axis { stroke: var(--border); stroke-width: 1; }
+.chart .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.chart .area { fill: var(--accent); opacity: .14; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; }
+.chart .dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.chart-tip {
+  position: absolute; transform: translate(-50%, calc(-100% - 10px)); pointer-events: none; white-space: nowrap;
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 4px;
+  padding: 3px 8px; font-size: 12px; box-shadow: 0 2px 8px #0008;
+}

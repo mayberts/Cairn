@@ -1785,3 +1785,15 @@ def test_notes_are_per_profile_kept_on_reset_and_exported(tmp_path):
     assert rows[item]["my_note"] == "Came back at night"
     c.put(base + "/notes", json={"item": item, "text": ""})  # empty deletes
     assert item not in c.get(base + "/progress").json()["notes"]
+
+
+def test_installable_as_an_app(tmp_path):
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    manifest = c.get("/site.webmanifest").json()
+    assert manifest["display"] == "standalone" and manifest["start_url"] == "/"
+    for icon in manifest["icons"]:
+        assert c.get("/" + icon["src"]).status_code == 200, icon["src"]
+    assert {i.get("purpose") for i in manifest["icons"]} >= {"any", "maskable"}
+    sw = c.get("/sw.js")
+    assert sw.status_code == 200 and sw.headers["cache-control"] == "no-cache"
+    assert '"/api/"' in sw.text  # progress is never served from the cache

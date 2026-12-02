@@ -9,6 +9,10 @@
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="icons/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Cairn">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
@@ -96,6 +100,7 @@
     </section>
 
     <footer>
+      <button type="button" id="install" hidden>Install Cairn as an app</button>
       <button type="button" id="reset" class="danger">Reset progress</button>
       <div id="sources"></div>
     </footer>
