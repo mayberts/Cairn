@@ -1644,6 +1644,7 @@ def test_backup_round_trip_and_restore_only_adds(tmp_path):
     src.put(stardew + "/progress", json={"item": "check:fish/tuna", "done": False})  # unticked
     src.put(rdr2 + "/progress", json={"item": "check:story/outlaws-from-the-west", "done": True})
     src.put(rdr2 + "/settings", json={"reveal": "ch2"})
+    src.put(stardew + "/notes", json={"item": "check:fish/pufferfish", "text": "Ocean, sunny summer afternoons"})
     r = src.get("/api/backup")
     assert r.status_code == 200 and "attachment" in r.headers["content-disposition"]
     backup = r.json()
@@ -1657,9 +1658,10 @@ def test_backup_round_trip_and_restore_only_adds(tmp_path):
     dst.put(stardew + "/progress", json={"item": "check:fish/tuna", "done": True})
     r = dst.post("/api/backup", content=json.dumps(backup))
     assert r.status_code == 200, r.text
-    assert r.json()["added"] == {"done": 2, "dismissed": 0, "settings": 1}
+    assert r.json()["added"] == {"done": 2, "dismissed": 0, "settings": 1, "notes": 1}
     done = set(dst.get(stardew + "/progress").json()["done"])
     assert done == {"check:fish/pufferfish", "check:fish/anchovy", "check:fish/tuna"}  # nothing removed
+    assert dst.get(stardew + "/progress").json()["notes"] == {"check:fish/pufferfish": "Ocean, sunny summer afternoons"}
     history = dst.get(stardew + "/history").json()["entries"]
     kept = next(e for e in history if e["item"] == "check:fish/pufferfish")
     assert kept["at"] == next(d["done_at"] for d in backup["done"] if d["item"] == "check:fish/pufferfish")
@@ -1760,3 +1762,26 @@ def test_rdr2_save_ticks_are_dated_by_the_save(tmp_path, monkeypatch):
     assert entry == {"item": "check:story/outlaws-from-the-west", "at": "2021-07-17T21:47:38Z", "source": "save"}
     # A title without a date gives no date (the import then uses now).
     assert saves.rdr2_saved_at(make_rdr2_save(key, {}, title="Test")) is None
+
+
+
+def test_notes_are_per_profile_kept_on_reset_and_exported(tmp_path):
+    import csv
+    import io
+
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    base = "/api/games/rdr2/modes/story"
+    item = "check:story/outlaws-from-the-west"
+    assert c.put(base + "/notes", json={"item": item, "text": "  Came back at night  "}).json()["text"] == "Came back at night"
+    landmark = next(m["key"] for m in c.get(base).json()["markers"] if m["category"] == "settlements")
+    assert c.put(base + "/notes", json={"item": landmark, "text": "Good camp"}).status_code == 200  # landmarks too
+    assert c.put(base + "/notes", json={"item": "check:story/nope", "text": "x"}).status_code == 400
+    assert c.put(base + "/notes", json={"item": item, "text": "x" * 2001}).status_code == 422
+    assert c.get(base + "/progress").json()["notes"] == {item: "Came back at night", landmark: "Good camp"}
+    assert c.get(base + "/progress?profile=other").json()["notes"] == {}
+    c.delete(base + "/progress")  # reset clears progress, not notes
+    assert c.get(base + "/progress").json()["notes"][item] == "Came back at night"
+    rows = {r["key"]: r for r in csv.DictReader(io.StringIO(c.get(base + "/export.csv").text))}
+    assert rows[item]["my_note"] == "Came back at night"
+    c.put(base + "/notes", json={"item": item, "text": ""})  # empty deletes
+    assert item not in c.get(base + "/progress").json()["notes"]
