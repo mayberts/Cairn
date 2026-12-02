@@ -252,3 +252,15 @@ footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
   body.sidebar-open #sidebar { transform: none; }
   #checklist { padding: 56px 16px 48px; }
 }
+
+/* What an import ticked */
+.ticked { font-size: 12px; color: var(--muted); }
+.ticked summary { cursor: pointer; color: var(--accent); }
+.ticked h3 { font-size: 12px; margin: 8px 0 2px; color: var(--text); font-weight: 600; }
+.ticked ul { margin: 0; padding-left: 16px; max-height: 220px; overflow-y: auto; }
+.ticked li { margin: 1px 0; }
+button.link {
+  background: none; border: 0; padding: 0; color: var(--text); font: inherit; text-align: left;
+  cursor: pointer; text-decoration: underline; text-decoration-color: var(--border);
+}
+button.link:hover { color: var(--accent); }
