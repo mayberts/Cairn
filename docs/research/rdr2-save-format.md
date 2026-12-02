@@ -115,6 +115,44 @@ The owner sent a save from just before and just after paying respects at one gra
 - **Positions agree.** For the six graves that have a named map placement in femga's list, the placement is at our pin for that code, within 0.1 map units.
 - **No names in the pack.** The names would spoil the story, so `GRAVE_FLAGS` in `tools/import_rdr2_story_collectibles.py` keeps only the hashes, and the markers say `save: flag:0x...`. Cairn reads every set flag as `flag:<hash>`.
 
+## Compendium (used)
+
+Every save lists the whole compendium, done or not, as seven arrays of small
+structs whose first field is `Name` (0xE6E17F14), a name hash. The hash is the
+entry's own text label, so the game's text dump (PichotM's `some_gxt_rdr3.txt`
+gist) names it: 0xFDA35CF9 is "Nine-Banded Armadillo". For animals and horses it
+is also `joaat("cmpndm_<name>")`, the compendium texture name (`cmpndm_armadillo`,
+`cmpndm_ampaint`). Each list is recognised by its flag field, not its struct hash:
+
+| Section | Entries | Struct | Counted when |
+|---|---|---|---|
+| Animals | 178 | 8 bytes: Name, u8 0x1C495A94, u8 0x3D86277B | 0x1C495A94 = 1 |
+| Fish | 30 | 32 bytes: Name, an array 0xB46D0EF5, u8 0x1C495A94 at +24 | 0x1C495A94 = 1 |
+| Horses | 19 | 56 bytes: Name, two arrays, u32 0x7ACCA7EB, u32 0x83907069, u8 0x1C495A94 at +40 | 0x1C495A94 = 1 |
+| Plants | 43 | 8 bytes: Name, u8 0x1C495A94 | 0x1C495A94 = 1 |
+| Weapons | 64 | 8 bytes: Name, u8 0xD46AA2A6 | 0xD46AA2A6 = 1 |
+| Equipment | 79 | 8 bytes: Name, u8 `owned` (0x4B93008B) | owned = 1 |
+| Gangs | 6 | 56 bytes: Name, two arrays, u32 0x5FC13848, 0x29521227, 0xC31E113A, 0x5EA4FBD2 | any counter > 0 |
+
+In a save at 84% (Chapter 4), 0x1C495A94 is set for 73 animals, 7 fish, 13
+horses and 19 plants; 29 weapons and 17 pieces of equipment are set; all six gangs
+have counters (the last looks like a kill count: 151 Lemoyne Raiders). Animals
+have a second flag, 0x3D86277B, set on 81: all 73 counted plus 8 more. Between
+two saves a week of play apart, the only change was the Grizzly Bear gaining
+0x3D86277B, so it reads as "seen" and 0x1C495A94 as the menu's "discovered"
+(not yet checked against the in-game count). There is no separate study, kill
+or skin stage. The horse u32s (0 to 4) are not used.
+
+Two entries have no label in the text dump and are left out: weapon 0x7EECF078
+(listed between the Schofield and Otis Miller's revolvers) and equipment
+0x7FEA9DBA (probably the Horseman Gun Belt, the only Horseman piece missing).
+`tools/import_rdr2_compendium.py` builds the checklist from a save's lists and the
+text dump; facts are `compendium:0x<hash>`.
+
+The same save also keeps the 43 achievements (struct 0x12923096, Name `ACH_*`)
+and, per finished mission, a completion time (struct 0x03A83D72, u32 0x4CA303AA);
+neither is used yet.
+
 ## Cigarette cards in the inventory
 
 Cards live in the player's **inventory**. This is the struct `0x8CE2CF3F` (its name is unknown), 48 bytes per item:
