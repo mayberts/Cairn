@@ -51,6 +51,10 @@ class User:
     admin: bool  # may edit shared pack data
 
 
+ASSET_PATH = re.compile(r"^/api/games/[^/]+/assets/")
+ASSET_CACHE = "private, max-age=604800, stale-while-revalidate=86400"  # a week
+
+
 class DoneIn(BaseModel):
     item: str
     done: bool
@@ -210,7 +214,11 @@ def create_app(
         # app.js after an upgrade breaks the page.
         response = await call_next(request)
         path = get_route_path(request.scope)
-        if path.startswith(("/api/", "/auth/")):
+        if ASSET_PATH.match(path) and response.status_code == 200:
+            # Map tiles and images: a map view loads hundreds, and they don't change
+            # once installed. Private, as they can sit behind sign-in.
+            response.headers["Cache-Control"] = ASSET_CACHE
+        elif path.startswith(("/api/", "/auth/")):
             response.headers["Cache-Control"] = "no-store"
         elif "cache-control" not in response.headers:
             response.headers["Cache-Control"] = "no-cache"
