@@ -40,6 +40,30 @@ STORY_PARTS = {
 }
 FINAL = ("The Last Enemy That Shall Be Destroyed", ("finale", "The last mission", "p5"))
 NOT_FOR_100 = {"I Know You": "Not needed for 100% completion (per the wiki)."}
+# Stranger save facts (docs/research/rdr1-save-format.md): each Stranger is a strand of quest
+# slots in the game's quest table (rdr2init), done at state 6 ("quest:<n>"). Linked by the
+# strand's last slot, so a Stranger ticks once all its parts are done.
+STRANGER_SAVE = {
+    "Flowers for a Lady": 3,           # ABANDONED, slots 0-3
+    "Aztec Gold": 9,                   # AZTECGOLD, 4-9
+    "California": 14,                  # CALIFORNIA, 10-14
+    "American Appetites": 20,          # CANNIBAL, 15-20
+    "Let No Man Put Asunder": 22,      # CORPSE, 21-22
+    "Poppycock": 27,                   # DEALER, 23-27
+    "Funny Man": 31,                   # FUNNYMAN, 28-31
+    "Who Are You to Judge?": 34,       # HORSELOVE, 32-34
+    "Deadalus and Son": 37,            # ICARUS, 35-37
+    "I Know You": 42,                  # IKNOWYOU, 38-42
+    "Jenny's Faith": 44,               # JENNY, 43-44
+    "Eva in Peril": 48,                # KILLERPIMP, 45-48
+    "Lights, Camera, Action": 53,      # LIGHTS, 49-53
+    "Love is the Opiate": 56,          # OPIATE, 54-56
+    "American Lobbyist": 59,           # POLITICIAN, 57-59
+    "The Prohibitionist": 63,          # PROHIBIT, 60-63
+    "Remember My Family": 67,          # REMEMBER, 64-67
+    "Water and Honesty": 71,           # WATER, 68-71
+    "The Wronged Woman": 76,           # WRONGED, 72-76
+}
 # Undead Nightmare save facts (docs/research/rdr1-save-format.md). Its story milestones are
 # gDeed records 1-4 ("undead-mission:<n>"); its mission strands are quest slots
 # ("undead-quest:<n>", done at state 6) from the game's own quest table in main_z. A strand is
@@ -138,6 +162,14 @@ def main(src: Path, packs: Path) -> None:
           {"name": "Story missions", "group": "Story", "order": 10, "sections": [story[s] for s in order]})
 
     strangers = [item(t, d, NOT_FOR_100.get((d or t).strip(), "")) for _, t, d in sections["Strangers"]]
+    for entry in strangers:
+        if entry["name"] in STRANGER_SAVE:
+            links = entry.pop("links")
+            entry["save"] = f"quest:{STRANGER_SAVE[entry['name']]}"
+            entry["links"] = links
+    missing = sorted(set(STRANGER_SAVE) - {e["name"] for e in strangers})
+    if missing:
+        sys.exit(f"STRANGER_SAVE names Strangers the page doesn't list: {', '.join(missing)}")
     write(packs / "rdr1" / "story" / "checklists" / "strangers.yaml", revid,
           {"name": "Strangers", "group": "Side missions", "order": 20,
            "sections": [{"id": "strangers", "name": "Stranger missions", "items": strangers}]})

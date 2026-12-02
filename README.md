@@ -106,7 +106,7 @@ Progress is kept per profile, game and mode (`?profile=name` on the progress API
 
 Some games can read progress straight from a save file. Pick the file in the **Save file** panel and Cairn ticks off everything the save shows as done. Like Steam sync, it only ever adds ticks, and it never re-ticks something you unticked (ADR 0003). The file is read and thrown away, not stored.
 
-**Red Dead Redemption (PC).** Saves are `RDR2SAVE<n>.SAV` in `Documents\Rockstar Games\Red Dead Redemption\Profiles\<id>\` (`RDR2EXTRAS.SAV` holds cheats, not progress). Story missions and all Undead Nightmare missions are read; Strangers and the rest will follow as their save records are mapped. The saves are encrypted with a key built into the game, which Cairn does not distribute. Set `CAIRN_RDR1_SAVE_KEY` to it, then check it against one of your saves:
+**Red Dead Redemption (PC).** Saves are `RDR2SAVE<n>.SAV` in `Documents\Rockstar Games\Red Dead Redemption\Profiles\<id>\` (`RDR2EXTRAS.SAV` holds cheats, not progress). Story missions, Strangers and all Undead Nightmare missions are read. The saves are encrypted with a key built into the game, which Cairn does not distribute. Set `CAIRN_RDR1_SAVE_KEY` to it, then check it against one of your saves:
 
 ```bash
 CAIRN_RDR1_SAVE_KEY=... uv run python tools/check_rdr1_save_key.py RDR2SAVE0.SAV
