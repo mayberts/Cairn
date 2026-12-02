@@ -227,6 +227,7 @@ function applyStyle() {
   if (baseLayer) map.removeLayer(baseLayer);
   baseLayer = L.tileLayer(style ? style.url : cfg.url, {
     noWrap: true,
+    keepBuffer: 4,  // keep more tiles around the view, so short pans don't reload
     bounds: cfg.tile_bounds || undefined,
     attribution: style ? style.attribution : cfg.attribution,
   });

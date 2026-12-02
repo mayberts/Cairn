@@ -1828,7 +1828,12 @@ def test_map_styles_from_the_pack_and_the_local_file(tmp_path, caplog):
     world = c.get("/api/games/rdr2/modes/story").json()["maps"][0]
     assert [(s["id"], s["background"]) for s in world["styles"]] == [("dark", "#3d3d3d"), ("black", "#000000")]
     assert world["styles"][0]["url"] == "/api/games/rdr2/assets/rdomap/darkmode/{z}/{x}_{y}.webp"
-    assert c.get("/api/games/rdr2/assets/rdomap/black/3/2_2.webp").status_code == 200
+    tile = c.get("/api/games/rdr2/assets/rdomap/black/3/2_2.webp")
+    assert tile.status_code == 200
+    # Tiles are cached by the browser (a map view loads hundreds); progress never is.
+    assert tile.headers["cache-control"].startswith("private, max-age=")
+    assert c.get("/api/games/rdr2/assets/rdomap/black/3/9_9.webp").headers["cache-control"] == "no-store"
+    assert c.get("/api/games/rdr2/modes/story/progress").headers["cache-control"] == "no-store"
     assert "'nowhere' is not a tiled map" in caplog.text  # a bad local entry is skipped, not fatal
     # Packs can ship styles too; bad ones are pack errors.
     game = yaml.safe_load((packs / "rdr2" / "game.yaml").read_text())
