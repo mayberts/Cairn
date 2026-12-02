@@ -1596,3 +1596,24 @@ def test_stardew_save_import_ticks_checklists(tmp_path):
     big = save.replace(b"<name>Test</name>", b"<name>Test</name>" + b"<x/>" * 800_000)
     assert len(big) > 2 * 1024 * 1024
     assert c.post(base + "/sync/save", content=big).status_code == 200
+
+
+def test_history_lists_done_entries_newest_first(tmp_path):
+    db = tmp_path / "db.sqlite"
+    c = TestClient(create_app(REPO_PACKS, db))
+    base = "/api/games/stardew/modes/main"
+    assert c.get(base + "/history").json() == {"total": 0, "entries": []}
+    first, second, gone = "check:fish/pufferfish", "check:fish/anchovy", "check:fish/tuna"
+    for item in (first, second, gone):
+        assert c.put(base + "/progress", json={"item": item, "done": True}).status_code == 200
+    c.put(base + "/progress", json={"item": gone, "done": False})
+    # Times are stored to the second: date the first one back so the order is certain.
+    with sqlite3.connect(db) as conn:
+        conn.execute("UPDATE done SET done_at = '2026-01-01T10:00:00Z' WHERE item = ?", (first,))
+        conn.execute("INSERT INTO done (profile, game, mode, item, source) VALUES "
+                     "('default', 'stardew', 'main', 'check:fish/not-in-the-pack', 'save')")
+    body = c.get(base + "/history").json()
+    assert body["total"] == 2
+    assert [e["item"] for e in body["entries"]] == [second, first]
+    assert body["entries"][1] == {"item": first, "at": "2026-01-01T10:00:00Z", "source": "user"}
+    assert len(c.get(base + "/history?limit=1").json()["entries"]) == 1

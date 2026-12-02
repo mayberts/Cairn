@@ -424,9 +424,11 @@ function renderSidebar() {
   }
 
   const maps = state.pack.maps;
-  const hasBoth = maps.length > 0 && lists.length > 0;
-  $("#view-tabs").hidden = !hasBoth;
+  // History is always there; the map and checklist tabs only when the mode has them.
+  const tabs = { map: maps.length > 0, checklist: lists.length > 0, history: true };
+  $("#view-tabs").hidden = false;
   for (const b of document.querySelectorAll("#view-tabs button")) {
+    b.hidden = !tabs[b.dataset.view];
     b.setAttribute("aria-pressed", String(b.dataset.view === state.view));
   }
   $("#map-controls").hidden = maps.length === 0 || state.view !== "map";
@@ -627,14 +629,17 @@ function setView(view) {
 function applyView() {
   const hasMaps = state.pack.maps.length > 0;
   const hasLists = state.pack.checklists.length > 0;
-  if (!hasLists) state.view = "map";
-  if (!hasMaps && hasLists) state.view = "checklist";
+  if (state.view === "checklist" && !hasLists) state.view = "map";
+  if (state.view === "map" && !hasMaps && hasLists) state.view = "checklist";
   const showList = state.view === "checklist";
+  const showHistory = state.view === "history";
   $("#checklist").hidden = !showList;
-  $("#map").hidden = showList || !hasMaps;
-  $("#no-map").hidden = showList || hasMaps;
-  if (!showList && map) map.invalidateSize();
+  $("#history").hidden = !showHistory;
+  $("#map").hidden = showList || showHistory || !hasMaps;
+  $("#no-map").hidden = showList || showHistory || hasMaps;
+  if (!showList && !showHistory && map) map.invalidateSize();
   if (showList) renderChecklists();
+  if (showHistory) renderHistory();
 }
 
 // The sidebar toggle: on a narrow screen it slides the sidebar over the map; on a wide one it
@@ -795,6 +800,7 @@ function renderSave() {
       renderProgress();
       renderMarkers();
       if (state.view === "checklist") renderChecklists();
+      if (state.view === "history") renderHistory();
       renderSave();
       $("#save-status").textContent += r.added.length ? "" : " Nothing new.";
     } catch (err) {
@@ -830,6 +836,63 @@ function tickedList(keys) {
   return el("details", { class: "ticked" },
     el("summary", {}, `Show what was ticked (${keys.length})`),
     ...[...groups].map(([label, entries]) => el("div", {}, el("h3", {}, `${label} (${entries.length})`), el("ul", {}, entries))));
+}
+
+// ---------- history ----------
+
+const SOURCE_NAMES = { user: "", steam: "Steam", save: "Save file" };
+
+// What a done key is called and where it opens, or null when the pack no longer has it.
+function describeKey(key) {
+  for (const l of state.pack.checklists) {
+    for (const s of l.sections) {
+      const item = s.items.find((i) => i.key === key);
+      if (item) {
+        const hidden = isHidden(item.spoiler) || isHidden(s.spoiler);
+        return { name: hidden ? "Hidden entry" : item.name, where: hidden ? l.name : `${l.name} · ${s.name}`,
+                 open: () => openChecklist(l.id) };
+      }
+    }
+  }
+  const m = state.pack.markers.find((mk) => mk.key === key);
+  if (!m) return null;
+  const cat = state.categories.get(m.category);
+  return { name: m.name, where: cat ? cat.name : m.category, open: () => showMarker(m) };
+}
+
+async function renderHistory() {
+  const box = $("#history");
+  const ref = modeRef();
+  let data;
+  try {
+    data = await api("GET", `${modeUrl()}/history`);
+  } catch (e) {
+    box.replaceChildren(el("p", { class: "hint error" }, `Couldn't load the history: ${e.message}`));
+    return;
+  }
+  if (modeRef() !== ref || state.view !== "history") return;  // switched away meanwhile
+  const days = new Map();
+  for (const entry of data.entries) {
+    const info = describeKey(entry.item);
+    if (!info) continue;
+    const at = new Date(entry.at);
+    const day = at.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    if (!days.has(day)) days.set(day, []);
+    const source = SOURCE_NAMES[entry.source] ?? entry.source;
+    days.get(day).push(el("li", { class: "item" },
+      el("span", { class: "time" }, at.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })),
+      el("span", {}, el("button", { type: "button", class: "link", onclick: info.open }, info.name),
+        el("span", { class: "where" }, info.where)),
+      source ? el("span", { class: "source" }, source) : null));
+  }
+  const intro = el("p", { class: "hint" },
+    data.total ? `When each of the ${data.total} done ${data.total === 1 ? "entry was" : "entries were"} ticked, newest first.`
+      + (data.total > data.entries.length ? ` Showing the latest ${data.entries.length}.` : "")
+      + " Unticking an entry removes it from here."
+      : "Nothing ticked yet. Entries you tick, and those Steam or a save file tick, show up here with when.");
+  box.replaceChildren(el("div", { class: "list" }, el("h2", {}, "History"), intro,
+    ...[...days].map(([day, entries]) => el("section", { class: "day" },
+      el("h3", {}, `${day} `, el("span", { class: "count" }, `(${entries.length})`)), el("ul", {}, entries)))));
 }
 
 function showMarker(marker) {
@@ -884,6 +947,7 @@ function renderSteam() {
       renderProgress();
       renderMarkers();
       if (state.view === "checklist") renderChecklists();
+      if (state.view === "history") renderHistory();
       renderSteam();
       $("#steam-status").textContent += r.added.length ? "" : " Nothing new.";
     } catch (err) {
@@ -914,8 +978,9 @@ async function loadPack(ref) {
   state.hideFound = Boolean(view && view.hideFound);
   const mapIds = state.pack.maps.map((m) => m.id);
   state.mapId = view && mapIds.includes(view.mapId) ? view.mapId : (mapIds[0] || null);
-  state.view = view && view.view === "checklist" ? "checklist" : "map";
+  state.view = view && ["checklist", "history"].includes(view.view) ? view.view : "map";
   $("#checklist").replaceChildren();
+  $("#history").replaceChildren();
   state.moving = null;
   setHint(null);
   await reloadProgress();
@@ -1018,6 +1083,7 @@ async function init() {
     renderProgress();
     renderMarkers();
     if (state.view === "checklist") renderChecklists();
+    if (state.view === "history") renderHistory();
   });
   $("#edit-wrap").hidden = !canEdit();
   for (const b of document.querySelectorAll("#view-tabs button")) {
