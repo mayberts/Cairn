@@ -105,13 +105,18 @@ def sync_mode(
     unlocked = fetch(app_id(mode), steam_id, key)
     linked = mode.steam_items()
     keys: set[str] = set()
+    when: dict[str, str] = {}  # item -> unlock time, the earliest where several achievements imply it
     hits = 0
     for name, item in linked.items():
         if name in unlocked:
             hits += 1
             keys.add(item.key)
             keys.update(item.implies)
-    added = progress.apply_sync(profile, mode, keys, "steam")
+            if unlocked[name] > 0:
+                at = datetime.fromtimestamp(unlocked[name], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                for k in (item.key, *item.implies):
+                    when[k] = min(when.get(k, at), at)
+    added = progress.apply_sync(profile, mode, keys, "steam", when)
     if added:
         # Done items mean the player has reached their spoiler level.
         items = mode.checklist_items()

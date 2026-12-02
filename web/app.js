@@ -791,7 +791,8 @@ function renderSave() {
     if (!chosen) return;
     status.textContent = "Reading the save…";
     try {
-      const res = await fetch(`${modeUrl()}/sync/save?name=${encodeURIComponent(chosen.name)}`, {
+      const tz = new Date().getTimezoneOffset();
+      const res = await fetch(`${modeUrl()}/sync/save?name=${encodeURIComponent(chosen.name)}&tz=${tz}`, {
         method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Save-Name": chosen.name }, body: chosen,
       });
       if (res.status === 401) { showSignIn(); throw new Error("Please sign in."); }
