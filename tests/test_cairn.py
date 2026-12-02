@@ -1797,3 +1797,39 @@ def test_installable_as_an_app(tmp_path):
     sw = c.get("/sw.js")
     assert sw.status_code == 200 and sw.headers["cache-control"] == "no-cache"
     assert '"/api/"' in sw.text  # progress is never served from the cache
+
+
+def test_map_styles_from_the_pack_and_the_local_file(tmp_path, caplog):
+    import shutil
+    import zipfile
+
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("add_rdomap_styles", Path(__file__).parent.parent / "tools" / "add_rdomap_styles.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+
+    packs = tmp_path / "packs"
+    shutil.copytree(REPO_PACKS / "rdr2", packs / "rdr2")
+    # A synthetic archive in RDOMap's layout, with a "detailed" style that must never be copied.
+    archive = tmp_path / "tiles.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        for style in ("darkmode", "black", "detailed"):
+            z.writestr(f"webp/{style}/3/2_2.webp", b"RIFF....WEBP")
+    counts = tool.extract(archive, packs / "rdr2")
+    assert counts == {"darkmode": 1, "black": 1}
+    assert not (packs / "rdr2" / "assets" / "rdomap" / "detailed").exists()
+    (packs / "rdr2" / "map-styles.yaml").write_text(tool.styles_yaml() + "nowhere:\n  - {id: x, tiles: {url: a.png}}\n")
+    c = TestClient(create_app(packs, tmp_path / "db.sqlite"))
+    world = c.get("/api/games/rdr2/modes/story").json()["maps"][0]
+    assert [(s["id"], s["background"]) for s in world["styles"]] == [("dark", "#3d3d3d"), ("black", "#000000")]
+    assert world["styles"][0]["url"] == "/api/games/rdr2/assets/rdomap/darkmode/{z}/{x}_{y}.webp"
+    assert c.get("/api/games/rdr2/assets/rdomap/black/3/2_2.webp").status_code == 200
+    assert "'nowhere' is not a tiled map" in caplog.text  # a bad local entry is skipped, not fatal
+    # Packs can ship styles too; bad ones are pack errors.
+    game = yaml.safe_load((packs / "rdr2" / "game.yaml").read_text())
+    game["maps"][0]["styles"] = [{"id": "sepia", "tiles": {"url": "https://example.com/{z}/{x}/{y}.png"}},
+                                 {"id": "Bad Id", "tiles": {"url": "x"}}]
+    (packs / "rdr2" / "game.yaml").write_text(yaml.safe_dump(game))
+    with pytest.raises(PackError, match="style needs an id"):
+        load_game(packs / "rdr2")

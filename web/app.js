@@ -119,6 +119,7 @@ function setupMap() {
   if (map) {
     map.remove();
     map = null;
+    baseLayer = null;
   }
   if (!cfg) return;
   map = L.map("map", {
@@ -133,15 +134,11 @@ function setupMap() {
   map.attributionControl.setPrefix(false);
 
   if (cfg.kind === "tiles") {
-    baseLayer = L.tileLayer(cfg.url, {
-      noWrap: true,
-      bounds: cfg.tile_bounds || undefined,
-      attribution: cfg.attribution,
-    });
+    applyStyle();
   } else {
     baseLayer = L.imageOverlay(cfg.url, cfg.bounds, { attribution: cfg.attribution });
+    baseLayer.addTo(map);
   }
-  baseLayer.addTo(map);
 
   markerLayer = L.layerGroup().addTo(map);
   map.on("click", onMapClick);
@@ -207,6 +204,46 @@ function nearestControl() {
     return bar;
   };
   return control;
+}
+
+// ---------- map styles ----------
+
+// A tiled map can offer other looks (packs, or the server's own map-styles.yaml).
+// The choice is per game and map, so it holds across a game's modes.
+function styleKey(cfg) {
+  return `cairn:style:${state.pack.game.id}:${cfg.id}`;
+}
+
+function currentStyle(cfg) {
+  let id = "default";
+  try { id = localStorage.getItem(styleKey(cfg)) || "default"; } catch (_) { /* storage unavailable */ }
+  return (cfg.styles || []).find((s) => s.id === id) || null;
+}
+
+function applyStyle() {
+  const cfg = currentMap();
+  if (!map || !cfg || cfg.kind !== "tiles") return;
+  const style = currentStyle(cfg);
+  if (baseLayer) map.removeLayer(baseLayer);
+  baseLayer = L.tileLayer(style ? style.url : cfg.url, {
+    noWrap: true,
+    bounds: cfg.tile_bounds || undefined,
+    attribution: style ? style.attribution : cfg.attribution,
+  });
+  baseLayer.addTo(map);
+  baseLayer.bringToBack();
+  $("#map").style.background = style && style.background ? style.background : "";
+}
+
+function renderStylePicker() {
+  const cfg = currentMap();
+  const styles = cfg && cfg.kind === "tiles" ? cfg.styles || [] : [];
+  $("#style-wrap").hidden = !styles.length || state.view !== "map";
+  if (!styles.length) return;
+  const sel = $("#style-select");
+  sel.replaceChildren(el("option", { value: "default" }, "Default"), ...styles.map((s) => el("option", { value: s.id }, s.name)));
+  const style = currentStyle(cfg);
+  sel.value = style ? style.id : "default";
 }
 
 // A checklist can own a marker category: its pins are the checklist's items, so a pin is
@@ -435,6 +472,7 @@ function renderSidebar() {
   }
   $("#map-controls").hidden = maps.length === 0 || state.view !== "map";
   $("#map-wrap").hidden = maps.length < 2 || state.view !== "map";
+  renderStylePicker();
   $("#map-select").replaceChildren(...maps.map((m) => el("option", { value: m.id }, m.name)));
   if (state.mapId) $("#map-select").value = state.mapId;
 
@@ -1358,6 +1396,11 @@ async function init() {
     setupMap();
     applyView();
     renderMarkers();
+    renderStylePicker();
+  });
+  $("#style-select").addEventListener("change", (e) => {
+    try { localStorage.setItem(styleKey(currentMap()), e.target.value); } catch (_) { /* storage unavailable */ }
+    applyStyle();
   });
   $("#variant-select").addEventListener("change", (e) => { state.variant = e.target.value; saveView(); renderMarkers(); });
   $("#hide-found").addEventListener("change", (e) => { state.hideFound = e.target.checked; saveView(); renderMarkers(); });

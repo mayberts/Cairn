@@ -5,3 +5,7 @@ __pycache__/
 /data/
 *.db
 .env
+
+# Local-only map styles (tools/add_rdomap_styles.py): personal use, never commit
+packs/*/map-styles.yaml
+packs/*/assets/rdomap/

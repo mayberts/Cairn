@@ -154,6 +154,14 @@ For a full server backup, copy the database file (`CAIRN_DB`, `data/cairn.db` by
 
 The RDR2 packs load Rockstar's own web map tiles from `s.rsg.sc` in your browser. The tiles are not stored in this repo.
 
+**Dark and Black RDR2 map styles (personal use).** RDOMap offers a download of community-made map tiles: Dark by TDLCTV and Black by AdamNortonUK, with no licence stated. For your own server only, this downloads that archive (120 MB) and copies those two styles into your data volume, then **Map style** under the map controls offers them:
+
+```bash
+uv run python tools/add_rdomap_styles.py /path/to/cairn-data/packs --cache /tmp/rdomap-cache
+```
+
+Restart Cairn afterwards. The tiles and `rdr2/map-styles.yaml` stay in your data volume; pack upgrades leave them alone. Never commit or publish them. The archive's "Detailed" tiles are rdr2map.com's and are never copied.
+
 ## Development
 
 ```bash
