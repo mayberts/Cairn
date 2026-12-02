@@ -264,3 +264,9 @@ button.link {
   cursor: pointer; text-decoration: underline; text-decoration-color: var(--border);
 }
 button.link:hover { color: var(--accent); }
+
+.nearest-control a {
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: bold;
+}
