@@ -40,7 +40,7 @@ body { display: flex; }
 #no-map { flex: 1; display: grid; place-items: center; color: var(--muted); padding: 16px; text-align: center; }
 #map.editing, #map.editing .leaflet-interactive { cursor: crosshair; }
 
-header .brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+header .brand { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
 #sidebar-hide { padding: 2px 9px; font-size: 16px; line-height: 1.2; }
 header h1 {
   margin: 0;
@@ -200,13 +200,13 @@ footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 
 /* The sidebar collapses on any screen: on a wide one it hides so the map or checklist
    fills the window (remembered); on a narrow one it slides over the map (below). */
+/* » sits top left, where the sidebar was, and looks like the sidebar's « button. */
 #sidebar-toggle {
   position: fixed;
   z-index: 1200;
-  top: 10px;
-  right: 10px;
-  min-width: 34px;
-  padding: 4px 9px;
+  top: 13px;
+  left: 16px;
+  padding: 2px 9px;
   font-size: 16px;
   line-height: 1.2;
   box-shadow: 0 1px 4px #0008;
@@ -215,9 +215,12 @@ footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 @media (min-width: 701px) {
   body.sidebar-collapsed #sidebar { display: none; }
   body:not(.sidebar-collapsed) #sidebar-toggle { display: none; }
+  /* Make room for » above the map's zoom buttons. */
+  body.sidebar-collapsed .leaflet-top.leaflet-left { top: 40px; }
 }
 @media (max-width: 700px) {
   body.sidebar-open #sidebar-toggle { display: none; }
+  body:not(.sidebar-open) .leaflet-top.leaflet-left { top: 40px; }
 }
 
 /* Leaflet popups */
