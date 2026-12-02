@@ -76,6 +76,17 @@
       <div id="save-body"></div>
     </section>
 
+    <section id="backup-panel" class="steam">
+      <h2>Backup</h2>
+      <div class="buttons">
+        <button type="button" id="backup-download" title="All your progress, every game, as a file you can restore">Download backup</button>
+        <button type="button" id="backup-restore" title="Add a backup's progress to yours; nothing is removed">Restore…</button>
+      </div>
+      <button type="button" id="export-csv" class="link">Export this mode as a spreadsheet (CSV)</button>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden aria-label="Backup file">
+      <p id="backup-status" class="hint" hidden></p>
+    </section>
+
     <footer>
       <button type="button" id="reset" class="danger">Reset progress</button>
       <div id="sources"></div>

@@ -809,7 +809,7 @@ function renderSave() {
     e.target.value = "";
   } });
   const browse = el("button", { type: "button", class: "primary", onclick: () => file.click() }, "Upload save file…");
-  body.replaceChildren(file, el("div", { class: "buttons" }, browse), status, last ? tickedList(last.ticked) : null);
+  body.replaceChildren(file, el("div", { class: "buttons" }, browse), status, (last && tickedList(last.ticked)) || "");
 }
 
 // What a save import or Steam sync ticked: a list under its status line, by checklist or
@@ -910,6 +910,40 @@ function showMarker(marker) {
   }, 50);
 }
 
+// ---------- backup ----------
+
+function setupBackup() {
+  const status = $("#backup-status");
+  const say = (text, error = false) => { status.hidden = !text; status.textContent = text; status.className = error ? "hint error" : "hint"; };
+  // The server sends these as attachments, so navigating to them downloads the file and stays on the page.
+  $("#backup-download").addEventListener("click", () => { say(""); window.location.href = "/api/backup"; });
+  $("#export-csv").addEventListener("click", () => { say(""); window.location.href = `${modeUrl()}/export.csv`; });
+  $("#backup-restore").addEventListener("click", () => $("#backup-file").click());
+  $("#backup-file").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    say("Restoring…");
+    try {
+      const res = await fetch("/api/backup", { method: "POST", headers: { "Content-Type": "application/json" }, body: file });
+      if (res.status === 401) { showSignIn(); throw new Error("Please sign in."); }
+      const r = await res.json();
+      if (!res.ok) throw new Error(typeof r.detail === "string" ? r.detail : res.statusText);
+      const n = r.added.done;
+      say(n ? `Restored ${n} done ${n === 1 ? "entry" : "entries"} across your games (${r.in_file - n} were already done).`
+        : `Nothing new: all ${r.in_file} done entries in the backup are already done here.`);
+      await reloadProgress();
+      renderSidebar();
+      renderProgress();
+      renderMarkers();
+      if (state.view === "checklist") renderChecklists();
+      if (state.view === "history") renderHistory();
+    } catch (err) {
+      say(`Restore failed: ${err.message}`, true);
+    }
+  });
+}
+
 // ---------- Steam sync ----------
 
 function renderSteam() {
@@ -959,7 +993,7 @@ function renderSteam() {
     signedIn
       ? el("p", { class: "hint" }, `Syncing achievements for ${state.me ? state.me.name : "your account"}.`)
       : el("div", { class: "steam-row" }, input, save),
-    el("div", { class: "buttons" }, sync), status, last ? tickedList(last.ticked) : null);
+    el("div", { class: "buttons" }, sync), status, (last && tickedList(last.ticked)) || "");
 }
 
 async function loadPack(ref) {
@@ -1073,6 +1107,7 @@ async function init() {
   $("#hide-found").addEventListener("change", (e) => { state.hideFound = e.target.checked; saveView(); renderMarkers(); });
   $("#show-all").addEventListener("click", () => { state.visible = new Set(state.categories.keys()); saveView(); renderSidebar(); renderProgress(); renderMarkers(); });
   $("#show-none").addEventListener("click", () => { state.visible = new Set(); saveView(); renderSidebar(); renderProgress(); renderMarkers(); });
+  setupBackup();
   $("#reset").addEventListener("click", async () => {
     if (!confirm(`Reset all progress for ${sel.selectedOptions[0].textContent}?`)) return;
     state.summary = await api("DELETE", `${modeUrl()}/progress`);

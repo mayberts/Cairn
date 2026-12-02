@@ -282,3 +282,6 @@ button.link:hover { color: var(--accent); }
   line-height: 30px;
   font-weight: bold;
 }
+
+#backup-panel .buttons { margin-bottom: 6px; }
+#backup-panel button.link { font-size: 12px; color: var(--muted); }
