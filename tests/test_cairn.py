@@ -1049,6 +1049,15 @@ def test_jeanropke_rdr1_importer_builds_a_loadable_local_pack(tmp_path, monkeypa
         "base.treasure_1.name": "Rhodes' Gold", "base.treasure_1.desc": "Dig here.",
         "base.red_sage.name": "Red Sage", "undead.cemeteries_blk.name": "Blackwater"}))
 
+    # RDRMap's save table, as its site serves it: page -> bundle -> save import script.
+    (cache / "assets").mkdir()
+    (cache / "index.html").write_text('<script src="./assets/index-AbC1.js"></script>')
+    (cache / "assets" / "index-AbC1.js").write_text('import("./RdrSaveImportService-Xy_9.js")')
+    table = {"base": {"entries": [{"key": "treasure_1", "kind": "treasure", "rank": 1}]},
+             "undead": {"entries": [{"key": "undead_cemeteries_blk", "kind": "bit", "groupIndex": 12, "bit": 13},
+                                    {"key": "undead_rescue_0", "kind": "deed_count", "deedKey": 418, "minimum": 1}]}}
+    (cache / "assets" / "RdrSaveImportService-Xy_9.js").write_text(f"x=1,y=JSON.parse(`{json.dumps(table, separators=(',', ':'))}`),z=2")
+
     out = tmp_path / "volume"
     monkeypatch.setattr(sys, "argv", ["x", str(out), "--tiles-zoom", "0", "--cache", str(cache)])
     tool.main()
@@ -1065,13 +1074,18 @@ def test_jeanropke_rdr1_importer_builds_a_loadable_local_pack(tmp_path, monkeypa
     assert {"marker:red_sage/red_sage_0001", "marker:red_sage/red_sage_0001-2"} <= set(story.markers)
     assert "marker:red_sage/red_sage_0001" in undead.markers
     assert undead.markers["marker:cemeteries/cemeteries_blk"].name == "Blackwater"
+    # Save links come from RDRMap's table; untracked categories (plants) get none.
+    assert treasure.save == "treasure:1"
+    assert undead.markers["marker:cemeteries/cemeteries_blk"].save == "bit:12:13"
+    assert story.markers["marker:red_sage/red_sage_0001"].save is None
     # The bundled checklists come along.
     assert (out / "rdr1" / "story" / "checklists" / "story.yaml").is_file()
 
 
 # ---- save import (ADR 0003: only adds done marks) ----
 
-def make_rdr1_save(key: bytes, missions: list[int], encrypt: bool = True, quests: list[int] | None = None) -> bytes:
+def make_rdr1_save(key: bytes, missions: list[int], encrypt: bool = True, quests: list[int] | None = None,
+                   extra: dict[str, bytes] | None = None) -> bytes:
     """A minimal Red Dead Redemption PC save in the real layout (docs/research/rdr1-save-format.md)."""
     import struct
     import zlib
@@ -1084,6 +1098,7 @@ def make_rdr1_save(key: bytes, missions: list[int], encrypt: bool = True, quests
     slots = [6 if i in (quests or []) else 1 for i in range(200)]  # 6: done, 1: untouched
     quest_data = struct.pack("<II", 200, 0) + b"".join(struct.pack("<I", st) + bytes(44) for st in slots)
     blocks = [("gDeed", deeds), ("geLastMission", struct.pack("<I", max(missions or [0]))), ("gaQuestData", quest_data)]
+    blocks += list((extra or {}).items())
     body = b"".join(struct.pack("<I", len(n)) + n.encode() + b"\x01" + struct.pack("<I", len(d)) + d for n, d in blocks)
     if encrypt:
         whole = len(body) // 16 * 16
@@ -1440,3 +1455,36 @@ def test_rdr1_strangers_tick_from_quest_slots(tmp_path, monkeypatch):
     r = c.post("/api/games/rdr1/modes/story/sync/save", content=save, headers={"X-Save-Name": "RDR2SAVE0.SAV"})
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == ["check:story/exodus-in-america", "check:strangers/jennys-faith"]
+
+
+def test_rdr1_collectable_facts(tmp_path, monkeypatch):
+    """Social club bits, outfit scraps and treasure rank; the mode comes from the save itself."""
+    import struct
+
+    from cairn import saves
+
+    key = bytes(range(64, 96))
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    player = bytearray(416)
+    struct.pack_into("<I", player, 260, 16)
+    struct.pack_into("<I", player, 268 + 2 * 8, 1 << 17)          # group 2, bit 17
+    outfits = bytearray(8 + 31 * 72)
+    struct.pack_into("<I", outfits, 0, 31)
+    struct.pack_into("<I", outfits, 8 + 2 * 72 + 4, 0b101)       # outfit 2: scraps 0 and 2
+    stats = bytearray(8 + 696 * 8)
+    struct.pack_into("<f", stats, 8 + 357 * 8, 3.0)              # three treasure hunts
+    ambient = bytearray(8 + 4 * 144)
+    for i, name in enumerate((b"AM_SS", b"AM_MH", b"AM_SU", b"AM_TH")):
+        ambient[8 + i * 144 + 16:8 + i * 144 + 16 + len(name)] = name
+    save = make_rdr1_save(key, [1], extra={"gPlayerData": bytes(player), "gOutfits": bytes(outfits),
+                                           "gRDR2_Stats": bytes(stats), "gAmbientMissions": bytes(ambient)})
+    facts = saves.read_facts("rdr1", save, "anything.sav")
+    assert {"bit:2:17", "scrap:2:0", "scrap:2:2", "treasure:1", "treasure:2", "treasure:3"} <= facts
+    assert "treasure:4" not in facts and "mission:1" in facts
+    # Undead Nightmare challenge names make it a zombie save whatever the file is called.
+    for i, name in enumerate((b"AMZSS", b"AMZMH", b"AMZFH", b"AMZTH")):
+        ambient[8 + i * 144 + 16:8 + i * 144 + 16 + len(name)] = name
+    struct.pack_into("<I", ambient, 8 + 3 * 144 + 8, 10)          # 10: all five Undead treasures
+    save = make_rdr1_save(key, [1], extra={"gAmbientMissions": bytes(ambient)})
+    facts = saves.read_facts("rdr1", save, "RDR2SAVE0.SAV")
+    assert "undead-mission:1" in facts and "undead-treasure:5" in facts and "mission:1" not in facts

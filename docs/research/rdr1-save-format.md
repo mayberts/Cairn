@@ -110,6 +110,32 @@ The decompiled Xbox 360 Game of the Year scripts (Red-Mods/RDR2-Decompiled-Scrip
   - **Inferred from that order:** deeds 2–4.
 - **Story saves** have the same quest slots (`quest:<n>`). The story's quest table (in `rdr2init`, the same global) holds the 19 Strangers as strands over slots 0–76. Each strand's giver and subject match exactly one wiki Stranger: CANNIBAL is American Appetites, HORSELOVE is Who Are You to Judge? (Jeb's "love" is his horse), KILLERPIMP is Eva in Peril, ABANDONED is Flowers for a Lady. Each is linked by its last slot (`STRANGER_SAVE` in `tools/import_rdr1_missions.py`). None is confirmed by a save yet: the owner's story saves have no Strangers done.
 
+## Collectables (read; links built locally)
+
+Cairn reads these from story and Undead Nightmare saves (`cairn/saves.py`):
+
+| Fact | Where |
+|------|-------|
+| `bit:<group>:<bit>` | `gPlayerData`: u32 16 at 260, then 16 groups of bits every 8 bytes from 268 ("social club" flags: gang hideouts, bounties, rare weapons, Undead Nightmare cemeteries and towns, and more) |
+| `scrap:<outfit>:<bit>` | `gOutfits`: u32 31, then 31 records of 72 bytes; the scraps found are bits of the u32 at +4 |
+| `treasure:<n>` | `gRDR2_Stats` stat 357 (a float, treasure hunts done; they are done in order, so `n` = 1 … that) |
+| `undead-treasure:<n>` | `gAmbientMissions` record 3, u32 at +8 (10 means all five) |
+
+**Which mode a save is.** `gAmbientMissions` holds four challenge records of 144 bytes, with the name at +16: `AM_SS`, `AM_MH`, `AM_SU` and `AM_TH` in a story save, `AMZSS`, `AMZMH`, `AMZFH` and `AMZTH` in Undead Nightmare. Cairn now uses these to tell the modes apart and falls back to the file name.
+
+**Where the facts came from.** These offsets come from RDRMap's in-browser save import, read for facts the same way as the file format above. They were checked on the owner's saves: the counts and markers match, and the challenge names tell the zombie save apart.
+
+**Which fact means which marker** is RDRMap's own table, part of that script, and is keyed by RDRMap's marker keys. RDRMap has no licence, so the table is never copied into Cairn. `tools/import_jeanropke_rdr1.py`, the personal-use map importer, reads it from RDRMap's site at run time and writes the `save:` links into the local pack it builds. Linked:
+- **Story:** treasure hunts (9), gang hideouts (8), bounties (20), outfit scraps (44).
+- **Undead Nightmare:** cemeteries (5), towns (20), treasure (5).
+
+**Not linked:**
+- **Missing person rescues:** RDRMap counts them ("at least N rescued"), which doesn't say which marker.
+- **Undead Nightmare outfit scraps:** they may be on either of two outfit records.
+- **Weapons, chests and supply boxes:** the save doesn't record them.
+
+None of these is confirmed by an owner's save yet: the owner's saves have none of them done.
+
 ## Not done yet
 
 Outfits, gang hideouts, bounties, treasure, herbs and challenges. The way to map each is the same: compare saves from before and after a known event.
