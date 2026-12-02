@@ -126,15 +126,30 @@ is also `joaat("cmpndm_<name>")`, the compendium texture name (`cmpndm_armadillo
 
 | Section | Entries | Struct | Counted when |
 |---|---|---|---|
-| Animals | 178 | 8 bytes: Name, u8 0x1C495A94, u8 0x3D86277B | 0x1C495A94 = 1 |
+| Animals | 178 | 8 bytes: Name, u8 0x1C495A94, u8 0x3D86277B | 0x3D86277B = 1 |
 | Fish | 30 | 32 bytes: Name, an array 0xB46D0EF5, u8 0x1C495A94 at +24 | 0x1C495A94 = 1 |
 | Horses | 19 | 56 bytes: Name, two arrays, u32 0x7ACCA7EB, u32 0x83907069, u8 0x1C495A94 at +40 | 0x1C495A94 = 1 |
-| Plants | 43 | 8 bytes: Name, u8 0x1C495A94 | 0x1C495A94 = 1 |
+| Plants | 43 | 8 bytes: Name, u8 0x1C495A94 | 0x1C495A94 = 1, or any stat about the plant above 0 |
 | Weapons | 64 | 8 bytes: Name, u8 0xD46AA2A6 | 0xD46AA2A6 = 1 |
 | Equipment | 79 | 8 bytes: Name, u8 `owned` (0x4B93008B) | owned = 1 |
 | Gangs | 6 | 56 bytes: Name, two arrays, u32 0x5FC13848, 0x29521227, 0xC31E113A, 0x5EA4FBD2 | any counter > 0 |
 
-In a save at 84% (Chapter 4), 0x1C495A94 is set for 73 animals, 7 fish, 13
+**Checked against the game's menu (2026-12-02).** A new game at 20.5% (Chapter 2) whose
+compendium menu read Animals 27 of 178, Equipment 4 of 77, Fish 0 of 30, Gangs 2 of 6,
+Plants 6 of 43, Horses 7 of 19, Weapons 10 of 63, Cigarette Cards 3 of 144 ("59 of 560").
+The save gives exactly those counts once:
+
+- animals count by 0x3D86277B, not 0x1C495A94: 27 entries have it, 26 have both;
+- plants also count when the stats table (records of `{stat hash, subject hash}` at field
+  0xD8D74974 and an s32 at 0xB411FA7E) has a stat above zero for the plant: Blackberry had
+  flag 0 and a stat of 1, and was the menu's sixth plant. The plant struct's bytes after the
+  flag are padding, not a second flag.
+
+The menu's Equipment total is 77; the save lists 79 and the checklist 78 (one unnamed entry
+is left out), so one listed piece of equipment doesn't count in the menu. Which one isn't known.
+Cigarette cards are the compendium's eighth section; Cairn tracks them as map markers.
+
+Earlier reading, before that check: in a save at 84% (Chapter 4), 0x1C495A94 is set for 73 animals, 7 fish, 13
 horses and 19 plants; 29 weapons and 17 pieces of equipment are set; all six gangs
 have counters (the last looks like a kill count: 151 Lemoyne Raiders). Animals
 have a second flag, 0x3D86277B, set on 81: all 73 counted plus 8 more. Between

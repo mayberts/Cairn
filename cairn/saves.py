@@ -447,7 +447,8 @@ def rdr2_discovered(data: bytes, key: bytes) -> set[int]:
 # section. A list is recognised by its flag field; the entry counts when that flag is set.
 RDR2_NAME = 0xE6E17F14            # field "Name"
 RDR2_COMPENDIUM_FLAGS = {
-    0x1C495A94: "discovered",     # animals, fish, plants, horses ("discovered" in the menu's count)
+    0x3D86277B: "discovered",     # animals: this one, not 0x1C495A94 (checked against the menu's count)
+    0x1C495A94: "discovered",     # fish, plants, horses
     0xD46AA2A6: "used",           # weapons
     0x4B93008B: "owned",          # equipment (field "owned")
 }
@@ -455,21 +456,46 @@ RDR2_COMPENDIUM_FLAGS = {
 RDR2_GANG_COUNTERS = (0x5FC13848, 0x29521227, 0xC31E113A, 0x5EA4FBD2)
 
 
+# The stats table: records of ({stat hash, subject hash}, s32 value). Per-plant stats count a
+# plant as discovered even when its compendium flag is 0 (a picked Blackberry, in one save).
+RDR2_STAT_KEY, RDR2_STAT_VALUE = 0xD8D74974, 0xB411FA7E
+
+
+def _rdr2_stat_subjects(pso: "_Pso") -> set[int]:
+    """Subject hashes with any stat above zero."""
+    subjects: set[int] = set()
+    for name, (_size, fields) in pso.structs.items():
+        at = {f[0]: f[2] for f in fields}
+        if RDR2_STAT_KEY in at and RDR2_STAT_VALUE in at:
+            for start in pso.records(name):
+                (subject,) = struct.unpack_from(">I", pso.p, start + at[RDR2_STAT_KEY] + 4)
+                (value,) = struct.unpack_from(">i", pso.p, start + at[RDR2_STAT_VALUE])
+                if value > 0:
+                    subjects.add(subject)
+    return subjects
+
+
 def rdr2_compendium(data: bytes, key: bytes) -> set[int]:
-    """Name hashes (the entries' own text labels) of the compendium entries the save counts."""
+    """Name hashes (the entries' own text labels) of the compendium entries the save counts.
+    Checked against the game's own menu counts (docs/research/rdr2-save-format.md)."""
     pso = _Pso(data, key)
     found: set[int] = set()
     try:
+        stats = _rdr2_stat_subjects(pso)
         for name, (_size, fields) in pso.structs.items():
             if not fields or fields[0][0] != RDR2_NAME:
                 continue
-            flags = [f[2] for f in fields if f[0] in RDR2_COMPENDIUM_FLAGS and f[1] in (0, 2)]
+            # The list's flag; animals have two and the first in RDR2_COMPENDIUM_FLAGS wins.
+            flags = [at for flag in RDR2_COMPENDIUM_FLAGS for f0, ftype, at, _r in fields
+                     if f0 == flag and ftype in (0, 2)][:1]
+            # Plants: just a name and the flag. Their stats count too.
+            plants = len(fields) == 2 and fields[1][0] == 0x1C495A94
             counters = [f[2] for f in fields if f[0] in RDR2_GANG_COUNTERS and f[1] == 6]
             if not flags and len(counters) != len(RDR2_GANG_COUNTERS):
                 continue
             for start in pso.records(name):
                 (h,) = struct.unpack_from(">I", pso.p, start + fields[0][2])
-                if flags and pso.p[start + flags[0]]:
+                if flags and (pso.p[start + flags[0]] or (plants and h in stats)):
                     found.add(h)
                 elif not flags and any(struct.unpack_from(">I", pso.p, start + c)[0] for c in counters):
                     found.add(h)
