@@ -1,14 +1,18 @@
 {
+  "id": "/",
   "name": "Cairn",
   "short_name": "Cairn",
   "description": "Track your games' collectibles, story and achievements.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#16181c",
   "theme_color": "#16181c",
   "icons": [
-    {"src": "icons/cairn-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/cairn-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/cairn-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/cairn-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/cairn-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/cairn-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
     {"src": "icons/cairn.svg", "sizes": "any", "type": "image/svg+xml"}
   ]
 }
