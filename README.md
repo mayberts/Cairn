@@ -118,6 +118,8 @@ The format is described in [docs/research/rdr1-save-format.md](docs/research/rdr
 
 ```bash
 CAIRN_RDR2_SAVE_KEY=... uv run python tools/check_rdr2_save_key.py SRDR30000
+# or in the container, where the key is already set: copy the save in, then check it
+docker cp SRDR30000 cairn:/tmp/ && docker exec cairn python tools/check_rdr2_save_key.py /tmp/SRDR30000
 ```
 
 The format is described in [docs/research/rdr2-save-format.md](docs/research/rdr2-save-format.md).
@@ -157,10 +159,10 @@ The RDR2 packs load Rockstar's own web map tiles from `s.rsg.sc` in your browser
 **Dark and Black RDR2 map styles (personal use).** RDOMap offers a download of community-made map tiles: Dark by TDLCTV and Black by AdamNortonUK, with no licence stated. For your own server only, this downloads that archive (120 MB) and copies those two styles into your data volume, then **Map style** under the map controls offers them:
 
 ```bash
-uv run python tools/add_rdomap_styles.py /path/to/cairn-data/packs --cache /tmp/rdomap-cache
+docker exec cairn python tools/add_rdomap_styles.py /data/packs --cache /tmp/rdomap-cache
 ```
 
-Restart Cairn afterwards. The tiles and `rdr2/map-styles.yaml` stay in your data volume; pack upgrades leave them alone. Never commit or publish them.
+(`cairn` is your container's name; from a checkout instead, `uv run python tools/add_rdomap_styles.py /path/to/cairn-data/packs`.) Restart Cairn afterwards and delete `/tmp/rdomap-cache` in the container if you need the space. The tiles and `rdr2/map-styles.yaml` stay in your data volume; pack upgrades leave them alone. Never commit or publish them.
 
 Add `--detailed` to also copy the archive's **Detailed** tiles. Those are rdr2map.com's (MapGenie), whose terms don't allow reuse, so this is your own call, for your own server only; the style is credited to rdr2map.com on the map. Running the tool again without `--detailed` removes them.
 
@@ -242,6 +244,12 @@ jeanropke's [RDRMap](https://jeanropke.github.io/RDRMap/) has RDR1 markers and m
 
 ```bash
 uv run --with pillow python tools/import_jeanropke_rdr1.py /path/to/cairn-data/packs --cache /tmp/rdrmap-cache
+```
+
+In the Docker container the tools are at `/app/tools` and the packs at `/data/packs`. The tiles need Pillow, which the image doesn't include: `docker exec cairn pip install pillow` first (it lasts until the container is recreated), or add `--tiles-zoom 0`:
+
+```bash
+docker exec cairn python tools/import_jeanropke_rdr1.py /data/packs --cache /tmp/rdrmap-cache
 ```
 
 Point it at the `packs` folder of your data volume, or build elsewhere and copy the resulting `rdr1` folder over `packs/rdr1` there, then restart Cairn. Saved progress is in the database and is not affected. Do not commit or publish the output. `--tiles-zoom 13` gives a sharper (7152×5364) map; `--tiles-zoom 0` skips the tiles.

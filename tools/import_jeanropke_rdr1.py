@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import re
 import shutil
 import sys
@@ -241,7 +242,9 @@ def stitch(mode: str, zoom: int, dest: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("packs_dir", type=Path)
-    ap.add_argument("--base", type=Path, default=Path(__file__).resolve().parent.parent / "packs" / "rdr1")
+    # The bundled pack: in the Docker image it's under CAIRN_SEED_PACKS_DIR (/app/packs-default).
+    bundled = Path(os.environ.get("CAIRN_SEED_PACKS_DIR") or Path(__file__).resolve().parent.parent / "packs")
+    ap.add_argument("--base", type=Path, default=bundled / "rdr1")
     ap.add_argument("--tiles-zoom", type=int, default=12, help="8-13, or 0 to skip tiles")
     ap.add_argument("--cache", type=Path)
     args = ap.parse_args()

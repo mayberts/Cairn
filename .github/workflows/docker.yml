@@ -73,3 +73,6 @@ jobs:
           curl -sf localhost:8000/api/health | grep -q "\"games\":$games,\"modes\":$modes"
           curl -sf localhost:8000/ | grep -q '<title>Cairn</title>'
           docker exec smoke ls /data/packs/rdr2/game.yaml /data/packs/rdr2/story/mode.yaml
+          # The tools ship in the image and run with what it has installed.
+          docker exec smoke python tools/add_rdomap_styles.py --help > /dev/null
+          out=$(docker exec smoke python tools/check_rdr2_save_key.py 2>&1 || true); echo "$out" | grep -q "Usage"
