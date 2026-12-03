@@ -129,6 +129,7 @@ name: Story missions
 group: Story                   # sidebar heading; default "Checklists"
 order: 10                      # optional; lists show by order (default 100), then id
 markers: treasure              # optional; a category (tracked: false) whose pins are this list's items
+previous_ids: [compendium]     # optional; old checklist ids whose saved progress moves here
 sections:
   - id: ch2                    # unique within the checklist
     name: "Chapter 2: Horseshoe Overlook"   # hidden while the section's level is hidden
@@ -156,6 +157,25 @@ A pin whose id equals an item id is that item: it shows as found when the item i
 it found ticks the item. The sidebar shows one row, in the category's group, with the checklist's
 count and the category's colour; clicking the row shows or hides the pins. The category must be
 `tracked: false`, so nothing is counted twice.
+
+**Renaming or splitting a checklist** (`previous_ids`). Saved progress is keyed
+`check:<checklist>/<item>`. List the old checklist id in `previous_ids` and, on start, Cairn
+moves every profile's done marks, unticks and notes from `check:<old>/<item>` to the item of the
+same id in this checklist (a restored backup is moved the same way). Several checklists may name
+the same old id, so one checklist can be split into many. An old id may not still be a checklist
+of the mode. Pack upgrades remove a bundled file the new bundle no longer has, unless the user
+changed it.
+
+**Where to find each entry** (`checklists/<checklist-id>.locations.json`, optional). A JSON
+object of item id to a list of `[lat, lng]` points on the mode's default map:
+
+```json
+{"nine-banded-armadillo": [[-81.2, 37.5], [-80.9, 38.1]]}
+```
+
+Each entry with points gets a "Show where to find it on the map" link that draws them (served one
+entry at a time by `GET .../locations/<checklist>/<item>`). Unknown item ids are a pack error.
+
 ## Spoiler hiding
 
 Each profile has a **reveal level** per mode, which starts at the first level. Sections and entries whose level comes after it are hidden in the UI: a hidden section shows only its level name and entry count, and a hidden entry shows only "Hidden until <level>".

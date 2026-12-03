@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import logging
@@ -53,6 +54,12 @@ class User:
 
 ASSET_PATH = re.compile(r"^/api/games/[^/]+/assets/")
 ASSET_CACHE = "private, max-age=604800, stale-while-revalidate=86400"  # a week
+
+
+@functools.lru_cache(maxsize=8)
+def _locations(path: str, _mtime: int) -> dict[str, list[list[float]]]:
+    """A checklist's locations file, read once per change (the mtime is part of the key)."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 class DoneIn(BaseModel):
@@ -130,6 +137,14 @@ def create_app(
         return (mode.game.id, mode.id) if mode else None
 
     progress = ProgressStore(db_path, resolve_legacy)
+
+    def move_renamed_items() -> None:
+        # Progress saved under a checklist's old id (checklist previous_ids) moves to its items.
+        for mode, moves in store.moved_items():
+            if n := progress.move_items(mode, moves):
+                log.warning("Moved %d saved rows in %s/%s to renamed checklists", n, mode.game.id, mode.id)
+
+    move_renamed_items()
 
     steam_key = steam_key if steam_key is not None else os.environ.get("STEAM_API_KEY", "").strip()
     if sync_hours is None:
@@ -390,6 +405,7 @@ def create_app(
         except (ValueError, UnicodeDecodeError) as exc:  # BackupError and JSONDecodeError are ValueErrors
             raise HTTPException(400, str(exc) if isinstance(exc, BackupError) else "that file isn't a Cairn backup")
         added = progress.restore_profile(user.profile, backup)
+        move_renamed_items()  # a backup from before a checklist was split
         return {"added": added, "in_file": len(backup["done"])}
 
     @app.get("/api/games")
@@ -449,6 +465,17 @@ def create_app(
             "total": len(rows),
             "entries": [{"item": item, "at": at, "source": source} for item, at, source in rows[:limit]],
         }
+
+    @app.get(base + "/locations/{checklist_id}/{item_id}")
+    def locations(game_id: str, mode_id: str, checklist_id: str, item_id: str,
+                  user: User = Depends(current_user)) -> dict:
+        """Where a checklist entry can be found (checklists/<id>.locations.json), on the mode's default map."""
+        mode = get_mode(game_id, mode_id)
+        checklist = mode.checklists.get(checklist_id)
+        if checklist is None or checklist.locations_file is None or item_id not in checklist.located:
+            raise HTTPException(404, "no locations for that entry")
+        points = _locations(str(checklist.locations_file), checklist.locations_file.stat().st_mtime_ns)[item_id]
+        return {"map": mode.default_map, "points": points}
 
     @app.get(base + "/export.csv")
     def export_csv(game_id: str, mode_id: str, user: User = Depends(current_user)) -> Response:

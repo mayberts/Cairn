@@ -117,6 +117,7 @@ function safeUrl(url) {
 function setupMap() {
   const cfg = currentMap();
   if (map) {
+    clearLocations();
     map.remove();
     map = null;
     baseLayer = null;
@@ -730,6 +731,46 @@ function openChecklist(id, itemKey = null) {
   document.body.classList.remove("sidebar-open");
 }
 
+// ---------- where to find an entry ----------
+
+let locationLayer = null;
+let locationBanner = null;
+
+function clearLocations() {
+  if (locationLayer && map) map.removeLayer(locationLayer);
+  locationLayer = null;
+  if (locationBanner) locationBanner.remove();
+  locationBanner = null;
+}
+
+// Draws the spots a checklist entry can be found (its checklist's locations file) on the map.
+async function showLocations(list, item) {
+  let data;
+  try {
+    data = await api("GET", `${modeUrl()}/locations/${encodeURIComponent(list.id)}/${encodeURIComponent(item.id)}`);
+  } catch (err) {
+    alert(`Couldn't load where to find ${item.name}: ${err.message}`);
+    return;
+  }
+  if (state.view !== "map") setView("map");
+  if (data.map && data.map !== state.mapId) {
+    $("#map-select").value = data.map;
+    $("#map-select").dispatchEvent(new Event("change"));
+  }
+  document.body.classList.remove("sidebar-open");
+  clearLocations();
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#c8a45a";
+  locationLayer = L.layerGroup(data.points.map((p) => L.circleMarker(p, {
+    // White with an accent ring, so they don't pass for the map's own collectable markers.
+    radius: 4, weight: 2, color: accent, opacity: 0.9, fillColor: "#fff", fillOpacity: 0.85, interactive: false,
+  }))).addTo(map);
+  if (data.points.length) map.fitBounds(L.latLngBounds(data.points), { padding: [40, 40], maxZoom: map.getMaxZoom() - 2 });
+  locationBanner = el("div", { class: "map-hint where-banner" },
+    el("span", {}, `${item.name}: ${data.points.length} ${data.points.length === 1 ? "spot" : "spots"} where it can turn up`),
+    el("button", { type: "button", onclick: clearLocations }, "Clear"));
+  $("#map").append(locationBanner);
+}
+
 // ---------- the player's own notes ----------
 
 // Shows a note under an entry or in a marker popup, with a link to add or edit it.
@@ -944,6 +985,9 @@ function renderChecklists() {
               item.notes && !secret ? el("p", { class: "notes" }, item.notes) : null,
               links.length ? el("p", { class: "notes" }, links.map((u, i) =>
                 el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, `${new URL(u).hostname}${links.length > 1 ? ` (${i + 1})` : ""} `))) : null,
+              secret || !(list.located || []).includes(item.id) || !state.pack.maps.length ? null
+                : el("button", { type: "button", class: "link where-button", onclick: () => showLocations(list, item) },
+                  "Show where to find it on the map"),
               secret ? null : noteBox(item.key));
           })));
       }));

@@ -201,6 +201,22 @@ class ProgressStore:
             ).fetchall()
         return dict(rows)
 
+    def move_items(self, mode: Mode, moves: dict[str, str]) -> int:
+        """Re-key saved progress for items a pack moved ({old key: new key}): done marks,
+        unticks and notes, for every profile. Where both keys have a row the new one
+        stays and the old goes. Returns the number of rows moved."""
+        moved = 0
+        with self._lock, self._conn:
+            for table in ("done", "dismissed", "notes"):
+                for old, new in moves.items():
+                    ids = (mode.game.id, mode.id)
+                    moved += self._conn.execute(
+                        f"UPDATE OR IGNORE {table} SET item = ? WHERE game = ? AND mode = ? AND item = ?",
+                        (new, *ids, old),
+                    ).rowcount
+                    self._conn.execute(f"DELETE FROM {table} WHERE game = ? AND mode = ? AND item = ?", (*ids, old))
+        return moved
+
     # ---- backup ----
 
     def export_profile(self, profile: str) -> dict:
