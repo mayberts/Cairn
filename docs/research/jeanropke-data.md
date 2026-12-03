@@ -56,6 +56,17 @@ Story trappers by region (`bgv_1` is the western one, Blackbone Forest; `bgv_2` 
 Dakota River). `cho` (Cholla Springs, near Tumbleweed) has no Story script and is left out.
 They are `packs/rdr2/story/markers/trappers.yaml`, a landmark category.
 
+## Shops and services (used)
+
+`tools/import_rdr2_shops.py` turns RDOMap's `data/shops.json` (Unlicense) into twelve landmark
+categories in a "Services" group: barbers, butchers, doctors, fences, general stores, gunsmiths,
+photo studios, post offices, saloons, stables, bait and tackle, tailors. The positions were
+recorded in Red Dead Online, so each shop is kept only if its code (`shop_val_gunsmith` and so
+on) appears in the game's decompiled Story scripts. All 62 shops of those kinds do (2026-12-03);
+the codes that don't are Online-only (`honor`, `harriet`, `wardrobe`) plus the wilderness
+trappers, which the Story scripts name by region instead (see Trappers above). Place codes
+(`val`, `sdn`, `thl` …) are turned into names by the importer's `PLACES` table.
+
 ## Compendium spawn locations (used)
 
 `tools/import_rdr2_compendium_locations.py` reads two more RDOMap files (Unlicense, commit

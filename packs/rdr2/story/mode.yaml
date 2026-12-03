@@ -27,10 +27,95 @@ categories:
     tracked: false
   - id: trappers
     name: Trappers
-    group: Landmarks
+    group: Services
     colour: "#8d6e63"
     tracked: false
+    shown: true
     description: Buys pelts, including legendary ones, and makes clothing and trinkets from them.
+  - id: butchers
+    name: Butchers
+    group: Services
+    colour: "#b0675c"
+    tracked: false
+    shown: false
+    description: Buys carcasses, meat and fish.
+  - id: fences
+    name: Fences
+    group: Services
+    colour: "#7e6ba8"
+    tracked: false
+    shown: false
+    description: Buys stolen valuables and jewellery, and sells crafting recipes.
+  - id: general_stores
+    name: General stores
+    group: Services
+    colour: "#6f9e6a"
+    tracked: false
+    shown: false
+    description: Food, tonics, ammunition and supplies.
+  - id: gunsmiths
+    name: Gunsmiths
+    group: Services
+    colour: "#8c8c8c"
+    tracked: false
+    shown: false
+    description: Weapons, ammunition and weapon upgrades.
+  - id: stables
+    name: Stables
+    group: Services
+    colour: "#a98a52"
+    tracked: false
+    shown: false
+    description: Buy, sell and look after horses.
+  - id: doctors
+    name: Doctors
+    group: Services
+    colour: "#c25b5b"
+    tracked: false
+    shown: false
+    description: Medicine and tonics.
+  - id: post_offices
+    name: Post offices
+    group: Services
+    colour: "#5a8fb0"
+    tracked: false
+    shown: false
+    description: Mail, and the catalogue.
+  - id: saloons
+    name: Saloons
+    group: Services
+    colour: "#c79542"
+    tracked: false
+    shown: false
+    description: Drinks, food and a bath.
+  - id: barbers
+    name: Barbers
+    group: Services
+    colour: "#5fa3a0"
+    tracked: false
+    shown: false
+    description: Haircuts and shaves.
+  - id: tailors
+    name: Tailors
+    group: Services
+    colour: "#a1729b"
+    tracked: false
+    shown: false
+    description: Clothing.
+  - id: photo_studios
+    name: Photo studios
+    group: Services
+    colour: "#7d8d99"
+    tracked: false
+    shown: false
+    description: Have a portrait taken.
+  - id: bait_and_tackle
+    name: Bait and tackle
+    group: Services
+    colour: "#4f9a8a"
+    tracked: false
+    shown: false
+    description: Fishing bait, lures and rods.
   - id: dinosaur_bones
     name: Dinosaur bones
     group: Collectibles
