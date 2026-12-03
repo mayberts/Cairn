@@ -13,6 +13,7 @@ Serialized dictionaries look like
 | Fact | Where in the save | Notes |
 |---|---|---|
 | `fish:<id>` | `SaveGame/player/fishCaught/item` key | Object id. 1.6 writes qualified ids (`(O)128`); the `(O)` is dropped. |
+| `shipped:<id>` | `player/basicShipped/item` key, value > 0 | The Collections tab's Items Shipped. Flavoured items (wine, jelly, roe) count under their base object, which is how the tab counts them too. |
 | `cooked:<id>` | `player/recipesCooked/item` key | Object id of the dish. |
 | `crafted:<name>` | `player/craftingRecipes/item`, value > 0 | Key is the recipe name; value is times crafted (0 = learned, never crafted). Names compared loosely (`stardew_norm`: lower case, letters and digits only). |
 | `museum:<id>` | `locations/GameLocation[@xsi:type="LibraryMuseum"]/museumPieces/item` value | Value is the object id; the key is the tile. |
@@ -37,7 +38,13 @@ pre-1.6 `ObjectInformation` table (CC BY-NC-SA 3.0; ids are facts about the
 game). Names the table shares or spells differently are fixed in
 `OBJECT_NAMES` (Strange Doll 126 green / 127 yellow, brown eggs, L. Goat Milk,
 Stone 390). 1.6 items have string ids that table doesn't have; Goby and Moss
-Soup are unlinked until a real save confirms their ids.
+Soup are unlinked until a real save confirms their ids, and so are ten items in the
+shipping collection: Smoked Fish, Moss, Mystic Syrup, Raisins, Dried Fruit, Dried
+Mushrooms, Carrot, Summer Squash, Broccoli and Powdermelon.
+
+The shipping checklist comes from the wiki's `Template:Collections Items Shipped`, whose
+"Page One/Two/Three" tables list the tab in the game's order (154 entries). The eggs it
+names by colour are fixed in `SHIPPED_NAMES` (174, 176, 180, 182).
 
 Not yet checked against a real save; the layout comes from the game's
 serialized `SaveGame`/`Farmer` classes as documented on the wiki's modding pages.

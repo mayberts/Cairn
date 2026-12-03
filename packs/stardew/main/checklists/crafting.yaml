@@ -84,6 +84,12 @@ sections:
 - id: artisan-equipment
   name: Artisan Equipment
   items:
+  - id: mayonnaise-machine
+    name: Mayonnaise Machine
+    save: crafted:mayonnaisemachine
+    notes: 'Recipe from: Farming Level 2.'
+    links:
+    - https://stardewvalleywiki.com/Mayonnaise_Machine
   - id: bee-house
     name: Bee House
     save: crafted:beehouse
@@ -204,6 +210,30 @@ sections:
 - id: seeds
   name: Seeds
   items:
+  - id: wild-seeds-sp
+    name: Wild Seeds (Sp)
+    save: crafted:springseeds
+    notes: 'Recipe from: Foraging Level 1.'
+    links:
+    - https://stardewvalleywiki.com/Spring_Seeds
+  - id: wild-seeds-su
+    name: Wild Seeds (Su)
+    save: crafted:summerseeds
+    notes: 'Recipe from: Foraging Level 4.'
+    links:
+    - https://stardewvalleywiki.com/Summer_Seeds
+  - id: wild-seeds-fa
+    name: Wild Seeds (Fa)
+    save: crafted:fallseeds
+    notes: 'Recipe from: Foraging Level 6.'
+    links:
+    - https://stardewvalleywiki.com/Fall_Seeds
+  - id: wild-seeds-wi
+    name: Wild Seeds (Wi)
+    save: crafted:winterseeds
+    notes: 'Recipe from: Foraging Level 7.'
+    links:
+    - https://stardewvalleywiki.com/Winter_Seeds
   - id: ancient-seeds
     name: Ancient Seeds
     save: crafted:ancientseeds
@@ -852,6 +882,18 @@ sections:
     notes: 'Recipe from: Combat Level 8.'
     links:
     - https://stardewvalleywiki.com/Explosive_Ammo
+  - id: transmute-fe
+    name: Transmute (Fe)
+    save: crafted:transmutefe
+    notes: 'Recipe from: Mining Level 4.'
+    links:
+    - https://stardewvalleywiki.com/Iron_Bar
+  - id: transmute-au
+    name: Transmute (Au)
+    save: crafted:transmuteau
+    notes: 'Recipe from: Mining Level 7.'
+    links:
+    - https://stardewvalleywiki.com/Gold_Bar
   - id: mini-jukebox
     name: Mini-Jukebox
     save: crafted:minijukebox
