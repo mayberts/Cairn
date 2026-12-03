@@ -1646,19 +1646,22 @@ def test_stardew_save_import_ticks_checklists(tmp_path):
     assert "stardew" in c.get("/api/config").json()["saves"]
     base = "/api/games/stardew/modes/main"
     save = make_stardew_save(
-        fish=["(O)128"], cooked=["194"], crafted={"Cherry Bomb": 1, "Grass Starter": 0, "Spring Seeds": 2,
-                                                  "Transmute (Fe)": 1}, shipped={"(O)16": 2, "180": 1},
+        # Keys as a 1.6.15 save writes them: "Wild Seeds (Sp)", and text ids for 1.6 objects ("Moss").
+        fish=["(O)128"], cooked=["194"], crafted={"Cherry Bomb": 1, "Grass Starter": 0, "Wild Seeds (Sp)": 2,
+                                                  "Transmute (Fe)": 1}, shipped={"(O)16": 2, "180": 1, "Moss": 3},
         museum=["126"],
-        bundles={"Crafts Room/13": ("Construction/O 495 30/388 99 0 388 99 0 390 99 0 709 10 0/14",
+        bundles={"Pantry/3": ("Quality Crops/BO 15 1/24 5 2 254 5 2 276 5 2 270 5 2/6/3", [True, False, False, False]),
+                 "Crafts Room/13": ("Construction/O 495 30/388 99 0 388 99 0 390 99 0 709 10 0/14",
                                     [False, True, False, False])})
     r = c.post(base + "/sync/save?name=Test_1", content=save)
     assert r.status_code == 200, r.text
     added = set(r.json()["added"])
     assert {"check:fish/pufferfish", "check:cooking/fried-egg", "check:crafting/cherry-bomb",
             "check:museum/strange-doll-green", "check:crafting/wild-seeds-sp", "check:crafting/transmute-fe",
-            "check:shipping/wild-horseradish", "check:shipping/egg-brown"} <= added
+            "check:shipping/wild-horseradish", "check:shipping/egg-brown", "check:shipping/moss"} <= added
     assert "check:shipping/egg-white" not in added
     assert "check:crafting/grass-starter" not in added  # learned, never crafted
+    assert "check:bundles/quality-crops-bundle-parsnip" in added  # gold Parsnip, the first slot
     construction = {k for k in added if "construction" in k}
     assert construction == {"check:bundles/construction-bundle-wood-2"}
     # Saves are big XML files: more than the 2 MB other formats allow is fine.

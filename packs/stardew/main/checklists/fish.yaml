@@ -307,6 +307,7 @@ sections:
     - https://stardewvalleywiki.com/Blue_Discus
   - id: goby
     name: Goby
+    save: fish:Goby
     notes: 'Where: Forest Waterfalls. Season: All Seasons. Time: Anytime. Weather: Any.'
     links:
     - https://stardewvalleywiki.com/Goby

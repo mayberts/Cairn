@@ -161,12 +161,17 @@ def bundles(text: str) -> list[dict]:
         for m in re.finditer(r'!\s*id="([^"]+)"[^\n]*\n(.*?)(?=\n\{\||\n!\s*id=|\Z)', body, flags=re.S):
             bundle, block = m.group(1).strip(), m.group(2)
             block = block.split("Reward:")[0]
-            names = re.findall(r"\{\{Name\|([^}|]+)(?:\|([^}|]+))?[^}]*\}\}", block)
+            # {{Name|Item|qty}}, or for a quality ingredient {{Quality|Item|gold|24}} … [[Item]] … (5)
+            names = [(m.group(1), m.group(2), None) if m.group(1) else (m.group(3), m.group(5), m.group(4))
+                     for m in re.finditer(r"\{\{Name\|([^}|]+)(?:\|([^}|]+))?[^}]*\}\}"
+                                          r"|\{\{Quality\|([^}|]+)\|([^}|]+)\|[^}]*\}\}.*?\((\d+)\)", block)]
             gold = re.findall(r"\{\{Price\|([\d,]+)\}\}", block) if not names else []
             slots = block.count("Bundle Slot.png")
             items = []
-            for name, qty in names:
+            for name, qty, quality in names:
                 label = f"{name.strip()} ×{qty.strip()}" if qty and qty.strip().isdigit() and qty.strip() != "1" else name.strip()
+                if quality:
+                    label += f" ({quality.strip()} quality)"
                 base = slug(f"{bundle}-{name}")
                 n = sum(1 for i in items if re.fullmatch(rf"{re.escape(base)}(-\d+)?", i["id"]))
                 items.append({"id": base if not n else f"{base}-{n + 1}", "name": label, "links": [link(name)]})
@@ -211,6 +216,12 @@ def cooking(text: str) -> list[dict]:
 # Names the object table spells differently, or shares between two objects.
 OBJECT_NAMES = {
     "stone": "390",
+    # Stardew 1.6 objects have text ids, the name without spaces: seen in a 1.6.15 save for
+    # Moss, Carrot, SummerSquash, Broccoli and Powdermelon; the rest follow the same rule.
+    "moss": "Moss", "carrot": "Carrot", "summer squash": "SummerSquash", "broccoli": "Broccoli",
+    "powdermelon": "Powdermelon", "goby": "Goby", "moss soup": "MossSoup", "mystic syrup": "MysticSyrup",
+    "raisins": "Raisins", "smoked fish": "SmokedFish", "dried fruit": "DriedFruit",
+    "dried mushrooms": "DriedMushrooms",
     "strange doll (green)": "126",
     "strange doll (yellow)": "127",
     "egg": "176",
@@ -221,8 +232,7 @@ OBJECT_NAMES = {
     "large goat milk": "438",
 }
 # Crafting recipes whose save name differs from the wiki's.
-RECIPE_NAMES = {"Wild Seeds (Sp)": "Spring Seeds", "Wild Seeds (Su)": "Summer Seeds",
-                "Wild Seeds (Fa)": "Fall Seeds", "Wild Seeds (Wi)": "Winter Seeds"}
+RECIPE_NAMES: dict[str, str] = {}  # wiki name -> save key where they differ (1.6 saves use "Wild Seeds (Sp)")
 
 
 def object_ids(path: Path) -> dict[str, str]:
@@ -250,7 +260,7 @@ def bundle_name(section: str) -> str:
 
 
 def save_fact(file: str, section: dict, item: dict, ids: dict[str, str]) -> str | None:
-    name = re.sub(r"\s*×\d+$", "", item["name"]).strip()
+    name = re.sub(r"\s*×\d+$", "", re.sub(r"\s*\(\w+ quality\)$", "", item["name"])).strip()
     if file == "crafting":
         return f"crafted:{norm(RECIPE_NAMES.get(name, name))}"
     if file == "bundles":

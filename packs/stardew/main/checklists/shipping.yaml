@@ -731,41 +731,51 @@ sections:
     - https://stardewvalleywiki.com/Radioactive_Bar
   - id: smoked-fish-any
     name: Smoked Fish (any)
+    save: shipped:SmokedFish
     links:
     - https://stardewvalleywiki.com/Smoked_Fish
   - id: moss
     name: Moss
+    save: shipped:Moss
     links:
     - https://stardewvalleywiki.com/Moss
   - id: mystic-syrup
     name: Mystic Syrup
+    save: shipped:MysticSyrup
     links:
     - https://stardewvalleywiki.com/Mystic_Syrup
   - id: raisins
     name: Raisins
+    save: shipped:Raisins
     links:
     - https://stardewvalleywiki.com/Raisins
   - id: dried-fruit-any
     name: Dried Fruit (any)
+    save: shipped:DriedFruit
     links:
     - https://stardewvalleywiki.com/Dried_Fruit
   - id: dried-mushrooms-any
     name: Dried Mushrooms (any)
+    save: shipped:DriedMushrooms
     links:
     - https://stardewvalleywiki.com/Dried_Mushrooms
   - id: carrot
     name: Carrot
+    save: shipped:Carrot
     links:
     - https://stardewvalleywiki.com/Carrot
   - id: summer-squash
     name: Summer Squash
+    save: shipped:SummerSquash
     links:
     - https://stardewvalleywiki.com/Summer_Squash
   - id: broccoli
     name: Broccoli
+    save: shipped:Broccoli
     links:
     - https://stardewvalleywiki.com/Broccoli
   - id: powdermelon
     name: Powdermelon
+    save: shipped:Powdermelon
     links:
     - https://stardewvalleywiki.com/Powdermelon

@@ -411,5 +411,6 @@ sections:
     - https://stardewvalleywiki.com/Squid_Ink_Ravioli
   - id: moss-soup
     name: Moss Soup
+    save: cooked:MossSoup
     links:
     - https://stardewvalleywiki.com/Moss_Soup
