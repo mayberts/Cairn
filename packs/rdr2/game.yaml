@@ -14,7 +14,7 @@ sources:
   - name: Red Dead Wiki (story missions)
     url: https://reddead.fandom.com/wiki/Missions_in_Redemption_2
     licence: CC BY-SA
-  - name: jeanropke/RDOMap (story collectibles, legendaries, compendium spawn locations)
+  - name: jeanropke/RDOMap (story collectibles, legendaries, compendium spawn locations, shops and services)
     url: https://github.com/jeanropke/RDOMap
     licence: Unlicense
   - name: Steam achievement list (names and descriptions belong to Rockstar Games)
