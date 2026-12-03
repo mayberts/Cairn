@@ -139,7 +139,7 @@ For a full server backup, copy the database file (`CAIRN_DB`, `data/cairn.db` by
 ## Using the map
 
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
-- The **⌖** button under the zoom buttons jumps to the nearest unfound marker to the middle of the map, among the categories shown, and opens it. Press it again for the next nearest; dragging the map starts over from where you are.
+- The **⌖** button under the zoom buttons jumps to the nearest unfound marker to the middle of the map, among the categories shown, and opens it. Press it again for the next nearest; dragging the map starts over from where you are. With only landmarks shown (say, **Show none**, then **Trappers**), it jumps to the nearest landmark instead.
 - Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
 - **Search** (under the game picker, or press **/**) finds any checklist entry or map marker by name, or by your note, and opens it. Entries behind your reveal level aren't searched.
 - **Add a note** under any checklist entry or in a marker's popup to keep your own notes ("came back at night", "need a better bow"). Notes belong to your profile, show up in search, the CSV export and backups, and are kept when you reset progress.

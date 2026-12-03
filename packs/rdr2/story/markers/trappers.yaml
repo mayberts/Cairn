@@ -1,0 +1,27 @@
+# The five trappers of Story mode. Which trappers exist comes from the game's own Story scripts
+# (facts only): the Saint Denis shop (shop_sdn_trapper) and four wilderness trappers with their own
+# scripts and regions (REGION_BGV_DAKOTARIVER_TRAPPER, REGION_BGV_BLACKBONEFOREST_TRAPPER,
+# REGION_ROA_TRAPPER, REGION_TAL_TRAPPER). Positions: jeanropke/RDOMap data/shops.json (Unlicense,
+# commit edae49df), whose codes match (sdn, bgv_1/bgv_2, roa, tal); recorded in Red Dead Online.
+# RDOMap's sixth, near Tumbleweed (cho), has no Story script and is left out.
+# See docs/research/jeanropke-data.md.
+- id: saint-denis
+  name: Trapper (Saint Denis)
+  pos: [-82.5847, 155.2034]
+  notes: A shop in town.
+- id: dakota-river
+  name: Trapper (Dakota River, Big Valley)
+  pos: [-72.0494, 95.6559]
+  notes: East of Strawberry, by Riggs Station.
+- id: blackbone-forest
+  name: Trapper (Blackbone Forest, Big Valley)
+  pos: [-61.4731, 67.2061]
+  notes: Far west of Strawberry, in the north-west of West Elizabeth.
+- id: roanoke-ridge
+  name: Trapper (Roanoke Ridge)
+  pos: [-48.0162, 143.4887]
+  notes: North-east of Emerald Ranch, towards Annesburg.
+- id: tall-trees
+  name: Trapper (Tall Trees)
+  pos: [-93.2601, 76.2895]
+  notes: South-west of Manzanita Post.
