@@ -43,6 +43,19 @@ Besides each item's own `.desc`, the Collectors Map shows a second description l
 
 The item's `tool` field (1 = shovel, 2 = metal detector) adds "Needs a shovel." or "Needs a metal detector.". The map's in-app link placeholders (`{int.….link}…{int.end.link}`) and the "For more information…" clauses around them are dropped. Fast travel points have no text upstream.
 
+## Trappers (used)
+
+Story mode has five trappers, per the game's own Story scripts (creativewild/rdr2-scripts-decompiled,
+facts only): the Saint Denis shop (`shop_sdn_trapper`) and four wilderness trappers, each with a
+script (`bigvalleytrapper`, `dakotarivertrapper`, `roanoketrapper`, `talltreestrapper`) and a
+region (`REGION_BGV_BLACKBONEFOREST_TRAPPER`, `REGION_BGV_DAKOTARIVER_TRAPPER`,
+`REGION_ROA_TRAPPER`, `REGION_TAL_TRAPPER`). The scripts share one template and hold no
+positions of their own. RDOMap's `data/shops.json` (key `trapper`) has six positions, recorded in
+Red Dead Online, coded `sdn`, `bgv_1`, `bgv_2`, `roa`, `tal` and `cho`; the first five match the
+Story trappers by region (`bgv_1` is the western one, Blackbone Forest; `bgv_2` by Riggs Station,
+Dakota River). `cho` (Cholla Springs, near Tumbleweed) has no Story script and is left out.
+They are `packs/rdr2/story/markers/trappers.yaml`, a landmark category.
+
 ## Compendium spawn locations (used)
 
 `tools/import_rdr2_compendium_locations.py` reads two more RDOMap files (Unlicense, commit

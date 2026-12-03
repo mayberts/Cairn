@@ -160,10 +160,13 @@ function canBeFound(marker) {
 
 function nearestUnfound() {
   const centre = map.getCenter();
+  // Unfound collectables among the markers shown; with none of those shown (only landmarks,
+  // such as trappers), the nearest landmark instead.
+  const findable = state.pack.markers.some((m) => isShown(m) && canBeFound(m));
   let best = null;
   let bestDistance = Infinity;
   for (const marker of state.pack.markers) {
-    if (!isShown(marker) || !canBeFound(marker) || state.found.has(doneKey(marker))) continue;
+    if (!isShown(marker) || (findable && (!canBeFound(marker) || state.found.has(doneKey(marker))))) continue;
     if (nearestVisited.has(marker.key)) continue;
     const d = (marker.lat - centre.lat) ** 2 + (marker.lng - centre.lng) ** 2;
     if (d < bestDistance) { best = marker; bestDistance = d; }
@@ -196,7 +199,7 @@ function nearestControl() {
   control.onAdd = () => {
     const bar = L.DomUtil.create("div", "leaflet-bar nearest-control");
     const button = el("a", {
-      href: "#", role: "button", title: "Nearest unfound marker to the middle of the map (press again for the next)",
+      href: "#", role: "button", title: "Nearest unfound marker to the middle of the map (press again for the next; with only landmarks shown, the nearest landmark)",
       "aria-label": "Nearest unfound marker",
       onclick: (e) => { e.preventDefault(); goToNearestUnfound(); },
     }, "⌖");

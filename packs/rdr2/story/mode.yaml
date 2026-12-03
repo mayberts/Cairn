@@ -25,6 +25,12 @@ categories:
     group: Landmarks
     colour: "#9e9e9e"
     tracked: false
+  - id: trappers
+    name: Trappers
+    group: Landmarks
+    colour: "#8d6e63"
+    tracked: false
+    description: Buys pelts, including legendary ones, and makes clothing and trinkets from them.
   - id: dinosaur_bones
     name: Dinosaur bones
     group: Collectibles
