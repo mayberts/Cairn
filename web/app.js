@@ -389,6 +389,35 @@ function renderProgress() {
 
 // ---------- sidebar ----------
 
+// Sidebar groups (Landmarks, Collectibles, …) fold away; which are folded is kept per mode.
+function collapsedKey() {
+  return `cairn:${modeRef()}:collapsed`;
+}
+
+function collapsedGroups() {
+  try { return new Set(JSON.parse(localStorage.getItem(collapsedKey()) || "[]")); } catch (_) { return new Set(); }
+}
+
+// Appends a group's heading to the sidebar and returns the element its rows go in.
+function sidebarGroup(nav, key, label = key) {
+  const folded = collapsedGroups().has(key);
+  const body = el("div", { class: "group-body", hidden: folded });
+  const heading = el("h2", {},
+    el("button", {
+      type: "button", class: "group-toggle", "aria-expanded": String(!folded),
+      onclick: (e) => {
+        const set = collapsedGroups();
+        const nowFolded = !body.hidden;
+        body.hidden = nowFolded;
+        e.currentTarget.setAttribute("aria-expanded", String(!nowFolded));
+        if (nowFolded) set.add(key); else set.delete(key);
+        try { localStorage.setItem(collapsedKey(), JSON.stringify([...set])); } catch (_) { /* storage unavailable */ }
+      },
+    }, el("span", { class: "chevron", "aria-hidden": "true" }, "▾"), label));
+  nav.append(heading, body);
+  return body;
+}
+
 function renderSidebar() {
   const nav = $("#categories");
   nav.replaceChildren();
@@ -398,11 +427,11 @@ function renderSidebar() {
     groups.get(cat.group).push(cat);
   }
   for (const [group, cats] of groups) {
-    nav.append(el("h2", {}, group));
+    const body = sidebarGroup(nav, group);
     for (const cat of cats) {
       const owner = ownerOf(cat.id);
       if (owner) {  // one row: the checklist's count, the category's pins
-        nav.append(el("div", {
+        body.append(el("div", {
           class: `cat${state.visible.has(cat.id) ? "" : " off"}`,
           "data-id": cat.id,
           "data-list": owner.id,
@@ -436,7 +465,7 @@ function renderSidebar() {
         el("span", { class: "count" }, cat.tracked ? "" : String(state.pack.markers.filter((m) => m.category === cat.id).length)),
         cat.tracked ? el("div", { class: "bar" }, el("div")) : null,
       );
-      nav.append(row);
+      body.append(row);
     }
   }
 
@@ -448,9 +477,9 @@ function renderSidebar() {
     listGroups.get(list.group).push(list);
   }
   for (const [group, ls] of listGroups) {
-    nav.append(el("h2", {}, group));
+    const body = sidebarGroup(nav, `list:${group}`, group);
     for (const list of ls) {
-      nav.append(el("div", {
+      body.append(el("div", {
         class: "cat list",
         "data-list": list.id,
         role: "button",
