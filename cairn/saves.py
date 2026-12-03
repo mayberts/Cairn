@@ -19,7 +19,7 @@ rdr1  Red Dead Redemption (PC, 2024) story saves, RDR2SAVE<n>.SAV. See
       where they hold its mission strands.
 
 stardew  Stardew Valley saves: the main file in Saves/<Name>_<id>/ (plain XML,
-      no key). Facts: "fish:<id>" caught, "museum:<id>" donated, "cooked:<id>"
+      no key). Facts: "fish:<id>" caught, "shipped:<id>" shipped, "museum:<id>" donated, "cooked:<id>"
       dishes cooked, "crafted:<recipe>" recipes crafted at least once, and
       "bundle:<bundle>:<id>" ingredients in Community Center bundles, with
       object ids as in the game data and names compared loosely (stardew_norm).
@@ -530,7 +530,7 @@ XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 
 
 # fact kind -> what describe() calls one of them
-STARDEW_KINDS = {"fish": "kinds of fish caught", "museum": "museum donations", "cooked": "dishes cooked",
+STARDEW_KINDS = {"fish": "kinds of fish caught", "shipped": "kinds of items shipped", "museum": "museum donations", "cooked": "dishes cooked",
                  "crafted": "recipes crafted", "bundle": "bundle ingredients"}
 
 
@@ -577,6 +577,10 @@ def stardew_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     for item in player.findall("fishCaught/item"):
         if (k := stardew_key(item)) is not None:
             facts.add(f"fish:{stardew_id(k)}")
+    for item in player.findall("basicShipped/item"):  # the Collections tab's Items Shipped
+        k, value = stardew_key(item), item.find("value")
+        if k is not None and value is not None and len(value) and (value[0].text or "0").strip() not in ("0", ""):
+            facts.add(f"shipped:{stardew_id(k)}")
     for item in player.findall("recipesCooked/item"):
         if (k := stardew_key(item)) is not None:
             facts.add(f"cooked:{stardew_id(k)}")

@@ -124,7 +124,7 @@ docker cp SRDR30000 cairn:/tmp/ && docker exec cairn python tools/check_rdr2_sav
 
 The format is described in [docs/research/rdr2-save-format.md](docs/research/rdr2-save-format.md).
 
-**Stardew Valley.** Nothing to set up: saves are plain XML. Upload the main file in `%AppData%\StardewValley\Saves\<Name>_<number>\` (Windows), `~/.config/StardewValley/Saves/` (Linux) or `~/.local/share/StardewValley/Saves/` (macOS): the one named like the folder, not `SaveGameInfo`. Cairn ticks off fish caught, museum donations, dishes cooked, recipes crafted at least once and Community Center bundle ingredients (standard bundles; a remixed bundle that isn't in the checklist is skipped). Saves can be large, so up to 50 MB is accepted. See [docs/research/stardew-save-format.md](docs/research/stardew-save-format.md).
+**Stardew Valley.** Nothing to set up: saves are plain XML. Upload the main file in `%AppData%\StardewValley\Saves\<Name>_<number>\` (Windows), `~/.config/StardewValley/Saves/` (Linux) or `~/.local/share/StardewValley/Saves/` (macOS): the one named like the folder, not `SaveGameInfo`. Cairn ticks off fish caught, items shipped, museum donations, dishes cooked, recipes crafted at least once and Community Center bundle ingredients (standard bundles; a remixed bundle that isn't in the checklist is skipped). Saves can be large, so up to 50 MB is accepted. See [docs/research/stardew-save-format.md](docs/research/stardew-save-format.md).
 
 ## Backup and export
 

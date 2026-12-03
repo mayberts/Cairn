@@ -1545,7 +1545,7 @@ def test_owned_marker_category_must_not_be_counted(tmp_path):
         load_game(packs / "rdr2")
 
 
-def make_stardew_save(fish=(), cooked=(), crafted=(), museum=(), bundles=None) -> bytes:
+def make_stardew_save(fish=(), cooked=(), crafted=(), museum=(), bundles=None, shipped=None) -> bytes:
     """A cut-down Stardew Valley save: the parts cairn/saves.py reads, laid out as the game writes them.
     bundles: {"Room/index": ("Name/reward/id count quality .../...", [true/false per ingredient])}."""
     xsi = 'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
@@ -1565,6 +1565,7 @@ def make_stardew_save(fish=(), cooked=(), crafted=(), museum=(), bundles=None) -
         f'<?xml version="1.0" encoding="utf-8"?><SaveGame {xsi}><player><name>Test</name>'
         f'<fishCaught>{entries([(f, "<ArrayOfInt><int>1</int></ArrayOfInt>") for f in fish], value=lambda v: v)}</fishCaught>'
         f"<recipesCooked>{entries([(c, 1) for c in cooked])}</recipesCooked>"
+        f"<basicShipped>{entries(list((shipped or {}).items()))}</basicShipped>"
         f"<craftingRecipes>{entries(list(crafted.items()) if isinstance(crafted, dict) else [])}</craftingRecipes>"
         "</player><locations>"
         f'<GameLocation xsi:type="LibraryMuseum"><museumPieces>'
@@ -1581,12 +1582,14 @@ def test_stardew_save_reader():
 
     save = make_stardew_save(
         fish=["(O)128", "131"], cooked=["194"], crafted={"Cherry Bomb": 2, "Wood Fence": 0, "Spring Seeds": 1},
+        shipped={"(O)16": 3, "180": 1, "24": 0},
         museum=["(O)96"],
         bundles={"Crafts Room/13": ("Construction/O 495 30/388 99 0 388 99 0 390 99 0 709 10 0/14",
                                     [False, True, True, False]),
                  "Vault/23": ("2,500g/O 220 3/-1 2500 2500/4/5", [True])})
     facts = saves.stardew_facts(save, b"")
     assert facts == {"fish:128", "fish:131", "cooked:194", "crafted:cherrybomb", "crafted:springseeds",
+                     "shipped:16", "shipped:180",
                      "museum:96", "bundle:construction:388#2", "bundle:construction:390", "bundle:g2500:-1"}
     assert "kinds of fish caught: 2" in saves.describe(facts, "Test_1")
     with pytest.raises(saves.SaveError, match="SaveGameInfo"):
@@ -1602,7 +1605,8 @@ def test_stardew_save_import_ticks_checklists(tmp_path):
     assert "stardew" in c.get("/api/config").json()["saves"]
     base = "/api/games/stardew/modes/main"
     save = make_stardew_save(
-        fish=["(O)128"], cooked=["194"], crafted={"Cherry Bomb": 1, "Grass Starter": 0},
+        fish=["(O)128"], cooked=["194"], crafted={"Cherry Bomb": 1, "Grass Starter": 0, "Spring Seeds": 2,
+                                                  "Transmute (Fe)": 1}, shipped={"(O)16": 2, "180": 1},
         museum=["126"],
         bundles={"Crafts Room/13": ("Construction/O 495 30/388 99 0 388 99 0 390 99 0 709 10 0/14",
                                     [False, True, False, False])})
@@ -1610,7 +1614,9 @@ def test_stardew_save_import_ticks_checklists(tmp_path):
     assert r.status_code == 200, r.text
     added = set(r.json()["added"])
     assert {"check:fish/pufferfish", "check:cooking/fried-egg", "check:crafting/cherry-bomb",
-            "check:museum/strange-doll-green"} <= added
+            "check:museum/strange-doll-green", "check:crafting/wild-seeds-sp", "check:crafting/transmute-fe",
+            "check:shipping/wild-horseradish", "check:shipping/egg-brown"} <= added
+    assert "check:shipping/egg-white" not in added
     assert "check:crafting/grass-starter" not in added  # learned, never crafted
     construction = {k for k in added if "construction" in k}
     assert construction == {"check:bundles/construction-bundle-wood-2"}

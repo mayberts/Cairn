@@ -1,12 +1,12 @@
 """Build the Stardew Valley checklists from the Stardew Valley Wiki.
 
 Usage:
-    for p in Bundles Artifacts Minerals Fish Cooking Crafting; do
+    for p in Bundles Artifacts Minerals Fish Cooking Crafting Template:Collections_Items_Shipped; do
       curl -s "https://stardewvalleywiki.com/mediawiki/api.php?action=parse&page=$p&prop=wikitext|revid&format=json" > /tmp/sdv/$p.json
     done
     uv run python tools/import_stardew.py /tmp/sdv packs   # with /tmp/sdv/objects.json, below
 
-Writes packs/stardew/main/checklists/{bundles,museum,fish,cooking,crafting}.yaml.
+Writes packs/stardew/main/checklists/{bundles,museum,fish,cooking,crafting,shipping}.yaml.
 
 Save links (cairn/saves.py, format "stardew") need the game's object ids. They
 come from the last wiki revision of Modding:Objects that lists them (130790):
@@ -91,12 +91,24 @@ def table_rows(body: str) -> list[list[str]]:
     return rows
 
 
-def row_item(cells: list[str]) -> tuple[str, int] | None:
-    """The row's item: the first cell that is a plain [[Page]] link, and its index."""
+def row_item(cells: list[str]) -> tuple[str, int, str] | None:
+    """The row's item: (name, cell index, wiki page). Usually the first cell that is a
+    plain [[Page]] link; also a name followed by its page in brackets, as the wiki writes
+    "Wild Seeds (Sp)<br />([[Spring Seeds]])"."""
     for i, cell in enumerate(cells):
+        cell = cell.lstrip("|")  # "||[[Page]]" in the wikitext leaves a stray bar
         m = re.fullmatch(r"\s*(?:style=\"[^\"]*\"\s*\|)?\s*\[\[([^\]|#]+)(?:\|[^\]]+)?\]\](?:\s*\(\d+\))?\s*", cell)
         if m and not m.group(1).startswith("File:"):
-            return m.group(1).strip(), i
+            return m.group(1).strip(), i, m.group(1).strip()
+        m = re.fullmatch(r"\s*(?:class=\"[^\"]*\"\s*\|)?\s*([^\[\]|<]+?)\s*<br\s*/?>\s*\(\[\[([^\]|#]+)\]\]\)\s*", cell)
+        if m:
+            return m.group(1).strip(), i, m.group(2).strip()
+    # A plain-text name after the image, its page named by the next cell's
+    # {{Description|Page}}: "Transmute (Fe)" makes an Iron Bar.
+    if len(cells) > 2 and cells[0].lstrip().startswith("[[File:") and re.fullmatch(r"\s*[A-Za-z][\w ()'.-]*\s*", cells[1]):
+        d = re.search(r"\{\{Description\|([^}|]+)", cells[2])
+        if d:
+            return cells[1].strip(), 1, d.group(1).strip()
     return None
 
 
@@ -124,7 +136,7 @@ def items_from_tables(body: str, note_columns: dict[str, str] | None = None) -> 
         found = row_item(cells)
         if not found:
             continue
-        name, _ = found
+        name, _, page = found
         if name in seen:
             continue
         seen.add(name)
@@ -137,7 +149,7 @@ def items_from_tables(body: str, note_columns: dict[str, str] | None = None) -> 
                     notes.append(f"{label}: {value}")
         if notes:
             item["notes"] = ". ".join(notes) + "."
-        item["links"] = [link(name)]
+        item["links"] = [link(page)]
         out.append(item)
     return out
 
@@ -167,6 +179,26 @@ def bundles(text: str) -> list[dict]:
                 name += f" (any {slots} of {len(items)})"
             out.append({"id": slug(bundle), "name": name, "items": items})
     return out
+
+
+# The shipping collection names some objects that share a name by their colour.
+SHIPPED_NAMES = {"large egg (white)": "174", "egg (white)": "176", "egg (brown)": "180", "large egg (brown)": "182"}
+
+
+def shipping(text: str) -> list[dict]:
+    """The Collections tab's Items Shipped, in the game's order, from the wiki template's
+    "Page One/Two/Three" tables: [[Page]] or [[Page|label]] per item."""
+    items, seen = [], set()
+    pages = re.split(r"'''Page (?:One|Two|Three)'''", text)[1:]
+    for body in pages:
+        for m in re.finditer(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", body.split("|}")[0]):
+            page, label = m.group(1).strip(), (m.group(2) or m.group(1)).strip()
+            ident = slug(label)
+            if ident in seen:
+                continue
+            seen.add(ident)
+            items.append({"id": ident, "name": label, "links": [link(page)]})
+    return items
 
 
 def cooking(text: str) -> list[dict]:
@@ -226,6 +258,11 @@ def save_fact(file: str, section: dict, item: dict, ids: dict[str, str]) -> str 
             return f"bundle:{bundle_name(section['name'])}:-1"
         obj = ids.get(name.lower())
         return obj and f"bundle:{bundle_name(section['name'])}:{obj}"
+    if file == "shipping":
+        # "Smoked Fish (any)": shipping any flavour counts, under the base object's id
+        key = re.sub(r"\s*\(any\)$", "", name).lower()
+        obj = SHIPPED_NAMES.get(name.lower()) or ids.get(key)
+        return obj and f"shipped:{obj}"
     prefix = {"fish": "fish", "museum": "museum", "cooking": "cooked"}.get(file)
     obj = ids.get(name.lower())
     return prefix and obj and f"{prefix}:{obj}"
@@ -254,7 +291,7 @@ def add_save_links(file: str, body: dict, ids: dict[str, str]) -> None:
         print(f"  {file}: no save link for {', '.join(missing)}")
 
 
-LINKED = ("bundles", "museum", "fish", "cooking", "crafting")
+LINKED = ("bundles", "museum", "fish", "cooking", "crafting", "shipping")
 OBJECT_IDS: dict[str, str] = {}  # set by main() from the objects file
 
 
@@ -316,6 +353,11 @@ def main(src: Path, packs: Path) -> None:
     text, rev = load(src, "Cooking")
     write(out / "cooking.yaml", '"Cooking"', rev, {"name": "Cooking recipes", "group": "Collections", "order": 40,
                                                    "sections": [{"id": "recipes", "name": "Recipes", "items": cooking(text)}]})
+
+    text, rev = load(src, "Template:Collections_Items_Shipped")
+    write(out / "shipping.yaml", '"Template:Collections Items Shipped"', rev,
+          {"name": "Items shipped", "group": "Collections", "order": 15,
+           "sections": [{"id": "shipped", "name": "Shipping collection", "items": shipping(text)}]})
 
     text, rev = load(src, "Crafting")
     skip = {"Achievements", "Crafted goods outside the farm", "References", "History"}
