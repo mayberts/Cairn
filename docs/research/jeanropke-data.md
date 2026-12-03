@@ -42,3 +42,21 @@ Besides each item's own `.desc`, the Collectors Map shows a second description l
 - flowers: `map.flower_type.night_only` (agarita, blood flower) or `.bush` (creek plum). Other flowers have no text.
 
 The item's `tool` field (1 = shovel, 2 = metal detector) adds "Needs a shovel." or "Needs a metal detector.". The map's in-app link placeholders (`{int.….link}…{int.end.link}`) and the "For more information…" clauses around them are dropped. Fast travel points have no text upstream.
+
+## Compendium spawn locations (used)
+
+`tools/import_rdr2_compendium_locations.py` reads two more RDOMap files (Unlicense, commit
+`edae49df`, 2026-11-14) into `packs/rdr2/story/checklists/{animals,horses,plants}.locations.json`:
+
+- `data/animal_spawns.json`: 152 spawn groups, about 71,000 static spawn points (`x` = lat,
+  `y` = lng, Cairn's RDR2 map units). A group is a kind of spawn point, not a species
+  (`ANIMALS_DUCKS` spawns mallards and Pekin ducks), so the importer's `SPAWN_GROUPS` table maps
+  each group to the compendium entries it can produce. Groups for poisoned, rabid, spirit and
+  generic animals are left out, and so are legendary animals, which have their own markers.
+  146 of 178 animals and 10 of 19 horse breeds (the `ANIMAL_HORSE_WILD_*` groups) get points.
+- `data/plants.json`: 31 plants, about 6,300 points; 30 match the story compendium (the
+  Online-only one is skipped). Orchids are not in it; they have their own markers.
+
+These are **Red Dead Online** spawns. The world is the same as Story mode and most spawns
+match, but not all (Online has no Guarma). Points within 0.25 map units of one another are
+merged (about 23 pixels at the closest zoom), which leaves about 75,000 animal points.

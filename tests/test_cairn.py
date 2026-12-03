@@ -358,7 +358,7 @@ def test_seed_installs_new_games(tmp_path):
     assert seed_packs(target, seed)["installed"] == ["other", "valley"]
     assert load_game(target / "valley").modes["main"].checklists
     # Nothing changed: a second start does nothing.
-    assert seed_packs(target, seed) == {"installed": [], "updated": [], "kept": []}
+    assert seed_packs(target, seed) == {"installed": [], "updated": [], "kept": [], "removed": []}
 
 
 def test_seed_brings_pack_updates_into_a_volume_seeded_by_an_older_image(tmp_path):
@@ -393,6 +393,47 @@ def test_seed_keeps_files_the_user_changed(tmp_path):
     assert seed_packs(target, seed)["kept"] == ["valley/main/mode.yaml"]
 
 
+def test_seed_removes_files_the_bundle_dropped_unless_changed(tmp_path):
+    seed, target = tmp_path / "seed", tmp_path / "data" / "packs"
+    extra = {"name": "Extra", "sections": [{"id": "s", "items": [{"id": "a"}]}]}
+    write_game(seed, checklists={"main": {"story": STORY, "extra": extra, "mine": extra}})
+    seed_packs(target, seed)
+    mine = target / "valley/main/checklists/mine.yaml"
+    mine.write_text(mine.read_text().replace("Extra", "My extra"))
+    # The next bundle drops both lists: the untouched one goes, the edited one stays.
+    shutil.rmtree(seed)
+    write_game(seed)
+    report = seed_packs(target, seed)
+    assert report["removed"] == ["valley/main/checklists/extra.yaml"]
+    assert not (target / "valley/main/checklists/extra.yaml").exists() and mine.exists()
+    assert any("mine.yaml" in k for k in report["kept"])
+
+
+def test_checklist_previous_ids_move_saved_progress(tmp_path):
+    """A checklist split into others keeps its players' ticks, unticks and notes."""
+    one = {"name": "All", "sections": [{"id": "s", "items": [{"id": "a"}, {"id": "b"}, {"id": "c"}]}]}
+    write_game(tmp_path / "v1", checklists={"main": {"story": STORY, "all": one}})
+    db = tmp_path / "db.sqlite"
+    c = TestClient(create_app(tmp_path / "v1", db))
+    c.put(BASE + "/progress", json={"item": "check:all/a", "done": True})
+    c.put(BASE + "/progress", json={"item": "check:all/b", "done": True})
+    c.put(BASE + "/progress", json={"item": "check:all/b", "done": False})
+    c.put(BASE + "/notes", json={"item": "check:all/c", "text": "later"})
+    first = {"name": "First", "previous_ids": ["all"], "sections": [{"id": "s", "items": [{"id": "a"}, {"id": "b"}]}]}
+    second = {"name": "Second", "previous_ids": ["all"], "sections": [{"id": "s", "items": [{"id": "c"}]}]}
+    write_game(tmp_path / "v2", checklists={"main": {"story": STORY, "first": first, "second": second}})
+    c = TestClient(create_app(tmp_path / "v2", db))
+    p = c.get(BASE + "/progress").json()
+    assert "check:first/a" in p["done"] and "check:first/b" not in p["done"]
+    assert p["notes"] == {"check:second/c": "later"}
+    with sqlite3.connect(db) as conn:  # the untick moved too, so sync still leaves it alone
+        assert conn.execute("SELECT item FROM dismissed").fetchall() == [("check:first/b",)]
+    # A previous id may not be a live checklist of the mode.
+    bad = {**first, "previous_ids": ["story"]}
+    with pytest.raises(PackError, match="previous id 'story'"):
+        load_game(write_game(tmp_path / "bad", checklists={"main": {"story": STORY, "first": bad}}))
+
+
 def test_seed_merges_marker_files(tmp_path):
     seed, target = tmp_path / "seed", tmp_path / "data" / "packs"
     write_game(seed)
@@ -423,7 +464,7 @@ def test_seed_replaces_marker_files_the_user_has_not_changed(tmp_path):
     report = seed_packs(target, seed)
     assert report["updated"] == ["valley/main/markers/notes.yaml"]
     assert [m.get("notes") for m in yaml.safe_load(notes.read_text())] == ["Look behind the barn."] * len(updated)
-    assert seed_packs(target, seed) == {"installed": [], "updated": [], "kept": []}
+    assert seed_packs(target, seed) == {"installed": [], "updated": [], "kept": [], "removed": []}
 
 
 def test_seeding_on_startup(tmp_path, monkeypatch):
@@ -1712,8 +1753,7 @@ def test_rdr2_save_import_ticks_the_compendium(tmp_path, monkeypatch):
     key = bytes(range(64, 96))
     monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
     mode = load_game(REPO_PACKS / "rdr2").modes["story"]
-    items = mode.checklists["compendium"]
-    by_name = {i.name: i for i in items.items()}
+    by_name = {i.name: i for c in mode.checklists.values() if c.group == "Compendium" for i in c.items()}
     ginseng, oregano, blackberry = by_name["Alaskan Ginseng"], by_name["Oregano"], by_name["Blackberry"]
     raiders, laramie = by_name["Lemoyne Raiders"], by_name["The Laramie Gang"]
     h = lambda item: int(item.save.split(":")[1], 16)  # noqa: E731
@@ -1731,14 +1771,17 @@ def test_rdr2_save_import_ticks_the_compendium(tmp_path, monkeypatch):
 
 def test_rdr2_compendium_checklist_is_complete_and_unique():
     mode = load_game(REPO_PACKS / "rdr2").modes["story"]
-    compendium = mode.checklists["compendium"]
-    sizes = {s.id: len(s.items) for s in compendium.sections}
+    lists = {c.id: c for c in mode.checklists.values() if c.group == "Compendium"}
+    sizes = {i: len(c.items()) for i, c in lists.items()}
     # Every entry the save lists, less one weapon and one piece of equipment with no name in the game's text.
     assert sizes == {"animals": 178, "fish": 30, "horses": 19, "plants": 43, "weapons": 63, "equipment": 78, "gangs": 6}
-    links = [i.save for i in compendium.items()]
+    items = [i for c in lists.values() for i in c.items()]
+    links = [i.save for i in items]
     assert len(set(links)) == len(links) and all(re.fullmatch(r"compendium:0x[0-9a-f]{8}", x) for x in links)
-    by_name = {i.name: i for i in compendium.items()}
+    by_name = {i.name: i for i in items}
     assert by_name["Micah's Revolver"].spoiler == "ep2"  # the ending stays hidden
+    # They were one "compendium" checklist; progress saved under it moves to these.
+    assert all(c.previous_ids == ["compendium"] for c in lists.values())
 
 
 def test_steam_ticks_carry_the_unlock_time(steam_app):
@@ -1854,3 +1897,28 @@ def test_map_styles_from_the_pack_and_the_local_file(tmp_path, caplog):
     (packs / "rdr2" / "game.yaml").write_text(yaml.safe_dump(game))
     with pytest.raises(PackError, match="style needs an id"):
         load_game(packs / "rdr2")
+
+
+
+def test_checklist_locations_are_checked_and_served(tmp_path):
+    lists = {"story": STORY}
+    write_game(tmp_path / "packs", checklists={"main": lists})
+    where = tmp_path / "packs/valley/main/checklists/story.locations.json"
+    item = STORY["sections"][0]["items"][0]["id"]
+    where.write_text(json.dumps({item: [[-50, 60], [-51.5, 61]]}))
+    c = TestClient(create_app(tmp_path / "packs", tmp_path / "db.sqlite"))
+    story = next(l for l in c.get(BASE).json()["checklists"] if l["id"] == "story")
+    assert story["located"] == [item]
+    r = c.get(f"{BASE}/locations/story/{item}").json()
+    assert r["points"] == [[-50, 60], [-51.5, 61]] and r["map"]
+    assert c.get(f"{BASE}/locations/story/nope").status_code == 404
+    where.write_text(json.dumps({"nope": [[1, 2]]}))
+    with pytest.raises(PackError, match="unknown item 'nope'"):
+        load_game(tmp_path / "packs/valley")
+
+
+def test_rdr2_compendium_locations():
+    mode = load_game(REPO_PACKS / "rdr2").modes["story"]
+    located = {c.id: set(c.located) for c in mode.checklists.values() if c.located}
+    assert set(located) == {"animals", "horses", "plants"}
+    assert {"nine-banded-armadillo", "grizzly-bear"} <= located["animals"] and "mustang" in located["horses"]

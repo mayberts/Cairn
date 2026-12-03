@@ -185,6 +185,13 @@ class Checklist:
     # (marker id = item id), shown as found when the item is done, and the sidebar lists the
     # checklist in the category's place. For pins that only approximate a list of steps.
     markers: str | None = None
+    # Old ids of this checklist (or of checklists it was split from): saved progress on
+    # check:<old>/<item id> moves to this checklist's item of the same id.
+    previous_ids: list[str] = field(default_factory=list)
+    # checklists/<id>.locations.json: where each item can be found, {item id: [[lat, lng], ...]},
+    # on the mode's default map. Loaded on request; here, the items that have any.
+    locations_file: Path | None = None
+    located: list[str] = field(default_factory=list)
 
     def items(self) -> list[ChecklistItem]:
         return [i for s in self.sections for i in s.items]
@@ -195,6 +202,7 @@ class Checklist:
             "name": self.name,
             "group": self.group,
             "markers": self.markers,
+            "located": self.located,
             "sections": [
                 {"id": s.id, "name": s.name, "spoiler": s.spoiler, "items": [i.to_api() for i in s.items]}
                 for s in self.sections
@@ -543,7 +551,36 @@ def _load_checklist(path: Path, spoiler_ids: list[str], errors: list[str]) -> Ch
         id=list_id, name=str(raw.get("name") or list_id), group=str(raw.get("group") or "Checklists"),
         sections=sections, order=int(raw.get("order", 100)),
         markers=str(raw["markers"]) if raw.get("markers") else None,
+        previous_ids=_previous_ids(raw, list_id, errors),
     )
+
+
+def _previous_ids(raw: dict, list_id: str, errors: list[str]) -> list[str]:
+    prev = raw.get("previous_ids") or []
+    if not isinstance(prev, list) or not all(isinstance(p, str) and ID_RE.match(p) for p in prev):
+        errors.append(f"checklists/{list_id}: previous_ids must be a list of ids")
+        return []
+    return prev
+
+
+def _load_locations(checklist: "Checklist", path: Path, errors: list[str]) -> None:
+    """Checks checklists/<id>.locations.json and records which items it places."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        errors.append(f"checklists/{path.name}: {e}")
+        return
+    ids = {i.id for i in checklist.items()}
+    if not isinstance(data, dict):
+        errors.append(f"checklists/{path.name}: must map item ids to lists of [lat, lng]")
+        return
+    for item_id, points in data.items():
+        if item_id not in ids:
+            errors.append(f"checklists/{path.name}: unknown item {item_id!r}")
+        elif not isinstance(points, list) or not all(_is_pos(p) for p in points):
+            errors.append(f"checklists/{path.name}: {item_id}: points must be [lat, lng] pairs")
+    checklist.locations_file = path
+    checklist.located = sorted(k for k, v in data.items() if k in ids and v)
 
 
 def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
@@ -681,6 +718,19 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                 errors.append(f"{where}: duplicate id {mid!r}")
                 continue
             mode.markers[marker.key] = marker
+
+    for checklist in mode.checklists.values():
+        loc = path / "checklists" / f"{checklist.id}.locations.json"
+        if loc.is_file():
+            if not mode.default_map:
+                errors.append(f"checklists/{loc.name}: this mode has no maps to place them on")
+            else:
+                _load_locations(checklist, loc, errors)
+    taken = set(mode.checklists)
+    for checklist in mode.checklists.values():
+        for old in checklist.previous_ids:
+            if old in taken:
+                errors.append(f"checklists/{checklist.id}: previous id {old!r} is a checklist of this mode")
 
     for checklist in mode.checklists.values():
         if checklist.markers is None:
@@ -838,9 +888,12 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
     from before that record existed are treated as unchanged by the user,
     except that a replaced file is first saved as <name>.bak.
 
-    Returns {"installed": [...], "updated": [...], "kept": [...]} as paths.
+    - a file an earlier bundle installed that this one no longer ships is removed,
+      unless the user changed it, in which case it is kept.
+
+    Returns {"installed": [...], "updated": [...], "kept": [...], "removed": [...]} as paths.
     """
-    report: dict[str, list[str]] = {"installed": [], "updated": [], "kept": []}
+    report: dict[str, list[str]] = {"installed": [], "updated": [], "kept": [], "removed": []}
     target.mkdir(parents=True, exist_ok=True)
     if not seed.is_dir() or seed.resolve() == target.resolve():
         return report
@@ -914,6 +967,21 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
             shutil.copy2(src, dest)
             report["updated"].append(key)
 
+    # Files an earlier bundle installed that this one no longer has (a checklist split
+    # into several, say): removed if the user hasn't changed them, else kept.
+    bundled_games = {p.name for p in seed.iterdir() if p.is_dir() and not p.name.startswith(".")}
+    for key, digest in files.items():
+        if key in new_files or key.split("/", 1)[0] not in bundled_games:
+            continue
+        dest = target / key
+        if not dest.is_file():
+            continue
+        if _sha256(dest) == digest:
+            dest.unlink()
+            report["removed"].append(key)
+        else:
+            report["kept"].append(f"{key} (no longer bundled; yours, so kept)")
+
     manifest_path.write_text(
         json.dumps({"files": new_files, "markers": new_marker_ids}, indent=1, sort_keys=True), encoding="utf-8"
     )
@@ -968,6 +1036,18 @@ class PackStore:
     def get_mode(self, game_id: str, mode_id: str) -> Mode | None:
         game = self.games.get(game_id)
         return game.modes.get(mode_id) if game else None
+
+    def moved_items(self) -> list[tuple[Mode, dict[str, str]]]:
+        """Per mode, saved keys a checklist's previous_ids moved: {old key: new key}."""
+        out = []
+        for game in self.games.values():
+            for mode in game.modes.values():
+                moves = {f"check:{old}/{item.id}": item.key
+                         for checklist in mode.checklists.values() for old in checklist.previous_ids
+                         for item in checklist.items()}
+                if moves:
+                    out.append((mode, moves))
+        return out
 
     def resolve_previous_id(self, old_id: str) -> Mode | None:
         """The mode that used to be called `old_id` (a pre-format-1 pack id, or a renamed mode)."""
