@@ -34,7 +34,7 @@ rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       "rock_04_bgv", "wilderness_chest_12", "orchid_cigar_03"), and
       "flag:<hash>" for each flag the save has set (graves visited), and
       "discovered:<hash>" for each discovered place (dreamcatchers), and
-      "opened:<x>,<y>" for each strongbox the save keeps opened in the world
+      "opened:<x>,<y>" for each chest the save keeps opened in the world
       (wilderness chests), by its position in RDR2_OPENED_CELL-metre cells.
       The save stores only hashes of the names, so packs write the names and
       FACT_KEYS hashes them for comparison.
@@ -220,11 +220,14 @@ RDR2_DISCOVERED = 0x78807D00  # field "Discovered", an array of name hashes
 # World objects the game keeps where the player left them (a struct whose fields' names aren't
 # known): a position (three floats) and the object's model name hash. Opened chests stay here.
 RDR2_OBJECT_POS, RDR2_OBJECT_MODEL = 0x01166164, 0x5FBD29F0
-# The strongbox models wilderness chests use (the game's own model names).
+# The models wilderness chests use, strongboxes and footlockers (the game's own model names).
 RDR2_STRONGBOXES = {joaat(n) for n in (
     "p_dis_strongboxsm01x", "p_strongbox01x", "p_strongbox01x_open", "p_strongbox_muddy_01x",
     "p_strongbox_rusted_01x", "p_strongbox_snow_01x", "p_strongbox_waterlogged_01x", "p_strongboxsm01x001",
-    "p_strongboxsm_muddy_01x", "p_strongboxsm_rusted_01x", "p_strongboxsm_waterlog_01x")}
+    "p_strongboxsm_muddy_01x", "p_strongboxsm_rusted_01x", "p_strongboxsm_waterlog_01x",
+    "p_cs_footlocker01x", "p_footlocker01x", "p_footlocker07x", "p_footlocker07x_loot", "p_footlockeranim01x",
+    "s_footlocker01x", "s_footlocker02x", "s_footlocker03x", "s_footlocker04x", "s_footlocker05x",
+    "s_footlocker06x", "s_footlockermud02x", "s_footlockersnow03x")}
 # "opened:" facts name a cell of this many metres; each object also names the eight cells around
 # its own, so a pack's spot matches an object at least this far away (and at most about 2.8 times it).
 RDR2_OPENED_CELL = 5
@@ -494,7 +497,7 @@ def _rdr2_stat_subjects(pso: "_Pso") -> set[int]:
 
 
 def rdr2_opened(data: bytes, key: bytes) -> set[str]:
-    """"opened:" facts for the strongboxes among the world objects the save keeps (opened chests)."""
+    """"opened:" facts for the chest models among the world objects the save keeps (opened chests)."""
     pso = _Pso(data, key)
     facts: set[str] = set()
     try:

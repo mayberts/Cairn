@@ -1438,8 +1438,9 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
         0x91377FF2: 1,  # Famous Gunslingers card 8, known only by hash
     }, flags=[0xD4DBE7F5, 0x12345678],  # a grave visited, and an unrelated flag
         discovered=[0xCB45F1D9, 0x12345678],  # a dreamcatcher, and some other place
-        # Chest 57's strongbox 2 m from its pin; a camp chest beside chest 13 (not a strongbox).
-        objects=[("p_strongboxsm_rusted_01x", -614.9, -38.3), ("p_chest03x", 2088.0, 794.0)])
+        # Chest 57's strongbox 2 m from its pin; a camp chest beside chest 13 (not a chest model).
+        objects=[("p_strongboxsm_rusted_01x", -614.9, -38.3), ("p_chest03x", 2088.0, 794.0),
+                 ("s_footlocker05x", 523.7, 375.0)])  # chest 59 is a footlocker
     r = c.post("/api/games/rdr2/modes/story/sync/save", content=save)
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == [
@@ -1453,6 +1454,7 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
         "marker:orchids/cigar-03",
         "marker:rock_carvings/carving-05",
         "marker:wilderness_chests/chest-57",
+        "marker:wilderness_chests/chest-59",
     ]
 
 
