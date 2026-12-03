@@ -1925,3 +1925,16 @@ def test_rdr2_compendium_locations():
     located = {c.id: set(c.located) for c in mode.checklists.values() if c.located}
     assert set(located) == {"animals", "horses", "plants"}
     assert {"nine-banded-armadillo", "grizzly-bear"} <= located["animals"] and "mustang" in located["horses"]
+
+
+def test_game_theme_is_checked_and_served(tmp_path):
+    write_game(tmp_path / "packs", game={**GAME, "theme": {"bg": "#101010", "accent": "#E05A4E"}})
+    c = TestClient(create_app(tmp_path / "packs", tmp_path / "db.sqlite"))
+    assert c.get(BASE).json()["game"]["theme"] == {"bg": "#101010", "accent": "#e05a4e"}
+    with pytest.raises(PackError, match="theme: unknown colour 'glow'"):
+        load_game(write_game(tmp_path / "bad1", game={**GAME, "theme": {"glow": "#ffffff"}}))
+    with pytest.raises(PackError, match="theme.accent must be a #rrggbb colour"):
+        load_game(write_game(tmp_path / "bad2", game={**GAME, "theme": {"accent": "red"}}))
+    for game in ("rdr1", "rdr2", "stardew"):
+        assert set(load_game(REPO_PACKS / game).theme) == {"bg", "panel", "panel_2", "border", "text", "muted",
+                                                           "accent", "on_accent"}

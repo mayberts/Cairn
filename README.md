@@ -140,6 +140,7 @@ For a full server backup, copy the database file (`CAIRN_DB`, `data/cairn.db` by
 
 - Click a marker to see its notes and links and to mark it found. Found markers fade, or disappear with **Hide found**.
 - The **⌖** button under the zoom buttons jumps to the nearest unfound marker to the middle of the map, among the categories shown, and opens it. Press it again for the next nearest; dragging the map starts over from where you are. With only landmarks shown (say, **Show none**, then **Trappers**), it jumps to the nearest landmark instead. For RDR2 Story, the **Services** group has trappers, fences, butchers, gunsmiths, stables, general stores, doctors, post offices, saloons, barbers, tailors, photo studios and bait and tackle; turn one on and ⌖ finds the nearest.
+- Each game has its own colours, and games on Steam show their Steam logo and banner (loaded by your browser from Steam's CDN; nothing is stored).
 - Click a group heading in the sidebar (Landmarks, Services, Collectibles …) to fold it away or open it again; Cairn remembers which are folded.
 - Click a category in the sidebar to show or hide it. The bar under it shows found / total. When a category has an expected total, the total counts markers not yet placed.
 - **Search** (under the game picker, or press **/**) finds any checklist entry or map marker by name, or by your note, and opens it. Entries behind your reveal level aren't searched.

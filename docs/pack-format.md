@@ -28,6 +28,15 @@ platforms:                     # optional; used by sync adapters
 sources:                       # optional; shown in the UI footer
   - {name: ..., url: ..., licence: ...}
 
+theme:                         # optional; the game's colours in Cairn (all #rrggbb, any subset)
+  bg: "#131011"                # page background (keep it dark: the UI's other colours assume so)
+  panel: "#1d1718"             # sidebar and cards
+  panel_2: "#2a2122"           # inputs and buttons
+  border: "#3e3132"
+  text: "#ede6df"
+  muted: "#a89c94"             # secondary text
+  accent: "#e05a4e"            # highlights; also used as text, so keep it >= 4.5:1 on panel
+  on_accent: "#1b1b1b"         # text on accent-coloured buttons and tabs
 maps:                          # optional; a game with no maps is checklist-only
   - id: world
     name: World
@@ -56,6 +65,11 @@ maps:                          # optional; a game with no maps is checklist-only
       height: 1040
     # bounds and center come from the image size; zoom defaults to 0, min -3, max 3
 ```
+
+A game with a Steam app id (`platforms.steam.app_id`) also shows its Steam logo under the game
+picker and its library banner at the top of the Checklist and History views. The browser loads
+both from Steam's CDN (`cdn.cloudflare.steamstatic.com/steam/apps/<id>/logo.png` and
+`library_hero.jpg`); nothing is stored. If they don't load, the page just has the colours.
 
 Positions use Leaflet's `CRS.Simple` and are written `[lat, lng]` in the map's own units, not real-world coordinates.
 

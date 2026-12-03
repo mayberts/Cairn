@@ -210,6 +210,38 @@ function nearestControl() {
   return control;
 }
 
+// ---------- each game's look ----------
+
+const THEME_VARS = ["bg", "panel", "panel_2", "border", "text", "muted", "accent", "on_accent"];
+const STEAM_ART = "https://cdn.cloudflare.steamstatic.com/steam/apps";
+
+// The game's colours (game.yaml theme:) and, for a game on Steam, its logo and banner,
+// which the browser loads from Steam's CDN. A game without a theme keeps Cairn's colours.
+function applyGameLook(game) {
+  const root = document.documentElement.style;
+  const theme = game.theme || {};
+  for (const key of THEME_VARS) {
+    const name = `--${key.replace("_", "-")}`;
+    if (theme[key]) root.setProperty(name, theme[key]); else root.removeProperty(name);
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme.bg || "#16181c";
+
+  const app = game.platforms && game.platforms.steam && game.platforms.steam.app_id;
+  const logo = $("#game-logo");
+  logo.hidden = true;
+  if (app) {
+    logo.onload = () => { logo.hidden = false; };
+    logo.onerror = () => { logo.hidden = true; };
+    logo.alt = game.name;
+    logo.src = `${STEAM_ART}/${encodeURIComponent(app)}/logo.png`;
+  } else {
+    logo.removeAttribute("src");
+  }
+  if (app) root.setProperty("--hero", `url("${STEAM_ART}/${encodeURIComponent(app)}/library_hero.jpg")`);
+  else root.removeProperty("--hero");
+}
+
 // ---------- map styles ----------
 
 // A tiled map can offer other looks (packs, or the server's own map-styles.yaml).
@@ -1370,6 +1402,7 @@ function renderSteam() {
 async function loadPack(ref) {
   const [gameId, modeId] = ref.split("/");
   state.pack = await api("GET", `/api/games/${encodeURIComponent(gameId)}/modes/${encodeURIComponent(modeId)}`);
+  applyGameLook(state.pack.game);
   state.categories = new Map(state.pack.categories.map((c) => [c.id, c]));
   const view = loadView();
   // Categories added to the pack since the view was saved get their default
