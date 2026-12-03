@@ -205,10 +205,34 @@ DREAMCATCHER_PINS = {  # RDOMap marker number -> game index
 EGG_PINS = {11: 12}
 
 
+# Legendary animal map icon -> its pelt, hide or skin in the inventory (the item's hash is its own
+# text label; "Legendary White Bison Pelt" checked in a save after the kill). Carrying it is proof
+# of the kill; Cairn never unticks, so uploading once while carrying it is enough.
+LEGENDARY_PELTS = {
+    "bear": "Legendary Bear Pelt", "beaver": "Legendary Beaver Pelt", "big-horn": "Legendary Ram Hide",
+    "boar": "Legendary Boar Pelt", "buck": "Legendary Buck Pelt", "buffalo": "Legendary Tatanka Bison Pelt",
+    "bullgator": "Legendary Alligator Skin", "cougar": "Legendary Cougar Pelt", "coyote": "Legendary Coyote Pelt",
+    "elk": "Legendary Elk Pelt", "fox": "Legendary Fox Pelt", "moose": "Legendary Moose Pelt",
+    "panther": "Legendary Panther Pelt", "pronghorn": "Legendary Pronghorn Hide",
+    "white-buffalo": "Legendary White Bison Pelt", "wolf": "Legendary Wolf Pelt",
+}
+# Their text labels' hashes, from the game's text dump (PichotM's some_gxt_rdr3.txt).
+LEGENDARY_PELT_HASHES = {
+    "Legendary Bear Pelt": 0xE15570B1, "Legendary Beaver Pelt": 0xF70C1DE0, "Legendary Ram Hide": 0xD4319786,
+    "Legendary Boar Pelt": 0x7DB8E633, "Legendary Buck Pelt": 0xCB06E38D, "Legendary Tatanka Bison Pelt": 0xC5206B67,
+    "Legendary Alligator Skin": 0xE57B776F, "Legendary Cougar Pelt": 0x5B21B527, "Legendary Coyote Pelt": 0xA5869EBC,
+    "Legendary Elk Pelt": 0x0DAC0E73, "Legendary Fox Pelt": 0x61E654EF, "Legendary Moose Pelt": 0xD705C729,
+    "Legendary Panther Pelt": 0x2736D9DE, "Legendary Pronghorn Hide": 0xF9DB919D,
+    "Legendary White Bison Pelt": 0x78945008, "Legendary Wolf Pelt": 0x20EA9D25,
+}
+
+
 def save_link(category: str, marker_id: str) -> str | None:
     """The save fact for a marker, or None. Bones were checked one by one against the game's own
     placements of bone_00 to bone_29; the rest follow RDOMap's order, which is the game's
     (see docs/research/rdr2-save-format.md for how far each is confirmed)."""
+    if category == "legendary_animals" and marker_id in LEGENDARY_PELTS:
+        return f"item:0x{LEGENDARY_PELT_HASHES[LEGENDARY_PELTS[marker_id]]:08x}"
     m = re.fullmatch(r"(.+)-(\d\d)", marker_id)
     if not m:
         return None

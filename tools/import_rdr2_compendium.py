@@ -56,6 +56,18 @@ SPOILERS = {
 }
 
 
+# Legendary animals: the compendium entry also ticks the animal's map marker
+# (markers/legendary_animals.yaml), which otherwise ticks from its pelt in the inventory.
+LEGENDARY_MARKERS = {
+    "legendary-bharati-grizzly-bear": "bear", "legendary-beaver": "beaver", "legendary-big-horn-ram": "big-horn",
+    "legendary-boar": "boar", "legendary-buck": "buck", "legendary-tatanka-bison": "buffalo",
+    "legendary-bull-gator": "bullgator", "legendary-cougar": "cougar", "legendary-coyote": "coyote",
+    "legendary-elk": "elk", "legendary-fox": "fox", "legendary-moose": "moose",
+    "legendary-giaguaro-panther": "panther", "legendary-pronghorn": "pronghorn",
+    "legendary-white-bison": "white-buffalo", "legendary-wolf": "wolf",
+}
+
+
 def text_names(path: Path) -> dict[int, str]:
     names = {}
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -107,6 +119,8 @@ def main(save: Path, gxt: Path, packs: Path) -> None:
             item = {"id": ident, "name": names[h], "save": f"compendium:0x{h:08x}"}
             if names[h] in SPOILERS:
                 item["spoiler"] = SPOILERS[names[h]]
+            if ident in LEGENDARY_MARKERS:
+                item["implies"] = [f"marker:legendary_animals/{LEGENDARY_MARKERS[ident]}"]
             items.append(item)
         items.sort(key=lambda i: i["name"].lower())
         sections.append({"id": section, "name": title, "items": items})

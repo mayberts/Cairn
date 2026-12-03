@@ -1315,7 +1315,7 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
     for i, (name, count) in enumerate((items or {}).items()):
         rec = bytearray(48)
         struct.pack_into(">QI", rec, 8, i + 1, 0)
-        struct.pack_into(">II", rec, 24, joaat(name), 0x409F50CB)
+        struct.pack_into(">II", rec, 24, name if isinstance(name, int) else joaat(name), 0x409F50CB)
         struct.pack_into(">Q", rec, 40, count)
         carried += bytes(rec)
     found = b"".join(struct.pack(">II", k if isinstance(k, int) else joaat(k), v)
@@ -1938,3 +1938,21 @@ def test_game_theme_is_checked_and_served(tmp_path):
     for game in ("rdr1", "rdr2", "stardew"):
         assert set(load_game(REPO_PACKS / game).theme) == {"bg", "panel", "panel_2", "border", "text", "muted",
                                                            "accent", "on_accent"}
+
+
+
+def test_rdr2_legendary_animals_tick_from_the_compendium_or_their_pelt(tmp_path, monkeypatch):
+    from cairn import saves
+
+    key = bytes(range(64, 96))
+    monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
+    mode = load_game(REPO_PACKS / "rdr2").modes["story"]
+    white = mode.checklists["animals"].items()
+    white = next(i for i in white if i.id == "legendary-white-bison")
+    assert white.implies == ["marker:legendary_animals/white-buffalo"]
+    wolf_pelt = int(mode.markers["marker:legendary_animals/wolf"].save.split(":")[1], 16)
+    save = make_rdr2_save(key, {}, compendium={int(white.save.split(":")[1], 16): 1}, items={wolf_pelt: 1})
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    added = set(c.post("/api/games/rdr2/modes/story/sync/save?name=SRDR30000", content=save).json()["added"])
+    assert {"check:animals/legendary-white-bison", "marker:legendary_animals/white-buffalo",
+            "marker:legendary_animals/wolf"} <= added
