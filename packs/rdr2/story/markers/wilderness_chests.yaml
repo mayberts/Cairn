@@ -4,331 +4,331 @@
 - id: chest-01
   name: Wilderness chest 1
   pos: [-49.3596, 149.717]
-  save: found:wilderness_chest_01
+  save: opened:495,184
 - id: chest-02
   name: Wilderness chest 2
   pos: [-52.1336, 150.0478]
-  save: found:wilderness_chest_02
+  save: opened:499,148
 - id: chest-03
   name: Wilderness chest 3
   pos: [-54.6648, 150.2717]
-  save: found:wilderness_chest_03
+  save: opened:502,115
 - id: chest-04
   name: Wilderness chest 4
   pos: [-59.2304, 149.5297]
-  save: found:wilderness_chest_04
+  save: opened:493,56
 - id: chest-05
   name: Wilderness chest 5
   pos: [-60.0573, 147.4265]
-  save: found:wilderness_chest_05
+  save: opened:466,46
 - id: chest-06
   name: Wilderness chest 6
   pos: [-68.0929, 152.6564]
-  save: found:wilderness_chest_06
+  save: opened:533,-58
 - id: chest-07
   name: Wilderness chest 7
   pos: [-75.7965, 150.9071]
-  save: found:wilderness_chest_07
+  save: opened:511,-157
 - id: chest-08
   name: Wilderness chest 8
   pos: [-69.9531, 141.0215]
-  save: found:wilderness_chest_08
+  save: opened:383,-82
 - id: chest-09
   name: Wilderness chest 9
   pos: [-65.0129, 139.0427]
-  save: found:wilderness_chest_09
+  save: opened:358,-18
 - id: chest-10
   name: Wilderness chest 10
   pos: [-39.6877, 95.852]
-  save: found:wilderness_chest_10
+  save: opened:-199,308
 - id: chest-11
   name: Wilderness chest 11
   pos: [-93.1123, 142.194]
-  save: found:wilderness_chest_11
+  save: opened:398,-380
 - id: chest-12
   name: Wilderness chest 12
   pos: [-34.6215, 80.9552]
-  save: found:wilderness_chest_12
+  save: opened:-391,373
 - id: chest-13
   name: Wilderness chest 13
   pos: [-51.3078, 143.6581]
-  save: found:wilderness_chest_13
+  save: opened:417,158
 - id: chest-14
   name: Wilderness chest 14
   pos: [-36.8902, 111.9192]
-  save: found:wilderness_chest_14
+  save: opened:8,344
 - id: chest-15
   name: Wilderness chest 15
   pos: [-61.5133, 90.6842]
-  save: found:wilderness_chest_15
+  save: opened:-266,27
 - id: chest-16
   name: Wilderness chest 16
   pos: [-92.3015, 135.9002]
-  save: found:wilderness_chest_16
+  save: opened:317,-370
 - id: chest-17
   name: Wilderness chest 17
   pos: [-32.019, 129.6801]
-  save: found:wilderness_chest_17
+  save: opened:237,407
 - id: chest-18
   name: Wilderness chest 18
   pos: [-68.3756, 68.7163]
-  save: found:wilderness_chest_18
+  save: opened:-549,-62
 - id: chest-19
   name: Wilderness chest 19
   pos: [-110.3345, 51.625]
-  save: found:wilderness_chest_19
+  save: opened:-769,-602
 - id: chest-20
   name: Wilderness chest 20
   pos: [-72.8717, 154.3692]
-  save: found:wilderness_chest_20
+  save: opened:555,-119
 - id: chest-21
   name: Wilderness chest 21
   pos: [-65.8346, 120.7436]
-  save: found:wilderness_chest_21
+  save: opened:122,-29
 - id: chest-22
   name: Wilderness chest 22
   pos: [-29.5375, 96.4758]
-  save: found:wilderness_chest_22
+  save: opened:-191,439
 - id: chest-23
   name: Wilderness chest 23
   pos: [-68.1084, 76.7683]
-  save: found:wilderness_chest_23
+  save: opened:-445,-58
 - id: chest-24
   name: Wilderness chest 24
   pos: [-79.3284, 154.7918]
-  save: found:wilderness_chest_24
+  save: opened:561,-203
 - id: chest-25
   name: Wilderness chest 25
   pos: [-83.0895, 117.3793]
-  save: found:wilderness_chest_25
+  save: opened:78,-251
 - id: chest-26
   name: Wilderness chest 26
   pos: [-73.3234, 76.2274]
-  save: found:wilderness_chest_26
+  save: opened:-452,-125
 - id: chest-27
   name: Wilderness chest 27
   pos: [-93.0704, 78.7607]
-  save: found:wilderness_chest_27
+  save: opened:-419,-380
 - id: chest-28
   name: Wilderness chest 28
   pos: [-93.9083, 144.089]
-  save: found:wilderness_chest_28
+  save: opened:423,-391
 - id: chest-29
   name: Wilderness chest 29
   pos: [-74.9506, 97.8301]
-  save: found:wilderness_chest_29
+  save: opened:-173,-146
 - id: chest-30
   name: Wilderness chest 30
   pos: [-46.3083, 121.992]
-  save: found:wilderness_chest_30
+  save: opened:138,223
 - id: chest-31
   name: Wilderness chest 31
   pos: [-91.0313, 136.2203]
-  save: found:wilderness_chest_31
+  save: opened:321,-353
 - id: chest-32
   name: Wilderness chest 32
   pos: [-21.5781, 102.6551]
-  save: found:wilderness_chest_32
+  save: opened:-111,542
 - id: chest-33
   name: Wilderness chest 33
   pos: [-66.0126, 105.9809]
-  save: found:wilderness_chest_33
+  save: opened:-68,-31
 - id: chest-34
   name: Wilderness chest 34
   pos: [-59.1765, 116.1437]
-  save: found:wilderness_chest_34
+  save: opened:63,57
 - id: chest-35
   name: Wilderness chest 35
   pos: [-52.705, 142.3773]
-  save: found:wilderness_chest_35
+  save: opened:401,140
 - id: chest-36
   name: Wilderness chest 36
   pos: [-89.4737, 80.5737]
-  save: found:wilderness_chest_36
+  save: opened:-396,-333
 - id: chest-37
   name: Wilderness chest 37
   pos: [-90.9683, 127.076]
-  save: found:wilderness_chest_37
+  save: opened:203,-353
 - id: chest-38
   name: Wilderness chest 38
   pos: [-50.293, 154.6386]
-  save: found:wilderness_chest_38
+  save: opened:559,171
 - id: chest-39
   name: Wilderness chest 39
   pos: [-98.876, 131.7114]
-  save: found:wilderness_chest_39
+  save: opened:263,-455
 - id: chest-40
   name: Wilderness chest 40
   pos: [-41.1319, 146.6878]
-  save: found:wilderness_chest_40
+  save: opened:456,290
 - id: chest-41
   name: Wilderness chest 41
   pos: [-52.4133, 77.491]
-  save: found:wilderness_chest_41
+  save: opened:-436,144
 - id: chest-42
   name: Wilderness chest 42
   pos: [-92.9635, 141.2698]
-  save: found:wilderness_chest_42
+  save: opened:386,-378
 - id: chest-43
   name: Wilderness chest 43
   pos: [-43.4026, 114.089]
-  save: found:wilderness_chest_43
+  save: opened:36,260
 - id: chest-44
   name: Wilderness chest 44
   pos: [-61.5945, 93.8933]
-  save: found:wilderness_chest_44
+  save: opened:-224,26
 - id: chest-45
   name: Wilderness chest 45
   pos: [-50.8712, 150.7954]
-  save: found:wilderness_chest_45
+  save: opened:509,164
 - id: chest-46
   name: Wilderness chest 46
   pos: [-72.296, 132.9637]
-  save: found:wilderness_chest_46
+  save: opened:279,-112
 - id: chest-47
   name: Wilderness chest 47
   pos: [-70.8134, 122.5119]
-  save: found:wilderness_chest_47
+  save: opened:145,-93
 - id: chest-48
   name: Wilderness chest 48
   pos: [-75.097, 140.6879]
-  save: found:wilderness_chest_48
+  save: opened:379,-148
 - id: chest-49
   name: Wilderness chest 49
   pos: [-43.5012, 130.8746]
-  save: found:wilderness_chest_49
+  save: opened:252,259
 - id: chest-50
   name: Wilderness chest 50
   pos: [-50.9773, 134.183]
-  save: found:wilderness_chest_50
+  save: opened:295,163
 - id: chest-51
   name: Wilderness chest 51
   pos: [-77.795, 132.0143]
-  save: found:wilderness_chest_51
+  save: opened:267,-183
 - id: chest-52
   name: Wilderness chest 52
   pos: [-50.3453, 148.8659]
-  save: found:wilderness_chest_52
+  save: opened:484,171
 - id: chest-53
   name: Wilderness chest 53
   pos: [-57.6501, 76.1829]
-  save: found:wilderness_chest_53
+  save: opened:-452,77
 - id: chest-54
   name: Wilderness chest 54
   pos: [-30.156, 118.2037]
-  save: found:wilderness_chest_54
+  save: opened:89,431
 - id: chest-55
   name: Wilderness chest 55
   pos: [-35.3615, 122.7621]
-  save: found:wilderness_chest_55
+  save: opened:148,364
 - id: chest-56
   name: Wilderness chest 56
   pos: [-61.9914, 107.2946]
-  save: found:wilderness_chest_56
+  save: opened:-51,21
 - id: chest-57
   name: Wilderness chest 57
   pos: [-64.1946, 101.6923]
-  save: found:wilderness_chest_57
+  save: opened:-124,-8
 - id: chest-58
   name: Wilderness chest 58
   pos: [-54.502, 140.2964]
-  save: found:wilderness_chest_58
+  save: opened:374,117
 - id: chest-59
   name: Wilderness chest 59
   pos: [-57.7709, 119.3914]
-  save: found:wilderness_chest_59
+  save: opened:104,75
 - id: chest-60
   name: Wilderness chest 60
   pos: [-45.6776, 130.6716]
-  save: found:wilderness_chest_60
+  save: opened:250,231
 - id: chest-61
   name: Wilderness chest 61
   pos: [-67.4666, 156.1213]
-  save: found:wilderness_chest_61
+  save: opened:578,-50
 - id: chest-62
   name: Wilderness chest 62
   pos: [-110.5266, 49.6832]
-  save: found:wilderness_chest_62
+  save: opened:-794,-605
 - id: chest-63
   name: Wilderness chest 63
   pos: [-102.487, 59.4924]
-  save: found:wilderness_chest_63
+  save: opened:-667,-501
 - id: chest-64
   name: Wilderness chest 64
   pos: [-111.3324, 60.9113]
-  save: found:wilderness_chest_64
+  save: opened:-649,-615
 - id: chest-65
   name: Wilderness chest 65
   pos: [-108.7675, 40.1183]
-  save: found:wilderness_chest_65
+  save: opened:-917,-582
 - id: chest-66
   name: Wilderness chest 66
   pos: [-102.7669, 32.3489]
-  save: found:wilderness_chest_66
+  save: opened:-1017,-505
 - id: chest-67
   name: Wilderness chest 67
   pos: [-115.176, 24.5799]
-  save: found:wilderness_chest_67
+  save: opened:-1117,-665
 - id: chest-68
   name: Wilderness chest 68
   pos: [-103.7926, 24.7223]
-  save: found:wilderness_chest_68
+  save: opened:-1116,-518
 - id: chest-69
   name: Wilderness chest 69
   pos: [-100.4961, 74.0541]
-  save: found:wilderness_chest_69
+  save: opened:-480,-475
 - id: chest-70
   name: Wilderness chest 70
   pos: [-117.4343, 57.2085]
-  save: found:wilderness_chest_70
+  save: opened:-697,-694
 - id: chest-71
   name: Wilderness chest 71
   pos: [-117.7613, 30.4962]
-  save: found:wilderness_chest_71
+  save: opened:-1041,-698
 - id: chest-72
   name: Wilderness chest 72
   pos: [-100.8324, 25.1333]
-  save: found:wilderness_chest_72
+  save: opened:-1110,-480
 - id: chest-73
   name: Wilderness chest 73
   pos: [-47.2997, 147.3182]
-  save: found:wilderness_chest_73
+  save: opened:464,210
 - id: chest-74
   name: Wilderness chest 74
   pos: [-71.055, 133.9411]
-  save: found:wilderness_chest_74
+  save: opened:292,-96
 - id: chest-75
   name: Wilderness chest 75
   pos: [-89.4997, 80.5757]
-  save: found:wilderness_chest_75
+  save: opened:-396,-334
 - id: chest-76
   name: Wilderness chest 76
   pos: [-89.4737, 80.5737]
-  save: found:wilderness_chest_76
 - id: chest-77
   name: Wilderness chest 77
   pos: [-31.9361, 152.9937]
-  save: found:wilderness_chest_77
+  save: opened:537,408
 - id: chest-78
   name: Wilderness chest 78
   pos: [-47.3284, 147.0273]
-  save: found:wilderness_chest_78
+  save: opened:461,210
 - id: chest-79
   name: Wilderness chest 79
   pos: [-27.7123, 82.557]
-  save: found:wilderness_chest_79
+  save: opened:-370,462
 - id: chest-80
   name: Wilderness chest 80
   pos: [-92.0235, 121.5404]
-  save: found:wilderness_chest_80
+  save: opened:132,-366
 - id: chest-81
   name: Wilderness chest 81
   pos: [-41.6808, 166.8643]
-  save: found:wilderness_chest_81
+  save: opened:716,282
 - id: chest-82
   name: Wilderness chest 82
   pos: [-113.7039, 18.1303]
-  save: found:wilderness_chest_82
+  save: opened:-1201,-646
 - id: chest-83
   name: Wilderness chest 83
   pos: [-44.1922, 88.0996]
+  save: opened:-299,250

@@ -33,7 +33,9 @@ rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       "found:<name>" for each collectable the save marks found ("bone_02",
       "rock_04_bgv", "wilderness_chest_12", "orchid_cigar_03"), and
       "flag:<hash>" for each flag the save has set (graves visited), and
-      "discovered:<hash>" for each discovered place (dreamcatchers).
+      "discovered:<hash>" for each discovered place (dreamcatchers), and
+      "opened:<x>,<y>" for each strongbox the save keeps opened in the world
+      (wilderness chests), by its position in RDR2_OPENED_CELL-metre cells.
       The save stores only hashes of the names, so packs write the names and
       FACT_KEYS hashes them for comparison.
 """
@@ -215,6 +217,22 @@ RDR2_KEY, RDR2_FOUND, RDR2_STATE, RDR2_FOUND_COUNT = 0xE9806307, 0x66593D26, 0x7
 # Flag records: a u32 value and a name hash (field names not known).
 RDR2_FLAG_VALUE, RDR2_FLAG_KEY = 0x7F35E4F5, 0x371C022C
 RDR2_DISCOVERED = 0x78807D00  # field "Discovered", an array of name hashes
+# World objects the game keeps where the player left them (a struct whose fields' names aren't
+# known): a position (three floats) and the object's model name hash. Opened chests stay here.
+RDR2_OBJECT_POS, RDR2_OBJECT_MODEL = 0x01166164, 0x5FBD29F0
+# The strongbox models wilderness chests use (the game's own model names).
+RDR2_STRONGBOXES = {joaat(n) for n in (
+    "p_dis_strongboxsm01x", "p_strongbox01x", "p_strongbox01x_open", "p_strongbox_muddy_01x",
+    "p_strongbox_rusted_01x", "p_strongbox_snow_01x", "p_strongbox_waterlogged_01x", "p_strongboxsm01x001",
+    "p_strongboxsm_muddy_01x", "p_strongboxsm_rusted_01x", "p_strongboxsm_waterlog_01x")}
+# "opened:" facts name a cell of this many metres; each object also names the eight cells around
+# its own, so a pack's spot matches an object at least this far away (and at most about 2.8 times it).
+RDR2_OPENED_CELL = 5
+
+
+def rdr2_opened_cell(x: float, y: float) -> str:
+    """The "opened:" fact for a world position (metres)."""
+    return f"opened:{round(x / RDR2_OPENED_CELL)},{round(y / RDR2_OPENED_CELL)}"
 
 
 def rdr2_key() -> bytes | None:
@@ -475,6 +493,29 @@ def _rdr2_stat_subjects(pso: "_Pso") -> set[int]:
     return subjects
 
 
+def rdr2_opened(data: bytes, key: bytes) -> set[str]:
+    """"opened:" facts for the strongboxes among the world objects the save keeps (opened chests)."""
+    pso = _Pso(data, key)
+    facts: set[str] = set()
+    try:
+        for name, (_size, fields) in pso.structs.items():
+            at = {f[0]: f[2] for f in fields}
+            if RDR2_OBJECT_POS not in at or RDR2_OBJECT_MODEL not in at:
+                continue
+            for start in pso.records(name):
+                (model,) = struct.unpack_from(">I", pso.p, start + at[RDR2_OBJECT_MODEL])
+                if model not in RDR2_STRONGBOXES:
+                    continue
+                x, y, _z = struct.unpack_from(">fff", pso.p, start + at[RDR2_OBJECT_POS])
+                if not (abs(x) < 1e5 and abs(y) < 1e5):
+                    continue
+                cx, cy = round(x / RDR2_OPENED_CELL), round(y / RDR2_OPENED_CELL)
+                facts |= {f"opened:{cx + dx},{cy + dy}" for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    except struct.error as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    return facts
+
+
 def rdr2_compendium(data: bytes, key: bytes) -> set[int]:
     """Name hashes (the entries' own text labels) of the compendium entries the save counts.
     Checked against the game's own menu counts (docs/research/rdr2-save-format.md)."""
@@ -510,6 +551,7 @@ def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     facts |= {f"found:0x{h:08x}" for h in rdr2_collectables(data, key)}
     facts |= {f"flag:0x{h:08x}" for h in rdr2_flags(data, key)}
     facts |= {f"compendium:0x{h:08x}" for h in rdr2_compendium(data, key)}
+    facts |= rdr2_opened(data, key)
     return facts | {f"discovered:0x{h:08x}" for h in rdr2_discovered(data, key)}
 
 
@@ -518,7 +560,7 @@ def rdr2_fact_key(fact: str) -> str:
     "item:document_cig_card_gun_8", "found:bone_02"), or by hash ("found:0x91377ff2") where
     the name isn't known; the save stores only hashes."""
     kind, _, name = fact.partition(":")
-    if re.fullmatch(r"0x[0-9a-f]{8}", name):  # a hash whose name isn't known
+    if re.fullmatch(r"0x[0-9a-f]{8}", name) or kind == "opened":  # a hash whose name isn't known, or a place
         return fact
     return f"{kind}:0x{joaat(name):08x}"
 
@@ -696,6 +738,8 @@ def describe(facts: set[str], name: str) -> str:
         listed = ", ".join(map(str, numbers[:12])) + (" …" if len(numbers) > 12 else "")
         parts.append(f"{labels.get(kind, kind)}s {listed}")
     for kind, n in sorted(hashed.items()):
+        if kind == "opened":  # each opened chest names nine cells, so a count would mislead
+            continue
         if kind in STARDEW_KINDS:
             parts.append(f"{STARDEW_KINDS[kind]}: {n}")
             continue

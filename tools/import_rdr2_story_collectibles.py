@@ -30,6 +30,10 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from cairn import saves  # noqa: E402
+
 STORY = Path("rdr2") / "story"
 
 
@@ -176,7 +180,6 @@ ORCHIDS = {
     "moccasin-flower": ("moccasin", 20), "night-scented": ("night_scented", 10), "queens": ("queens", 10),
     "rat-tail": ("rat_tail", 20), "spider": ("spider", 10),
 }
-WILDERNESS_CHESTS = 82  # the game has 82; RDOMap's 83rd is not linked
 # Graves, in RDOMap's order (sp_grave_<initials>). Visiting one sets a flag named after the
 # character, so the names would be spoilers: only the hashes are kept here. Each RDOMap
 # initials code pairs with one of the game's nine flags; the owner's before/after saves
@@ -243,8 +246,6 @@ def save_link(category: str, marker_id: str) -> str | None:
         return f"found:bone_{n - 1:02d}"
     if category == "rock_carvings" and prefix == "carving" and 1 <= n <= len(CARVING_REGIONS):
         return f"found:rock_{n - 1:02d}_{CARVING_REGIONS[n - 1]}"
-    if category == "wilderness_chests" and prefix == "chest" and 1 <= n <= WILDERNESS_CHESTS:
-        return f"found:wilderness_chest_{n:02d}"
     if category == "dreamcatchers" and prefix == "dreamcatcher" and n in DREAMCATCHER_PINS:
         return f"discovered:0x{DREAMCATCHER_DISCOVERIES[DREAMCATCHER_PINS[n]]:08x}"
     if category == "alligator_eggs" and prefix == "egg" and n in EGG_PINS:
@@ -256,13 +257,25 @@ def save_link(category: str, marker_id: str) -> str | None:
     return None
 
 
+def opened_link(category: str, marker: dict) -> str | None:
+    """A wilderness chest ticks from the strongbox the save keeps opened at its spot: the
+    marker's position back in world metres (RDOMap's gameToMap, inverted), as saves.py names
+    it. The save's found flag for wilderness_chest_NN is never set (docs/research/rdr2-save-format.md)."""
+    if category != "wilderness_chests" or not re.fullmatch(r"chest-\d\d", marker["id"]):
+        return None
+    lat, lng = marker["pos"]
+    return saves.rdr2_opened_cell((lng - 111.29) / 0.01552, (lat + 63.6) / 0.01552)
+
+
 def with_save_links(category: str, markers: list[dict]) -> list[dict]:
-    """Add save: to each marker that has one, after its position."""
-    out = []
+    """Add save: to each marker that has one, after its position. A fact links one marker only:
+    where RDOMap puts two chests on the same spot (36 and 76), the first keeps it."""
+    out, used = [], set()
     for marker in markers:
-        link = save_link(category, marker["id"])
+        link = save_link(category, marker["id"]) or opened_link(category, marker)
         new = {k: v for k, v in marker.items() if k in ("id", "name", "pos")}
-        if link:
+        if link and link not in used:
+            used.add(link)
             new["save"] = link
         new.update((k, v) for k, v in marker.items() if k not in ("id", "name", "pos", "save"))
         out.append(new)
