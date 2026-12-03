@@ -1971,3 +1971,17 @@ def test_rdr2_legendary_animals_tick_from_the_compendium_or_their_pelt(tmp_path,
     added = set(c.post("/api/games/rdr2/modes/story/sync/save?name=SRDR30000", content=save).json()["added"])
     assert {"check:animals/legendary-white-bison", "marker:legendary_animals/white-buffalo",
             "marker:legendary_animals/wolf"} <= added
+
+
+def test_map_scale_is_optional_and_checked(tmp_path):
+    """metres_per_unit lets "What's left near here" give distances; maps without it give directions only."""
+    from cairn.packs import PackError, load_game as load
+
+    world = load(REPO_PACKS / "rdr2").maps["world"]
+    assert world.metres_per_unit == pytest.approx(1 / 0.01552, rel=1e-3)
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    assert c.get("/api/games/rdr2/modes/story").json()["maps"][0]["metres_per_unit"] == world.metres_per_unit
+    assert load(write_game(tmp_path / "a")).maps["farm"].metres_per_unit is None
+    game = {**GAME, "maps": [{**GAME["maps"][0], "metres_per_unit": 0}, *GAME["maps"][1:]]}
+    with pytest.raises(PackError, match="metres_per_unit must be a positive number"):
+        load(write_game(tmp_path / "b", game=game))

@@ -66,6 +66,7 @@ class MapDef:
     tile_bounds: list[list[float]] | None = None  # tiles only: area that has tiles
     # tiles only: other looks for the same map, picked in the UI ({id, name, url, attribution, background})
     styles: list[dict[str, str]] = field(default_factory=list)
+    metres_per_unit: float | None = None  # the game world's size: how far one map unit is, when known
 
     def contains(self, lat: float, lng: float) -> bool:
         (s, w), (n, e) = self.bounds
@@ -406,6 +407,10 @@ def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
         return None
     where = f"map {mid!r}"
     name = str(raw.get("name") or mid)
+    scale = raw.get("metres_per_unit")
+    if scale is not None and not (_is_num(scale) and scale > 0):
+        problems.append(f"{where}: metres_per_unit must be a positive number")
+        return None
     tiles, image = raw.get("tiles"), raw.get("image")
     if (tiles is None) == (image is None):
         problems.append(f"{where}: needs exactly one of 'tiles' or 'image'")
@@ -448,6 +453,7 @@ def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
             min_zoom=raw.get("min_zoom", 0),
             max_zoom=raw.get("max_zoom", 5),
             styles=styles,
+            metres_per_unit=scale,
         )
 
     # Single image. Positions are pixels with the origin at the top-left:
@@ -474,6 +480,7 @@ def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
         zoom=raw.get("zoom", 0),
         min_zoom=raw.get("min_zoom", -3),
         max_zoom=raw.get("max_zoom", 3),
+        metres_per_unit=scale,
     )
 
 
