@@ -82,8 +82,9 @@ Cairn reads all three arrays by their field names and reports `found:<hash>` for
   - 20:07 → 21:02, chests 33 and 56 opened: two strongbox records appeared, 2.2 m and 2.5 m from RDOMap's pins.
   - 21:35 → 21:36, chest 57 opened: one appeared, 1.3 m from its pin.
   - Chest 13 has one too (2.1 m), already in the 20:07 save.
+  - 22:29: chest 59 is a footlocker (`s_footlocker05x`, 1.7 m), so footlocker models count too. No footlocker lies near any other pin in the owner's saves.
 
-  Other objects (camp chests, a bed chest) lie 5–9 m from some pins, so only the strongbox models count (`RDR2_STRONGBOXES`, names from femga's object list). Cairn reports `opened:<x>,<y>` for the 5 m cell of each strongbox and the eight cells around it. The importer links each chest pin to its own cell, so a strongbox up to at least 5 m from a pin ticks it. RDOMap's chests 36 and 76 share a spot (Guarma; 75 is 2 m away), so 76 is left unlinked. That also makes the 83rd chest linkable.
+  Other objects (camp chests, a bed chest) lie 5–9 m from some pins, so only strongbox and footlocker models count (`RDR2_STRONGBOXES`, names from femga's object list). Cairn reports `opened:<x>,<y>` for the 5 m cell of each strongbox and the eight cells around it. The importer links each chest pin to its own cell, so a strongbox up to at least 5 m from a pin ticks it. RDOMap's chests 36 and 76 share a spot (Guarma; 75 is 2 m away), so 76 is left unlinked. That also makes the 83rd chest linkable.
 - **Orchids (130 of 187, by order).** Ten kinds have as many RDOMap markers as the game has entries, and these are linked in RDOMap's order. Ghost (11 vs 10), lady slipper (16 vs 15) and sparrow's egg (30 vs 25) are not linked: RDOMap lists extra spots, so its order can't be trusted for them.
 
 **Not linked.**
