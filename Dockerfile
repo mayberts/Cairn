@@ -16,6 +16,9 @@ COPY web ./web
 # Packs bundled with this image. They are copied into /data/packs on first
 # start; packs already there (including your edits) are left alone.
 COPY packs ./packs-default
+# Importers and helpers, so they run inside the container:
+#   docker exec cairn python tools/add_rdomap_styles.py /data/packs
+COPY tools ./tools
 
 ENV CAIRN_HOST=0.0.0.0 \
     CAIRN_PORT=8000 \

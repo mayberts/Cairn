@@ -9,3 +9,6 @@ __pycache__/
 # Local-only map styles (tools/add_rdomap_styles.py): personal use, never commit
 packs/*/map-styles.yaml
 packs/*/assets/rdomap/
+
+# Written by Cairn when it seeds a packs folder (e.g. a local run against the repo)
+packs/.cairn-bundle.json

@@ -12,6 +12,7 @@ never printed.
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -35,7 +36,9 @@ def main() -> None:
     except saves.SaveError as e:
         sys.exit(f"Not OK: {e}")
     print(f"OK: the key reads this save ({saves.rdr2_title(data) or 'no title'}).")
-    linked = load_game(ROOT / "packs" / "rdr2").modes["story"].save_items()
+    # The packs the server uses (in the Docker image, /data/packs), else this checkout's.
+    packs = Path(os.environ.get("CAIRN_PACKS_DIR") or ROOT / "packs")
+    linked = load_game(packs / "rdr2").modes["story"].save_items()
     names = {saves.rdr2_fact_key(fact): item.name for fact, item in linked.items()}
     done = [names[f] for f in sorted(facts) if f in names]
     print(f"Linked entries done (story missions and map markers): {len(done)} of {len(linked)} linked")
