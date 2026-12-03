@@ -42,3 +42,15 @@ maps:
     bounds: [[-160, -120], [25, 250]]
     center: [-70, 111.75]
     zoom: 3
+
+# The game's look in Cairn: near-black with a crimson accent. Contrast checked: text on bg >= 14:1,
+# accent as text on panel >= 4.5:1, on_accent text on accent >= 4.5:1.
+theme:
+  bg: "#131011"
+  panel: "#1d1718"
+  panel_2: "#2a2122"
+  border: "#3e3132"
+  text: "#ede6df"
+  muted: "#a89c94"
+  accent: "#e05a4e"
+  on_accent: "#1b1b1b"

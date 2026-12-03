@@ -260,7 +260,7 @@ class Mode:
     def to_api(self) -> dict[str, Any]:
         game = self.game
         return {
-            "game": {"id": game.id, "name": game.name, "platforms": game.platforms},
+            "game": {"id": game.id, "name": game.name, "platforms": game.platforms, "theme": game.theme},
             "id": self.id,
             "name": self.name,
             "sources": game.sources,
@@ -282,6 +282,8 @@ class Game:
     sources: list[dict[str, Any]]
     maps: dict[str, MapDef]
     modes: dict[str, Mode] = field(default_factory=dict)
+    # The game's look: THEME_KEYS -> "#rrggbb" (game.yaml theme:); empty keeps Cairn's own.
+    theme: dict[str, str] = field(default_factory=dict)
 
     def summary(self) -> dict[str, Any]:
         return {
@@ -298,6 +300,27 @@ def _map_api(game: Game, m: MapDef) -> dict[str, Any]:
     d["styles"] = [{**s, "url": s["url"] if re.match(r"^https?://", s["url"]) else f"/api/games/{game.id}/assets/{s['url']}"}
                    for s in m.styles]
     return d
+
+
+# A game's colours (game.yaml theme:); each becomes the UI's CSS variable of the same name.
+THEME_KEYS = ("bg", "panel", "panel_2", "border", "text", "muted", "accent", "on_accent")
+
+
+def _load_theme(raw: Any, problems: list[str]) -> dict[str, str]:
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        problems.append("theme must be a mapping of colours")
+        return {}
+    theme = {}
+    for key, value in raw.items():
+        if key not in THEME_KEYS:
+            problems.append(f"theme: unknown colour {key!r} (known: {', '.join(THEME_KEYS)})")
+        elif not isinstance(value, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+            problems.append(f"theme.{key} must be a #rrggbb colour")
+        else:
+            theme[key] = value.lower()
+    return theme
 
 
 STYLE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
@@ -798,6 +821,7 @@ def load_game(path: Path) -> Game:
         platforms=meta.get("platforms") or {},
         sources=meta.get("sources") or [],
         maps=maps,
+        theme=_load_theme(meta.get("theme"), problems),
     )
 
     for mode_dir in sorted(p for p in path.iterdir() if (p / "mode.yaml").is_file()):

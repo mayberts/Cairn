@@ -14,3 +14,15 @@ sources:
 
 # No maps: Stardew's location maps are the game's own artwork. A map image
 # you're allowed to use can be added under assets/ in your data volume.
+
+# The game's look in Cairn: deep forest green-brown with a harvest-gold accent. Contrast checked: text on bg >= 14:1,
+# accent as text on panel >= 4.5:1, on_accent text on accent >= 4.5:1.
+theme:
+  bg: "#111712"
+  panel: "#192219"
+  panel_2: "#243023"
+  border: "#36452f"
+  text: "#ecebd9"
+  muted: "#a7ad94"
+  accent: "#e3b440"
+  on_accent: "#1b1b1b"

@@ -18,3 +18,15 @@ sources:
 
 # No maps yet: no openly licensed RDR1 map source has been found
 # (see docs/research/rdr1-map-sources.md). The modes are checklist-only.
+
+# The game's look in Cairn: warm sepia-brown with a sunset-orange accent. Contrast checked: text on bg >= 14:1,
+# accent as text on panel >= 4.5:1, on_accent text on accent >= 4.5:1.
+theme:
+  bg: "#17130f"
+  panel: "#211b15"
+  panel_2: "#2d251c"
+  border: "#433629"
+  text: "#efe6d6"
+  muted: "#ad9d8c"
+  accent: "#e2803d"
+  on_accent: "#1b1b1b"
