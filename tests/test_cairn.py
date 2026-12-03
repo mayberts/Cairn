@@ -1270,18 +1270,20 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
                    items: dict[str, int] | None = None, collectables: dict[str | int, int] | None = None,
                    flags: list[int] | None = None, discovered: list[int] | None = None,
                    compendium: dict[int, int] | None = None, gangs: dict[int, int] | None = None,
-                   stats: list[int] | None = None) -> bytes:
+                   stats: list[int] | None = None, objects: list[tuple[str, float, float]] | None = None) -> bytes:
     """A minimal Red Dead Redemption 2 PC save in the real layout (docs/research/rdr2-save-format.md):
     {mission id: state}, where 2 and above means finished, {carried item: count}, and
     {collectable name or hash: state}, where 1 is found and 2 turned in. compendium is
     {entry hash: discovered flag} in a plants-style list; gangs {gang hash: kill count}; stats,
-    subject hashes with a stat of 1 in the stats table."""
+    subject hashes with a stat of 1 in the stats table; objects, (model, world x, y) of objects
+    kept in the world (an opened chest's strongbox)."""
     import struct
 
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
     from cairn.saves import (RDR2_COUNT, RDR2_DISCOVERED, RDR2_FLAG_KEY, RDR2_FLAG_VALUE, RDR2_INVENTORY_ITEM,
-                             RDR2_ITEM, RDR2_KEY, RDR2_MISSIONS, RDR2_STATE, joaat)
+                             RDR2_ITEM, RDR2_KEY, RDR2_MISSIONS, RDR2_OBJECT_MODEL, RDR2_OBJECT_POS, RDR2_STATE,
+                             joaat)
 
     holder, item, enum = 0x8ABD2499, 0x03A83D72, 0x178A6A5F
 
@@ -1301,6 +1303,8 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         (0x4DB6CA74, struct_def(56, [(0xE6E17F14, 11, 7, 0, 0), (0x5FC13848, 6, 0, 40, 0), (0x29521227, 6, 0, 44, 0),
                                      (0xC31E113A, 6, 0, 48, 0), (0x5EA4FBD2, 6, 0, 52, 0)])),
         (0x83125968, struct_def(12, [(0xD8D74974, 12, 0, 0, 0xD5A34B41), (0xB411FA7E, 5, 0, 8, 0)])),
+        (0xB034FFFD, struct_def(128, [(0xCD0F138E, 5, 0, 0, 0), (RDR2_OBJECT_POS, 13, 0, 12, 0x30003),
+                                      (RDR2_OBJECT_MODEL, 11, 0, 56, 0)])),
     ]
     head = 12 + 8 * len(defs)
     index, body = b"", b""
@@ -1335,11 +1339,17 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         gang_rows += bytes(rec)
     tail = 48 + len(records) + len(carried) + len(found) + len(flagged)
     stat_rows = b"".join(struct.pack(">IIi", 0x12345678, h, 1) for h in stats or [])
+    kept = b""
+    for model, x, y in objects or []:
+        rec = bytearray(128)
+        struct.pack_into(">fff", rec, 12, x, y, 40.0)
+        struct.pack_into(">I", rec, 56, joaat(model))
+        kept += bytes(rec)
     more = tail + 40 + len(places)
-    psin = b"PSIN" + struct.pack(">I", more + len(plants) + len(gang_rows) + len(stat_rows)) \
+    psin = b"PSIN" + struct.pack(">I", more + len(plants) + len(gang_rows) + len(stat_rows) + len(kept)) \
         + b"p" * 8 + bytes(holder_data) + records + carried + found + flagged + bytes(disc_holder) + places \
-        + plants + gang_rows + stat_rows
-    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 160, 1, 0, 10) \
+        + plants + gang_rows + stat_rows + kept
+    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 176, 1, 0, 11) \
         + struct.pack(">IIII", holder, 16, 0, 32) + struct.pack(">IIII", item, 48, 0, len(records)) \
         + struct.pack(">IIII", RDR2_INVENTORY_ITEM, 48 + len(records), 0, len(carried)) \
         + struct.pack(">IIII", 0x029A4C1D, 48 + len(records) + len(carried), 0, len(found)) \
@@ -1347,7 +1357,8 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         + struct.pack(">IIII", 0xABB312BA, tail, 0, 40) + struct.pack(">IIII", 6, tail + 40, 0, len(places)) \
         + struct.pack(">IIII", 0x30BDF895, more, 0, len(plants)) \
         + struct.pack(">IIII", 0x4DB6CA74, more + len(plants), 0, len(gang_rows)) \
-        + struct.pack(">IIII", 0x83125968, more + len(plants) + len(gang_rows), 0, len(stat_rows))
+        + struct.pack(">IIII", 0x83125968, more + len(plants) + len(gang_rows), 0, len(stat_rows)) \
+        + struct.pack(">IIII", 0xB034FFFD, more + len(plants) + len(gang_rows) + len(stat_rows), 0, len(kept))
     plain = bytearray(b"RSAV" + struct.pack("<IIII", 3, 0xB0, 0, 0))
     plain += bytes(0xB0 - len(plain)) + b"CODE" + bytes(12) + psin + pmap + psch + b"ENDS" + bytes(12)
     plain += bytes(-len(plain) % 16)
@@ -1423,10 +1434,12 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
     monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
     c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
     save = make_rdr2_save(key, {"wnt1": 5}, items={"consumable_coffee": 3}, collectables={
-        "bone_02": 2, "bone_03": 0, "gator_egg_nest_12": 1, "gator_egg_nest_17": 1, "treasure_hunt_loot_09": 1, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,
+        "bone_02": 2, "bone_03": 0, "gator_egg_nest_12": 1, "gator_egg_nest_17": 1, "treasure_hunt_loot_09": 1, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,  # chest 12's flag is never set by the game
         0x91377FF2: 1,  # Famous Gunslingers card 8, known only by hash
     }, flags=[0xD4DBE7F5, 0x12345678],  # a grave visited, and an unrelated flag
-        discovered=[0xCB45F1D9, 0x12345678])  # a dreamcatcher, and some other place
+        discovered=[0xCB45F1D9, 0x12345678],  # a dreamcatcher, and some other place
+        # Chest 57's strongbox 2 m from its pin; a camp chest beside chest 13 (not a strongbox).
+        objects=[("p_strongboxsm_rusted_01x", -614.9, -38.3), ("p_chest03x", 2088.0, 794.0)])
     r = c.post("/api/games/rdr2/modes/story/sync/save", content=save)
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == [
@@ -1439,7 +1452,7 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
         "marker:graves/grave-06",
         "marker:orchids/cigar-03",
         "marker:rock_carvings/carving-05",
-        "marker:wilderness_chests/chest-12",
+        "marker:wilderness_chests/chest-57",
     ]
 
 

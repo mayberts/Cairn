@@ -57,7 +57,7 @@ Also in `CODE` is a struct with three arrays. Their item structs share a `key` f
 
 | Array | Item | Contents |
 |-------|------|----------|
-| `uniquefindAndKeepItems` | `key`, `found` (u8) | 106: `treasure_hunt_loot_01`–`_24`, then `wilderness_chest_01`–`_82` |
+| `uniquefindAndKeepItems` | `key`, `found` (u8) | 106: `treasure_hunt_loot_01`–`_24`, then `wilderness_chest_01`–`_82` (the chests' `found` is never set; see below) |
 | `uniqueFindAndTurnInItems` | `key`, `state` (0 not found, 1 found, 2 turned in) | 435, in this order: `bone_00`–`_29`, `rock_00_grz`–`rock_09_roa`, 190 single orchids (`orchid_<kind>_NN`), 144 cigarette cards, `legendary_fishing_spot_01`–`_14`, `legendary_fish_01`–`_14`, `gator_egg_nest_01`–`_19`, taxidermy orders and exotics |
 | `infinateFindAndTurnInItem` | `key`, `foundCount`, `turnedInCount` | `gator_eggs`, `carolina_parakeets` and one other |
 
@@ -78,7 +78,12 @@ Cairn reads all three arrays by their field names and reports `found:<hash>` for
 
   RDOMap's markers 1–10 fall in exactly that region order, two per region. The order inside each pair follows RDOMap, as it did for the bones.
 - **Cigarette cards (141, exact).** The 144 cards sit in the list as 12 sets of 12, in the set order of the game's card-collecting script: GUN, ART, LND, GRL, PLT, ACT, AML, VEH, SPT, INV, HOR, PAM. Their names weren't found, so the pack lists their hashes (`CARD_FOUND` in `tools/import_rdr2_story_collectibles.py`). Checked: every card the owner's saves mark found (2 in the 25.4% save, 8 in the 84% one) is a card the same save holds in its inventory (below).
-- **Wilderness chests (82 of 83, by order).** RDOMap's 1–82 are linked to `wilderness_chest_01`–`_82`. Two things back this. The chest script treats 75 and 76 as a pair, and RDOMap has them at the same spot. It also groups 69–72, and RDOMap puts all four in New Austin. RDOMap's 83rd chest has no game entry. Not confirmed one by one: the owner's saves have no chests opened.
+- **Wilderness chests (82 of 83, by position).** The `found` byte of `wilderness_chest_NN` in `uniquefindAndKeepItems` is never set, even for chests the owner opened (treasure loot 01 does set it). The game keeps an opened chest's strongbox as a world object instead. These records are in a struct whose names aren't known: a position (field `0x01166164`, three floats, world metres) and a model (field `0x5FBD29F0`, a model name hash, e.g. `p_strongbox_rusted_01x`). The owner's saves on 2026-12-03 settled it:
+  - 20:07 → 21:02, chests 33 and 56 opened: two strongbox records appeared, 2.2 m and 2.5 m from RDOMap's pins.
+  - 21:35 → 21:36, chest 57 opened: one appeared, 1.3 m from its pin.
+  - Chest 13 has one too (2.1 m), already in the 20:07 save.
+
+  Other objects (camp chests, a bed chest) lie 5–9 m from some pins, so only the strongbox models count (`RDR2_STRONGBOXES`, names from femga's object list). Cairn reports `opened:<x>,<y>` for the 5 m cell of each strongbox and the eight cells around it. The importer links each chest pin to its own cell, so a strongbox up to at least 5 m from a pin ticks it. RDOMap's chests 36 and 76 share a spot (Guarma; 75 is 2 m away), so 76 is left unlinked. That also makes the 83rd chest linkable.
 - **Orchids (130 of 187, by order).** Ten kinds have as many RDOMap markers as the game has entries, and these are linked in RDOMap's order. Ghost (11 vs 10), lady slipper (16 vs 15) and sparrow's egg (30 vs 25) are not linked: RDOMap lists extra spots, so its order can't be trusted for them.
 
 **Not linked.**
