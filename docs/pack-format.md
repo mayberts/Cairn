@@ -49,6 +49,8 @@ maps:                          # optional; a game with no maps is checklist-only
     zoom: 3
     min_zoom: 2
     max_zoom: 7
+    metres_per_unit: 64.43     # optional: how far one map unit is in the game world; "What's left
+                               # near here" then gives distances in metres, not just directions
     styles:                    # optional, tile maps only: other looks for the same pyramid,
       - id: sepia              # picked under the map controls ("Default" is the tiles above)
         name: Sepia

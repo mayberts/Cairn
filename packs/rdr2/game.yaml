@@ -42,6 +42,8 @@ maps:
     bounds: [[-160, -120], [25, 250]]
     center: [-70, 111.75]
     zoom: 3
+    # One map unit is 1 / 0.01552 world metres (RDOMap's gameToMap, which these units match).
+    metres_per_unit: 64.43
 
 # The game's look in Cairn: near-black with a crimson accent. Contrast checked: text on bg >= 14:1,
 # accent as text on panel >= 4.5:1, on_accent text on accent >= 4.5:1.

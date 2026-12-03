@@ -304,6 +304,26 @@ button.link:hover { color: var(--accent); }
   font-weight: bold;
 }
 
+/* What's left near here */
+.nearby-panel {
+  width: 260px; max-width: calc(100vw - 80px); max-height: 60vh; overflow-y: auto;
+  background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: 0 4px 14px #0009; padding: 6px 0; font-size: 13px;
+}
+.nearby-head { display: flex; justify-content: space-between; align-items: center; padding: 0 10px 4px; }
+.nearby-head button { font-size: 18px; line-height: 1; text-decoration: none; color: var(--muted); }
+.nearby-panel ol { list-style: none; margin: 0; padding: 0; }
+.nearby-panel li button {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0;
+  border-radius: 0; padding: 4px 10px; color: var(--text); font: inherit; cursor: pointer;
+}
+.nearby-panel li button:hover, .nearby-panel li button:focus { background: var(--border); outline: none; }
+.nearby-panel .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #0006; }
+.nearby-name { flex: 1; min-width: 0; }
+.nearby-cat { display: block; font-size: 11px; color: var(--muted); }
+.nearby-where { flex: none; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.nearby-empty { margin: 4px 10px; color: var(--muted); }
+
 #backup-panel .buttons { margin-bottom: 6px; }
 #backup-panel button.link { font-size: 12px; color: var(--muted); }
 

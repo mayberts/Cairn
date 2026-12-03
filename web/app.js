@@ -146,6 +146,9 @@ function setupMap() {
   nearestControl().addTo(map);
   nearestVisited = new Set();
   map.on("dragstart", () => nearestVisited.clear());
+  nearbyPanel = null;
+  map.on("moveend", renderNearby);
+  if (nearbyOpen()) openNearby();
 }
 
 // ---------- Nearest unfound ----------
@@ -203,11 +206,110 @@ function nearestControl() {
       "aria-label": "Nearest unfound marker",
       onclick: (e) => { e.preventDefault(); goToNearestUnfound(); },
     }, "⌖");
-    bar.append(button);
+    const list = el("a", {
+      href: "#", role: "button", title: "What's left near the middle of the map, of every kind",
+      "aria-label": "What's left near here",
+      onclick: (e) => { e.preventDefault(); if (nearbyPanel) closeNearby(); else openNearby(); },
+    }, "☰");
+    bar.append(button, list);
     L.DomEvent.disableClickPropagation(bar);
     return bar;
   };
   return control;
+}
+
+// ---------- What's left near here ----------
+
+// The closest unfound markers to the middle of the map, in every tracked category (shown or
+// not), so an area can be cleared before moving on. Follows the map as it moves.
+const NEARBY_COUNT = 15;
+let nearbyPanel = null;
+
+function nearbyOpen() {
+  try { return localStorage.getItem("cairn:nearby") === "1"; } catch (_) { return false; }
+}
+
+function openNearby() {
+  if (!map || nearbyPanel) return;
+  nearbyPanel = L.control({ position: "topright" });
+  nearbyPanel.onAdd = () => {
+    const box = L.DomUtil.create("div", "nearby-panel");
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.disableScrollPropagation(box);
+    return box;
+  };
+  nearbyPanel.addTo(map);
+  try { localStorage.setItem("cairn:nearby", "1"); } catch (_) { /* ignore */ }
+  renderNearby();
+}
+
+function closeNearby() {
+  if (nearbyPanel) nearbyPanel.remove();
+  nearbyPanel = null;
+  try { localStorage.removeItem("cairn:nearby"); } catch (_) { /* ignore */ }
+}
+
+// Map units to a distance people read, when the map says how many metres one unit is.
+function nearbyDistance(units) {
+  const scale = currentMap() && currentMap().metres_per_unit;
+  if (!scale) return "";
+  const m = units * scale;
+  return m < 1000 ? `${Math.round(m / 10) * 10 || 10} m` : `${(m / 1000).toFixed(m < 10000 ? 1 : 0)} km`;
+}
+
+// Compass direction from the middle of the map (north is up; lat grows northwards).
+function nearbyBearing(dLat, dLng) {
+  const deg = (Math.atan2(dLng, dLat) * 180 / Math.PI + 360) % 360;
+  return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(deg / 45) % 8];
+}
+
+function nearbyMarkers() {
+  const centre = map.getCenter();
+  const out = [];
+  for (const marker of state.pack.markers) {
+    if (marker.map !== state.mapId || !canBeFound(marker) || state.found.has(doneKey(marker))) continue;
+    if (state.variant && marker.variant !== null && marker.variant !== state.variant) continue;
+    const dLat = marker.lat - centre.lat, dLng = marker.lng - centre.lng;
+    out.push({ marker, dLat, dLng, d: Math.hypot(dLat, dLng) });
+  }
+  out.sort((a, b) => a.d - b.d);
+  return out.slice(0, NEARBY_COUNT);
+}
+
+function renderNearby() {
+  if (!nearbyPanel || !map) return;
+  const box = nearbyPanel.getContainer();
+  const head = el("div", { class: "nearby-head" }, el("strong", {}, "Left near here"),
+    el("button", { type: "button", class: "link", "aria-label": "Close", onclick: closeNearby }, "×"));
+  const rows = nearbyMarkers();
+  if (!rows.length) {
+    box.replaceChildren(head, el("p", { class: "nearby-empty" }, "Nothing left to find on this map."));
+    return;
+  }
+  box.replaceChildren(head, el("ol", {}, ...rows.map(({ marker, dLat, dLng, d }) => {
+    const cat = state.categories.get(marker.category);
+    const where = [nearbyDistance(d), d > 1e-9 ? nearbyBearing(dLat, dLng) : "here"].filter(Boolean).join(" ");
+    // After the click is done: the list is redrawn, and Leaflet would take a click on a button no
+    // longer in the panel for a click on the map, which closes the marker's popup.
+    return el("li", {}, el("button", { type: "button", onclick: () => setTimeout(() => goToNearby(marker)) },
+      el("span", { class: "dot", style: `background:${cat.colour}` }),
+      el("span", { class: "nearby-name" }, marker.name,
+        el("span", { class: "nearby-cat" }, cat.name + (state.visible.has(cat.id) ? "" : " (hidden)"))),
+      el("span", { class: "nearby-where" }, where)));
+  })));
+}
+
+function goToNearby(marker) {
+  if (!state.visible.has(marker.category)) {  // show its category, as picking it from the list asks
+    state.visible.add(marker.category);
+    saveView();
+    renderSidebar();
+    renderMarkers();
+  }
+  map.closePopup();
+  map.setView([marker.lat, marker.lng], Math.max(map.getZoom(), map.getMaxZoom() - 2));
+  const layer = state.layers.get(marker.key);
+  if (layer) layer.openPopup();
 }
 
 // ---------- each game's look ----------
@@ -327,6 +429,7 @@ function renderMarkers() {
     layer.addTo(markerLayer);
     state.layers.set(marker.key, layer);
   }
+  renderNearby();
 }
 
 function refreshMarker(marker) {
@@ -397,6 +500,7 @@ async function toggleFound(marker) {
   map.closePopup();
   refreshMarker(marker);
   renderProgress();
+  renderNearby();
 }
 
 function renderProgress() {
