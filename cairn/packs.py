@@ -672,9 +672,6 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
     steam_seen: dict[str, str] = {}
     save_seen: dict[str, str] = {}
     for item in mode.checklist_items().values():
-        for key in item.implies:
-            if key not in tracked or key == item.key:
-                errors.append(f"checklists/{item.checklist}: {item.id} implies unknown item {key!r}")
         if item.steam:
             if item.steam in steam_seen:
                 errors.append(f"checklists/{item.checklist}: steam achievement {item.steam!r} "
@@ -741,6 +738,13 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                 errors.append(f"{where}: duplicate id {mid!r}")
                 continue
             mode.markers[marker.key] = marker
+
+    # implies can name markers too, so it is checked once they are loaded.
+    tracked = mode.tracked_keys()
+    for item in mode.checklist_items().values():
+        for key in item.implies:
+            if key not in tracked or key == item.key:
+                errors.append(f"checklists/{item.checklist}: {item.id} implies unknown item {key!r}")
 
     for checklist in mode.checklists.values():
         loc = path / "checklists" / f"{checklist.id}.locations.json"

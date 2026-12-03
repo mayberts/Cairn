@@ -156,7 +156,7 @@ sections:
         links: [https://...]   # optional
         steam: Achievement12   # optional; Steam achievement API name that marks this done when synced
         save: mission:12       # optional; save-file fact that marks this done when a save is imported
-        implies: [check:story/x, marker:graves/grave-01]   # optional; items certainly done once this is
+        implies: [check:story/x, marker:graves/grave-01]   # optional; items (entries or markers) certainly done once this is
         secret: true           # optional; like a hidden achievement, name and notes stay hidden until done
 ```
 

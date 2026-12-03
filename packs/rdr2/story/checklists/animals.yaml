@@ -284,51 +284,83 @@ sections:
   - id: legendary-beaver
     name: Legendary Beaver
     save: compendium:0x16bb3378
+    implies:
+    - marker:legendary_animals/beaver
   - id: legendary-bharati-grizzly-bear
     name: Legendary Bharati Grizzly Bear
     save: compendium:0x1ff92df9
+    implies:
+    - marker:legendary_animals/bear
   - id: legendary-big-horn-ram
     name: Legendary Big Horn Ram
     save: compendium:0x9a813e99
+    implies:
+    - marker:legendary_animals/big-horn
   - id: legendary-boar
     name: Legendary Boar
     save: compendium:0xb8ca37a0
+    implies:
+    - marker:legendary_animals/boar
   - id: legendary-buck
     name: Legendary Buck
     save: compendium:0x593f0969
+    implies:
+    - marker:legendary_animals/buck
   - id: legendary-bull-gator
     name: Legendary Bull Gator
     save: compendium:0xdc7c95d7
+    implies:
+    - marker:legendary_animals/bullgator
   - id: legendary-cougar
     name: Legendary Cougar
     save: compendium:0x7eed9810
+    implies:
+    - marker:legendary_animals/cougar
   - id: legendary-coyote
     name: Legendary Coyote
     save: compendium:0xc9ac4f47
+    implies:
+    - marker:legendary_animals/coyote
   - id: legendary-elk
     name: Legendary Elk
     save: compendium:0xfdda1393
+    implies:
+    - marker:legendary_animals/elk
   - id: legendary-fox
     name: Legendary Fox
     save: compendium:0x172a692f
+    implies:
+    - marker:legendary_animals/fox
   - id: legendary-giaguaro-panther
     name: Legendary Giaguaro Panther
     save: compendium:0x4c5492de
+    implies:
+    - marker:legendary_animals/panther
   - id: legendary-moose
     name: Legendary Moose
     save: compendium:0x19e676c6
+    implies:
+    - marker:legendary_animals/moose
   - id: legendary-pronghorn
     name: Legendary Pronghorn
     save: compendium:0xe1057ef4
+    implies:
+    - marker:legendary_animals/pronghorn
   - id: legendary-tatanka-bison
     name: Legendary Tatanka Bison
     save: compendium:0x356e2aa8
+    implies:
+    - marker:legendary_animals/buffalo
   - id: legendary-white-bison
     name: Legendary White Bison
     save: compendium:0x87d038ce
+    implies:
+    - marker:legendary_animals/white-buffalo
   - id: legendary-wolf
     name: Legendary Wolf
     save: compendium:0xb41284fe
+    implies:
+    - marker:legendary_animals/wolf
   - id: leghorn-chicken
     name: Leghorn Chicken
     save: compendium:0x6b2a95dd

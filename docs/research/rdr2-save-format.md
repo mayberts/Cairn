@@ -168,6 +168,21 @@ The same save also keeps the 43 achievements (struct 0x12923096, Name `ACH_*`)
 and, per finished mission, a completion time (struct 0x03A83D72, u32 0x4CA303AA);
 neither is used yet.
 
+## Legendary animals (used)
+
+A save from just after killing and skinning the Legendary White Bison (2026-12-03) differs from
+the previous one in three ways for it: the compendium entry (0x87D038CE) gains the discovered
+flag (0x3D86277B; 0x1C495A94 stays 0), and the inventory gains "Legendary White Bison Pelt"
+(item 0x78945008) and "Legendary Bison Horn" (0x858942A7). Item hashes are the items' own text
+labels, so each legendary's pelt, hide or skin is found by its label in the game text dump.
+
+The 16 legendary animal markers tick from either: their compendium entry `implies:` the marker
+(`tools/import_rdr2_compendium.py`, `LEGENDARY_MARKERS`), and each marker's `save:` is its pelt
+(`tools/import_rdr2_story_collectibles.py`, `LEGENDARY_PELTS`). The pelt leaves the inventory
+when sold, but Cairn never unticks. The discovered flag may also be set by spotting or studying
+the animal before a kill; the old 84% save has six legendaries discovered and two of those also
+with 0x1C495A94, which was not resolved.
+
 ## Cigarette cards in the inventory
 
 Cards live in the player's **inventory**. This is the struct `0x8CE2CF3F` (its name is unknown), 48 bytes per item:
