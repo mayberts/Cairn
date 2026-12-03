@@ -212,25 +212,25 @@ sections:
   items:
   - id: wild-seeds-sp
     name: Wild Seeds (Sp)
-    save: crafted:springseeds
+    save: crafted:wildseedssp
     notes: 'Recipe from: Foraging Level 1.'
     links:
     - https://stardewvalleywiki.com/Spring_Seeds
   - id: wild-seeds-su
     name: Wild Seeds (Su)
-    save: crafted:summerseeds
+    save: crafted:wildseedssu
     notes: 'Recipe from: Foraging Level 4.'
     links:
     - https://stardewvalleywiki.com/Summer_Seeds
   - id: wild-seeds-fa
     name: Wild Seeds (Fa)
-    save: crafted:fallseeds
+    save: crafted:wildseedsfa
     notes: 'Recipe from: Foraging Level 6.'
     links:
     - https://stardewvalleywiki.com/Fall_Seeds
   - id: wild-seeds-wi
     name: Wild Seeds (Wi)
-    save: crafted:winterseeds
+    save: crafted:wildseedswi
     notes: 'Recipe from: Foraging Level 7.'
     links:
     - https://stardewvalleywiki.com/Winter_Seeds

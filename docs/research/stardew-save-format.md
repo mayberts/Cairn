@@ -46,5 +46,19 @@ The shipping checklist comes from the wiki's `Template:Collections Items Shipped
 "Page One/Two/Three" tables list the tab in the game's order (154 entries). The eggs it
 names by colour are fixed in `SHIPPED_NAMES` (174, 176, 180, 182).
 
-Not yet checked against a real save; the layout comes from the game's
+**Checked against a real save (1.6.15, 2026-12-03).** The reader read it whole, and the
+SaveGameInfo next to it was refused with the right message. What it showed:
+
+- 1.6 objects have text ids, the name without spaces: `Moss`, `Carrot`, `SummerSquash`,
+  `Broccoli`, `Powdermelon` in `basicShipped`, `(O)SeaJelly` and the other jellies in
+  `fishCaught`. Goby, Moss Soup, Mystic Syrup, Raisins, Smoked Fish, Dried Fruit and Dried
+  Mushrooms are linked by the same rule but weren't in that save.
+- Crafting recipe keys are the wiki's names: `Wild Seeds (Sp)`, not `Spring Seeds`.
+- The Pantry's Quality Crops bundle (gold Parsnip, Melon, Pumpkin, Corn; any 3 of 4) was missing
+  from the checklist: the wiki writes its ingredients with `{{Quality|…}}`, not `{{Name|…}}`.
+- Facts with no checklist entry, as expected: seaweed and algae in `fishCaught`, fish and a book
+  in `basicShipped` (the shipping tab leaves fish to the fish tab), and the three jellies, which
+  the wiki's Fish page doesn't list.
+
+Earlier note, before that save: the layout comes from the game's
 serialized `SaveGame`/`Farmer` classes as documented on the wiki's modding pages.

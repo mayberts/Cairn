@@ -233,6 +233,29 @@ sections:
     save: bundle:fallcrops:280
     links:
     - https://stardewvalleywiki.com/Yam
+- id: quality-crops-bundle
+  name: 'Pantry: Quality Crops Bundle (any 3 of 4)'
+  items:
+  - id: quality-crops-bundle-parsnip
+    name: Parsnip ×5 (gold quality)
+    save: bundle:qualitycrops:24
+    links:
+    - https://stardewvalleywiki.com/Parsnip
+  - id: quality-crops-bundle-melon
+    name: Melon ×5 (gold quality)
+    save: bundle:qualitycrops:254
+    links:
+    - https://stardewvalleywiki.com/Melon
+  - id: quality-crops-bundle-pumpkin
+    name: Pumpkin ×5 (gold quality)
+    save: bundle:qualitycrops:276
+    links:
+    - https://stardewvalleywiki.com/Pumpkin
+  - id: quality-crops-bundle-corn
+    name: Corn ×5 (gold quality)
+    save: bundle:qualitycrops:270
+    links:
+    - https://stardewvalleywiki.com/Corn
 - id: animal-bundle
   name: 'Pantry: Animal Bundle (any 5 of 6)'
   items:
