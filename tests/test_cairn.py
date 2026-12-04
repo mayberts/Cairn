@@ -523,6 +523,22 @@ def test_serves_ui(client):
     ]
 
 
+def test_a_save_fact_ticks_one_entry_and_one_pin_at_most(tmp_path):
+    game = {**GAME, "platforms": {"save": {"format": "stardew"}}}
+    markers = {**MARKERS, "forage": [{**MARKERS["forage"][0], "save": "fish:1"}, MARKERS["forage"][1]]}
+    story = {**STORY, "sections": [{"id": "intro", "name": "Arrival", "items": [{"id": "move-in", "name": "Move in", "save": "fish:1"}]}]}
+    mode = load_game(write_game(tmp_path / "ok", game=game, modes={"main": (MODE, markers)},
+                                checklists={"main": {"story": story}})).modes["main"]
+    assert [x.key for x in mode.save_links()["fish:1"]] == ["check:story/move-in", "marker:forage/leek"]
+    two_pins = {**markers, "notes": [{**MARKERS["notes"][0], "save": "fish:1"}]}
+    two_entries = {**story, "sections": [{"id": "intro", "name": "Arrival", "items": [
+        {"id": "a", "save": "fish:1"}, {"id": "b", "save": "fish:1"}]}]}
+    for bad_markers, bad_story in ((two_pins, story), (markers, two_entries)):
+        with pytest.raises(PackError, match="save fact 'fish:1' is on both"):
+            load_game(write_game(tmp_path / str(id(bad_markers)) / str(id(bad_story)), game=game,
+                                 modes={"main": (MODE, bad_markers)}, checklists={"main": {"story": bad_story}}))
+
+
 # ---- needs: entries done by a count ----
 
 GOALS = {
@@ -1184,8 +1200,15 @@ def test_jeanropke_rdr1_importer_builds_a_loadable_local_pack(tmp_path, monkeypa
     assert {"marker:red_sage/red_sage_0001", "marker:red_sage/red_sage_0001-2"} <= set(story.markers)
     assert "marker:red_sage/red_sage_0001" in undead.markers
     assert undead.markers["marker:cemeteries/cemeteries_blk"].name == "Blackwater"
-    # Save links come from RDRMap's table; untracked categories (plants) get none.
+    # Save links come from RDRMap's table; untracked categories (plants) get none. The bundled
+    # Treasure Hunter rank 1 has the same fact: one entry and one pin may share it.
     assert treasure.save == "treasure:1"
+    assert [x.key for x in story.save_links()["treasure:1"]] == ["check:challenges/treasure-hunter-1", treasure.key]
+    # Icons for the pins, and a scale for "What's left near here".
+    assert story.categories["treasures"].icon == "map" and story.categories["red_sage"].icon == "flower"
+    assert game.maps["world"].metres_per_unit == 1.0
+    icons = set(re.findall(r"^  ([a-z]+):", (REPO_PACKS.parent / "web" / "icons.js").read_text(), flags=re.M))
+    assert {c[5] for c in tool.CATEGORIES.values()} <= icons
     assert undead.markers["marker:cemeteries/cemeteries_blk"].save == "bit:12:13"
     assert story.markers["marker:red_sage/red_sage_0001"].save is None
     # The bundled checklists come along.
@@ -1269,7 +1292,7 @@ def test_save_import_endpoint(tmp_path, monkeypatch):
     assert first in done and second not in done
     # Nothing new the second time.
     assert c.post(base + "/sync/save", content=save).json()["added"] == []
-    # Undead Nightmare has no save-linked entries.
+    # A story save on the Undead Nightmare page has nothing for it.
     assert c.post("/api/games/rdr1/modes/undead-nightmare/sync/save", content=save).status_code == 400
     # Garbage and oversized uploads are refused.
     assert c.post(base + "/sync/save", content=b"not a save").status_code == 400
@@ -1637,6 +1660,37 @@ def test_rdr1_collectable_facts(tmp_path, monkeypatch):
     save = make_rdr1_save(key, [1], extra={"gAmbientMissions": bytes(ambient)})
     facts = saves.read_facts("rdr1", save, "RDR2SAVE0.SAV")
     assert "undead-mission:1" in facts and "undead-treasure:5" in facts and "mission:1" not in facts
+
+
+def test_rdr1_treasure_hunter_challenges_tick_from_saves(tmp_path, monkeypatch):
+    """The treasure count ticks Treasure Hunter ranks; rank 10 comes with the ninth treasure."""
+    import struct
+
+    key = bytes(range(96, 128))
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    stats = bytearray(8 + 696 * 8)
+    ambient = bytearray(8 + 4 * 144)
+    for i, name in enumerate((b"AM_SS", b"AM_MH", b"AM_SU", b"AM_TH")):
+        ambient[8 + i * 144 + 16:8 + i * 144 + 16 + len(name)] = name
+    base = "/api/games/rdr1/modes/story"
+    for found, rank10 in ((3.0, False), (9.0, True)):
+        struct.pack_into("<f", stats, 8 + 357 * 8, found)
+        save = make_rdr1_save(key, [1], extra={"gRDR2_Stats": bytes(stats), "gAmbientMissions": bytes(ambient)})
+        assert c.post(base + "/sync/save", content=save).status_code == 200
+        done = set(c.get(base + "/progress").json()["done"])
+        assert {f"check:challenges/treasure-hunter-{n}" for n in range(1, int(found) + 1)} <= done
+        assert f"check:challenges/treasure-hunter-{int(found) + 1}" not in done or found == 9.0
+        assert ("check:challenges/treasure-hunter-10" in done) is rank10
+    # Undead Nightmare: its own five treasures.
+    for i, name in enumerate((b"AMZSS", b"AMZMH", b"AMZFH", b"AMZTH")):
+        ambient[8 + i * 144 + 16:8 + i * 144 + 16 + len(name)] = name
+    struct.pack_into("<I", ambient, 8 + 3 * 144 + 8, 2)
+    save = make_rdr1_save(key, [1], extra={"gAmbientMissions": bytes(ambient)})
+    r = c.post("/api/games/rdr1/modes/undead-nightmare/sync/save", content=save)
+    assert r.status_code == 200, r.text
+    assert {"check:challenges/undead-treasure-hunter-1", "check:challenges/undead-treasure-hunter-2"} <= set(r.json()["added"])
+    assert "check:challenges/undead-treasure-hunter-3" not in r.json()["added"]
 
 
 def test_checklist_can_own_a_marker_category(tmp_path):

@@ -48,7 +48,9 @@ SITE = "https://jeanropke.github.io/RDRMap/"
 TILES = "https://map-tiles.b-cdn.net/assets/rdr2/{mode}/{z}/{x}_{y}.png?v=2"
 # RDRMap's coordinate space (assets/index-*.js): image pixels on a
 # 7152x5364 base image; tiles are 256 px, zoom 13 is native, and tile
-# (4064, 4064) at zoom 13 holds pixel (0, 0).
+# (4064, 4064) at zoom 13 holds pixel (0, 0). One pixel is one game metre: distances between
+# ten towns' markers match their world positions (docs/research/rdr1-map-sources.md).
+METRES_PER_PIXEL = 1.0
 WIDTH, HEIGHT, TILE, NATIVE_ZOOM, ORIGIN = 7152, 5364, 256, 13, 4064
 MODES = {"base": "story", "undead": "undead-nightmare"}
 MAPS = {"base": ("world", "Western Border States"), "undead": ("undead", "Undead Nightmare")}
@@ -60,41 +62,42 @@ COLOURS = {
     "gold": "#e0b050", "orange": "#e08a3c",
 }
 
-# dataset id -> (category id, name, group, tracked, shown). Dataset ids without
+# dataset id -> (category id, name, group, tracked, shown, icon). The icon is a name from
+# web/icons.js, for the pins shown when zoomed in. Dataset ids without
 # a mode prefix are the base game; "undead_" ones are Undead Nightmare.
 # A None category id splits the dataset into one category per RDRMap category.
-CATEGORIES: dict[str, tuple[str | None, str, str, bool, bool]] = {
-    "treasures": ("treasures", "Treasure hunts", "Collectibles", True, True),
-    "gang_hideouts": ("gang_hideouts", "Gang hideouts", "Collectibles", True, True),
-    "bounty_targets": ("bounties", "Bounty targets", "Collectibles", True, True),
-    "outfits": ("outfit_scraps", "Outfit scraps", "Collectibles", True, True),
-    "weapons": ("weapons", "Weapon pickups", "Collectibles", True, True),
-    "chests": ("chests", "Chests", "Collectibles", True, False),
-    "supply_boxes": ("supply_boxes", "Supply boxes", "Collectibles", True, False),
-    "plants": (None, "", "Plants", False, False),
-    "story_missions": ("mission_starts", "Story mission starts", "Missions", False, False),  # names are spoilers
-    "stranger_missions": ("strangers", "Strangers", "Missions", False, True),
-    "activities": ("jobs", "Jobs and wanted posters", "Activities", False, False),
-    "random_encounters": ("encounters", "Random encounters", "Activities", False, False),
-    "entertainment": ("minigames", "Minigames", "Activities", False, False),
-    "safehouses": ("safehouses", "Safehouses", "Places", False, True),
-    "saloons": ("saloons", "Saloons", "Places", False, False),
-    "services": ("shops", "Shops and doctors", "Places", False, False),
-    "telegraph_offices": ("telegraph", "Telegraph offices", "Places", False, False),
-    "train_stations": ("trains", "Train stations", "Places", False, False),
-    "stagecoaches": ("stagecoaches", "Stagecoach stops", "Places", False, False),
-    "newspaper_vendors": ("newspapers", "Newspaper vendors", "Places", False, False),
-    "undead_treasures": ("treasures", "Treasure hunts", "Collectibles", True, True),
-    "undead_cemeteries": ("cemeteries", "Cemeteries", "Collectibles", True, True),
-    "undead_town_defense": ("town_defense", "Town defense", "Collectibles", True, True),
-    "undead_missing_person_rescues": ("rescues", "Missing person rescues", "Collectibles", True, True),
-    "undead_outfits": ("outfit_scraps", "Outfit scraps", "Collectibles", True, True),
-    "undead_weapons": ("weapons", "Weapon pickups", "Collectibles", True, True),
-    "undead_supply_boxes": ("supply_boxes", "Supply boxes", "Collectibles", True, False),
-    "undead_story_missions": ("mission_starts", "Story mission starts", "Missions", False, False),
-    "undead_stranger_missions": ("strangers", "Strangers", "Missions", False, True),
-    "undead_activities": ("missing_persons", "Missing persons", "Activities", False, False),
-    "undead_random_encounters": ("encounters", "Random encounters", "Activities", False, False),
+CATEGORIES: dict[str, tuple[str | None, str, str, bool, bool, str]] = {
+    "treasures": ("treasures", "Treasure hunts", "Collectibles", True, True, "map"),
+    "gang_hideouts": ("gang_hideouts", "Gang hideouts", "Collectibles", True, True, "tent"),
+    "bounty_targets": ("bounties", "Bounty targets", "Collectibles", True, True, "star"),
+    "outfits": ("outfit_scraps", "Outfit scraps", "Collectibles", True, True, "hanger"),
+    "weapons": ("weapons", "Weapon pickups", "Collectibles", True, True, "revolver"),
+    "chests": ("chests", "Chests", "Collectibles", True, False, "chest"),
+    "supply_boxes": ("supply_boxes", "Supply boxes", "Collectibles", True, False, "box"),
+    "plants": (None, "", "Plants", False, False, "flower"),
+    "story_missions": ("mission_starts", "Story mission starts", "Missions", False, False, "flag"),  # names are spoilers
+    "stranger_missions": ("strangers", "Strangers", "Missions", False, True, "question"),
+    "activities": ("jobs", "Jobs and wanted posters", "Activities", False, False, "envelope"),
+    "random_encounters": ("encounters", "Random encounters", "Activities", False, False, "person"),
+    "entertainment": ("minigames", "Minigames", "Activities", False, False, "card"),
+    "safehouses": ("safehouses", "Safehouses", "Places", False, True, "house"),
+    "saloons": ("saloons", "Saloons", "Places", False, False, "bottle"),
+    "services": ("shops", "Shops and doctors", "Places", False, False, "bag"),
+    "telegraph_offices": ("telegraph", "Telegraph offices", "Places", False, False, "envelope"),
+    "train_stations": ("trains", "Train stations", "Places", False, False, "train"),
+    "stagecoaches": ("stagecoaches", "Stagecoach stops", "Places", False, False, "horseshoe"),
+    "newspaper_vendors": ("newspapers", "Newspaper vendors", "Places", False, False, "paper"),
+    "undead_treasures": ("treasures", "Treasure hunts", "Collectibles", True, True, "map"),
+    "undead_cemeteries": ("cemeteries", "Cemeteries", "Collectibles", True, True, "grave"),
+    "undead_town_defense": ("town_defense", "Town defense", "Collectibles", True, True, "shield"),
+    "undead_missing_person_rescues": ("rescues", "Missing person rescues", "Collectibles", True, True, "person"),
+    "undead_outfits": ("outfit_scraps", "Outfit scraps", "Collectibles", True, True, "hanger"),
+    "undead_weapons": ("weapons", "Weapon pickups", "Collectibles", True, True, "revolver"),
+    "undead_supply_boxes": ("supply_boxes", "Supply boxes", "Collectibles", True, False, "box"),
+    "undead_story_missions": ("mission_starts", "Story mission starts", "Missions", False, False, "flag"),
+    "undead_stranger_missions": ("strangers", "Strangers", "Missions", False, True, "question"),
+    "undead_activities": ("missing_persons", "Missing persons", "Activities", False, False, "person"),
+    "undead_random_encounters": ("encounters", "Random encounters", "Activities", False, False, "person"),
 }
 
 
@@ -171,7 +174,7 @@ def build_markers(cache: Path | None) -> dict[str, dict[str, dict]]:
         if ds["id"] not in CATEGORIES:
             unknown.append(ds["id"])
             continue
-        cat_id, cat_name, group, tracked, shown = CATEGORIES[ds["id"]]
+        cat_id, cat_name, group, tracked, shown, icon = CATEGORIES[ds["id"]]
         ds_mode = ds.get("mode", "base")
         for rcat in json.loads(fetch(ds["path"], cache)):
             for m in rcat["markers"]:
@@ -181,7 +184,7 @@ def build_markers(cache: Path | None) -> dict[str, dict[str, dict]]:
                     cid = cat_id or ident(rcat["key"])
                     cname = cat_name or names.get(f"base.{rcat['key']}.name") or rcat["key"]
                     bucket = out[MODES[mode]].setdefault(cid, {
-                        "category": {"id": cid, "name": cname, "group": group,
+                        "category": {"id": cid, "name": cname, "group": group, "icon": icon,
                                      "colour": COLOURS.get(rcat.get("marker_color"), "#888888"),
                                      "tracked": tracked, **({} if shown else {"shown": False})},
                         "markers": [], "ids": set(),
@@ -273,7 +276,7 @@ def main() -> None:
     game["maps"] = [
         {"id": mid, "name": mname,
          "image": {"url": f"maps/rdr1-{mode}.jpg", "width": WIDTH, "height": HEIGHT, "attribution": ATTRIBUTION},
-         "zoom": -3, "min_zoom": -4, "max_zoom": 1}
+         "zoom": -3, "min_zoom": -4, "max_zoom": 1, "metres_per_unit": METRES_PER_PIXEL}
         for mode, (mid, mname) in MAPS.items()
     ]
     game_file.write_text(

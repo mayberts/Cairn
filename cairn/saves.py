@@ -764,18 +764,19 @@ def import_save(progress, profile: str, mode, data: bytes, name: str = "", tz_of
     from datetime import datetime, timedelta, timezone
 
     fmt = mode.save_format()
-    linked = mode.save_items()
+    linked = mode.save_links()
     if not fmt or not linked:
         raise SaveError("this mode has nothing to import from a save")
     facts = read_facts(fmt, data, name)
     keys: set[str] = set()
     hits = 0
     to_key = FACT_KEYS.get(fmt, str)
-    for fact, item in linked.items():
+    for fact, holders in linked.items():
         if to_key(fact) in facts:
             hits += 1
-            keys.add(item.key)
-            keys.update(item.implies)
+            for item in holders:
+                keys.add(item.key)
+                keys.update(item.implies)
     if facts and not hits:
         # Progress the save shows, none of it for this mode: probably the other mode's save.
         # Say what was found, so a wrong page or a lost file name is easy to spot.

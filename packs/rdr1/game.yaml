@@ -12,6 +12,12 @@ sources:
   - name: Red Dead Wiki (missions)
     url: https://reddead.fandom.com/wiki/Missions_in_Redemption
     licence: CC BY-SA
+  - name: Red Dead Wiki (challenges)
+    url: https://reddead.fandom.com/wiki/Single-player_Challenges_in_Redemption
+    licence: CC BY-SA
+  - name: Red Dead Wiki (Undead Nightmare challenges)
+    url: https://reddead.fandom.com/wiki/Undead_Nightmare_Challenges
+    licence: CC BY-SA
   - name: Steam achievement list (names and descriptions belong to Rockstar Games)
     url: https://store.steampowered.com/app/2668510/
     licence: Rockstar Games
