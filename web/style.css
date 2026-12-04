@@ -402,3 +402,13 @@ button.link:hover { color: var(--accent); }
 
 /* The selected game's logo under the game picker */
 #game-logo { display: block; max-width: 100%; max-height: 64px; margin: 10px auto 0; object-fit: contain; }
+
+/* A save dragged over the page: dropping it anywhere imports it. */
+body.dropping::after {
+  content: "Drop the save to import it";
+  position: fixed; inset: 12px; z-index: 5000;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px dashed var(--accent, #d9a441); border-radius: 12px;
+  background: rgba(16, 18, 22, 0.75); color: #fff; font-size: 1.4rem;
+  pointer-events: none;
+}
