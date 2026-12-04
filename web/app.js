@@ -1252,33 +1252,79 @@ function renderSave() {
       : "Pick your save file to tick off what it shows as done. Nothing is ever unticked.");
   const file = el("input", { type: "file", hidden: true, "aria-label": "Save file", onchange: async (e) => {
     const chosen = e.target.files[0];
-    if (!chosen) return;
-    status.textContent = "Reading the save…";
-    try {
-      const tz = new Date().getTimezoneOffset();
-      const res = await fetch(`${modeUrl()}/sync/save?name=${encodeURIComponent(chosen.name)}&tz=${tz}`, {
-        method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Save-Name": chosen.name }, body: chosen,
-      });
-      if (res.status === 401) { showSignIn(); throw new Error("Please sign in."); }
-      const r = await res.json();
-      if (!res.ok) throw new Error(typeof r.detail === "string" ? r.detail : res.statusText);
-      await reloadProgress();
-      if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
-      renderSidebar();
-      renderProgress();
-      renderMarkers();
-      if (state.view === "checklist") renderChecklists();
-      if (state.view === "history") renderHistory();
-      renderSave();
-      $("#save-status").textContent += r.added.length ? "" : " Nothing new.";
-    } catch (err) {
-      status.textContent = `Import failed: ${err.message}`;
-    }
     e.target.value = "";
+    if (chosen) await uploadSave(chosen);
   } });
-  const browse = el("button", { type: "button", class: "primary", onclick: () => file.click() }, "Upload save file…");
-  body.replaceChildren(file, el("div", { class: "buttons" }, browse), status, (last && tickedList(last.ticked)) || "");
+  const browse = el("button", { type: "button", class: "primary", onclick: () => pickSave(file) }, "Upload save file…");
+  body.replaceChildren(file, el("div", { class: "buttons" }, browse), status, (last && tickedList(last.ticked)) || "",
+    state.save.problem ? "" : el("p", { class: "hint" }, "Or drop a save anywhere on the page."));
 }
+
+// Chrome and Edge's file picker reopens in the folder last used for the same id, so the
+// game's save folder is one click away after the first upload; other browsers use the input.
+async function pickSave(input) {
+  if (!window.showOpenFilePicker) return input.click();
+  let handle;
+  try {
+    [handle] = await window.showOpenFilePicker({ id: "cairn-save" });
+  } catch (err) {
+    if (err.name !== "AbortError") input.click();  // AbortError: the player cancelled
+    return;
+  }
+  await uploadSave(await handle.getFile());
+}
+
+async function uploadSave(chosen) {
+  const status = $("#save-status");
+  status.textContent = "Reading the save…";
+  try {
+    const tz = new Date().getTimezoneOffset();
+    const res = await fetch(`${modeUrl()}/sync/save?name=${encodeURIComponent(chosen.name)}&tz=${tz}`, {
+      method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Save-Name": chosen.name }, body: chosen,
+    });
+    if (res.status === 401) { showSignIn(); throw new Error("Please sign in."); }
+    const r = await res.json();
+    if (!res.ok) throw new Error(typeof r.detail === "string" ? r.detail : res.statusText);
+    await reloadProgress();
+    if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
+    renderSidebar();
+    renderProgress();
+    renderMarkers();
+    if (state.view === "checklist") renderChecklists();
+    if (state.view === "history") renderHistory();
+    renderSave();
+    $("#save-status").textContent += r.added.length ? "" : " Nothing new.";
+  } catch (err) {
+    $("#save-status").textContent = `Import failed: ${err.message}`;
+  }
+}
+
+// Dropping a file anywhere on the page imports it as a save, when this mode reads saves.
+function savesDropped(e) {
+  return state.save && state.save.available && !state.save.problem && e.dataTransfer && [...e.dataTransfer.types].includes("Files");
+}
+let dragDepth = 0;
+document.addEventListener("dragenter", (e) => {
+  if (!savesDropped(e)) return;
+  dragDepth++;
+  document.body.classList.add("dropping");
+});
+document.addEventListener("dragleave", () => {
+  if (dragDepth && !--dragDepth) document.body.classList.remove("dropping");
+});
+document.addEventListener("dragover", (e) => {
+  if (!savesDropped(e)) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "copy";
+});
+document.addEventListener("drop", (e) => {
+  dragDepth = 0;
+  document.body.classList.remove("dropping");
+  if (!savesDropped(e)) return;
+  e.preventDefault();
+  const chosen = e.dataTransfer.files[0];
+  if (chosen) uploadSave(chosen);
+});
 
 // What a save import or Steam sync ticked: a list under its status line, by checklist or
 // map category. A pin opens on the map; a checklist entry opens its list.

@@ -104,7 +104,7 @@ Progress is kept per profile, game and mode (`?profile=name` on the progress API
 
 ## Save files
 
-Some games can read progress straight from a save file. Pick the file in the **Save file** panel and Cairn ticks off everything the save shows as done. Like Steam sync, it only ever adds ticks, and it never re-ticks something you unticked (ADR 0003). The file is read and thrown away, not stored.
+Some games can read progress straight from a save file. Pick the file in the **Save file** panel, or drop it anywhere on the page, and Cairn ticks off everything the save shows as done. Like Steam sync, it only ever adds ticks, and it never re-ticks something you unticked (ADR 0003). The file is read and thrown away, not stored. In Chrome and Edge the picker reopens in the folder you last picked a save from.
 
 **Red Dead Redemption (PC).** Saves are `RDR2SAVE<n>.SAV` in `Documents\Rockstar Games\Red Dead Redemption\Profiles\<id>\` (`RDR2EXTRAS.SAV` holds cheats, not progress). Story missions, Strangers and all Undead Nightmare missions are read. If you build the local RDRMap map (below), its treasure hunts, gang hideouts, bounties, outfit scraps, cemeteries and towns are ticked from saves too. The saves are encrypted with a key built into the game, which Cairn does not distribute. Set `CAIRN_RDR1_SAVE_KEY` to it, then check it against one of your saves:
 
