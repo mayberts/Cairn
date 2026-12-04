@@ -250,13 +250,13 @@ jeanropke's [RDRMap](https://jeanropke.github.io/RDRMap/) has RDR1 markers and m
 uv run --with pillow python tools/import_jeanropke_rdr1.py /path/to/cairn-data/packs --cache /tmp/rdrmap-cache
 ```
 
-In the Docker container the tools are at `/app/tools` and the packs at `/data/packs`. The tiles need Pillow, which the image doesn't include: `docker exec cairn pip install pillow` first (it lasts until the container is recreated), or add `--tiles-zoom 0`:
+In the Docker container the tools are at `/app/tools` and the packs at `/data/packs`. Making the map images needs Pillow, which the image doesn't include: the first time, `docker exec cairn pip install pillow` first (it lasts until the container is recreated). Re-runs keep the images already there, so they don't need it (`--retile` downloads them again). Without Pillow the importer stops before changing anything:
 
 ```bash
 docker exec cairn python tools/import_jeanropke_rdr1.py /data/packs --cache /tmp/rdrmap-cache
 ```
 
-Point it at the `packs` folder of your data volume, or build elsewhere and copy the resulting `rdr1` folder over `packs/rdr1` there, then restart Cairn. Saved progress is in the database and is not affected. Do not commit or publish the output. `--tiles-zoom 13` gives a sharper (7152×5364) map; `--tiles-zoom 0` skips the tiles.
+Point it at the `packs` folder of your data volume, or build elsewhere and copy the resulting `rdr1` folder over `packs/rdr1` there, then restart Cairn. Saved progress is in the database and is not affected. Do not commit or publish the output. `--tiles-zoom 13` gives a sharper (7152×5364) map (with `--retile` if you already have images); `--tiles-zoom 0` skips the tiles.
 
 When a later Cairn update changes the bundled RDR1 pack, Cairn keeps your copy (and logs it as kept); re-run the importer to pick up the changes. The map it builds has icon pins when zoomed in and distances in "What's left near here" (one map pixel is one game metre); a map built before those were added gets them when you re-run it. Treasure pins and the Treasure Hunter challenge ranks share their save links, so one import ticks both.
 

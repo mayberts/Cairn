@@ -1,7 +1,7 @@
 """Build a local-only Red Dead Redemption pack with jeanropke's RDRMap markers.
 
 Usage:
-    uv run python tools/import_jeanropke_rdr1.py PACKS_DIR [--tiles-zoom 12] [--cache DIR]
+    uv run python tools/import_jeanropke_rdr1.py PACKS_DIR [--tiles-zoom 12] [--retile] [--cache DIR]
         [--base packs/rdr1]
 
 Writes a complete `rdr1` game pack to PACKS_DIR/rdr1: the bundled pack (--base) plus
@@ -18,8 +18,10 @@ docs/research/rdr1-map-sources.md.
 --tiles-zoom Z downloads the map tiles at zoom Z (8-13; 12 gives a 3576x2682
 image, 13 the full 7152x5364) once and stitches them into
 assets/maps/rdr1-{base,undead}.jpg, so the server never loads them from the
-CDN. That step needs Pillow: `uv run --with pillow python tools/...`.
---tiles-zoom 0 skips it; then put your own images of the same area at those paths.
+CDN. That step needs Pillow: `uv run --with pillow python tools/...` (the Docker image
+doesn't have it). Images already there are kept, so a re-run doesn't download them again;
+--retile downloads them anyway. --tiles-zoom 0 skips tiles; then put your own images of
+the same area at those paths.
 
 --cache DIR keeps the downloaded data files (and reads them from there if
 present), so a re-run works offline.
@@ -249,6 +251,7 @@ def main() -> None:
     bundled = Path(os.environ.get("CAIRN_SEED_PACKS_DIR") or Path(__file__).resolve().parent.parent / "packs")
     ap.add_argument("--base", type=Path, default=bundled / "rdr1")
     ap.add_argument("--tiles-zoom", type=int, default=12, help="8-13, or 0 to skip tiles")
+    ap.add_argument("--retile", action="store_true", help="download the tiles even if the map images exist")
     ap.add_argument("--cache", type=Path)
     args = ap.parse_args()
     if args.tiles_zoom and not 8 <= args.tiles_zoom <= NATIVE_ZOOM:
@@ -256,6 +259,14 @@ def main() -> None:
     args.out = args.packs_dir / "rdr1"
     if args.out.resolve() == args.base.resolve():
         sys.exit("PACKS_DIR must not be the repo's packs/: this output is for your data volume only")
+    images = {m: args.out / "assets" / "maps" / f"rdr1-{m}.jpg" for m in MAPS}
+    tiles = [m for m, img in images.items() if args.tiles_zoom and (args.retile or not img.is_file())]
+    if tiles:
+        try:  # checked before anything is written, so a missing Pillow changes nothing
+            import PIL  # noqa: F401
+        except ImportError:
+            sys.exit("Making the map images needs Pillow, which isn't installed here (the Docker image doesn't "
+                     "have it). Run with `uv run --with pillow`, or pass --tiles-zoom 0 to skip the images.")
 
     data = build_markers(args.cache)
     if args.out.exists():
@@ -305,7 +316,10 @@ def main() -> None:
 
     if args.tiles_zoom:
         for rdr_mode in MAPS:
-            stitch(rdr_mode, args.tiles_zoom, args.out / "assets" / "maps" / f"rdr1-{rdr_mode}.jpg")
+            if rdr_mode in tiles:
+                stitch(rdr_mode, args.tiles_zoom, images[rdr_mode])
+            else:
+                print(f"  {images[rdr_mode]}: kept (--retile downloads it again)")
     else:
         print("  no tiles: add assets/maps/rdr1-base.jpg and rdr1-undead.jpg yourself")
     print(f"Done: {args.out}. If that is not your data volume, copy it over packs/rdr1 there. Restart Cairn.")

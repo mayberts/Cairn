@@ -1214,6 +1214,26 @@ def test_jeanropke_rdr1_importer_builds_a_loadable_local_pack(tmp_path, monkeypa
     # The bundled checklists come along.
     assert (out / "rdr1" / "story" / "checklists" / "story.yaml").is_file()
 
+    # Map images: without Pillow (as in the Docker image) a run that would need them stops
+    # before changing anything; one that has them keeps them and doesn't need Pillow.
+    monkeypatch.setitem(sys.modules, "PIL", None)  # import PIL fails
+    marker_file = out / "rdr1" / "story" / "markers" / "treasures.yaml"
+    marker_file.write_text("[]\n")
+    monkeypatch.setattr(sys, "argv", ["x", str(out), "--cache", str(cache)])
+    with pytest.raises(SystemExit, match="needs Pillow"):
+        tool.main()
+    assert marker_file.read_text() == "[]\n"
+    maps = out / "rdr1" / "assets" / "maps"
+    maps.mkdir(parents=True)
+    for m in ("base", "undead"):
+        (maps / f"rdr1-{m}.jpg").write_bytes(b"jpeg")
+    monkeypatch.setattr(tool, "stitch", lambda *a: pytest.fail("kept images must not be downloaded again"))
+    tool.main()
+    assert (maps / "rdr1-base.jpg").read_bytes() == b"jpeg" and marker_file.read_text() != "[]\n"
+    monkeypatch.setattr(sys, "argv", ["x", str(out), "--cache", str(cache), "--retile"])
+    with pytest.raises(SystemExit, match="needs Pillow"):
+        tool.main()
+
 
 # ---- save import (ADR 0003: only adds done marks) ----
 
