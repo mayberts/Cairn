@@ -1,0 +1,144 @@
+# The requirements for 100% completion (in game: Progress > Total Completion), adapted from
+# the Red Dead Wiki page "100% Completion (RDR2)" (revision 474433), CC BY-SA:
+# https://reddead.fandom.com/wiki/100%25_Completion_(RDR2)
+# This file is shared under the same licence. See docs/research/rdr2-completion.md.
+# Entries with `needs` are done once enough of what they count is done; the rest are ticked
+# by hand (or from a save, where they name a mission).
+name: 100% completion
+group: Story
+order: 5
+sections:
+- id: missions
+  name: Missions and events
+  items:
+  - id: story
+    name: Finish the story (all 107 required missions)
+    needs: {of: ['check:story/american-venom']}
+  - id: strangers
+    name: Complete any 10 Stranger mission strands
+    notes: A strand counts once its last part is done.
+    links: ['https://reddead.fandom.com/wiki/Strangers']
+  - id: bounties
+    name: Complete any 5 bounty hunting missions
+    links: ['https://reddead.fandom.com/wiki/Bounty_Hunting']
+  - id: random-encounters
+    name: Complete 25 random encounters
+    links: ['https://reddead.fandom.com/wiki/Random_encounters/Red_Dead_Redemption_2']
+  - id: gang-ambush
+    name: Survive a gang ambush
+  - id: gang-hideouts
+    name: Clear 6 gang hideouts
+    links: ['https://reddead.fandom.com/wiki/Gang_Hideouts']
+- id: collectibles
+  name: Collectibles
+  items:
+  - id: point-of-interest
+    name: Find any point of interest
+    links: ['https://reddead.fandom.com/wiki/Point_of_Interest']
+  - id: graves
+    name: Visit all 9 graves
+    spoiler: ep2
+    needs: {of: 'category:graves'}
+  - id: cigarette-card-set
+    name: Collect one complete set of cigarette cards
+    notes: Hand in a whole set of 12 to finish it.
+    links: ['https://reddead.fandom.com/wiki/Cigarette_Cards']
+  - id: dreamcatchers
+    name: Complete "A Test of Faith" (dreamcatchers)
+    needs: {of: ['check:strangers/a-test-of-faith-i', 'check:strangers/a-test-of-faith-ii']}
+  - id: fish
+    name: Complete "A Fisher of Fish" (legendary fish)
+    needs: {of: ['check:strangers/a-fisher-of-fish-i', 'check:strangers/a-fisher-of-fish-ii']}
+  - id: exotics
+    name: Complete "Duchesses and Other Animals" (exotics)
+    needs:
+      of: ['check:strangers/duchesses-and-other-animals-i', 'check:strangers/duchesses-and-other-animals-ii',
+           'check:strangers/duchesses-and-other-animals-iii', 'check:strangers/duchesses-and-other-animals-iv',
+           'check:strangers/duchesses-and-other-animals-v', 'check:strangers/duchesses-and-other-animals-vi']
+  - id: rock-carvings
+    name: Complete "Geology for Beginners" (rock carvings)
+    needs: {of: ['check:strangers/geology-for-beginners-i', 'check:strangers/geology-for-beginners-ii']}
+  - id: dinosaur-bones
+    name: Complete "A Better World, A New Friend" (dinosaur bones)
+    needs: {of: ['check:strangers/a-better-world-a-new-friend-i', 'check:strangers/a-better-world-a-new-friend-ii']}
+  - id: treasure
+    name: Complete a treasure hunt
+    needs:
+      count: 1
+      of: ['check:treasure/jack-hall-gang-treasure', 'check:treasure/high-stakes-treasure',
+           'check:treasure/poisonous-trail-treasure', 'check:treasure/landmarks-of-riches-treasure',
+           'check:treasure/le-tresor-des-morts-treasure', 'check:treasure/elemental-trail-treasure',
+           'check:treasure/mended-map-treasure', 'check:treasure/sketched-map-treasure']
+  - id: all-dreamcatchers
+    name: Find all 20 dreamcatchers
+    needs: {of: 'category:dreamcatchers'}
+- id: compendium
+  name: Compendium
+  items:
+  - id: animals
+    name: Discover any 50 animal species
+    needs: {of: 'checklist:animals', count: 50}
+  - id: equipment
+    name: Discover any 10 equipment items
+    needs: {of: 'checklist:equipment', count: 10}
+  - id: fish-species
+    name: Discover any 10 fish species
+    needs: {of: 'checklist:fish', count: 10}
+  - id: gangs
+    name: Discover all 6 gangs
+    needs: {of: 'checklist:gangs', count: 6}
+  - id: horses
+    name: Discover any 10 horse breeds
+    needs: {of: 'checklist:horses', count: 10}
+  - id: plants
+    name: Discover any 20 plant species
+    needs: {of: 'checklist:plants', count: 20}
+  - id: weapons
+    name: Discover 48 weapons
+    needs: {of: 'checklist:weapons', count: 48}
+- id: player
+  name: Player
+  items:
+  - id: cores
+    name: Reach level 10 Health, Stamina and Dead Eye
+    notes: Level 8 is the most without challenges; the last two come from the challenge reward sets bought at a trapper.
+  - id: horse-bond
+    name: Reach bonding level 4 with your horse
+  - id: challenges
+    name: Complete all 90 challenges
+    needs: {of: 'checklist:challenges'}
+- id: misc
+  name: Miscellaneous
+  items:
+  - id: shacks
+    name: Investigate any 5 shacks
+    links: ['https://reddead.fandom.com/wiki/Shacks']
+  - id: legendary-animals
+    name: Kill any 5 legendary animals
+    needs: {of: 'category:legendary_animals', count: 5}
+  - id: table-games
+    name: Play each table game at least once
+    notes: Poker, blackjack, dominoes and five finger fillet.
+    links: ['https://reddead.fandom.com/wiki/Gambling']
+  - id: special-characters
+    name: Interact with 5 special characters
+    links: ['https://reddead.fandom.com/wiki/Special_Characters_in_Redemption_2']
+  - id: bath
+    name: Take a bath
+    notes: In a hotel.
+  - id: show
+    name: Watch a show
+  - id: theatre
+    name: Watch a live show at the theatre
+    notes: Théâtre Râleur, Saint Denis.
+  - id: crafting
+    name: Craft a recipe from six different categories
+  - id: home-robbery
+    name: Complete a home robbery
+  - id: shop-robbery
+    name: Complete a shop robbery
+  - id: coach-robbery
+    name: Complete a coach robbery
+  - id: train-robbery
+    name: Complete a train robbery
+    notes: Stealing a can of food from the back of a train counts.

@@ -523,6 +523,74 @@ def test_serves_ui(client):
     ]
 
 
+# ---- needs: entries done by a count ----
+
+GOALS = {
+    "name": "Goals",
+    "sections": [{"id": "all", "name": "All", "items": [
+        {"id": "forager", "name": "Find any 2 forage", "needs": {"of": "category:forage", "count": 2}},
+        {"id": "reader", "name": "Read every note", "needs": {"of": "category:notes"}},
+        {"id": "story", "name": "Finish the story", "needs": {"of": ["check:story/finale"]}},
+        {"id": "half", "name": "Half the story", "needs": {"of": "checklist:story", "count": 2}},
+        {"id": "bath", "name": "Take a bath"},
+    ]}],
+}
+
+
+@pytest.fixture
+def goals(tmp_path):
+    write_game(tmp_path / "packs", checklists={"main": {"story": STORY, "goals": GOALS}})
+    return TestClient(create_app(tmp_path / "packs", tmp_path / "g.db"))
+
+
+def test_needs_entries_are_done_while_their_count_is_met(goals):
+    tick = lambda key, done=True: goals.put(BASE + "/progress", json={"item": key, "done": done}).json()
+    s = tick("marker:forage/leek")
+    assert s["needs"]["check:goals/forager"] == {"have": 1, "want": 2, "ticked": False}
+    assert s["checklists"]["goals"]["done"] == 0
+    s = tick("marker:forage/daffodil")
+    assert s["needs"]["check:goals/forager"]["have"] == 2 and s["checklists"]["goals"]["done"] == 1
+    tick("marker:notes/note-1")
+    tick("check:story/move-in")
+    tick("check:story/twist")
+    done = set(goals.get(BASE + "/progress").json()["done"])
+    assert {"check:goals/forager", "check:goals/reader", "check:goals/half"} <= done
+    assert "check:goals/story" not in done
+    # Worked out each time, not stored: unticking what it counts unticks it again.
+    tick("marker:forage/leek", False)
+    assert "check:goals/forager" not in goals.get(BASE + "/progress").json()["done"]
+    # Ticking by hand still works, and counts while the target isn't met.
+    s = tick("check:goals/story")
+    assert s["needs"]["check:goals/story"] == {"have": 0, "want": 1, "ticked": True}
+    assert "check:goals/story" in goals.get(BASE + "/progress").json()["done"]
+    csv = goals.get(BASE + "/export.csv").text
+    assert "Read every note,yes,," in csv and "Find any 2 forage,no," in csv
+    lists = {cl["id"]: cl for cl in goals.get(BASE).json()["checklists"]}
+    items = {i["id"]: i for i in lists["goals"]["sections"][0]["items"]}
+    assert items["forager"]["needs"] == {"count": 2, "of": 2} and items["bath"]["needs"] is None
+
+
+def test_needs_problems_are_reported(tmp_path):
+    bad = {"sections": [{"id": "s", "items": [
+        {"id": "a", "needs": {"of": "category:landmarks"}},
+        {"id": "b", "needs": {"of": "checklist:nope"}},
+        {"id": "c", "needs": {"of": ["check:story/nope"]}},
+        {"id": "d", "needs": {"of": "category:forage", "count": 4}},
+        {"id": "e", "needs": {"of": ["check:bad/e"]}},
+        {"id": "f", "needs": {"of": ["check:bad/g"]}},
+        {"id": "g", "needs": {"of": "category:notes"}},
+        {"id": "h", "needs": "category:notes"},
+    ]}]}
+    with pytest.raises(PackError) as exc:
+        load_game(write_game(tmp_path, checklists={"main": {"story": STORY, "bad": bad}}))
+    problems = " | ".join(exc.value.problems)
+    for expected in ("a needs: 'of' must be checklist:<id>, category:<tracked category id>",
+                     "b needs: 'of' must be", "c needs unknown item 'check:story/nope'",
+                     "d needs: count must be a whole number from 1 to 2", "e needs itself",
+                     "f needs an entry that has needs itself", "h needs must be a mapping"):
+        assert expected in problems
+
+
 # ---- Steam achievement sync ----
 
 ACHIEVEMENTS = {

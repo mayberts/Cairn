@@ -408,13 +408,24 @@ def check_backup(data: object) -> dict:
     return out
 
 
+def with_needs(mode: Mode, done: set[str]) -> set[str]:
+    """The done set plus every entry whose needs are met ("any 50 animals"). That is
+    worked out each time, never stored, so it follows the entries it counts."""
+    met = {i.key for i in mode.checklist_items().values()
+           if i.needs and sum(1 for k in i.needs[0] if k in done) >= i.needs[1]}
+    return done | met
+
+
 def summarise(mode: Mode, done: set[str]) -> dict:
     """Roll done items up into per-category, per-checklist and overall progress.
 
-    Only tracked categories count. Done keys for items no longer in the
-    pack are ignored rather than deleted, so an item that is removed and
-    later restored keeps its state.
+    `done` is what's stored; entries whose needs are met count as done too. Only
+    tracked categories count. Done keys for items no longer in the pack are ignored
+    rather than deleted, so an item that is removed and later restored keeps its state.
     """
+    needs = {i.key: {"have": sum(1 for k in i.needs[0] if k in done), "want": i.needs[1], "ticked": i.key in done}
+             for i in mode.checklist_items().values() if i.needs}
+    done = with_needs(mode, done)
     per_cat = {}
     total_done = total = 0
     for cat in mode.categories.values():
@@ -443,4 +454,5 @@ def summarise(mode: Mode, done: set[str]) -> dict:
         "percent": round(100 * total_done / total, 1) if total else 0.0,
         "categories": per_cat,
         "checklists": per_list,
+        "needs": needs,
     }

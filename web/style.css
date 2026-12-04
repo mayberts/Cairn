@@ -412,3 +412,7 @@ body.dropping::after {
   background: rgba(16, 18, 22, 0.75); color: #fff; font-size: 1.4rem;
   pointer-events: none;
 }
+
+/* An entry done by a count ("any 50 animals"): how many of what it counts are done. */
+.badge.needs { font-variant-numeric: tabular-nums; }
+.badge.needs.met { color: var(--accent); border-color: var(--accent); }

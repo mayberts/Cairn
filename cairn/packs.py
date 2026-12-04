@@ -154,6 +154,12 @@ class ChecklistItem:
     implies: list[str] = field(default_factory=list)
     # Like a hidden achievement: name and notes are hidden until done.
     secret: bool = False
+    # Done once enough of other entries are: (item keys, how many). The YAML names a
+    # checklist ("checklist:animals"), a map category ("category:graves") or a list of
+    # keys; the loader resolves it to keys. Ticking by hand still works.
+    needs: tuple[list[str], int] | None = None
+    # The YAML's needs, until the loader resolves it once markers are loaded.
+    needs_raw: Any = None
 
     @property
     def key(self) -> str:
@@ -163,6 +169,7 @@ class ChecklistItem:
         return {
             "id": self.id, "key": self.key, "name": self.name, "spoiler": self.spoiler,
             "notes": self.notes, "links": self.links, "steam": self.steam, "save": self.save, "secret": self.secret,
+            "needs": {"count": self.needs[1], "of": len(self.needs[0])} if self.needs else None,
         }
 
 
@@ -579,6 +586,7 @@ def _load_checklist(path: Path, spoiler_ids: list[str], errors: list[str]) -> Ch
                 save=str(it["save"]) if it.get("save") else None,
                 implies=[str(k) for k in it.get("implies") or []],
                 secret=bool(it.get("secret", False)),
+                needs_raw=it.get("needs"),
             ))
         sections.append(ChecklistSection(sec["id"], str(sec.get("name") or sec["id"]), sec_spoiler, items))
     return Checklist(
@@ -587,6 +595,39 @@ def _load_checklist(path: Path, spoiler_ids: list[str], errors: list[str]) -> Ch
         markers=str(raw["markers"]) if raw.get("markers") else None,
         previous_ids=_previous_ids(raw, list_id, errors),
     )
+
+
+def _resolve_needs(mode: "Mode", item: ChecklistItem, tracked: set[str],
+                   errors: list[str]) -> tuple[list[str], int] | None:
+    """An entry's needs ({of, count}) as the item keys it counts and how many of them."""
+    at = f"checklists/{item.checklist}: {item.id} needs"
+    raw = item.needs_raw
+    if not isinstance(raw, dict) or set(raw) - {"of", "count"} or "of" not in raw:
+        errors.append(f"{at} must be a mapping with 'of' and an optional 'count'")
+        return None
+    of = raw["of"]
+    if isinstance(of, list) and of and all(isinstance(k, str) for k in of):
+        keys = list(dict.fromkeys(of))
+        unknown = [k for k in keys if k not in tracked]
+        if unknown:
+            errors.append(f"{at} unknown item {unknown[0]!r}")
+            return None
+    elif isinstance(of, str) and of.startswith("checklist:") and of[10:] in mode.checklists:
+        keys = [i.key for i in mode.checklists[of[10:]].items()]
+    elif isinstance(of, str) and of.startswith("category:") and of[9:] in mode.categories \
+            and mode.categories[of[9:]].tracked:
+        keys = sorted(k for k, m in mode.markers.items() if m.category == of[9:])
+    else:
+        errors.append(f"{at}: 'of' must be checklist:<id>, category:<tracked category id> or a list of item keys")
+        return None
+    if item.key in keys:
+        errors.append(f"{at} itself")
+        return None
+    count = raw.get("count", len(keys))
+    if isinstance(count, bool) or not isinstance(count, int) or not 1 <= count <= len(keys):
+        errors.append(f"{at}: count must be a whole number from 1 to {len(keys)}")
+        return None
+    return keys, count
 
 
 def _previous_ids(raw: dict, list_id: str, errors: list[str]) -> list[str]:
@@ -750,8 +791,15 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                 continue
             mode.markers[marker.key] = marker
 
-    # implies can name markers too, so it is checked once they are loaded.
+    # implies and needs can name markers too, so they are checked once those are loaded.
     tracked = mode.tracked_keys()
+    for item in mode.checklist_items().values():
+        if item.needs_raw is not None:
+            item.needs = _resolve_needs(mode, item, tracked, errors)
+    for item in mode.checklist_items().values():
+        if item.needs and any(mode.checklist_items()[k].needs for k in item.needs[0] if k in mode.checklist_items()):
+            errors.append(f"checklists/{item.checklist}: {item.id} needs an entry that has needs itself")
+            item.needs = None
     for item in mode.checklist_items().values():
         for key in item.implies:
             if key not in tracked or key == item.key:

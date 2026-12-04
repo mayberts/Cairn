@@ -163,11 +163,20 @@ sections:
         save: mission:12       # optional; save-file fact that marks this done when a save is imported
         implies: [check:story/x, marker:graves/grave-01]   # optional; items (entries or markers) certainly done once this is
         secret: true           # optional; like a hidden achievement, name and notes stay hidden until done
+        needs: {of: checklist:animals, count: 50}   # optional; done once 50 of that list's entries are
 ```
 
 `tools/import_steam_achievements.py` generates an achievements checklist from Steam's achievement list.
 
 Sections and entries without a spoiler level are always shown.
+
+**Entries done by a count** (`needs`), for goals such as "discover any 50 animal species".
+`of` names what is counted: `checklist:<id>` (every entry of that checklist), `category:<id>`
+(every marker of a tracked category) or a list of item keys. `count` is how many must be done;
+left out, it is all of them. The entry is done while the count is met, worked out each time and
+never stored, so unticking something it counts can untick it again. The player can still tick it
+by hand, for when the game counts something Cairn hasn't. An entry can't count itself or another
+entry with `needs`.
 
 
 **A checklist that owns a marker category** (`markers: <category id>`). Use it when the map pins
