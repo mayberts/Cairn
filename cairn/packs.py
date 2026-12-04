@@ -89,6 +89,8 @@ class Category:
     # Whether the category is on the map until the player changes it. Dense
     # layers (such as picking spots) can start hidden.
     shown: bool = True
+    # The pin's icon when zoomed in: a name from web/icons.js ("chest", "bone"); none, a plain dot.
+    icon: str | None = None
 
 
 @dataclass
@@ -497,6 +499,8 @@ def _load_categories(raw_list: Any, problems: list[str]) -> dict[str, Category]:
             continue
         if not ID_RE.match(str(cat.id)):
             problems.append(f"invalid category id {cat.id!r}")
+        elif cat.icon is not None and not (isinstance(cat.icon, str) and ID_RE.match(cat.icon)):
+            problems.append(f"category {cat.id!r}: icon must be an icon name such as 'chest'")
         elif cat.id in categories:
             problems.append(f"duplicate category id {cat.id!r}")
         else:

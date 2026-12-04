@@ -9,23 +9,23 @@ variant:
   values: [1, 2, 3, 4, 5, 6]
 
 categories:
-  - {id: fast_travel, name: Fast travel, group: Landmarks, colour: "#9e9e9e", tracked: false}
-  - {id: arrowhead, name: Arrowheads, group: Collector, colour: "#a1887f"}
-  - {id: bottle, name: Antique alcohol bottles, group: Collector, colour: "#8d6e63"}
-  - {id: coin, name: Coins, group: Collector, colour: "#ffd54f"}
-  - {id: egg, name: Bird eggs, group: Collector, colour: "#fff3e0"}
-  - {id: flower, name: American wild flowers, group: Collector, colour: "#f06292"}
-  - {id: fossils_random, name: Random fossils, group: Collector, colour: "#bcaaa4"}
-  - {id: heirlooms, name: Family heirlooms, group: Collector, colour: "#ce93d8"}
-  - {id: jewelry_random, name: Random jewelry, group: Collector, colour: "#80deea"}
-  - {id: ring, name: Lost jewelry - rings, group: Collector, colour: "#4dd0e1"}
-  - {id: earring, name: Lost jewelry - earrings, group: Collector, colour: "#26c6da"}
-  - {id: bracelet, name: Lost jewelry - bracelets, group: Collector, colour: "#00acc1"}
-  - {id: necklace, name: Lost jewelry - necklaces, group: Collector, colour: "#00838f"}
-  - {id: cups, name: Tarot cards - cups, group: Collector, colour: "#e57373"}
-  - {id: pentacles, name: Tarot cards - pentacles, group: Collector, colour: "#ffb74d"}
-  - {id: swords, name: Tarot cards - swords, group: Collector, colour: "#90a4ae"}
-  - {id: wands, name: Tarot cards - wands, group: Collector, colour: "#aed581"}
+  - {id: fast_travel, name: Fast travel, group: Landmarks, colour: "#9e9e9e", tracked: false, icon: signpost}
+  - {id: arrowhead, name: Arrowheads, group: Collector, colour: "#a1887f", icon: arrowhead}
+  - {id: bottle, name: Antique alcohol bottles, group: Collector, colour: "#8d6e63", icon: bottle}
+  - {id: coin, name: Coins, group: Collector, colour: "#ffd54f", icon: coin}
+  - {id: egg, name: Bird eggs, group: Collector, colour: "#fff3e0", icon: egg}
+  - {id: flower, name: American wild flowers, group: Collector, colour: "#f06292", icon: flower}
+  - {id: fossils_random, name: Random fossils, group: Collector, colour: "#bcaaa4", icon: bone}
+  - {id: heirlooms, name: Family heirlooms, group: Collector, colour: "#ce93d8", icon: gem}
+  - {id: jewelry_random, name: Random jewelry, group: Collector, colour: "#80deea", icon: gem}
+  - {id: ring, name: Lost jewelry - rings, group: Collector, colour: "#4dd0e1", icon: ring}
+  - {id: earring, name: Lost jewelry - earrings, group: Collector, colour: "#26c6da", icon: gem}
+  - {id: bracelet, name: Lost jewelry - bracelets, group: Collector, colour: "#00acc1", icon: ring}
+  - {id: necklace, name: Lost jewelry - necklaces, group: Collector, colour: "#00838f", icon: gem}
+  - {id: cups, name: Tarot cards - cups, group: Collector, colour: "#e57373", icon: card}
+  - {id: pentacles, name: Tarot cards - pentacles, group: Collector, colour: "#ffb74d", icon: card}
+  - {id: swords, name: Tarot cards - swords, group: Collector, colour: "#90a4ae", icon: card}
+  - {id: wands, name: Tarot cards - wands, group: Collector, colour: "#aed581", icon: card}
   - {id: random, name: Random spots, group: Collector, colour: "#757575"}
-  - {id: treasure, name: Treasure maps, group: Treasure, colour: "#f2d024"}
-  - {id: legendary_animal, name: Legendary animals, group: Hunting, colour: "#d9534f"}
+  - {id: treasure, name: Treasure maps, group: Treasure, colour: "#f2d024", icon: map}
+  - {id: legendary_animal, name: Legendary animals, group: Hunting, colour: "#d9534f", icon: paw}

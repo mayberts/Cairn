@@ -7,7 +7,7 @@ const CACHE = "cairn-shell-v1";
 // as a map view loads hundreds of them. Progress (/api/…/modes/…) is never cached.
 const TILES = "cairn-tiles-v1";
 const ASSET = /^\/api\/games\/[^/]+\/assets\//;
-const SHELL = ["/", "/style.css", "/app.js", "/vendor/leaflet/leaflet.css", "/vendor/leaflet/leaflet.js",
+const SHELL = ["/", "/style.css", "/icons.js", "/app.js", "/vendor/leaflet/leaflet.css", "/vendor/leaflet/leaflet.js",
   "/icons/cairn.svg", "/icons/logo-mark.svg", "/site.webmanifest"];
 
 self.addEventListener("install", (event) => {

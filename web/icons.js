@@ -1,0 +1,35 @@
+// Map pin icons: 24x24 line drawings, drawn white inside a pin of the category's colour.
+// A pack names one per category (categories[].icon in mode.yaml); a test checks the names
+// packs use are here. Drawn for Cairn; generic shapes, not any game's own art.
+const ICONS = {
+  arrowhead: '<path d="M12 2l6 11-6 3-6-3z"/><path d="M12 16v6M9 22h6"/>',
+  bag: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  bone: '<path d="M7 9.5a2 2 0 1 1 1.5-3.4 2 2 0 1 1 3.4 1.5l6.6 6.6a2 2 0 1 1 1.5 3.4 2 2 0 1 1-3.4 1.5L9 12.5"/>',
+  bottle: '<path d="M9 2h6M10 2v4l-3 4v11h10V10l-3-4V2"/><path d="M7 14h10"/>',
+  camera: '<rect x="3" y="7" width="18" height="13" rx="1.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+  card: '<rect x="6" y="3" width="12" height="18" rx="1.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 17c1-2 6-2 7 0"/>',
+  carving: '<path d="M3 19l4-9 4 3 3-7 7 13z"/><path d="M12 15a2 2 0 1 1 2-2"/>',
+  chest: '<rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 9c0-4 18-4 18 0M3 13h18"/><rect x="10.5" y="12" width="3" height="3.5" rx=".5"/>',
+  cleaver: '<path d="M4 15l10-10 5 5-6 6z"/><path d="M13 16l4 4-2 2-4-4M16.5 8.5h.01"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5"/>',
+  cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+  dreamcatcher: '<circle cx="12" cy="9" r="6"/><path d="M12 3v12M6 9h12M8 5l8 8M16 5l-8 8M9 15l-1 6M15 15l1 6"/>',
+  egg: '<path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/>',
+  envelope: '<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 7l9 7 9-7"/>',
+  fish: '<path d="M2 12c4-6 11-6 15 0-4 6-11 6-15 0z"/><path d="M17 12l5-4v8z"/><circle cx="7" cy="11" r=".6"/>',
+  flower: '<circle cx="12" cy="10" r="2"/><path d="M12 8c-2-6 2-6 0 0M14 10c6-2 6 2 0 0M10 10c-6-2-6 2 0 0M13.5 11.5c3 4 1 6-1.5 1M10.5 11.5c-3 4-1 6 1.5 1M12 13v8"/>',
+  gem: '<path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M12 21L8 9l4-6 4 6z"/>',
+  grave: '<path d="M6 21V10a6 6 0 0 1 12 0v11z"/><path d="M12 8v7M9.5 10.5h5"/><path d="M3 21h18"/>',
+  hanger: '<path d="M12 7a2 2 0 1 1 2-2c0 1.5-2 2-2 3.5L3 16a1 1 0 0 0 .6 2h16.8a1 1 0 0 0 .6-2l-9-7"/>',
+  hook: '<path d="M12 2v13a4 4 0 0 1-8 0v-2l3 2"/><circle cx="12" cy="3" r="1"/>',
+  horseshoe: '<path d="M6 20c-3-5-2-14 6-14s9 9 6 14"/><path d="M6 20h3M15 20h3M7 11h.01M8 8h.01M17 11h.01M16 8h.01"/>',
+  house: '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+  map: '<path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M11 9l4 4M15 9l-4 4"/>',
+  paw: '<ellipse cx="12" cy="16" rx="4.5" ry="3.5"/><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/>',
+  pelt: '<path d="M6 4c-2 4 0 6 2 7-2 3-2 6 0 9h8c2-3 2-6 0-9 2-1 4-3 2-7-3 2-5 2-6 2s-3 0-6-2z"/>',
+  revolver: '<path d="M3 8h15l1-2h2v5h-6l-1 2h-3l-2 7H5l2-7H3z"/>',
+  ring: '<circle cx="12" cy="14" r="6.5"/><path d="M9 6l3-3 3 3-3 2z"/>',
+  scissors: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8 15L19 3M16 15L5 3"/>',
+  signpost: '<path d="M12 3v18M8 21h8"/><path d="M12 5h7l2 2.5-2 2.5h-7M12 12H5l-2 2.5L5 17h7"/>',
+};
+const ICON_DOT = '<circle cx="12" cy="12" r="3.5" fill="#fff"/>';

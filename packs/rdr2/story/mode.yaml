@@ -22,11 +22,13 @@ spoilers:
 categories:
   - id: settlements
     name: Settlements
+    icon: house
     group: Landmarks
     colour: "#9e9e9e"
     tracked: false
   - id: trappers
     name: Trappers
+    icon: pelt
     group: Services
     colour: "#8d6e63"
     tracked: false
@@ -34,6 +36,7 @@ categories:
     description: Buys pelts, including legendary ones, and makes clothing and trinkets from them.
   - id: butchers
     name: Butchers
+    icon: cleaver
     group: Services
     colour: "#b0675c"
     tracked: false
@@ -41,6 +44,7 @@ categories:
     description: Buys carcasses, meat and fish.
   - id: fences
     name: Fences
+    icon: gem
     group: Services
     colour: "#7e6ba8"
     tracked: false
@@ -48,6 +52,7 @@ categories:
     description: Buys stolen valuables and jewellery, and sells crafting recipes.
   - id: general_stores
     name: General stores
+    icon: bag
     group: Services
     colour: "#6f9e6a"
     tracked: false
@@ -55,6 +60,7 @@ categories:
     description: Food, tonics, ammunition and supplies.
   - id: gunsmiths
     name: Gunsmiths
+    icon: revolver
     group: Services
     colour: "#8c8c8c"
     tracked: false
@@ -62,6 +68,7 @@ categories:
     description: Weapons, ammunition and weapon upgrades.
   - id: stables
     name: Stables
+    icon: horseshoe
     group: Services
     colour: "#a98a52"
     tracked: false
@@ -69,6 +76,7 @@ categories:
     description: Buy, sell and look after horses.
   - id: doctors
     name: Doctors
+    icon: cross
     group: Services
     colour: "#c25b5b"
     tracked: false
@@ -76,6 +84,7 @@ categories:
     description: Medicine and tonics.
   - id: post_offices
     name: Post offices
+    icon: envelope
     group: Services
     colour: "#5a8fb0"
     tracked: false
@@ -83,6 +92,7 @@ categories:
     description: Mail, and the catalogue.
   - id: saloons
     name: Saloons
+    icon: bottle
     group: Services
     colour: "#c79542"
     tracked: false
@@ -90,6 +100,7 @@ categories:
     description: Drinks, food and a bath.
   - id: barbers
     name: Barbers
+    icon: scissors
     group: Services
     colour: "#5fa3a0"
     tracked: false
@@ -97,6 +108,7 @@ categories:
     description: Haircuts and shaves.
   - id: tailors
     name: Tailors
+    icon: hanger
     group: Services
     colour: "#a1729b"
     tracked: false
@@ -104,6 +116,7 @@ categories:
     description: Clothing.
   - id: photo_studios
     name: Photo studios
+    icon: camera
     group: Services
     colour: "#7d8d99"
     tracked: false
@@ -111,6 +124,7 @@ categories:
     description: Have a portrait taken.
   - id: bait_and_tackle
     name: Bait and tackle
+    icon: hook
     group: Services
     colour: "#4f9a8a"
     tracked: false
@@ -118,6 +132,7 @@ categories:
     description: Fishing bait, lures and rods.
   - id: dinosaur_bones
     name: Dinosaur bones
+    icon: bone
     group: Collectibles
     colour: "#e0c068"
     expected_total: 30
@@ -125,26 +140,31 @@ categories:
     description: The search starts after the mission "A Test of Faith", where you meet Deborah MacGuiness, an aspiring paleontologist who asks for help finding dinosaur bones.
   - id: dreamcatchers
     name: Dreamcatchers
+    icon: dreamcatcher
     group: Collectibles
     colour: "#b48ade"
     expected_total: 20
   - id: rock_carvings
     name: Rock carvings
+    icon: carving
     group: Collectibles
     colour: "#c98a5a"
     expected_total: 10
   - id: cigarette_cards
     name: Cigarette cards
+    icon: card
     group: Collectibles
     colour: "#6fb3d2"
     expected_total: 144  # 12 sets of 12; the source has 141 distinct cards
   - id: graves
     name: Graves
+    icon: grave
     group: Collectibles
     colour: "#8c8c8c"
     description: Named by number only; the real names are story spoilers. Visit each to earn the Paying Respects achievement. Some appear only later in the story.
   - id: wilderness_chests
     name: Wilderness chests
+    icon: chest
     group: Collectibles
     colour: "#a0703c"
     # From jeanropke/RDOMap langs/en.json (Unlicense).
@@ -154,23 +174,27 @@ categories:
   # step is done; not counted here (see tools/import_rdr2_treasure.py).
   - id: treasure
     name: Treasure hunts
+    icon: map
     group: Collectibles
     colour: "#f2d024"
     tracked: false
   - id: legendary_animals
     name: Legendary animals
+    icon: paw
     group: Hunting
     colour: "#d9534f"
     expected_total: 16
     description: Positions are the in-game map icons, so they mark the area, not the exact spot.
   - id: legendary_fish
     name: Legendary fish
+    icon: fish
     group: Hunting
     colour: "#3fa7a0"
     expected_total: 15
     description: Positions are the in-game map icons, so they mark the area, not the exact spot.
   - id: orchids
     name: Orchids
+    icon: flower
     group: Exotics
     colour: "#e88fd0"
     # Picking spots, many per species; not counted towards progress.
@@ -178,6 +202,7 @@ categories:
     shown: false
   - id: alligator_eggs
     name: Alligator eggs
+    icon: egg
     group: Exotics
     colour: "#9bc46a"
     tracked: false
