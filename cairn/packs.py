@@ -259,9 +259,18 @@ class Mode:
         return str(save.get("format")) if isinstance(save, dict) and save.get("format") else None
 
     def save_items(self) -> dict[str, ChecklistItem | Marker]:
-        """Checklist entries and markers linked to a save-file fact, by fact."""
+        """Checklist entries and markers linked to a save-file fact, by fact. Where an entry
+        and a pin share a fact, the entry; save_links() has both."""
         linked: dict[str, ChecklistItem | Marker] = {m.save: m for m in self.markers.values() if m.save}
         linked.update((i.save, i) for i in self.checklist_items().values() if i.save)
+        return linked
+
+    def save_links(self) -> dict[str, list[ChecklistItem | Marker]]:
+        """Everything a save-file fact ticks: an entry, a pin, or one of each."""
+        linked: dict[str, list[ChecklistItem | Marker]] = {}
+        for x in [*self.checklist_items().values(), *self.markers.values()]:
+            if x.save:
+                linked.setdefault(x.save, []).append(x)
         return linked
 
     def summary(self) -> dict[str, Any]:
@@ -722,6 +731,8 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
     # Cross-checks that need the whole mode loaded.
     tracked = mode.tracked_keys()
     steam_seen: dict[str, str] = {}
+    # A save fact can tick one checklist entry and one map pin (the same thing, listed and on
+    # the map, such as a treasure hunt rank and its pin), but not two of either.
     save_seen: dict[str, str] = {}
     for item in mode.checklist_items().values():
         if item.steam:
@@ -827,13 +838,14 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
         elif cat.tracked:
             errors.append(f"checklists/{checklist.id}: markers: category {checklist.markers!r} must have "
                           "tracked: false (the checklist does the counting)")
+    pin_seen: dict[str, str] = {}
     for marker in mode.markers.values():
         if marker.save:
-            if marker.save in save_seen:
+            if marker.save in pin_seen:
                 errors.append(f"markers/{marker.category}: save fact {marker.save!r} "
-                              f"is on both {save_seen[marker.save]} and {marker.key}")
-            save_seen[marker.save] = marker.key
-    if save_seen and mode.save_format() is None:
+                              f"is on both {pin_seen[marker.save]} and {marker.key}")
+            pin_seen[marker.save] = marker.key
+    if (save_seen or pin_seen) and mode.save_format() is None:
         # Not fatal: a data volume can keep the player's own game.yaml while an update
         # brings save: links. Save import is just off until it's added.
         log.warning("%s/%s: entries have save: but game.yaml has no platforms.save.format;"

@@ -239,6 +239,11 @@ What the site serves (all under `https://jeanropke.github.io/RDRMap/`):
 
 The importer folds RDRMap's categories into about 25 Cairn categories, one per dataset; plants stay one category per species. Collectibles (treasures, gang hideouts, bounties, outfit scraps, weapons, chests, supply boxes, cemeteries, town defense, rescues) count towards progress. Missions, activities, places and plants are landmarks. Story mission starts start hidden because their names are spoilers and markers have no spoiler levels.
 
+### Pin icons and scale (2026-12-04)
+
+- **Icons.** Each category the importer writes has an `icon` from `web/icons.js` (treasure: map, hideouts: tent, bounties: star, cemeteries: grave, and so on), so zoomed-in pins look like RDR2's. A test checks every name exists.
+- **Scale.** One RDRMap pixel is one game metre, so the maps get `metres_per_unit: 1` and "What's left near here" shows distances. Checked by comparing ten towns' RDRMap safehouse and station markers with the same towns' world positions in the trainer teleport list (above, used for calibration only, nothing copied): across the 35 pairs of towns more than 1.5 km apart, world distance divided by pixel distance has a median of 1.001 (0.96–1.04, the spread being the gap between a town's teleport point and its safehouse). The importer's two RDR1 maps are drawn in that one pixel space.
+
 ### Marker notes in the personal-use pack (2026-12-01)
 
 Every marker the importer writes now has a note (3,173 of 3,173).
