@@ -560,6 +560,7 @@ async function toggleFound(marker) {
   }
   if (nowFound) state.found.add(key);
   else state.found.delete(key);
+  applyNeeds();
   map.closePopup();
   refreshMarker(marker);
   renderProgress();
@@ -1163,11 +1164,21 @@ async function toggleItem(item, done) {
   }
   if (done) state.found.add(item.key);
   else state.found.delete(item.key);
+  applyNeeds();
   delete state.sources[item.key];
   if (map) renderMarkers();  // pins of a category this checklist owns
   if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
   renderProgress();
   renderChecklists();
+}
+
+// Entries with needs ("any 50 animals") are done while enough of what they count is,
+// or when ticked by hand; the server's summary says which, after every change.
+function applyNeeds() {
+  for (const [key, n] of Object.entries(state.summary.needs || {})) {
+    if (n.ticked || n.have >= n.want) state.found.add(key);
+    else state.found.delete(key);
+  }
 }
 
 function renderChecklists() {
@@ -1208,10 +1219,13 @@ function renderChecklists() {
             // Like a hidden achievement: keep name and notes back until done.
             const secret = item.secret && !done;
             const source = state.sources[item.key];
+            const needs = (state.summary.needs || {})[item.key];
+            const met = needs && needs.have >= needs.want;
             return el("li", { class: `item${done ? " done" : ""}${secret ? " secret" : ""}`, "data-item": item.key },
-              el("label", {},
-                el("input", { type: "checkbox", checked: done, onchange: (e) => toggleItem(item, e.target.checked) }),
+              el("label", { title: met ? `Done: ${needs.have} of the ${needs.want} needed` : null },
+                el("input", { type: "checkbox", checked: done, disabled: met, onchange: (e) => toggleItem(item, e.target.checked) }),
                 el("span", { class: "item-name" }, secret ? "Hidden achievement" : item.name),
+                needs && needs.want > 1 ? el("span", { class: `badge needs${met ? " met" : ""}` }, `${Math.min(needs.have, needs.want)} / ${needs.want}`) : null,
                 source ? el("span", { class: "badge", title: `Ticked by ${source} sync` }, source) : null),
               item.notes && !secret ? el("p", { class: "notes" }, item.notes) : null,
               links.length ? el("p", { class: "notes" }, links.map((u, i) =>

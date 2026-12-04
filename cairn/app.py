@@ -21,7 +21,7 @@ from starlette.routing import get_route_path
 from pydantic import BaseModel, Field
 
 from .packs import Mode, PackStore, seed_packs, set_aside_legacy_packs
-from .progress import BACKUP_FORMAT, NOTE_MAX, BackupError, ProgressStore, check_backup, summarise
+from .progress import BACKUP_FORMAT, NOTE_MAX, BackupError, ProgressStore, check_backup, summarise, with_needs
 from .auth import (
     SESSION_DAYS, STATE_MINUTES, AuthError, AuthStore, Verifier, ask_steam, login_url, new_state, normalise_origin,
     profile_for,
@@ -435,7 +435,7 @@ def create_app(
         profile = user.profile
         done = progress.done(profile, mode)
         return {
-            "done": sorted(done & mode.tracked_keys()),
+            "done": sorted(with_needs(mode, done) & mode.tracked_keys()),
             "summary": summarise(mode, done),
             "reveal": progress.reveal(profile, mode),
             "sources": progress.sources(profile, mode),
@@ -487,6 +487,7 @@ def create_app(
         mode = get_mode(game_id, mode_id)
         profile = user.profile
         when = {item: (at, source) for item, at, source in progress.history(profile, mode)}
+        met = with_needs(mode, set(when)) - set(when)  # done by their needs, so no date or source
         notes = progress.notes(profile, mode)
         levels = mode.spoiler_ids()
         reveal = progress.reveal(profile, mode)
@@ -494,10 +495,11 @@ def create_app(
 
         def row(key: str, kind: str, group: str, name: str, spoiler: str | None) -> list[str]:
             at, source = when.get(key, ("", ""))
-            if spoiler is not None and spoiler not in shown and not at:
+            if spoiler is not None and spoiler not in shown and not at and key not in met:
                 name = "Hidden entry"
             note = notes.get(key, "") if name != "Hidden entry" else ""
-            return [kind, group, name, "yes" if at else "no", at, source if source != "user" else ("you" if at else ""), note, key]
+            done = bool(at) or key in met
+            return [kind, group, name, "yes" if done else "no", at, source if source != "user" else ("you" if at else ""), note, key]
 
         out = io.StringIO()
         w = csv.writer(out)

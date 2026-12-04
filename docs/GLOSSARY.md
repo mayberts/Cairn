@@ -18,6 +18,7 @@
 | **Checklist** | An ordered list of things to complete, split into sections, such as story missions by chapter or bundles by room. |
 | **Section** | A heading inside a checklist that groups entries, such as a chapter. |
 | **Checklist entry** | A trackable item with no map position, such as a mission. Key: `check:<checklist>/<id>`. |
+| **Needs** | A checklist entry's count of other items ("any 50 animal species"): the entry is done while that many are, or when ticked by hand. Worked out, never stored. |
 | **Spoiler level** | One step in a mode's ordered progression, such as a chapter. Sections and entries can be hidden until it is reached. |
 | **Player note** | Free text a profile adds to an item ("came back at night"), stored per profile with progress and kept by Reset. Not the pack's own `notes` field, which every player sees. |
 | **Reveal level** | The furthest spoiler level a profile has chosen to see, or reached by completing an entry. |
