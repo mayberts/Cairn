@@ -121,7 +121,10 @@ categories:
     expected_total: 30         # optional; counts markers not yet placed
     description: ""            # optional; shown in the category's marker popups
     shown: true                # optional; false starts the layer hidden on the map
+    icon: bone                 # optional; the map pin's icon, a name from web/icons.js
 ```
+
+Zoomed in (from two levels short of the map's closest zoom), markers are map pins in the category's colour with its icon, pointing at the spot; further out they are dots. A category without an `icon` gets pins with a plain dot. The icons are generic line drawings (`web/icons.js`: bag, bone, card, chest, fish, …); add a new one there, and a test checks every icon a pack names exists.
 
 ## markers/<category-id>.yaml
 

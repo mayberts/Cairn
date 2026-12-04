@@ -148,6 +148,7 @@ function setupMap() {
   map.on("dragstart", () => nearestVisited.clear());
   nearbyPanel = null;
   map.on("moveend", renderNearby);
+  map.on("zoomend moveend", onMapMoved);
   if (nearbyOpen()) openNearby();
 }
 
@@ -191,10 +192,7 @@ function goToNearestUnfound() {
     return;
   }
   nearestVisited.add(marker.key);
-  map.closePopup();
-  map.setView([marker.lat, marker.lng], Math.max(map.getZoom(), map.getMaxZoom() - 2));
-  const layer = state.layers.get(marker.key);
-  if (layer) layer.openPopup();
+  openMarker(marker);
 }
 
 function nearestControl() {
@@ -288,7 +286,7 @@ function renderNearby() {
   }
   box.replaceChildren(head, el("ol", {}, ...rows.map(({ marker, dLat, dLng, d }) => {
     const cat = state.categories.get(marker.category);
-    const where = [nearbyDistance(d), d > 1e-9 ? nearbyBearing(dLat, dLng) : "here"].filter(Boolean).join(" ");
+    const where = d < 1e-6 ? "here" : [nearbyDistance(d), nearbyBearing(dLat, dLng)].filter(Boolean).join(" ");
     // After the click is done: the list is redrawn, and Leaflet would take a click on a button no
     // longer in the panel for a click on the map, which closes the marker's popup.
     return el("li", {}, el("button", { type: "button", onclick: () => setTimeout(() => goToNearby(marker)) },
@@ -306,10 +304,7 @@ function goToNearby(marker) {
     renderSidebar();
     renderMarkers();
   }
-  map.closePopup();
-  map.setView([marker.lat, marker.lng], Math.max(map.getZoom(), map.getMaxZoom() - 2));
-  const layer = state.layers.get(marker.key);
-  if (layer) layer.openPopup();
+  openMarker(marker);
 }
 
 // ---------- each game's look ----------
@@ -409,6 +404,72 @@ function markerStyle(marker) {
   };
 }
 
+// Zoomed in, markers are map pins with their category's icon, the point on the spot; further
+// out they are dots, where pins would pile up. Pins are page elements, so only those near the
+// view are made (syncMarkers); dots are drawn on one canvas, all of them.
+const PIN_W = 26, PIN_H = 34, LANDMARK_PIN_W = 22, LANDMARK_PIN_H = 29;
+
+function pinZoom() { return map.getMaxZoom() - 2; }
+
+function pinIcon(marker) {
+  const cat = state.categories.get(marker.category);
+  const found = state.found.has(doneKey(marker));
+  const [w, h] = cat.tracked ? [PIN_W, PIN_H] : [LANDMARK_PIN_W, LANDMARK_PIN_H];
+  const art = (cat.icon && ICONS[cat.icon]) || ICON_DOT;
+  const html = `<svg class="pin${found ? " found" : ""}" viewBox="0 0 32 42" aria-hidden="true">`
+    + `<path d="M16 41C16 41 3 26 3 16a13 13 0 0 1 26 0c0 10-13 25-13 25z" fill="${cat.colour}" stroke="#111" stroke-width="1.5"/>`
+    + `<g transform="translate(7 7) scale(.75)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${art}</g></svg>`;
+  return L.divIcon({ className: "pin-icon", html, iconSize: [w, h], iconAnchor: [w / 2, h], popupAnchor: [0, -h + 2], tooltipAnchor: [0, -h] });
+}
+
+function makeLayer(marker) {
+  const at = [marker.lat, marker.lng];
+  const layer = state.pinned
+    ? L.marker(at, { icon: pinIcon(marker), riseOnHover: true, keyboard: false })
+    : L.circleMarker(at, markerStyle(marker));
+  layer.bindTooltip(marker.name, state.pinned ? { direction: "top" } : { direction: "top", offset: [0, -6] });
+  layer.bindPopup(() => popupFor(marker), { maxWidth: 320 });
+  layer.addTo(markerLayer);
+  state.layers.set(marker.key, layer);
+  return layer;
+}
+
+// The marker's layer, made if it is shown but not near the view yet.
+function layerFor(marker) {
+  return state.layers.get(marker.key) || (isShown(marker) ? makeLayer(marker) : null);
+}
+
+// Pins: add those near the view, drop those far from it (never one with its popup open).
+function syncMarkers() {
+  const near = state.pinned ? map.getBounds().pad(0.5) : null;
+  const want = new Set();
+  for (const marker of state.pack.markers) {
+    if (!isShown(marker) || (near && !near.contains([marker.lat, marker.lng]))) continue;
+    want.add(marker.key);
+    if (!state.layers.has(marker.key)) makeLayer(marker);
+  }
+  for (const [key, layer] of state.layers) {
+    if (!want.has(key) && !layer.isPopupOpen()) {
+      markerLayer.removeLayer(layer);
+      state.layers.delete(key);
+    }
+  }
+}
+
+function onMapMoved() {
+  if (!map) return;
+  if ((map.getZoom() >= pinZoom()) !== state.pinned) renderMarkers();  // crossed between dots and pins
+  else if (state.pinned) syncMarkers();
+}
+
+// Go to a marker and open it.
+function openMarker(marker) {
+  map.closePopup();
+  map.setView([marker.lat, marker.lng], Math.max(map.getZoom(), map.getMaxZoom() - 2));
+  const layer = layerFor(marker);
+  if (layer) layer.openPopup();
+}
+
 function isShown(marker) {
   if (marker.map !== state.mapId) return false;
   if (!state.visible.has(marker.category)) return false;
@@ -419,15 +480,16 @@ function isShown(marker) {
 
 function renderMarkers() {
   if (!map) return;
+  // A popup open now (say, one just opened before the zoom crossed into pins) stays open.
+  const open = [...state.layers].find(([, layer]) => layer.isPopupOpen());
   markerLayer.clearLayers();
   state.layers.clear();
-  for (const marker of state.pack.markers) {
-    if (!isShown(marker)) continue;
-    const layer = L.circleMarker([marker.lat, marker.lng], markerStyle(marker));
-    layer.bindTooltip(marker.name, { direction: "top", offset: [0, -6] });
-    layer.bindPopup(() => popupFor(marker), { maxWidth: 320 });
-    layer.addTo(markerLayer);
-    state.layers.set(marker.key, layer);
+  state.pinned = map.getZoom() >= pinZoom();
+  syncMarkers();
+  if (open) {
+    const marker = state.pack.markers.find((m) => m.key === open[0]);
+    const layer = marker && layerFor(marker);
+    if (layer) layer.openPopup();
   }
   renderNearby();
 }
@@ -441,7 +503,8 @@ function refreshMarker(marker) {
     }
     return;
   }
-  if (layer) layer.setStyle(markerStyle(marker));
+  if (layer && state.pinned) layer.setIcon(pinIcon(marker));
+  else if (layer) layer.setStyle(markerStyle(marker));
   else renderMarkers();
 }
 
@@ -1410,11 +1473,7 @@ function showMarker(marker) {
     $("#map-select").dispatchEvent(new Event("change"));
   }
   document.body.classList.remove("sidebar-open");
-  setTimeout(() => {
-    map.setView([marker.lat, marker.lng], Math.max(map.getZoom(), map.getMaxZoom() - 2));
-    const layer = state.layers.get(marker.key);
-    if (layer) layer.openPopup();
-  }, 50);
+  setTimeout(() => openMarker(marker), 50);
 }
 
 // ---------- backup ----------

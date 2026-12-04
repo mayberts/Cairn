@@ -1595,8 +1595,8 @@ def test_owned_marker_category_must_not_be_counted(tmp_path):
     shutil.copytree(REPO_PACKS / "rdr2", packs / "rdr2")
     mode_file = packs / "rdr2" / "story" / "mode.yaml"
     mode_file.write_text(mode_file.read_text().replace(
-        "  - id: treasure\n    name: Treasure hunts\n    group: Collectibles\n    colour: \"#f2d024\"\n    tracked: false",
-        "  - id: treasure\n    name: Treasure hunts\n    group: Collectibles\n    colour: \"#f2d024\"\n    tracked: true"))
+        "  - id: treasure\n    name: Treasure hunts\n    icon: map\n    group: Collectibles\n    colour: \"#f2d024\"\n    tracked: false",
+        "  - id: treasure\n    name: Treasure hunts\n    icon: map\n    group: Collectibles\n    colour: \"#f2d024\"\n    tracked: true"))
     with pytest.raises(PackError, match="must have tracked: false"):
         load_game(packs / "rdr2")
 
@@ -1985,3 +1985,21 @@ def test_map_scale_is_optional_and_checked(tmp_path):
     game = {**GAME, "maps": [{**GAME["maps"][0], "metres_per_unit": 0}, *GAME["maps"][1:]]}
     with pytest.raises(PackError, match="metres_per_unit must be a positive number"):
         load(write_game(tmp_path / "b", game=game))
+
+
+def test_category_icons_are_checked_and_exist(tmp_path):
+    """A category may name a pin icon; every icon a pack names is drawn in web/icons.js."""
+    import re
+
+    from cairn.packs import PackError, load_game as load
+
+    drawn = set(re.findall(r"^  ([a-z0-9_-]+): '", (REPO_PACKS.parent / "web" / "icons.js").read_text(), re.M))
+    used = {}
+    for game_dir in sorted(p for p in REPO_PACKS.iterdir() if (p / "game.yaml").exists()):
+        for mode in load(game_dir).modes.values():
+            used.update({f"{game_dir.name}/{mode.id}/{c.id}": c.icon for c in mode.categories.values() if c.icon})
+    assert used and set(used.values()) <= drawn, set(used.values()) - drawn
+    assert used["rdr2/story/wilderness_chests"] == "chest"
+    mode = {**MODE, "categories": [{**MODE["categories"][0], "icon": "Not An Icon"}, *MODE["categories"][1:]]}
+    with pytest.raises(PackError, match="icon must be an icon name"):
+        load(write_game(tmp_path / "a", modes={"main": (mode, MARKERS)}))

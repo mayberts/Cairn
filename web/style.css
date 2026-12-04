@@ -298,6 +298,11 @@ button.link {
 }
 button.link:hover { color: var(--accent); }
 
+/* Map pins (zoomed in) */
+.pin-icon { background: none; border: 0; }
+.pin { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px #0009); }
+.pin.found { opacity: .35; }
+
 .nearest-control a {
   font-size: 18px;
   line-height: 30px;
