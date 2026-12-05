@@ -1579,7 +1579,7 @@ def test_rdr2_collectable_markers_name_their_game_entries():
     for m in mode.markers.values():
         by_cat.setdefault(m.category, []).append(m)
     linked = {cat: sum(1 for m in ms if m.save) for cat, ms in by_cat.items()}
-    assert linked["cigarette_cards"] == 141 and linked["dinosaur_bones"] == 30
+    assert linked["cigarette_cards"] == 143 and linked["dinosaur_bones"] == 30
     assert linked["rock_carvings"] == 10 and linked["wilderness_chests"] == 82 and linked["orchids"] == 130
     assert linked["graves"] == 9
     assert linked["dreamcatchers"] == 20
@@ -1587,6 +1587,10 @@ def test_rdr2_collectable_markers_name_their_game_entries():
     assert all(m.save.startswith("flag:0x") for m in by_cat["graves"])
     assert mode.save_items()["found:bone_00"].id == "bone-01"
     assert mode.save_items()["found:0x91377ff2"].id == "famous-gunslingers-outlaws-08"
+    # The source's duplicate "Gunslingers #12" by Valentine is #1 (confirmed by a player's save).
+    gun1 = mode.markers["marker:cigarette_cards/famous-gunslingers-outlaws-01"]
+    assert gun1.save == "found:0xd6931dd1" and "Valentine" in gun1.notes
+    assert not any("unconfirmed" in m.id for m in by_cat["cigarette_cards"])
 
 
 def test_marker_save_links_reach_edited_marker_files(tmp_path):

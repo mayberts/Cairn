@@ -2,8 +2,9 @@
 # (commit 4d7b1b9529958421dcdf72d773847d806b2827cd), Apache-2.0. Re-running the importer overwrites this file;
 # markers added in the app are kept in a running Cairn's data volume.
 # Positions converted from in-game world coordinates (see the importer).
-# Listed twice (second entry kept as unconfirmed): Famous Gunslingers & Outlaws #12, Fauna of North America #10.
-# Not in the source: Fairest Flowers & Gems of Beauty #1, Famous Gunslingers & Outlaws #1, Flora of North America #10.
+# Listed twice in the source, second entry moved to the card it is (CARD_DUPLICATES): famous-gunslingers-outlaws-12 -> Famous Gunslingers & Outlaws #1, fauna-of-north-america-10 -> Flora of North America #10.
+# Listed twice (second entry kept as unconfirmed): none.
+# Not in the source: Fairest Flowers & Gems of Beauty #1.
 # Notes adapted from the Red Dead Wiki (card set pages Amazing Inventions (467036), Artists, Writers, & Poets (467030), Famous Gunslingers (466861), Fauna of America (467031), Flora of America (467040), Gems of Beauty (467028), Horses (467035), Marvels of Travel (467039), Prominent Americans (466863), Stars of the Stage (474201), Vistas of America (467037), World Champions (467032)), CC BY-SA; this file is shared under
 # the same licence (positions: as above). Added by tools/import_rdr2_story_notes.py.
 - id: amazing-inventions-01
@@ -322,6 +323,12 @@
   save: found:0x8f98f176
   notes: 'Pauline Henderson. Bacchus Station, New Hanover: On a crate at the north end of the station.'
   links: ['https://reddead.fandom.com/wiki/Gems_of_Beauty_Card_Set']
+- id: famous-gunslingers-outlaws-01
+  name: 'Famous Gunslingers & Outlaws #1'
+  pos: [-50.9007, 107.6901]
+  save: found:0xd6931dd1
+  notes: 'Frank Heck. Valentine, New Hanover: On a gravestone to the northeast.'
+  links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
 - id: famous-gunslingers-outlaws-02
   name: 'Famous Gunslingers & Outlaws #2'
   pos: [-44.462, 111.0373]
@@ -399,12 +406,6 @@
   notes: 'Bart Love. Hanging Dog Ranch, West Elizabeth: On a combined wall-shelf next to the couch inside
     the house.'
   links: ['https://reddead.fandom.com/wiki/Famous_Gunslingers_Card_Set']
-- id: famous-gunslingers-outlaws-12-unconfirmed
-  name: 'Famous Gunslingers & Outlaws #12? (unconfirmed)'
-  pos: [-50.9007, 107.6901]
-  notes: 'The source lists this card number twice, at different places, so this entry is probably a different
-    card. Cards missing from the source: Fairest Flowers & Gems of Beauty #1, Famous Gunslingers & Outlaws
-    #1, Flora of North America #10. Check in-game.'
 - id: fauna-of-north-america-01
   name: 'Fauna of North America #1'
   pos: [-56.2393, 74.5197]
@@ -468,12 +469,6 @@
   save: found:0xe39be9c7
   notes: 'Pheasant. Clingman, New Hanover: Atop the tree platform southeast of the tower.'
   links: ['https://reddead.fandom.com/wiki/Fauna_of_America_Card_Set']
-- id: fauna-of-north-america-10-unconfirmed
-  name: 'Fauna of North America #10? (unconfirmed)'
-  pos: [-82.8117, 139.6815]
-  notes: 'The source lists this card number twice, at different places, so this entry is probably a different
-    card. Cards missing from the source: Fairest Flowers & Gems of Beauty #1, Famous Gunslingers & Outlaws
-    #1, Flora of North America #10. Check in-game.'
 - id: fauna-of-north-america-11
   name: 'Fauna of North America #11'
   pos: [-48.3176, 114.6788]
@@ -550,6 +545,13 @@
   save: found:0x2304b46c
   notes: 'Coastal Redwood. Strawberry, West Elizabeth: On the table in back of the house to the southeast.
     Only acquired after accepting the mission "Smoking and Other Hobbies".'
+  links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
+- id: flora-of-north-america-10
+  name: 'Flora of North America #10'
+  pos: [-82.8117, 139.6815]
+  save: found:0xd81a9dcf
+  notes: 'Horse Crippler Cactus. Caliga Hall, Lemoyne: On the workbench in the lean-to near the northwest
+    pier.'
   links: ['https://reddead.fandom.com/wiki/Flora_of_America_Card_Set']
 - id: flora-of-north-america-11
   name: 'Flora of North America #11'
