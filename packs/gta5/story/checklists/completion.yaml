@@ -2,9 +2,9 @@
 # "100% Completion in GTA V" (revision 2083320), CC BY-SA:
 # https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V
 # This file is shared under the same licence. See docs/research/gta5-sources.md.
-# Entries with `needs` are done once enough of what they count is done: the collectible
-# checklists (letter scraps, spaceship parts, stunt jumps), or the Steam achievement that
-# covers them ("Close Shave"). The rest are ticked by hand.
+# Entries with `needs` are done once enough of what they count is done: the collectible and
+# stunt checklists (letter scraps, spaceship parts, stunt jumps, Under the Bridge, Knife
+# Flights, store hold-ups). The rest are ticked by hand.
 name: 100% completion
 group: Story
 order: 5
@@ -247,20 +247,17 @@ sections:
     notes: One is enough.
     links:
     - https://gta.fandom.com/wiki/Robberies
+    needs: {of: 'checklist:store-robberies', count: 1}
   - id: under-the-bridge
     name: Complete 25 of the 50 Under the Bridge flights
     links:
     - https://gta.fandom.com/wiki/Under_the_Bridge
-    needs:
-      of:
-      - check:achievements/ach29
+    needs: {of: 'checklist:under-the-bridge', count: 25}
   - id: knife-flights
     name: Complete 8 of the 15 Knife Flights
     links:
     - https://gta.fandom.com/wiki/Knife_Flights
-    needs:
-      of:
-      - check:achievements/ach29
+    needs: {of: 'checklist:knife-flights', count: 8}
   - id: stunt-jumps
     name: Complete 25 of the 50 stunt jumps
     links:

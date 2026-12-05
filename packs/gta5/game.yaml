@@ -18,13 +18,40 @@ sources:
   - name: GTA Wiki (Epsilon tract, nuclear waste, submarine piece and peyote plant locations)
     url: https://gta.fandom.com/wiki/Epsilon_Tract
     licence: CC BY-SA
+  - name: GTA Wiki interactive maps (pin positions; calibrated onto Rockstar's map, see docs/research/gta5-sources.md)
+    url: https://gta.fandom.com/wiki/Map:GTA_V:_Letter_Scraps
+    licence: CC BY-SA
   - name: GTA Wiki (Strangers and Freaks)
     url: https://gta.fandom.com/wiki/Strangers_and_Freaks
     licence: CC BY-SA
 
-# No maps yet: Rockstar serves no web map tiles for GTA V, and the fan maps'
-# data isn't licensed for reuse. A map image you're allowed to use can be added
-# under assets/ in your data volume.
+maps:
+  - id: world
+    name: San Andreas
+    # Rockstar serves these tiles for its own web map (the Social Club 100% checklist map). They
+    # are loaded by the browser at runtime and never copied into this repo. Three looks share
+    # one pyramid: print (atlas), render (satellite) and game (the dark pause-menu map).
+    tiles:
+      url: https://s.rsg.sc/sc/images/games/GTAV/map/print/{z}/{x}/{y}.jpg
+      attribution: <a href="https://www.rockstargames.com/" target="_blank" rel="noopener">Rockstar Games</a>
+      bounds: [[-192, 0], [0, 128]]
+    styles:
+      - id: satellite
+        name: Satellite
+        tiles:
+          url: https://s.rsg.sc/sc/images/games/GTAV/map/render/{z}/{x}/{y}.jpg
+          attribution: <a href="https://www.rockstargames.com/" target="_blank" rel="noopener">Rockstar Games</a>
+      - id: dark
+        name: Dark
+        tiles:
+          url: https://s.rsg.sc/sc/images/games/GTAV/map/game/{z}/{x}/{y}.jpg
+          attribution: <a href="https://www.rockstargames.com/" target="_blank" rel="noopener">Rockstar Games</a>
+    min_zoom: 2
+    max_zoom: 7
+    # Pan limits, and the area a marker may be placed in.
+    bounds: [[-205, -15], [10, 143]]
+    center: [-100, 64]
+    zoom: 3
 
 # The game's look in Cairn: near-black with a dollar-green accent. Contrast checked: text on bg >= 14:1,
 # accent as text on panel >= 4.5:1, on_accent text on accent >= 4.5:1.

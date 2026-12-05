@@ -75,11 +75,36 @@ What the `gta5` pack is built from, and what could be added later.
 - **Spoilers.** An unlock naming one of the three final missions (which name the endings) is
   written as "after the last story mission, in some endings".
 
+## Map and pins (used)
+
+- **Tiles.** Rockstar serves a GTA V tile pyramid for its Social Club map, like RDR2's:
+  `https://s.rsg.sc/sc/images/games/GTAV/map/{print,render,game}/{z}/{x}/{y}.jpg`, zoom 0 to 7,
+  256 px tiles. At zoom 3 the map is 4 x 6 tiles, so in Cairn's units (zoom-0 pixels) it spans
+  `[[-192, 0], [0, 128]]`. `print` is an atlas look (the default), `render` satellite, `game` the
+  dark pause-menu map. As with RDR2, the browser loads them from Rockstar; nothing is copied.
+- **Pin positions.** The GTA Wiki's interactive maps (`Map:` pages, content model
+  `interactivemap`, CC BY-SA like the rest of the wiki) give each pin as a pixel position on a
+  wiki map image. Most use `SouthernSanAndreas-GTAV-Map.jpg` (8192 px square, origin bottom-left);
+  spaceship parts use `SouthernSanAndreas-GTAV-BoundedMap.jpg` (5597 x 7905, origin top-left).
+- **Calibration** (done once; the images and tiles were downloaded to a scratch folder for it and
+  deleted, never committed). The bounded image is a crop of the square one: land masks agree on
+  99.7% of pixels with it placed 1124 px right and 256 px down. The square image was then fitted to
+  Rockstar's zoom-4 `game` tiles by maximising land-on-land overlap over scale and offset, giving
+  `lng = px * 0.02152175 - 21.90413`, `lat = -(py * 0.02152175 + 0.49638)` (px, py from the image's
+  top-left). Overlays showed roads lining up across Los Santos and Paleto Bay, and the Under the
+  Bridge pins all fall on bridges. Expect a few metres of error. No `metres_per_unit` is set: no
+  open source gave a reliable game-to-map scale, so "What's left near here" shows directions only.
+- **Matching pins to entries.** Letter scraps, spaceship parts, nuclear waste and submarine pieces:
+  each pin's popup shows the same photo as one row of the location table (all 160 matched exactly
+  once). Epsilon tracts: pins are titled "#n". Stunt jumps: the map's numbering differs from the
+  table's (which follows a video) and no photo is shared, so the 50 pins are their own untracked
+  category, "Stunt jump spots". Under the Bridge, Knife Flights, monkey mosaics and store hold-ups
+  have no table here, so their checklists are built from the maps, numbered as the maps number
+  them. Peyote plants have no wiki map, so no pins.
+
 ## Not used yet
 
 - **More GTA Wiki pages**: hidden packages,
   monkey mosaics, the Murder Mystery. Same licence; read through the API, as the HTML pages refuse
   automated fetches.
-- **Maps.** Rockstar serves no web map tiles for GTA V, and fan map sites' data and tiles aren't
-  licensed for reuse, so the pack has no map.
 - **Saves.** The PC save format isn't researched; nothing is read from saves.

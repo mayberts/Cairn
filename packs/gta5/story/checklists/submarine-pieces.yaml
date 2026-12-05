@@ -6,6 +6,7 @@
 name: Submarine pieces
 group: Collectibles
 order: 25
+markers: submarine_pieces
 sections:
 - id: all
   name: Submarine pieces

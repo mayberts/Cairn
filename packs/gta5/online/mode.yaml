@@ -1,2 +1,4 @@
 id: online
 name: Online
+# Only achievements so far: no map.
+maps: []

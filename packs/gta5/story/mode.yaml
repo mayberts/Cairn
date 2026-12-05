@@ -1,2 +1,19 @@
 id: story
 name: Story
+
+# Each pin category belongs to a checklist (markers: in the checklist file), which does the
+# counting, so they are tracked: false. Pins come from tools/import_gta5_map_pins.py.
+categories:
+  - {id: letter_scraps, name: Letter scraps, group: Collectibles, colour: "#f5f5f5", tracked: false, icon: paper}
+  - {id: spaceship_parts, name: Spaceship parts, group: Collectibles, colour: "#7cd992", tracked: false, icon: star}
+  - {id: epsilon_tracts, name: Epsilon tracts, group: Collectibles, colour: "#64b5f6", tracked: false, icon: envelope}
+  - {id: nuclear_waste, name: Nuclear waste, group: Collectibles, colour: "#d4e157", tracked: false, icon: bottle}
+  - {id: submarine_pieces, name: Submarine pieces, group: Collectibles, colour: "#ffb74d", tracked: false, icon: box}
+  # Only for players returning from the earlier versions, so off the map until shown.
+  - {id: monkey_mosaics, name: Monkey mosaics, group: Collectibles, colour: "#ba68c8", tracked: false, icon: camera, shown: false}
+  - {id: under_the_bridge, name: Under the Bridge, group: Stunts, colour: "#4dd0e1", tracked: false, icon: flag}
+  - {id: knife_flights, name: Knife Flights, group: Stunts, colour: "#26a69a", tracked: false, icon: flag}
+  - {id: store_robberies, name: Store hold-ups, group: Activities, colour: "#e57373", tracked: false, icon: revolver}
+  # Not tied to the stunt jumps checklist: the wiki's map numbers the jumps differently from its
+  # table, so a pin can't be matched to an entry.
+  - {id: stunt_jump_spots, name: Stunt jump spots, group: Stunts, colour: "#ff8a65", tracked: false, icon: signpost}

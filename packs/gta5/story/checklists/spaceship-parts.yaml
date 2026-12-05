@@ -6,6 +6,7 @@
 name: Spaceship parts
 group: Collectibles
 order: 21
+markers: spaceship_parts
 sections:
 - id: all
   name: Spaceship parts
