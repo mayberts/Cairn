@@ -2189,8 +2189,10 @@ def test_gta5_completion_entries_tick_from_their_achievements():
     assert "check:completion/stunt-jumps" not in with_needs(mode, jumps - {"check:stunt-jumps/jump-01"})
     parts = {f"check:spaceship-parts/part-{n:02d}" for n in range(1, 51)}
     assert "check:completion/spaceship-parts" in with_needs(mode, parts)
-    for checklist in ("letter-scraps", "spaceship-parts", "stunt-jumps"):
-        assert len(mode.checklists[checklist].items()) == 50
+    sizes = {"letter-scraps": 50, "spaceship-parts": 50, "stunt-jumps": 50, "epsilon-tracts": 10,
+             "nuclear-waste": 30, "submarine-pieces": 30, "peyote-plants": 34}
+    assert {c: len(mode.checklists[c].items()) for c in sizes} == sizes
+    assert [s.id for s in mode.checklists["peyote-plants"].sections] == ["plants", "golden"]
 
 
 def test_gta5_collectibles_importer_reads_the_wiki_tables(tmp_path):
