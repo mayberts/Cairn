@@ -18,6 +18,9 @@ sources:
   - name: GTA Wiki (Epsilon tract, nuclear waste, submarine piece and peyote plant locations)
     url: https://gta.fandom.com/wiki/Epsilon_Tract
     licence: CC BY-SA
+  - name: GTA Wiki (Strangers and Freaks)
+    url: https://gta.fandom.com/wiki/Strangers_and_Freaks
+    licence: CC BY-SA
 
 # No maps yet: Rockstar serves no web map tiles for GTA V, and the fan maps'
 # data isn't licensed for reuse. A map image you're allowed to use can be added

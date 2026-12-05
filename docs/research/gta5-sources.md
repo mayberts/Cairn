@@ -61,9 +61,23 @@ What the `gta5` pack is built from, and what could be added later.
   the achievement file is generated, so hand-added links would be lost on re-import.
 - **Ticked by hand.** No map pins (no usable map) and no save reading.
 
+## GTA Wiki: Strangers and Freaks (used)
+
+- **Page.** "Strangers and Freaks" (revision 2081782): one table per character, with the mission
+  cell coloured by protagonist (#6db7d1 Michael, #fea252 Trevor, #abebaa Franklin), and
+  rowspans for shared cells. Maude Eccles' table lists the four bail bond targets instead of
+  missions; each target is an entry. The rampages table has no description column. "Cut Missions"
+  is left out.
+- **Checklist.** `tools/import_gta5_strangers.py` writes `strangers-and-freaks.yaml`: Michael 12,
+  Trevor 29 (matching the 100% page's "12 of Michael's" and "29 of Trevor's, including all 5
+  rampages"). Franklin's 24 stay on the 100% checklist. Each entry has what to do, when it unlocks
+  and where it starts.
+- **Spoilers.** An unlock naming one of the three final missions (which name the endings) is
+  written as "after the last story mission, in some endings".
+
 ## Not used yet
 
-- **More GTA Wiki pages**: Michael's and Trevor's Strangers and Freaks, hidden packages,
+- **More GTA Wiki pages**: hidden packages,
   monkey mosaics, the Murder Mystery. Same licence; read through the API, as the HTML pages refuse
   automated fetches.
 - **Maps.** Rockstar serves no web map tiles for GTA V, and fan map sites' data and tiles aren't

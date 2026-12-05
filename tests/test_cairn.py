@@ -2208,3 +2208,26 @@ def test_gta5_collectibles_importer_reads_the_wiki_tables(tmp_path):
     assert jumps[0] == {"id": "jump-01", "name": "Stunt jump 1: Area", "notes": "Ramp road 1. Land: Land (far)."}
     with pytest.raises(SystemExit, match="expected rows 1-50"):
         mod.stunt_jumps("{| class=x\n" + rows.replace("|7<br>", "|8<br>") + "|}\n")
+
+
+def test_gta5_strangers_and_freaks_importer_splits_by_protagonist():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("import_gta5_strangers",
+                                                  REPO_PACKS.parent / "tools" / "import_gta5_strangers.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    head = "{| class=x\n!Character\n!Missions\n!Description\n!Unlocked\n!Locations\n"
+    def row(colour, name, first=False):
+        lead = '|rowspan="2" style="x"|Person\n' if first else ""
+        where = '|rowspan="2" style="x"|<span>[[Pier|The pier]]</span>\n' if first else ""
+        return (f"|-\n{lead}|style=\"background: {colour};\"|'''[[{name}|<span>{name}</span>]]'''\n"
+                f"|style=\"x\"|Do [[a thing]].\n|style=\"x\"|After [[The Third Way]]\n{where}")
+    page = ("==Person==\n" + head + row("#6db7d1", "Talk", True) + row("#fea252", "Walk") + "|}\n==Cut Missions==\n")
+    mod.EXPECTED = {"michael": 1, "trevor": 1}
+    got = mod.missions(page)
+    assert [i["name"] for i in got["michael"]] == ["Person: Talk"]
+    assert got["trevor"][0]["notes"] == ("Do a thing. Unlocked: After the last story mission, in some endings. "
+                                         "Location: The pier.")
+    mode = load_game(REPO_PACKS / "gta5").modes["story"]
+    sections = mode.checklists["strangers-and-freaks"].sections
+    assert [(s.id, len(s.items)) for s in sections] == [("michael", 12), ("trevor", 29)]
