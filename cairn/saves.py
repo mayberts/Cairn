@@ -35,7 +35,8 @@ rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       "flag:<hash>" for each flag the save has set (graves visited), and
       "discovered:<hash>" for each discovered place (dreamcatchers), and
       "opened:<x>,<y>" for each chest the save keeps opened in the world
-      (wilderness chests), by its position in RDR2_OPENED_CELL-metre cells.
+      (wilderness chests), by its position in RDR2_OPENED_CELL-metre cells,
+      and "kit:<x>,<y>" likewise for each first aid kit it keeps (chest 15).
       The save stores only hashes of the names, so packs write the names and
       FACT_KEYS hashes them for comparison.
 """
@@ -229,6 +230,10 @@ RDR2_STRONGBOX_NAMES = (
     "s_footlocker01x", "s_footlocker02x", "s_footlocker03x", "s_footlocker04x", "s_footlocker05x",
     "s_footlocker06x", "s_footlockermud02x", "s_footlockersnow03x")
 RDR2_STRONGBOXES = {joaat(n) for n in RDR2_STRONGBOX_NAMES}
+# Wilderness chest 15 leaves no strongbox: the only object a save keeps at its spot is a first aid
+# kit (4.7 m from the pin, docs/research/rdr2-save-format.md). Kits give "kit:" facts, which only
+# that chest links to, so a kit elsewhere ticks nothing.
+RDR2_KITS = {joaat("p_firstaidkit01x")}
 # "opened:" facts name a cell of this many metres; each object also names the eight cells around
 # its own, so a pack's spot matches an object at least this far away (and at most about 2.8 times it).
 RDR2_OPENED_CELL = 5
@@ -517,12 +522,14 @@ def rdr2_objects(data: bytes, key: bytes) -> list[tuple[int, float, float, float
 
 
 def rdr2_opened(data: bytes, key: bytes) -> set[str]:
-    """"opened:" facts for the chest models among the world objects the save keeps (opened chests)."""
+    """"opened:" facts for the chest models among the world objects the save keeps (opened chests),
+    and "kit:" facts for the first aid kits it keeps."""
     facts: set[str] = set()
     for model, x, y, _z in rdr2_objects(data, key):
-        if model in RDR2_STRONGBOXES:
+        kind = "opened" if model in RDR2_STRONGBOXES else "kit" if model in RDR2_KITS else None
+        if kind:
             cx, cy = round(x / RDR2_OPENED_CELL), round(y / RDR2_OPENED_CELL)
-            facts |= {f"opened:{cx + dx},{cy + dy}" for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+            facts |= {f"{kind}:{cx + dx},{cy + dy}" for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     return facts
 
 
@@ -570,7 +577,7 @@ def rdr2_fact_key(fact: str) -> str:
     "item:document_cig_card_gun_8", "found:bone_02"), or by hash ("found:0x91377ff2") where
     the name isn't known; the save stores only hashes."""
     kind, _, name = fact.partition(":")
-    if re.fullmatch(r"0x[0-9a-f]{8}", name) or kind == "opened":  # a hash whose name isn't known, or a place
+    if re.fullmatch(r"0x[0-9a-f]{8}", name) or kind in ("opened", "kit"):  # a hash whose name isn't known, or a place
         return fact
     return f"{kind}:0x{joaat(name):08x}"
 
@@ -748,7 +755,7 @@ def describe(facts: set[str], name: str) -> str:
         listed = ", ".join(map(str, numbers[:12])) + (" …" if len(numbers) > 12 else "")
         parts.append(f"{labels.get(kind, kind)}s {listed}")
     for kind, n in sorted(hashed.items()):
-        if kind == "opened":  # each opened chest names nine cells, so a count would mislead
+        if kind in ("opened", "kit"):  # each object names nine cells, so a count would mislead
             continue
         if kind in STARDEW_KINDS:
             parts.append(f"{STARDEW_KINDS[kind]}: {n}")

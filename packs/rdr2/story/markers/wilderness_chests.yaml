@@ -60,7 +60,7 @@
 - id: chest-15
   name: Wilderness chest 15
   pos: [-61.5133, 90.6842]
-  save: opened:-266,27
+  save: kit:-266,27
 - id: chest-16
   name: Wilderness chest 16
   pos: [-92.3015, 135.9002]
