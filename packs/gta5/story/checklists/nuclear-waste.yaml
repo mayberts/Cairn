@@ -6,6 +6,7 @@
 name: Nuclear waste
 group: Collectibles
 order: 24
+markers: nuclear_waste
 sections:
 - id: all
   name: Nuclear waste

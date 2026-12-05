@@ -6,6 +6,7 @@
 name: Letter scraps
 group: Collectibles
 order: 20
+markers: letter_scraps
 sections:
 - id: all
   name: Letter scraps

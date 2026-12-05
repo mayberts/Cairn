@@ -24,6 +24,8 @@ from pathlib import Path
 import yaml
 
 WIKI = "https://gta.fandom.com/wiki/"
+# Checklists whose entries have map pins, in a category named like the checklist.
+PINNED = {"letter-scraps", "spaceship-parts", "epsilon-tracts", "nuclear-waste", "submarine-pieces"}
 
 
 def clean(text: str) -> str:
@@ -124,8 +126,10 @@ def write(path: Path, title: str, rev: int, name: str, order: int, items: list[d
         "# This file is adapted from that page and shared under the same licence (CC BY-SA).\n"
         "# Re-running the importer overwrites this file.\n"
     )
-    body = {"name": name, "group": "Collectibles", "order": order,
-            "sections": sections}
+    body = {"name": name, "group": "Collectibles", "order": order}
+    if path.stem in PINNED:  # its map pins (tools/import_gta5_map_pins.py) are its entries
+        body["markers"] = path.stem.replace("-", "_")
+    body["sections"] = sections
     path.write_text(header + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=120))
     print(f"wrote {path}: {sum(len(sec['items']) for sec in sections)} entries")
 

@@ -6,6 +6,7 @@
 name: Epsilon tracts
 group: Collectibles
 order: 23
+markers: epsilon_tracts
 sections:
 - id: all
   name: Epsilon tracts

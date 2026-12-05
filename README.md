@@ -12,7 +12,7 @@ Included:
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 | Red Dead Redemption | Story | 41 Steam achievements (synced). 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). The 40 ambient challenges (Sharpshooter, Survivalist, Master Hunter, Treasure Hunter; Red Dead Wiki, CC BY-SA). Checklists only for now: no openly licensed map source yet. |
 | Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions, and the 20 challenges (Undead Hunter, Undead Treasure Hunter, Undead Sharpshooter, Four Horses of the Apocalypse), from the Red Dead Wiki (CC BY-SA). |
-| Grand Theft Auto V | Story | 43 Steam achievements (synced) from GTA V Enhanced (Steam app 3240220), including the Rockstar Editor and Director Mode ones. A **100% completion** checklist (58 entries: story, Franklin's 24 Strangers and Freaks, hobbies and pastimes, miscellaneous tasks and friend activities) from the [GTA Wiki](https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V) (CC BY-SA); Collectible checklists, with where to find each: 50 letter scraps, 50 spaceship parts, 50 stunt jumps, 10 Epsilon tracts, 30 nuclear waste barrels, 30 submarine pieces and 27 peyote plants (plus the 7 golden ones), and Michael's 12 and Trevor's 29 Strangers and Freaks missions, from the GTA Wiki (CC BY-SA). The 100% entries for those three tick once enough of the collectibles are ticked, and the flight stunts entry from its achievement; the rest by hand. No map. |
+| Grand Theft Auto V | Story | 43 Steam achievements (synced) from GTA V Enhanced (Steam app 3240220), including the Rockstar Editor and Director Mode ones. A **100% completion** checklist (58 entries: story, Franklin's 24 Strangers and Freaks, hobbies and pastimes, miscellaneous tasks and friend activities) from the [GTA Wiki](https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V) (CC BY-SA); Collectible checklists, with where to find each: 50 letter scraps, 50 spaceship parts, 50 stunt jumps, 10 Epsilon tracts, 30 nuclear waste barrels, 30 submarine pieces and 27 peyote plants (plus the 7 golden ones), and Michael's 12 and Trevor's 29 Strangers and Freaks missions, from the GTA Wiki (CC BY-SA). The 100% entries for those three tick once enough of the collectibles are ticked, and the flight stunts entry from its achievement; the rest by hand. **Map:** Rockstar's own San Andreas map (atlas, satellite and dark looks, loaded from Rockstar at runtime) with 354 pins from the GTA Wiki's interactive maps (CC BY-SA), calibrated onto it: every letter scrap, spaceship part, Epsilon tract, nuclear waste barrel, submarine piece, Under the Bridge, Knife Flight, monkey mosaic and store hold-up is a pin that ticks its checklist entry, plus the 50 stunt jump spots (not tied to entries; the wiki numbers them differently). Peyote plants and Strangers and Freaks have no pins. Under the Bridge (50), Knife Flights (15), monkey mosaics (50) and store hold-ups (19) are checklists too. |
 | Grand Theft Auto V | Online | 34 Steam achievements (synced): the "GTA Online:" ones plus the hidden heist ones (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)). No map. |
 | Stardew Valley | Main | 49 Steam achievements (synced). Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
 
@@ -253,6 +253,17 @@ for p in Letter_Scraps/locations Spaceship_Parts/locations Stunt_Jumps_in_GTA_V 
 
 ```bash
 uv run python tools/import_gta5_collectibles.py /tmp/gta5 packs
+```
+
+Re-import the GTA V map pins from the GTA Wiki's interactive maps, after the collectible pages above (same folder):
+
+```bash
+W='https://gta.fandom.com/api.php?action=query&prop=revisions&rvprop=content|ids&rvslots=main&format=json&titles=Map:'
+for m in 'GTA V: Letter Scraps' 'GTA V: Spaceship Parts' 'GTA V: Nuclear Waste' 'GTA V: Submarine Pieces' 'GTA V: Epsilon Tracts' 'GTA V: Under the Bridge' 'GTA V: Knife Flights' 'GTA V: Monkey Mosaics' 'GTA V: Convenience Store Robberies' 'GTA V & GTA Online: Unique Stunt Jumps'; do curl -s "${W}$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$m")" > "/tmp/gta5/map-$(echo "$m" | tr -cs 'A-Za-z0-9' - | tr A-Z a-z | sed 's/-$//').json"; done
+```
+
+```bash
+uv run python tools/import_gta5_map_pins.py /tmp/gta5 packs
 ```
 
 Re-import Michael's and Trevor's Strangers and Freaks from the GTA Wiki's API:

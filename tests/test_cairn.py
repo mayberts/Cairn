@@ -2176,13 +2176,16 @@ def test_steam_achievement_importer_strips_prefix_and_names_the_game(tmp_path):
                      {"id": "o2", "name": "Hidden online", "steam": "O2", "secret": True}]
 
 
-def test_gta5_completion_entries_tick_from_their_achievements():
+def test_gta5_completion_entries_tick_from_their_checklists():
     from cairn.progress import with_needs
     mode = load_game(REPO_PACKS / "gta5").modes["story"]
     items = mode.checklists["completion"].items()
     assert len(items) == 58 and len(mode.checklists["completion"].sections[1].items) == 24
-    done = with_needs(mode, {"check:achievements/ach29"})
-    assert {"check:completion/under-the-bridge", "check:completion/knife-flights"} <= done
+    flights = {f"check:under-the-bridge/under-{n:02d}" for n in range(1, 26)}
+    flights |= {f"check:knife-flights/knife-{n:02d}" for n in range(1, 9)}
+    done = with_needs(mode, flights | {"check:store-robberies/store-07"})
+    assert {"check:completion/under-the-bridge", "check:completion/knife-flights",
+            "check:completion/store-robbery"} <= done
     assert "check:completion/stunt-jumps" not in done
     jumps = {f"check:stunt-jumps/jump-{n:02d}" for n in range(1, 26)}
     assert "check:completion/stunt-jumps" in with_needs(mode, jumps)
@@ -2190,7 +2193,8 @@ def test_gta5_completion_entries_tick_from_their_achievements():
     parts = {f"check:spaceship-parts/part-{n:02d}" for n in range(1, 51)}
     assert "check:completion/spaceship-parts" in with_needs(mode, parts)
     sizes = {"letter-scraps": 50, "spaceship-parts": 50, "stunt-jumps": 50, "epsilon-tracts": 10,
-             "nuclear-waste": 30, "submarine-pieces": 30, "peyote-plants": 34}
+             "nuclear-waste": 30, "submarine-pieces": 30, "peyote-plants": 34, "under-the-bridge": 50,
+             "knife-flights": 15, "monkey-mosaics": 50, "store-robberies": 19}
     assert {c: len(mode.checklists[c].items()) for c in sizes} == sizes
     assert [s.id for s in mode.checklists["peyote-plants"].sections] == ["plants", "golden"]
 
@@ -2231,3 +2235,45 @@ def test_gta5_strangers_and_freaks_importer_splits_by_protagonist():
     mode = load_game(REPO_PACKS / "gta5").modes["story"]
     sections = mode.checklists["strangers-and-freaks"].sections
     assert [(s.id, len(s.items)) for s in sections] == [("michael", 12), ("trevor", 29)]
+
+
+def test_gta5_map_pins_are_their_checklist_entries():
+    game = load_game(REPO_PACKS / "gta5")
+    assert list(game.maps) == ["world"] and game.modes["online"].maps == []
+    mode = game.modes["story"]
+    owned = {c.markers: c for c in mode.checklists.values() if c.markers}
+    assert set(owned) == {"letter_scraps", "spaceship_parts", "epsilon_tracts", "nuclear_waste", "submarine_pieces",
+                          "under_the_bridge", "knife_flights", "monkey_mosaics", "store_robberies"}
+    for cat, checklist in owned.items():
+        pins = {m.id for m in mode.markers.values() if m.category == cat}
+        assert pins == {i.id for i in checklist.items()}, cat  # every entry has exactly its own pin
+    (lo_lat, lo_lng), (hi_lat, hi_lng) = game.maps["world"].bounds
+    assert all(lo_lat < m.lat < hi_lat and lo_lng < m.lng < hi_lng for m in mode.markers.values())
+    assert sum(1 for m in mode.markers.values() if m.category == "stunt_jump_spots") == 50
+
+
+def test_gta5_map_pins_importer_places_and_matches_pins():
+    import importlib.util
+    import sys as _sys
+    tools = str(REPO_PACKS.parent / "tools")
+    _sys.path.insert(0, tools)
+    try:
+        spec = importlib.util.spec_from_file_location("import_gta5_map_pins", f"{tools}/import_gta5_map_pins.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    finally:
+        _sys.path.remove(tools)
+    # The two wiki map images are one image, the smaller cropped from the larger.
+    assert mod.to_units("SouthernSanAndreas-GTAV-Map.jpg", 2000, 5000) == \
+        mod.to_units("SouthernSanAndreas-GTAV-BoundedMap.jpg", 2000 - 1124, 8192 - 5000 - 256)
+    with pytest.raises(SystemExit, match="uncalibrated"):
+        mod.to_units("Other.jpg", 0, 0)
+    table = [["1", "Here", "[[File:A-1.png|200px]]", "x"], ["2", "There", "[[File:A 2.png|200px]]", "y"]]
+    m = {"title": "Map:T", "mapImage": "SouthernSanAndreas-GTAV-Map.jpg", "markers": [
+        {"id": "1", "position": [4000, 4000], "popup": {"description": "Location: [[X]]<br/>[[File:A_2.png|250px]]"}},
+        {"id": "2", "position": [4100, 4000], "popup": {"description": "[[File:a-1.png|250px]]"}}]}
+    got = mod.matched_by_photo(m, table, "p")
+    assert set(got) == {"p-01", "p-02"} and got["p-01"][1] > got["p-02"][1]
+    m["markers"][1]["popup"]["description"] = "[[File:A_2.png]]"
+    with pytest.raises(SystemExit, match="two pins"):
+        mod.matched_by_photo(m, table, "p")
