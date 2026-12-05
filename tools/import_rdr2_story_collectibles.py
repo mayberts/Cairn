@@ -282,6 +282,16 @@ def with_save_links(category: str, markers: list[dict]) -> list[dict]:
     return out
 
 
+# The source lists two cards twice. Each second entry is really one of the cards it lacks, by where
+# the Red Dead Wiki's set pages put them: the "Gunslingers #12" by Valentine is #1 (Frank Heck, on a
+# gravestone northeast of town; a player who picked it up confirmed it), and the "Fauna #10" at
+# Caliga Hall is Flora #10 (Horse Crippler Cactus, by the northwest pier).
+CARD_DUPLICATES = {
+    "famous-gunslingers-outlaws-12": ("Famous Gunslingers & Outlaws", 1),
+    "fauna-of-north-america-10": ("Flora of North America", 10),
+}
+
+
 def import_cards(src: Path, packs: Path) -> None:
     sha = git_sha(src)
     entries = json.loads((src / "Cigarette Card Cords.json").read_text(encoding="utf-8"))
@@ -293,6 +303,11 @@ def import_cards(src: Path, packs: Path) -> None:
         cid = f"{re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')}-{n:02d}"
         x, y = float(e["coords"]["x"]), float(e["coords"]["y"])
         pos = [round(0.01552 * y - 63.6, 4), round(0.01552 * x + 111.29, 4)]
+        if cid in seen and cid in CARD_DUPLICATES:
+            s, n = CARD_DUPLICATES[cid]
+            cid = f"{re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')}-{n:02d}"
+            if cid in seen:
+                sys.exit(f"CARD_DUPLICATES: {cid} is already in the source")
         if cid in seen:
             # Listed twice at different places: one entry is probably another,
             # missing card. Keep it, flagged, so the position is not lost.
@@ -317,6 +332,8 @@ def import_cards(src: Path, packs: Path) -> None:
             )
     head = header("Z-eus/RDR2-Cigarette-Card-Location", "Apache-2.0", sha) + (
         "# Positions converted from in-game world coordinates (see the importer).\n"
+        f"# Listed twice in the source, second entry moved to the card it is (CARD_DUPLICATES): "
+        f"{', '.join(f'{k} -> {s} #{n}' for k, (s, n) in CARD_DUPLICATES.items())}.\n"
         f"# Listed twice (second entry kept as unconfirmed): {', '.join(duplicates) or 'none'}.\n"
         f"# Not in the source: {', '.join(missing) or 'none'}.\n"
     )
