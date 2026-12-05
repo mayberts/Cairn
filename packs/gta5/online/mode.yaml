@@ -1,4 +1,11 @@
 id: online
 name: Online
-# Only achievements so far: no map.
-maps: []
+
+# Stunt jumps and store hold-ups own their pin categories (markers: in the checklist file), which
+# do the counting, so they are tracked: false. LS Tags are daily, so their pins are a map layer
+# only, off until shown. Pins and checklists come from tools/import_gta5_online.py.
+categories:
+  - {id: stunt_jumps, name: Stunt jumps, group: Stunts, colour: "#ff8a65", tracked: false, icon: signpost}
+  - {id: store_robberies, name: Store hold-ups, group: Activities, colour: "#e57373", tracked: false, icon: revolver}
+  - {id: ls_tag_spray_cans, name: LS Tags spray cans, group: Daily, colour: "#f06292", tracked: false, icon: bottle, shown: false}
+  - {id: ls_tag_posters, name: LS Tags poster spots, group: Daily, colour: "#aed581", tracked: false, icon: paper, shown: false}

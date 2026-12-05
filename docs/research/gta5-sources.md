@@ -102,6 +102,31 @@ What the `gta5` pack is built from, and what could be added later.
   have no table here, so their checklists are built from the maps, numbered as the maps number
   them. Peyote plants have no wiki map, so no pins.
 
+## GTA Online (used)
+
+- **Map.** Online is set in the same San Andreas, so its mode uses the same Rockstar map.
+- **Checklists from the wiki's location tables** (pages Action Figures, Playing Cards, Signal
+  Jammers, Movie Props, Media Sticks, LD Organics Product, Snowmen; CC BY-SA, read through the
+  API): 100 action figures, 54 playing cards, 50 signal jammers, 10 movie props (7 in fixed places,
+  3 in vehicles that turn up in one of three places), 9 media sticks (one mix is in one of five
+  places), 100 LD Organics product and 25 snowmen (out only during the December event). The tables
+  give each place in words plus a cropped map picture, not coordinates, so these have no pins.
+  Other sites with Online coordinates (such as the one the wiki cites for LS Tags) have no stated
+  licence, so they aren't used.
+- **Pins from the wiki's interactive maps:** `Map:GTA Online: Unique Stunt Jumps` (50),
+  `Map:GTA Online: Convenience Store Robberies` (20) and `Map:GTA Online: LS Tags & Spray Cans`
+  (30 spray cans, 30 poster spots). Stunt jumps and store hold-ups are checklists built from their
+  maps, so each pin is its entry. LS Tags are daily (five posters a day from the 30 spots), so they
+  are map layers only, off until shown.
+- **Calibration.** These maps use `SouthernSanAndreas-GTAOe-Map.jpg`, the Online edition's redraw
+  of the full image: also 8192 px square with the origin bottom-left. Compared at 1024 px (scratch
+  copies, deleted), land and water agree on 99.9% of pixels at zero offset, and the Online maps' 50
+  stunt jumps and 19 of 20 stores sit on exactly the same pixels as the Story maps' pins. So the
+  Story calibration applies unchanged.
+- **Left out:** daily or rotating collectibles (shipwrecks, hidden caches, buried stashes, treasure
+  chests, street dealers, Ghosts Exposed), and `Map:GTA Online: Items and Weapons` (weapon and
+  armour pickups, not collectibles).
+
 ## Not used yet
 
 - **More GTA Wiki pages**: hidden packages,

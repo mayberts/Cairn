@@ -2239,7 +2239,7 @@ def test_gta5_strangers_and_freaks_importer_splits_by_protagonist():
 
 def test_gta5_map_pins_are_their_checklist_entries():
     game = load_game(REPO_PACKS / "gta5")
-    assert list(game.maps) == ["world"] and game.modes["online"].maps == []
+    assert list(game.maps) == ["world"] and game.modes["online"].maps == ["world"]
     mode = game.modes["story"]
     owned = {c.markers: c for c in mode.checklists.values() if c.markers}
     assert set(owned) == {"letter_scraps", "spaceship_parts", "epsilon_tracts", "nuclear_waste", "submarine_pieces",
@@ -2250,6 +2250,46 @@ def test_gta5_map_pins_are_their_checklist_entries():
     (lo_lat, lo_lng), (hi_lat, hi_lng) = game.maps["world"].bounds
     assert all(lo_lat < m.lat < hi_lat and lo_lng < m.lng < hi_lng for m in mode.markers.values())
     assert sum(1 for m in mode.markers.values() if m.category == "stunt_jump_spots") == 50
+
+
+def test_gta5_online_checklists_and_pins():
+    game = load_game(REPO_PACKS / "gta5")
+    mode = game.modes["online"]
+    sizes = {"action-figures": 100, "playing-cards": 54, "signal-jammers": 50, "movie-props": 10, "media-sticks": 9,
+             "ld-organics": 100, "snowmen": 25, "stunt-jumps": 50, "store-robberies": 20, "achievements": 34}
+    assert {c: len(ch.items()) for c, ch in mode.checklists.items()} == sizes
+    owned = {c.markers: c for c in mode.checklists.values() if c.markers}
+    assert set(owned) == {"stunt_jumps", "store_robberies"}
+    for cat, checklist in owned.items():
+        assert {m.id for m in mode.markers.values() if m.category == cat} == {i.id for i in checklist.items()}, cat
+    daily = [m for m in mode.markers.values() if m.category.startswith("ls_tag_")]
+    assert len(daily) == 60
+    (lo_lat, lo_lng), (hi_lat, hi_lng) = game.maps["world"].bounds
+    assert all(lo_lat < m.lat < hi_lat and lo_lng < m.lng < hi_lng for m in mode.markers.values())
+    # Online's stunt jumps are Story's: the same 50 places, drawn on the two editions' map images.
+    story = sorted((m.lat, m.lng) for m in game.modes["story"].markers.values() if m.category == "stunt_jump_spots")
+    assert sorted((m.lat, m.lng) for m in mode.markers.values() if m.category == "stunt_jumps") == story
+
+
+def test_gta5_online_importer_groups_spots_by_collectible():
+    import importlib.util
+    import sys as _sys
+    tools = str(REPO_PACKS.parent / "tools")
+    _sys.path.insert(0, tools)
+    try:
+        spec = importlib.util.spec_from_file_location("import_gta5_online", f"{tools}/import_gta5_online.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    finally:
+        _sys.path.remove(tools)
+    mixes = "".join(f"|-\n|Mix {n}\n|At [[Place {n}]].\n|[[File:P{n}.png]]\n|[[File:M{n}.png]]\n" for n in range(1, 9))
+    page = ("==Locations==\n{| class=x\n|-\n!Mix\n!Location Description\n!Image\n!Map\n" + mixes +
+            '|-\n|rowspan="2" |Artist<br />Song\n|On a [[roof]].\n|x\n|y\n|-\n|In a bar.\n|x\n|y\n|}\n')
+    sticks = mod.media_sticks(page)
+    assert len(sticks) == 9 and sticks[0] == {"id": "stick-1", "name": "Media stick: Mix 1", "notes": "At Place 1."}
+    assert sticks[8] == {"id": "stick-9", "name": "Media stick: Artist: Song", "notes": "In one of: on a roof; in a bar."}
+    with pytest.raises(SystemExit, match="expected 9 mixes"):
+        mod.media_sticks(page.replace("|Mix 2\n", "|Mix 1\n"))
 
 
 def test_gta5_map_pins_importer_places_and_matches_pins():
@@ -2266,6 +2306,9 @@ def test_gta5_map_pins_importer_places_and_matches_pins():
     # The two wiki map images are one image, the smaller cropped from the larger.
     assert mod.to_units("SouthernSanAndreas-GTAV-Map.jpg", 2000, 5000) == \
         mod.to_units("SouthernSanAndreas-GTAV-BoundedMap.jpg", 2000 - 1124, 8192 - 5000 - 256)
+    # The GTA Online edition's map image is a redraw of the full one in the same frame.
+    assert mod.to_units("SouthernSanAndreas-GTAOe-Map.jpg", 2000, 5000) == \
+        mod.to_units("SouthernSanAndreas-GTAV-Map.jpg", 2000, 5000)
     with pytest.raises(SystemExit, match="uncalibrated"):
         mod.to_units("Other.jpg", 0, 0)
     table = [["1", "Here", "[[File:A-1.png|200px]]", "x"], ["2", "There", "[[File:A 2.png|200px]]", "y"]]
