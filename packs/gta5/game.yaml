@@ -24,6 +24,12 @@ sources:
   - name: GTA Wiki (Strangers and Freaks)
     url: https://gta.fandom.com/wiki/Strangers_and_Freaks
     licence: CC BY-SA
+  - name: GTA Wiki (GTA Online collectibles - action figures, playing cards, signal jammers and others)
+    url: https://gta.fandom.com/wiki/Action_Figures
+    licence: CC BY-SA
+  - name: GTA Wiki interactive maps for GTA Online (stunt jumps, store hold-ups, LS Tags)
+    url: https://gta.fandom.com/wiki/Map:GTA_Online:_Unique_Stunt_Jumps
+    licence: CC BY-SA
 
 maps:
   - id: world
