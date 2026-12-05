@@ -14,6 +14,7 @@ Included:
 | Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions, and the 20 challenges (Undead Hunter, Undead Treasure Hunter, Undead Sharpshooter, Four Horses of the Apocalypse), from the Red Dead Wiki (CC BY-SA). |
 | Grand Theft Auto V | Story | 43 Steam achievements (synced) from GTA V Enhanced (Steam app 3240220), including the Rockstar Editor and Director Mode ones. A **100% completion** checklist (58 entries: story, Franklin's 24 Strangers and Freaks, hobbies and pastimes, miscellaneous tasks and friend activities) from the [GTA Wiki](https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V) (CC BY-SA); Collectible checklists, with where to find each: 50 letter scraps, 50 spaceship parts, 50 stunt jumps, 10 Epsilon tracts, 30 nuclear waste barrels, 30 submarine pieces and 27 peyote plants (plus the 7 golden ones), and Michael's 12 and Trevor's 29 Strangers and Freaks missions, from the GTA Wiki (CC BY-SA). The 100% entries for those three tick once enough of the collectibles are ticked, and the flight stunts entry from its achievement; the rest by hand. **Map:** Rockstar's own San Andreas map (atlas, satellite and dark looks, loaded from Rockstar at runtime) with 354 pins from the GTA Wiki's interactive maps (CC BY-SA), calibrated onto it: every letter scrap, spaceship part, Epsilon tract, nuclear waste barrel, submarine piece, Under the Bridge, Knife Flight, monkey mosaic and store hold-up is a pin that ticks its checklist entry, plus the 50 stunt jump spots (not tied to entries; the wiki numbers them differently). Peyote plants and Strangers and Freaks have no pins. Under the Bridge (50), Knife Flights (15), monkey mosaics (50) and store hold-ups (19) are checklists too. |
 | Grand Theft Auto V | Online | 34 Steam achievements (synced): the "GTA Online:" ones plus the hidden heist ones (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)). Collectible checklists from the GTA Wiki (CC BY-SA), with where to find each: 100 action figures, 54 playing cards, 50 signal jammers, 10 movie props, 9 media sticks, 100 LD Organics product and 25 snowmen (no pins: the wiki gives places in words). **Map:** the same Rockstar San Andreas map as Story, with the 50 stunt jumps and 20 store hold-ups as pins that tick their checklists, and LS Tags' 30 spray cans and 30 poster spots as layers that start hidden (they're daily). |
+| Grand Theft Auto VI | Story | Collectible checklists from [GTAVIMap](https://jeanropke.github.io/GTAVIMap/)'s data (its author permits reuse), 1,476 entries, ticked by hand (console only, so no Steam sync): cocaine flamingos, doubloons, luxury watches, 18 sets of collectible cards, magazines, WAiNK scans, Geographies of Trash, diving, odds and ends, stunt jumps, base jumps, Knife Flights and Under the Bridges. Each entry notes the nearest area. No map yet (see [docs/research/gta6-sources.md](docs/research/gta6-sources.md)). |
 | Stardew Valley | Main | 49 Steam achievements (synced). Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
 
 ## Run locally
@@ -280,6 +281,12 @@ Re-import the GTA Online collectible checklists and map pins (fetch commands in 
 
 ```bash
 uv run python tools/import_gta5_online.py /tmp/gtao packs
+```
+
+Re-import the GTA VI checklists from GTAVIMap's data (fetch commands in the tool's docstring):
+
+```bash
+uv run python tools/import_gta6_gtavimap.py /tmp/gta6 packs
 ```
 
 Re-import the RDR2 story missions from the Red Dead Wiki's API (see [docs/research/rdr2-missions.md](docs/research/rdr2-missions.md)):

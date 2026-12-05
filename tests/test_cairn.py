@@ -2094,7 +2094,7 @@ def test_game_theme_is_checked_and_served(tmp_path):
         load_game(write_game(tmp_path / "bad1", game={**GAME, "theme": {"glow": "#ffffff"}}))
     with pytest.raises(PackError, match="theme.accent must be a #rrggbb colour"):
         load_game(write_game(tmp_path / "bad2", game={**GAME, "theme": {"accent": "red"}}))
-    for game in ("rdr1", "rdr2", "stardew", "gta5"):
+    for game in ("rdr1", "rdr2", "stardew", "gta5", "gta6"):
         assert set(load_game(REPO_PACKS / game).theme) == {"bg", "panel", "panel_2", "border", "text", "muted",
                                                            "accent", "on_accent"}
 
@@ -2290,6 +2290,45 @@ def test_gta5_online_importer_groups_spots_by_collectible():
     assert sticks[8] == {"id": "stick-9", "name": "Media stick: Artist: Song", "notes": "In one of: on a roof; in a bar."}
     with pytest.raises(SystemExit, match="expected 9 mixes"):
         mod.media_sticks(page.replace("|Mix 2\n", "|Mix 1\n"))
+
+
+def test_gta6_checklists_from_gtavimap():
+    game = load_game(REPO_PACKS / "gta6")
+    assert not game.maps and not game.platforms
+    mode = game.modes["story"]
+    sizes = {"cocaine-flamingos": 125, "doubloons": 99, "luxury-watches": 39, "collectible-cards": 481,
+             "magazines": 45, "waink-scans": 108, "geographies-of-trash": 112, "diving": 40, "odds-and-ends": 30,
+             "stunt-jumps": 130, "base-jumps": 25, "knife-flights": 40, "under-the-bridges": 202}
+    assert {c: len(ch.items()) for c, ch in mode.checklists.items()} == sizes
+    assert len(mode.checklists["collectible-cards"].sections) == 18
+    # Ids are GTAVIMap's keys, so pins added later can be tied to their entries.
+    assert {i.id for i in mode.checklists["cocaine-flamingos"].items()} == {f"flamingo-{n:03d}" for n in range(1, 126)}
+    for checklist in mode.checklists.values():
+        for sec in checklist.sections:
+            names = [i.name for i in sec.items]
+            assert len(names) == len(set(names)), (checklist.id, sec.id)
+
+
+def test_gta6_importer_names_entries_by_nearest_area(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("import_gta6_gtavimap",
+                                                  REPO_PACKS.parent / "tools" / "import_gta6_gtavimap.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    (tmp_path / "en.json").write_text(json.dumps({"base.watch_a.name": "Watch", "base.Watch_B.name": "Watch",
+                                                  "base.watch_a.desc": "On a shelf."}))
+    (tmp_path / "regions.json").write_text(json.dumps([{"key": "districts", "markers": [
+        {"title": "Leonida", "x": 0, "y": 0, "importance": "major"},
+        {"title": "Downtown", "x": 10, "y": 10}, {"title": "Ocean Beach", "x": 100, "y": 0}]}]))
+    (tmp_path / "native-w.json").write_text(json.dumps([{"key": "g", "markers": [
+        {"key": "watch_a", "x": 1, "y": 1}, {"key": "Watch_B", "x": 90, "y": 5}]}]))
+    d = mod.Data(tmp_path)
+    assert mod.entries(d, "w", "g", expected=2) == [
+        {"id": "watch-a", "name": "Watch (Downtown)", "notes": "On a shelf. Near Downtown."},
+        {"id": "watch-b", "name": "Watch (Ocean Beach)", "notes": "Near Ocean Beach."}]
+    assert [e["name"] for e in mod.entries(d, "w", "g", "Thing")] == ["Thing 1", "Thing 2"]
+    with pytest.raises(SystemExit, match="expected 3 markers"):
+        mod.entries(d, "w", "g", expected=3)
 
 
 def test_gta5_map_pins_importer_places_and_matches_pins():
