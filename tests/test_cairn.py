@@ -1593,6 +1593,22 @@ def test_rdr2_collectable_markers_name_their_game_entries():
     assert not any("unconfirmed" in m.id for m in by_cat["cigarette_cards"])
 
 
+def test_rdr2_objects_near_tool_finds_objects_around_a_pin():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rdr2_objects_near",
+                                                  REPO_PACKS.parent / "tools" / "rdr2_objects_near.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    from cairn import saves
+    mode = load_game(REPO_PACKS / "rdr2").modes["story"]
+    chest = mode.markers["marker:wilderness_chests/chest-15"]
+    x, y = mod.pin_world(chest.lat, chest.lng)
+    assert chest.save == saves.rdr2_opened_cell(x, y)  # the importer's own link
+    box = saves.joaat("p_strongbox_rusted_01x")
+    hits = mod.near([(box, x + 3, y + 4, 0.0), (1, x + 30, y, 0.0)], x, y, 25)
+    assert [(round(d, 1), m) for d, m, *_ in hits] == [(5.0, box)]
+
+
 def test_marker_save_links_reach_edited_marker_files(tmp_path):
     """A marker file the player edited keeps their markers, but save links follow the bundle."""
     seed, live = tmp_path / "seed", tmp_path / "live"
