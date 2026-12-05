@@ -50,12 +50,21 @@ What the `gta5` pack is built from, and what could be added later.
 - **Checklists.** `tools/import_gta5_collectibles.py` writes `letter-scraps.yaml`,
   `spaceship-parts.yaml` and `stunt-jumps.yaml` in the Story mode, keeping the wiki's numbering
   (the GTA Series Videos order for stunt jumps). Images and the wiki's own map images aren't copied.
+- **More pages.** "Epsilon Tract" (revision 2075959; ten unnumbered rows, Marnie's clue then the
+  place, collected in that order), "Nuclear Waste/locations" (revision 2000105, 30 rows),
+  "Submarine Pieces/locations" (revision 2000104, 30 rows) and "Peyote Plants in GTA V" (revision
+  2076470). The peyote page has three tables: the playable animals (not used), the 27 plants
+  ("N. Land", "N. Sea", "N. Air") and the 7 golden plants by weekday. The plants and the golden
+  plants are two sections of one checklist. The page says the 21 land-based plants (land and air)
+  give the hidden "Cryptozoologist" achievement. Nothing links the collectibles to their
+  achievements ("Cryptozoologist", "Waste Management"): those achievements come from Steam, and
+  the achievement file is generated, so hand-added links would be lost on re-import.
 - **Ticked by hand.** No map pins (no usable map) and no save reading.
 
 ## Not used yet
 
-- **More GTA Wiki pages**: Michael's and Trevor's Strangers and Freaks, Epsilon tracts, nuclear
-  waste, submarine pieces, peyote plants. Same licence; read through the API, as the HTML pages refuse
+- **More GTA Wiki pages**: Michael's and Trevor's Strangers and Freaks, hidden packages,
+  monkey mosaics, the Murder Mystery. Same licence; read through the API, as the HTML pages refuse
   automated fetches.
 - **Maps.** Rockstar serves no web map tiles for GTA V, and fan map sites' data and tiles aren't
   licensed for reuse, so the pack has no map.

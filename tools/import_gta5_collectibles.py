@@ -1,16 +1,16 @@
 """Build the Grand Theft Auto V collectible checklists from the GTA Wiki.
 
 Usage:
-    W='https://gta.fandom.com/api.php?action=parse&prop=wikitext|revid&format=json&page='
-    curl -s "${W}Letter_Scraps/locations" > /tmp/gta5-letters.json
-    curl -s "${W}Spaceship_Parts/locations" > /tmp/gta5-spaceship.json
-    curl -s "${W}Stunt_Jumps_in_GTA_V&redirects=1" > /tmp/gta5-stunts.json
-    uv run python tools/import_gta5_collectibles.py /tmp/gta5-letters.json \\
-        /tmp/gta5-spaceship.json /tmp/gta5-stunts.json packs
+    mkdir -p /tmp/gta5 && W='https://gta.fandom.com/api.php?action=parse&prop=wikitext|revid&format=json&redirects=1&page='
+    for p in Letter_Scraps/locations Spaceship_Parts/locations Stunt_Jumps_in_GTA_V Epsilon_Tract \\
+        Nuclear_Waste/locations Submarine_Pieces/locations Peyote_Plants_in_GTA_V; do
+        curl -s "${W}${p}" > "/tmp/gta5/$(echo "$p" | tr / _).json"; done
+    uv run python tools/import_gta5_collectibles.py /tmp/gta5 packs
 
-Writes packs/gta5/story/checklists/{letter-scraps,spaceship-parts,stunt-jumps}.yaml: 50
-entries each, numbered as the wiki numbers them, with where to find each one. Ticked by
-hand (no map, and saves aren't read). GTA Wiki text is licensed CC BY-SA
+Writes one checklist per collectible in packs/gta5/story/checklists/: letter scraps,
+spaceship parts and stunt jumps (50 each), Epsilon tracts (10), nuclear waste (30),
+submarine pieces (30) and peyote plants (27, plus the 7 golden ones), numbered as the wiki
+numbers them, with where to find each one. Ticked by hand (no map, and saves aren't read). GTA Wiki text is licensed CC BY-SA
 (https://www.fandom.com/licensing); see docs/research/gta5-sources.md.
 """
 
@@ -43,9 +43,10 @@ def page(path: Path) -> tuple[str, str, int]:
     return p["title"], p["wikitext"]["*"], p["revid"]
 
 
-def rows(wikitext: str) -> list[list[str]]:
-    """The cells of each row of the page's first table, as raw wikitext."""
-    table = wikitext[wikitext.index("{|"):wikitext.index("\n|}")]
+def rows(wikitext: str, after: str = "") -> list[list[str]]:
+    """The cells of each row of the first table after `after`, as raw wikitext."""
+    start = wikitext.index("{|", wikitext.index(after))
+    table = wikitext[start:wikitext.index("\n|}", start)]
     out = []
     for row in table.split("\n|-")[1:]:
         cells = [line[1:] for line in row.strip("\n").split("\n") if line.startswith("|") and not line.startswith("|-")]
@@ -54,17 +55,50 @@ def rows(wikitext: str) -> list[list[str]]:
     return out
 
 
-def numbered(cells: list[list[str]], what: str) -> list[list[str]]:
+def numbered(cells: list[list[str]], what: str, total: int = 50) -> list[list[str]]:
     nums = [int(re.match(r"\s*(\d+)", c[0]).group(1)) for c in cells]
-    if nums != list(range(1, 51)):
-        raise SystemExit(f"{what}: expected rows 1-50, got {nums}")
+    if nums != list(range(1, total + 1)):
+        raise SystemExit(f"{what}: expected rows 1-{total}, got {nums}")
     return cells
 
 
-def location_list(wikitext: str, prefix: str, label: str) -> list[dict]:
-    """Letter scraps and spaceship parts: number, description, image, map image."""
+def location_list(wikitext: str, prefix: str, label: str, total: int = 50) -> list[dict]:
+    """Letter scraps, spaceship parts, nuclear waste, submarine pieces: number, description, image, map."""
     return [{"id": f"{prefix}-{n:02d}", "name": f"{label} {n}", "notes": clean(c[1])}
-            for n, c in enumerate(numbered(rows(wikitext), label), 1)]
+            for n, c in enumerate(numbered(rows(wikitext), label, total), 1)]
+
+
+def epsilon_tracts(wikitext: str) -> list[dict]:
+    """The ten tracts, collected in order: Marnie's clue, then where it is."""
+    cells = rows(wikitext, "==The Tracts==")
+    if len(cells) != 10:
+        raise SystemExit(f"Epsilon tracts: expected 10 rows, got {len(cells)}")
+    return [{"id": f"tract-{n:02d}", "name": f"Epsilon tract {n}",
+             "notes": f"Clue: {clean(re.sub(r'<[^>]+>', '', c[0]))} {clean(c[1])}"} for n, c in enumerate(cells, 1)]
+
+
+def peyote_plants(wikitext: str) -> list[dict]:
+    """Two sections: the 27 plants ("N. Land|Sea|Air") and the 7 golden ones ("N. Sunday")."""
+    plants = []
+    for n, c in enumerate(numbered(rows(wikitext, "==Locations=="), "Peyote plant", 27), 1):
+        kind = re.match(r"\s*\d+\.\s*(Land|Sea|Air)\b", c[0])
+        if not kind:
+            raise SystemExit(f"Peyote plant {n}: no type in {c[0]!r}")
+        plants.append({"id": f"peyote-{n:02d}", "name": f"Peyote plant {n} ({kind.group(1).lower()})",
+                       "notes": clean(c[1])})
+    golden = []
+    for n, c in enumerate(numbered(rows(wikitext, "==Hidden Bonus"), "Golden peyote", 7), 1):
+        day = re.match(r"\s*\d+\.\s*(\w+day)\b", c[0])
+        if not day:
+            raise SystemExit(f"Golden peyote {n}: no day in {c[0]!r}")
+        first = ("They appear after 100% completion, The Last One and all 27 plants; eat them in order, "
+                 "Sunday to Saturday. " if n == 1 else "")
+        golden.append({"id": f"golden-{n}", "name": f"Golden peyote {n}: {day.group(1)}",
+                       "notes": f"{first}{clean(c[1])}. Only on its day, 5:30 to 8:00 in snow or fog."})
+    return [
+        {"id": "plants", "name": "Peyote plants", "items": plants},
+        {"id": "golden", "name": "Golden peyote plants", "items": golden},
+    ]
 
 
 def stunt_jumps(wikitext: str) -> list[dict]:
@@ -77,9 +111,12 @@ def stunt_jumps(wikitext: str) -> list[dict]:
     return items
 
 
-def write(path: Path, title: str, rev: int, name: str, order: int, items: list[dict]) -> None:
-    for it in items:
-        it["links"] = [WIKI + title.replace(" ", "_")]
+def write(path: Path, title: str, rev: int, name: str, order: int, items: list[dict],
+          sections: list[dict] | None = None) -> None:
+    sections = sections or [{"id": "all", "name": name, "items": items}]
+    for sec in sections:
+        for it in sec["items"]:
+            it["links"] = [WIKI + title.replace(" ", "_")]
     header = (
         "# Generated by tools/import_gta5_collectibles.py from the GTA Wiki page\n"
         f'# "{title}" (revision {rev}), CC BY-SA:\n'
@@ -88,22 +125,32 @@ def write(path: Path, title: str, rev: int, name: str, order: int, items: list[d
         "# Re-running the importer overwrites this file.\n"
     )
     body = {"name": name, "group": "Collectibles", "order": order,
-            "sections": [{"id": "all", "name": name, "items": items}]}
+            "sections": sections}
     path.write_text(header + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=120))
-    print(f"wrote {path}: {len(items)} entries")
+    print(f"wrote {path}: {sum(len(sec['items']) for sec in sections)} entries")
 
 
-def main(letters: Path, spaceship: Path, stunts: Path, packs: Path) -> None:
+def main(src: Path, packs: Path) -> None:
     out = packs / "gta5" / "story" / "checklists"
-    title, text, rev = page(letters)
-    write(out / "letter-scraps.yaml", title, rev, "Letter scraps", 20,
-          location_list(text, "scrap", "Letter scrap"))
-    title, text, rev = page(spaceship)
-    write(out / "spaceship-parts.yaml", title, rev, "Spaceship parts", 21,
-          location_list(text, "part", "Spaceship part"))
-    title, text, rev = page(stunts)
-    write(out / "stunt-jumps.yaml", title, rev, "Stunt jumps", 22, stunt_jumps(text))
+    for file, stem, name, order, build in (
+        ("Letter_Scraps_locations", "letter-scraps", "Letter scraps", 20,
+         lambda t: location_list(t, "scrap", "Letter scrap")),
+        ("Spaceship_Parts_locations", "spaceship-parts", "Spaceship parts", 21,
+         lambda t: location_list(t, "part", "Spaceship part")),
+        ("Stunt_Jumps_in_GTA_V", "stunt-jumps", "Stunt jumps", 22, stunt_jumps),
+        ("Epsilon_Tract", "epsilon-tracts", "Epsilon tracts", 23, epsilon_tracts),
+        ("Nuclear_Waste_locations", "nuclear-waste", "Nuclear waste", 24,
+         lambda t: location_list(t, "waste", "Nuclear waste", 30)),
+        ("Submarine_Pieces_locations", "submarine-pieces", "Submarine pieces", 25,
+         lambda t: location_list(t, "piece", "Submarine piece", 30)),
+        ("Peyote_Plants_in_GTA_V", "peyote-plants", "Peyote plants", 26, None),
+    ):
+        title, text, rev = page(src / f"{file}.json")
+        if build is None:
+            write(out / f"{stem}.yaml", title, rev, name, order, [], sections=peyote_plants(text))
+        else:
+            write(out / f"{stem}.yaml", title, rev, name, order, build(text))
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:5]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]))

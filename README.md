@@ -12,7 +12,7 @@ Included:
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 | Red Dead Redemption | Story | 41 Steam achievements (synced). 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). The 40 ambient challenges (Sharpshooter, Survivalist, Master Hunter, Treasure Hunter; Red Dead Wiki, CC BY-SA). Checklists only for now: no openly licensed map source yet. |
 | Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions, and the 20 challenges (Undead Hunter, Undead Treasure Hunter, Undead Sharpshooter, Four Horses of the Apocalypse), from the Red Dead Wiki (CC BY-SA). |
-| Grand Theft Auto V | Story | 43 Steam achievements (synced) from GTA V Enhanced (Steam app 3240220), including the Rockstar Editor and Director Mode ones. A **100% completion** checklist (58 entries: story, Franklin's 24 Strangers and Freaks, hobbies and pastimes, miscellaneous tasks and friend activities) from the [GTA Wiki](https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V) (CC BY-SA); Collectible checklists for the 50 letter scraps, 50 spaceship parts and 50 stunt jumps, with where to find each, from the GTA Wiki (CC BY-SA). The 100% entries for those three tick once enough of the collectibles are ticked, and the flight stunts entry from its achievement; the rest by hand. No map. |
+| Grand Theft Auto V | Story | 43 Steam achievements (synced) from GTA V Enhanced (Steam app 3240220), including the Rockstar Editor and Director Mode ones. A **100% completion** checklist (58 entries: story, Franklin's 24 Strangers and Freaks, hobbies and pastimes, miscellaneous tasks and friend activities) from the [GTA Wiki](https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V) (CC BY-SA); Collectible checklists, with where to find each: 50 letter scraps, 50 spaceship parts, 50 stunt jumps, 10 Epsilon tracts, 30 nuclear waste barrels, 30 submarine pieces and 27 peyote plants (plus the 7 golden ones), from the GTA Wiki (CC BY-SA). The 100% entries for those three tick once enough of the collectibles are ticked, and the flight stunts entry from its achievement; the rest by hand. No map. |
 | Grand Theft Auto V | Online | 34 Steam achievements (synced): the "GTA Online:" ones plus the hidden heist ones (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)). No map. |
 | Stardew Valley | Main | 49 Steam achievements (synced). Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
 
@@ -247,14 +247,12 @@ uv run python tools/import_steam_achievements.py /tmp/gta5-schema.json packs/gta
 Re-import the GTA V collectible checklists from the GTA Wiki's API (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)):
 
 ```bash
-W='https://gta.fandom.com/api.php?action=parse&prop=wikitext|revid&format=json&page='
-curl -s "${W}Letter_Scraps/locations" > /tmp/gta5-letters.json
-curl -s "${W}Spaceship_Parts/locations" > /tmp/gta5-spaceship.json
-curl -s "${W}Stunt_Jumps_in_GTA_V&redirects=1" > /tmp/gta5-stunts.json
+mkdir -p /tmp/gta5 && W='https://gta.fandom.com/api.php?action=parse&prop=wikitext|revid&format=json&redirects=1&page='
+for p in Letter_Scraps/locations Spaceship_Parts/locations Stunt_Jumps_in_GTA_V Epsilon_Tract Nuclear_Waste/locations Submarine_Pieces/locations Peyote_Plants_in_GTA_V; do curl -s "${W}${p}" > "/tmp/gta5/$(echo "$p" | tr / _).json"; done
 ```
 
 ```bash
-uv run python tools/import_gta5_collectibles.py /tmp/gta5-letters.json /tmp/gta5-spaceship.json /tmp/gta5-stunts.json packs
+uv run python tools/import_gta5_collectibles.py /tmp/gta5 packs
 ```
 
 Re-import the RDR2 story missions from the Red Dead Wiki's API (see [docs/research/rdr2-missions.md](docs/research/rdr2-missions.md)):
