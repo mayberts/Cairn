@@ -2174,3 +2174,13 @@ def test_steam_achievement_importer_strips_prefix_and_names_the_game(tmp_path):
     items = yaml.safe_load(text)["sections"][0]["items"]
     assert items == [{"id": "o1", "name": "Online one", "steam": "O1", "notes": "Do an online thing."},
                      {"id": "o2", "name": "Hidden online", "steam": "O2", "secret": True}]
+
+
+def test_gta5_completion_entries_tick_from_their_achievements():
+    from cairn.progress import with_needs
+    mode = load_game(REPO_PACKS / "gta5").modes["story"]
+    items = mode.checklists["completion"].items()
+    assert len(items) == 58 and len(mode.checklists["completion"].sections[1].items) == 24
+    done = with_needs(mode, {"check:achievements/ach29"})
+    assert {"check:completion/under-the-bridge", "check:completion/knife-flights"} <= done
+    assert "check:completion/stunt-jumps" not in done

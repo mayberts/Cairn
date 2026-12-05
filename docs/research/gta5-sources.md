@@ -21,13 +21,29 @@ What the `gta5` pack is built from, and what could be added later.
 - **Licence.** Names and descriptions belong to Rockstar Games; they are used, as for the other
   games, to name the entries that Steam sync ticks.
 
+## GTA Wiki: 100% completion (used)
+
+- **Page.** "100% Completion in GTA V", revision 2083320, read through the MediaWiki API
+  (`https://gta.fandom.com/api.php?action=parse&page=100%25_Completion_in_GTA_V&prop=wikitext|revid&format=json`).
+  The wiki's siteinfo gives its licence as CC BY-SA (https://www.fandom.com/licensing), so the
+  checklist is adapted with attribution and shared under the same licence, as the Red Dead packs are.
+- **Checklist.** `packs/gta5/story/checklists/completion.yaml`, written by hand from the page: 58
+  entries. The page's own counts are kept where it gives them ("any 14 random events", "25 of the
+  50 stunt jumps"). The six shooting-range weapon groups are one entry each (three challenges).
+  Franklin's 24 Strangers and Freaks missions are listed singly, including the four that add no
+  percentage but unlock the next one, since they must be done.
+- **Achievement links.** Three entries use `needs` on an achievement that guarantees them: "From
+  Beyond the Stars" (all spaceship parts), "Show Off" (all stunt jumps, so 25 of them) and "Close
+  Shave" (all Under the Bridge and Knife Flights). "Career Criminal" (100%) isn't linked: an
+  entry can't count the checklist it's in.
+- **Endings.** The page names the three ending choices; the checklist says only that any ending
+  counts, to avoid spoilers.
+
 ## Not used yet
 
-- **GTA Wiki** (gta.fandom.com) has 100% completion requirements, Strangers and Freaks, stunt
-  jumps, spaceship parts and so on. Fandom wikis' text is CC BY-SA
-  (https://www.fandom.com/licensing), which allows adapting it with attribution, as the Red Dead
-  packs do. Check the page's own footer before importing, and read it through the MediaWiki API
-  (`api.php?action=parse&prop=wikitext|revid`), as the HTML pages refuse automated fetches.
+- **More GTA Wiki pages**: collectible lists (letter scraps, spaceship parts, stunt jumps) and the
+  other Strangers and Freaks. Same licence; read through the API, as the HTML pages refuse
+  automated fetches.
 - **Maps.** Rockstar serves no web map tiles for GTA V, and fan map sites' data and tiles aren't
   licensed for reuse, so the pack has no map.
 - **Saves.** The PC save format isn't researched; nothing is read from saves.
