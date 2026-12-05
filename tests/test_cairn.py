@@ -2184,3 +2184,25 @@ def test_gta5_completion_entries_tick_from_their_achievements():
     done = with_needs(mode, {"check:achievements/ach29"})
     assert {"check:completion/under-the-bridge", "check:completion/knife-flights"} <= done
     assert "check:completion/stunt-jumps" not in done
+    jumps = {f"check:stunt-jumps/jump-{n:02d}" for n in range(1, 26)}
+    assert "check:completion/stunt-jumps" in with_needs(mode, jumps)
+    assert "check:completion/stunt-jumps" not in with_needs(mode, jumps - {"check:stunt-jumps/jump-01"})
+    parts = {f"check:spaceship-parts/part-{n:02d}" for n in range(1, 51)}
+    assert "check:completion/spaceship-parts" in with_needs(mode, parts)
+    for checklist in ("letter-scraps", "spaceship-parts", "stunt-jumps"):
+        assert len(mode.checklists[checklist].items()) == 50
+
+
+def test_gta5_collectibles_importer_reads_the_wiki_tables(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("import_gta5_collectibles",
+                                                  REPO_PACKS.parent / "tools" / "import_gta5_collectibles.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rows = "".join(f"|-\n|{n}<br>[[File:J{n}.png|center|200px]]\n|Ramp [[Road|road]] {n}.\n"
+                   f"|[[Area (HD Universe)|Area]]<br>[[File:M{n}.png]]\n|Land {{{{Small|(far)}}}}.\n" for n in range(1, 51))
+    jumps = mod.stunt_jumps("{| class=x\n!#\n" + rows + "|-\n|}\n")
+    assert len(jumps) == 50
+    assert jumps[0] == {"id": "jump-01", "name": "Stunt jump 1: Area", "notes": "Ramp road 1. Land: Land (far)."}
+    with pytest.raises(SystemExit, match="expected rows 1-50"):
+        mod.stunt_jumps("{| class=x\n" + rows.replace("|7<br>", "|8<br>") + "|}\n")

@@ -12,7 +12,7 @@ Included:
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 | Red Dead Redemption | Story | 41 Steam achievements (synced). 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). The 40 ambient challenges (Sharpshooter, Survivalist, Master Hunter, Treasure Hunter; Red Dead Wiki, CC BY-SA). Checklists only for now: no openly licensed map source yet. |
 | Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions, and the 20 challenges (Undead Hunter, Undead Treasure Hunter, Undead Sharpshooter, Four Horses of the Apocalypse), from the Red Dead Wiki (CC BY-SA). |
-| Grand Theft Auto V | Story | 43 Steam achievements (synced) from GTA V Enhanced (Steam app 3240220), including the Rockstar Editor and Director Mode ones. A **100% completion** checklist (58 entries: story, Franklin's 24 Strangers and Freaks, hobbies and pastimes, miscellaneous tasks and friend activities) from the [GTA Wiki](https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V) (CC BY-SA); spaceship parts, stunt jumps and the flight stunts tick from their achievements, the rest by hand. No map. |
+| Grand Theft Auto V | Story | 43 Steam achievements (synced) from GTA V Enhanced (Steam app 3240220), including the Rockstar Editor and Director Mode ones. A **100% completion** checklist (58 entries: story, Franklin's 24 Strangers and Freaks, hobbies and pastimes, miscellaneous tasks and friend activities) from the [GTA Wiki](https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V) (CC BY-SA); Collectible checklists for the 50 letter scraps, 50 spaceship parts and 50 stunt jumps, with where to find each, from the GTA Wiki (CC BY-SA). The 100% entries for those three tick once enough of the collectibles are ticked, and the flight stunts entry from its achievement; the rest by hand. No map. |
 | Grand Theft Auto V | Online | 34 Steam achievements (synced): the "GTA Online:" ones plus the hidden heist ones (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)). No map. |
 | Stardew Valley | Main | 49 Steam achievements (synced). Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
 
@@ -242,6 +242,19 @@ uv run python tools/import_steam_achievements.py /tmp/gta5-schema.json packs/gta
 
 ```bash
 uv run python tools/import_steam_achievements.py /tmp/gta5-schema.json packs/gta5/online --game-name "Grand Theft Auto V Enhanced" --strip-prefix "GTA Online:" --only-names ACH30,ACH31,ACH32,ACH33,ACH34,ACH35,ACH36,ACH38,ACH39,ACH40,ACH41,ACH43,ACH45,ACH46,ACH47,ACH48,ACH49,ACHH1,ACHH2,ACHH3,ACHH4,ACHH5,ACHH6,ACHH7,ACHH8,ACHH10,ACHGO1,ACHGO2,ACHGO3,ACHGO4,ACHGO5,ACHGO6,ACHGO7,ACHGO8
+```
+
+Re-import the GTA V collectible checklists from the GTA Wiki's API (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)):
+
+```bash
+W='https://gta.fandom.com/api.php?action=parse&prop=wikitext|revid&format=json&page='
+curl -s "${W}Letter_Scraps/locations" > /tmp/gta5-letters.json
+curl -s "${W}Spaceship_Parts/locations" > /tmp/gta5-spaceship.json
+curl -s "${W}Stunt_Jumps_in_GTA_V&redirects=1" > /tmp/gta5-stunts.json
+```
+
+```bash
+uv run python tools/import_gta5_collectibles.py /tmp/gta5-letters.json /tmp/gta5-spaceship.json /tmp/gta5-stunts.json packs
 ```
 
 Re-import the RDR2 story missions from the Red Dead Wiki's API (see [docs/research/rdr2-missions.md](docs/research/rdr2-missions.md)):

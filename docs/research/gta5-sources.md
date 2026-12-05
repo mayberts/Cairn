@@ -32,17 +32,30 @@ What the `gta5` pack is built from, and what could be added later.
   50 stunt jumps"). The six shooting-range weapon groups are one entry each (three challenges).
   Franklin's 24 Strangers and Freaks missions are listed singly, including the four that add no
   percentage but unlock the next one, since they must be done.
-- **Achievement links.** Three entries use `needs` on an achievement that guarantees them: "From
-  Beyond the Stars" (all spaceship parts), "Show Off" (all stunt jumps, so 25 of them) and "Close
-  Shave" (all Under the Bridge and Knife Flights). "Career Criminal" (100%) isn't linked: an
-  entry can't count the checklist it's in.
+- **Links.** The letter scraps, spaceship parts and stunt jumps entries count the collectible
+  checklists below (all 50, all 50, any 25), so they fill in as you go. The two flight entries use
+  `needs` on "Close Shave" (all Under the Bridge and Knife Flights), which guarantees them. An
+  entry's `needs` has one source, so the collectible entries don't also follow "From Beyond the
+  Stars" or "Show Off": those come only after all 50, long after the 100% entry is met.
+  "Career Criminal" (100%) isn't linked: an entry can't count the checklist it's in.
 - **Endings.** The page names the three ending choices; the checklist says only that any ending
   counts, to avoid spoilers.
 
+## GTA Wiki: collectibles (used)
+
+- **Pages.** "Letter Scraps/locations" (revision 2041249), "Spaceship Parts/locations" (revision
+  1999703) and "Unique Stunt Jumps in GTA V" (revision 2071503; "Stunt Jumps in GTA V" redirects
+  there), read through the API. Each has one table of 50 numbered rows; for stunt jumps the row
+  gives the ramp, the area and where to land.
+- **Checklists.** `tools/import_gta5_collectibles.py` writes `letter-scraps.yaml`,
+  `spaceship-parts.yaml` and `stunt-jumps.yaml` in the Story mode, keeping the wiki's numbering
+  (the GTA Series Videos order for stunt jumps). Images and the wiki's own map images aren't copied.
+- **Ticked by hand.** No map pins (no usable map) and no save reading.
+
 ## Not used yet
 
-- **More GTA Wiki pages**: collectible lists (letter scraps, spaceship parts, stunt jumps) and the
-  other Strangers and Freaks. Same licence; read through the API, as the HTML pages refuse
+- **More GTA Wiki pages**: Michael's and Trevor's Strangers and Freaks, Epsilon tracts, nuclear
+  waste, submarine pieces, peyote plants. Same licence; read through the API, as the HTML pages refuse
   automated fetches.
 - **Maps.** Rockstar serves no web map tiles for GTA V, and fan map sites' data and tiles aren't
   licensed for reuse, so the pack has no map.

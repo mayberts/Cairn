@@ -2,8 +2,9 @@
 # "100% Completion in GTA V" (revision 2083320), CC BY-SA:
 # https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V
 # This file is shared under the same licence. See docs/research/gta5-sources.md.
-# Entries with `needs` are done once the Steam achievement that covers them is unlocked
-# ("From Beyond the Stars", "Show Off", "Close Shave"); the rest are ticked by hand.
+# Entries with `needs` are done once enough of what they count is done: the collectible
+# checklists (letter scraps, spaceship parts, stunt jumps), or the Steam achievement that
+# covers them ("Close Shave"). The rest are ticked by hand.
 name: 100% completion
 group: Story
 order: 5
@@ -223,13 +224,12 @@ sections:
     name: Collect all 50 spaceship parts
     links:
     - https://gta.fandom.com/wiki/Spaceship_Parts
-    needs:
-      of:
-      - check:achievements/ach15
+    needs: {of: 'checklist:spaceship-parts'}
   - id: letter-scraps
     name: Collect all 50 letter scraps
     links:
     - https://gta.fandom.com/wiki/Letter_Scraps
+    needs: {of: 'checklist:letter-scraps'}
   - id: chop
     name: Walk and play fetch with Chop
     links:
@@ -265,9 +265,7 @@ sections:
     name: Complete 25 of the 50 stunt jumps
     links:
     - https://gta.fandom.com/wiki/Stunt_Jumps_in_GTA_V
-    needs:
-      of:
-      - check:achievements/ach19
+    needs: {of: 'checklist:stunt-jumps', count: 25}
   - id: cinema
     name: Visit the cinema
     links:

@@ -12,6 +12,9 @@ sources:
   - name: GTA Wiki (100% completion requirements)
     url: https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V
     licence: CC BY-SA
+  - name: GTA Wiki (letter scrap, spaceship part and stunt jump locations)
+    url: https://gta.fandom.com/wiki/Letter_Scraps/locations
+    licence: CC BY-SA
 
 # No maps yet: Rockstar serves no web map tiles for GTA V, and the fan maps'
 # data isn't licensed for reuse. A map image you're allowed to use can be added
