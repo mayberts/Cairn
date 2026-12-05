@@ -1,0 +1,27 @@
+format: 1
+id: gta5
+name: Grand Theft Auto V
+platforms:
+  steam:
+    app_id: 3240220   # Grand Theft Auto V Enhanced; the Legacy edition (271590) is a separate app
+
+sources:
+  - name: Steam achievement list (names and descriptions belong to Rockstar Games)
+    url: https://store.steampowered.com/app/3240220/
+    licence: Rockstar Games
+
+# No maps yet: Rockstar serves no web map tiles for GTA V, and the fan maps'
+# data isn't licensed for reuse. A map image you're allowed to use can be added
+# under assets/ in your data volume.
+
+# The game's look in Cairn: near-black with a dollar-green accent. Contrast checked: text on bg >= 14:1,
+# accent as text on panel >= 4.5:1, on_accent text on accent >= 4.5:1.
+theme:
+  bg: "#0f1211"
+  panel: "#171c1a"
+  panel_2: "#212825"
+  border: "#33403a"
+  text: "#e8ece9"
+  muted: "#9caaa2"
+  accent: "#5cc27a"
+  on_accent: "#1b1b1b"

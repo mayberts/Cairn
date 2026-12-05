@@ -12,6 +12,8 @@ Included:
 | Red Dead Redemption 2 | Online | Collector items (6 daily cycles), treasure maps, legendary animals and fast travel: 1,658 markers imported from [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) (Unlicense). |
 | Red Dead Redemption | Story | 41 Steam achievements (synced). 57 story missions in 5 spoiler-hidden parts, and 19 Strangers, from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption) (CC BY-SA). The 40 ambient challenges (Sharpshooter, Survivalist, Master Hunter, Treasure Hunter; Red Dead Wiki, CC BY-SA). Checklists only for now: no openly licensed map source yet. |
 | Red Dead Redemption | Undead Nightmare | 10 Steam achievements (synced). 8 main and 6 side missions, and the 20 challenges (Undead Hunter, Undead Treasure Hunter, Undead Sharpshooter, Four Horses of the Apocalypse), from the Red Dead Wiki (CC BY-SA). |
+| Grand Theft Auto V | Story | 43 Steam achievements (synced) from GTA V Enhanced (Steam app 3240220), including the Rockstar Editor and Director Mode ones. No map. |
+| Grand Theft Auto V | Online | 34 Steam achievements (synced): the "GTA Online:" ones plus the hidden heist ones (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)). No map. |
 | Stardew Valley | Main | 49 Steam achievements (synced). Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
 
 ## Run locally
@@ -230,6 +232,16 @@ uv run python tools/import_steam_achievements.py /tmp/rdr1-schema.json packs/rdr
 
 ```bash
 uv run python tools/import_steam_achievements.py /tmp/rdr1-schema.json packs/rdr1/undead-nightmare --only-names ACH42,ACH43,ACH44,ACH45,ACH46,ACH47,ACH48,ACH49,ACH50,ACH51
+```
+
+For Grand Theft Auto V Enhanced (app 3240220), Online achievements mostly start "GTA Online:", but the hidden heist ones have no description, so the split is by API name (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)). Steam calls the game "Charm", so pass its real name for the file header:
+
+```bash
+uv run python tools/import_steam_achievements.py /tmp/gta5-schema.json packs/gta5/story --game-name "Grand Theft Auto V Enhanced" --exclude-names ACH30,ACH31,ACH32,ACH33,ACH34,ACH35,ACH36,ACH38,ACH39,ACH40,ACH41,ACH43,ACH45,ACH46,ACH47,ACH48,ACH49,ACHH1,ACHH2,ACHH3,ACHH4,ACHH5,ACHH6,ACHH7,ACHH8,ACHH10,ACHGO1,ACHGO2,ACHGO3,ACHGO4,ACHGO5,ACHGO6,ACHGO7,ACHGO8
+```
+
+```bash
+uv run python tools/import_steam_achievements.py /tmp/gta5-schema.json packs/gta5/online --game-name "Grand Theft Auto V Enhanced" --strip-prefix "GTA Online:" --only-names ACH30,ACH31,ACH32,ACH33,ACH34,ACH35,ACH36,ACH38,ACH39,ACH40,ACH41,ACH43,ACH45,ACH46,ACH47,ACH48,ACH49,ACHH1,ACHH2,ACHH3,ACHH4,ACHH5,ACHH6,ACHH7,ACHH8,ACHH10,ACHGO1,ACHGO2,ACHGO3,ACHGO4,ACHGO5,ACHGO6,ACHGO7,ACHGO8
 ```
 
 Re-import the RDR2 story missions from the Red Dead Wiki's API (see [docs/research/rdr2-missions.md](docs/research/rdr2-missions.md)):

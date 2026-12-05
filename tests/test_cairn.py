@@ -4,6 +4,8 @@ import re
 import secrets
 import shutil
 import sqlite3
+import subprocess
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -2092,7 +2094,7 @@ def test_game_theme_is_checked_and_served(tmp_path):
         load_game(write_game(tmp_path / "bad1", game={**GAME, "theme": {"glow": "#ffffff"}}))
     with pytest.raises(PackError, match="theme.accent must be a #rrggbb colour"):
         load_game(write_game(tmp_path / "bad2", game={**GAME, "theme": {"accent": "red"}}))
-    for game in ("rdr1", "rdr2", "stardew"):
+    for game in ("rdr1", "rdr2", "stardew", "gta5"):
         assert set(load_game(REPO_PACKS / game).theme) == {"bg", "panel", "panel_2", "border", "text", "muted",
                                                            "accent", "on_accent"}
 
@@ -2145,3 +2147,30 @@ def test_category_icons_are_checked_and_exist(tmp_path):
     mode = {**MODE, "categories": [{**MODE["categories"][0], "icon": "Not An Icon"}, *MODE["categories"][1:]]}
     with pytest.raises(PackError, match="icon must be an icon name"):
         load(write_game(tmp_path / "a", modes={"main": (mode, MARKERS)}))
+
+
+def test_gta5_achievements_split_between_story_and_online():
+    game = load_game(REPO_PACKS / "gta5")
+    assert game.platforms["steam"]["app_id"] == 3240220
+    names = {m: set(game.modes[m].steam_items()) for m in ("story", "online")}
+    assert len(names["story"]) == 43 and len(names["online"]) == 34
+    assert not names["story"] & names["online"]
+    assert {"ACH00", "ACH11", "ACHR10"} <= names["story"]
+    assert {"ACH30", "ACHH1", "ACHGO5"} <= names["online"]
+
+
+def test_steam_achievement_importer_strips_prefix_and_names_the_game(tmp_path):
+    schema = tmp_path / "schema.json"
+    schema.write_text(json.dumps({"game": {"gameName": "Charm", "availableGameStats": {"achievements": [
+        {"name": "A1", "displayName": "Story one", "description": "Do a story thing."},
+        {"name": "O1", "displayName": "Online one", "description": "GTA Online: Do an online thing."},
+        {"name": "O2", "displayName": "Hidden online", "hidden": 1},
+    ]}}}))
+    tool = REPO_PACKS.parent / "tools" / "import_steam_achievements.py"
+    subprocess.run([sys.executable, str(tool), str(schema), str(tmp_path / "online"), "--only-names", "O1,O2",
+                    "--strip-prefix", "GTA Online:", "--game-name", "Grand Theft Auto V"], check=True, capture_output=True)
+    text = (tmp_path / "online" / "checklists" / "achievements.yaml").read_text()
+    assert "Grand Theft Auto V (GetSchemaForGame)" in text and "Charm" not in text
+    items = yaml.safe_load(text)["sections"][0]["items"]
+    assert items == [{"id": "o1", "name": "Online one", "steam": "O1", "notes": "Do an online thing."},
+                     {"id": "o2", "name": "Hidden online", "steam": "O2", "secret": True}]
