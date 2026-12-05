@@ -221,13 +221,14 @@ RDR2_DISCOVERED = 0x78807D00  # field "Discovered", an array of name hashes
 # known): a position (three floats) and the object's model name hash. Opened chests stay here.
 RDR2_OBJECT_POS, RDR2_OBJECT_MODEL = 0x01166164, 0x5FBD29F0
 # The models wilderness chests use, strongboxes and footlockers (the game's own model names).
-RDR2_STRONGBOXES = {joaat(n) for n in (
+RDR2_STRONGBOX_NAMES = (
     "p_dis_strongboxsm01x", "p_strongbox01x", "p_strongbox01x_open", "p_strongbox_muddy_01x",
     "p_strongbox_rusted_01x", "p_strongbox_snow_01x", "p_strongbox_waterlogged_01x", "p_strongboxsm01x001",
     "p_strongboxsm_muddy_01x", "p_strongboxsm_rusted_01x", "p_strongboxsm_waterlog_01x",
     "p_cs_footlocker01x", "p_footlocker01x", "p_footlocker07x", "p_footlocker07x_loot", "p_footlockeranim01x",
     "s_footlocker01x", "s_footlocker02x", "s_footlocker03x", "s_footlocker04x", "s_footlocker05x",
-    "s_footlocker06x", "s_footlockermud02x", "s_footlockersnow03x")}
+    "s_footlocker06x", "s_footlockermud02x", "s_footlockersnow03x")
+RDR2_STRONGBOXES = {joaat(n) for n in RDR2_STRONGBOX_NAMES}
 # "opened:" facts name a cell of this many metres; each object also names the eight cells around
 # its own, so a pack's spot matches an object at least this far away (and at most about 2.8 times it).
 RDR2_OPENED_CELL = 5
@@ -496,10 +497,10 @@ def _rdr2_stat_subjects(pso: "_Pso") -> set[int]:
     return subjects
 
 
-def rdr2_opened(data: bytes, key: bytes) -> set[str]:
-    """"opened:" facts for the chest models among the world objects the save keeps (opened chests)."""
+def rdr2_objects(data: bytes, key: bytes) -> list[tuple[int, float, float, float]]:
+    """(model name hash, x, y, z in world metres) for each world object the save keeps."""
     pso = _Pso(data, key)
-    facts: set[str] = set()
+    out = []
     try:
         for name, (_size, fields) in pso.structs.items():
             at = {f[0]: f[2] for f in fields}
@@ -507,15 +508,21 @@ def rdr2_opened(data: bytes, key: bytes) -> set[str]:
                 continue
             for start in pso.records(name):
                 (model,) = struct.unpack_from(">I", pso.p, start + at[RDR2_OBJECT_MODEL])
-                if model not in RDR2_STRONGBOXES:
-                    continue
-                x, y, _z = struct.unpack_from(">fff", pso.p, start + at[RDR2_OBJECT_POS])
-                if not (abs(x) < 1e5 and abs(y) < 1e5):
-                    continue
-                cx, cy = round(x / RDR2_OPENED_CELL), round(y / RDR2_OPENED_CELL)
-                facts |= {f"opened:{cx + dx},{cy + dy}" for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+                x, y, z = struct.unpack_from(">fff", pso.p, start + at[RDR2_OBJECT_POS])
+                if abs(x) < 1e5 and abs(y) < 1e5:
+                    out.append((model, x, y, z))
     except struct.error as e:
         raise SaveError("the save file is damaged or incomplete") from e
+    return out
+
+
+def rdr2_opened(data: bytes, key: bytes) -> set[str]:
+    """"opened:" facts for the chest models among the world objects the save keeps (opened chests)."""
+    facts: set[str] = set()
+    for model, x, y, _z in rdr2_objects(data, key):
+        if model in RDR2_STRONGBOXES:
+            cx, cy = round(x / RDR2_OPENED_CELL), round(y / RDR2_OPENED_CELL)
+            facts |= {f"opened:{cx + dx},{cy + dy}" for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     return facts
 
 
