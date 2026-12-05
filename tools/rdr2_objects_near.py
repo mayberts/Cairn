@@ -51,14 +51,13 @@ def main() -> None:
     if marker is None:
         sys.exit(f"no story marker {category}/{marker_id}")
     x, y = pin_world(marker.lat, marker.lng)
-    names = {saves.joaat(n): n for n in (*saves.RDR2_STRONGBOX_NAMES, "p_firstaidkit01x")}
+    names = {saves.joaat(n): n for n in saves.RDR2_STRONGBOX_NAMES}
     hits = near(saves.rdr2_objects(Path(args[0]).read_bytes(), key), x, y, metres)
     print(f"{marker.name} (link {marker.save or 'none'}) at world {x:.1f}, {y:.1f}: "
           f"{len(hits)} objects within {metres:g} m")
     for dist, model, ox, oy, oz in hits:
         label = names.get(model, f"0x{model:08x}")
-        counts = ("counts as an opened chest" if model in saves.RDR2_STRONGBOXES else
-                  "first aid kit (counts for chest 15 only)" if model in saves.RDR2_KITS else "not a chest model")
+        counts = "counts as an opened chest" if model in saves.RDR2_STRONGBOXES else "not a chest model"
         print(f"  {dist:5.1f} m  {label:28}  at {ox:.1f}, {oy:.1f}, {oz:.1f}  {counts}")
 
 

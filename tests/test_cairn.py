@@ -1553,9 +1553,7 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
         discovered=[0xCB45F1D9, 0x12345678],  # a dreamcatcher, and some other place
         # Chest 57's strongbox 2 m from its pin; a camp chest beside chest 13 (not a chest model).
         objects=[("p_strongboxsm_rusted_01x", -614.9, -38.3), ("p_chest03x", 2088.0, 794.0),
-                 ("s_footlocker05x", 523.7, 375.0),  # chest 59 is a footlocker
-                 # Chest 15 leaves a first aid kit; a kit by chest 13 ticks nothing (only 15 links kits).
-                 ("p_firstaidkit01x", -1330.7, 138.1), ("p_firstaidkit01x", 2088.0, 794.0)])
+                 ("s_footlocker05x", 523.7, 375.0)])  # chest 59 is a footlocker
     r = c.post("/api/games/rdr2/modes/story/sync/save", content=save)
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == [
@@ -1568,7 +1566,6 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
         "marker:graves/grave-06",
         "marker:orchids/cigar-03",
         "marker:rock_carvings/carving-05",
-        "marker:wilderness_chests/chest-15",
         "marker:wilderness_chests/chest-57",
         "marker:wilderness_chests/chest-59",
     ]
@@ -1606,7 +1603,7 @@ def test_rdr2_objects_near_tool_finds_objects_around_a_pin():
     mode = load_game(REPO_PACKS / "rdr2").modes["story"]
     chest = mode.markers["marker:wilderness_chests/chest-15"]
     x, y = mod.pin_world(chest.lat, chest.lng)
-    assert chest.save == saves.rdr2_opened_cell(x, y).replace("opened:", "kit:")  # the importer's own link
+    assert chest.save == saves.rdr2_opened_cell(x, y)  # the importer's own link
     box = saves.joaat("p_strongbox_rusted_01x")
     hits = mod.near([(box, x + 3, y + 4, 0.0), (1, x + 30, y, 0.0)], x, y, 25)
     assert [(round(d, 1), m) for d, m, *_ in hits] == [(5.0, box)]

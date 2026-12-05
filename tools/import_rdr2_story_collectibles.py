@@ -257,9 +257,6 @@ def save_link(category: str, marker_id: str) -> str | None:
     return None
 
 
-CHEST_KITS = {"chest-15"}
-
-
 def opened_link(category: str, marker: dict) -> str | None:
     """A wilderness chest ticks from the strongbox the save keeps opened at its spot: the
     marker's position back in world metres (RDOMap's gameToMap, inverted), as saves.py names
@@ -267,9 +264,7 @@ def opened_link(category: str, marker: dict) -> str | None:
     if category != "wilderness_chests" or not re.fullmatch(r"chest-\d\d", marker["id"]):
         return None
     lat, lng = marker["pos"]
-    cell = saves.rdr2_opened_cell((lng - 111.29) / 0.01552, (lat + 63.6) / 0.01552)
-    # Chest 15 leaves a first aid kit, not a strongbox (saves.RDR2_KITS).
-    return cell.replace("opened:", "kit:") if marker["id"] in CHEST_KITS else cell
+    return saves.rdr2_opened_cell((lng - 111.29) / 0.01552, (lat + 63.6) / 0.01552)
 
 
 def with_save_links(category: str, markers: list[dict]) -> list[dict]:
