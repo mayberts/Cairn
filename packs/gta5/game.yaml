@@ -9,6 +9,9 @@ sources:
   - name: Steam achievement list (names and descriptions belong to Rockstar Games)
     url: https://store.steampowered.com/app/3240220/
     licence: Rockstar Games
+  - name: GTA Wiki (100% completion requirements)
+    url: https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V
+    licence: CC BY-SA
 
 # No maps yet: Rockstar serves no web map tiles for GTA V, and the fan maps'
 # data isn't licensed for reuse. A map image you're allowed to use can be added

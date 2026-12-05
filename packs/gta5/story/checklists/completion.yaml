@@ -1,0 +1,293 @@
+# The requirements for 100% completion in Grand Theft Auto V, adapted from the GTA Wiki page
+# "100% Completion in GTA V" (revision 2083320), CC BY-SA:
+# https://gta.fandom.com/wiki/100%25_Completion_in_GTA_V
+# This file is shared under the same licence. See docs/research/gta5-sources.md.
+# Entries with `needs` are done once the Steam achievement that covers them is unlocked
+# ("From Beyond the Stars", "Show Off", "Close Shave"); the rest are ticked by hand.
+name: 100% completion
+group: Story
+order: 5
+sections:
+- id: missions
+  name: Missions
+  items:
+  - id: story
+    name: Complete all 69 story missions
+    notes: Any of the three endings counts. Includes Lester's five assassination missions.
+    links:
+    - https://gta.fandom.com/wiki/Missions_in_GTA_V
+  - id: random-events
+    name: Complete any 14 random events
+    links:
+    - https://gta.fandom.com/wiki/Random_Events_in_GTA_V
+- id: strangers-and-freaks
+  name: Strangers and Freaks (Franklin)
+  items:
+  - id: barry-grass-roots-franklin
+    name: 'Barry: Grass Roots - Franklin'
+    links:
+    - https://gta.fandom.com/wiki/Grass_Roots
+  - id: barry-grass-roots-the-pickup
+    name: 'Barry: Grass Roots - The Pickup'
+    notes: Adds no percentage, but unlocks the next mission.
+    links:
+    - https://gta.fandom.com/wiki/Grass_Roots
+  - id: barry-grass-roots-the-drag
+    name: 'Barry: Grass Roots - The Drag'
+    notes: Adds no percentage, but unlocks the next mission.
+    links:
+    - https://gta.fandom.com/wiki/Grass_Roots
+  - id: barry-grass-roots-the-smoke-in
+    name: 'Barry: Grass Roots - The Smoke-In'
+    links:
+    - https://gta.fandom.com/wiki/Grass_Roots
+  - id: beverly-paparazzo
+    name: 'Beverly: Paparazzo'
+    notes: Adds no percentage, but unlocks the next mission.
+    links:
+    - https://gta.fandom.com/wiki/Beverly_Felton
+  - id: beverly-paparazzo-the-sex-tape
+    name: 'Beverly: Paparazzo - The Sex Tape'
+    links:
+    - https://gta.fandom.com/wiki/Beverly_Felton
+  - id: beverly-paparazzo-the-partnership
+    name: 'Beverly: Paparazzo - The Partnership'
+    links:
+    - https://gta.fandom.com/wiki/Beverly_Felton
+  - id: beverly-paparazzo-the-meltdown
+    name: 'Beverly: Paparazzo - The Meltdown'
+    links:
+    - https://gta.fandom.com/wiki/Beverly_Felton
+  - id: beverly-paparazzo-the-highness
+    name: 'Beverly: Paparazzo - The Highness'
+    notes: Adds no percentage, but unlocks the next mission.
+    links:
+    - https://gta.fandom.com/wiki/Beverly_Felton
+  - id: beverly-paparazzo-reality-check
+    name: 'Beverly: Paparazzo - Reality Check'
+    links:
+    - https://gta.fandom.com/wiki/Beverly_Felton
+  - id: dom-risk-assessment
+    name: 'Dom: Risk Assessment'
+    links:
+    - https://gta.fandom.com/wiki/Dom_Beasley
+  - id: dom-liquidity-risk
+    name: 'Dom: Liquidity Risk'
+    links:
+    - https://gta.fandom.com/wiki/Dom_Beasley
+  - id: dom-targeted-risk
+    name: 'Dom: Targeted Risk'
+    links:
+    - https://gta.fandom.com/wiki/Dom_Beasley
+  - id: dom-uncalculated-risk
+    name: 'Dom: Uncalculated Risk'
+    notes: Needs all 13 parachute jumps.
+    links:
+    - https://gta.fandom.com/wiki/Dom_Beasley
+  - id: peter-dreyfuss-a-starlet-in-vinewood
+    name: 'Peter Dreyfuss: A Starlet in Vinewood'
+    notes: Needs all 50 letter scraps.
+    links:
+    - https://gta.fandom.com/wiki/Peter_Dreyfuss
+  - id: hao-shift-work
+    name: 'Hao: Shift Work'
+    links:
+    - https://gta.fandom.com/wiki/Hao_Street_Races
+  - id: mary-ann-exercising-demons-franklin
+    name: 'Mary-Ann: Exercising Demons - Franklin'
+    links:
+    - https://gta.fandom.com/wiki/Mary-Ann_Quinn
+  - id: omega-far-out
+    name: 'Omega: Far Out'
+    links:
+    - https://gta.fandom.com/wiki/Omega
+  - id: omega-the-final-frontier
+    name: 'Omega: The Final Frontier'
+    notes: Needs all 50 spaceship parts.
+    links:
+    - https://gta.fandom.com/wiki/Omega
+  - id: tonya-pulling-favors
+    name: 'Tonya: Pulling Favors'
+    notes: Also needed to progress the story.
+    links:
+    - https://gta.fandom.com/wiki/Tonya_Wiggins
+  - id: tonya-pulling-another-favor
+    name: 'Tonya: Pulling Another Favor'
+    links:
+    - https://gta.fandom.com/wiki/Tonya_Wiggins
+  - id: tonya-pulling-favors-again
+    name: 'Tonya: Pulling Favors Again'
+    links:
+    - https://gta.fandom.com/wiki/Tonya_Wiggins
+  - id: tonya-still-pulling-favors
+    name: 'Tonya: Still Pulling Favors'
+    links:
+    - https://gta.fandom.com/wiki/Tonya_Wiggins
+  - id: tonya-pulling-one-last-favor
+    name: 'Tonya: Pulling One Last Favor'
+    links:
+    - https://gta.fandom.com/wiki/Tonya_Wiggins
+- id: hobbies
+  name: Hobbies and pastimes
+  items:
+  - id: shooting-range-handguns
+    name: 'Shooting range: Handguns'
+    notes: Three challenges, bronze medal or better.
+    links:
+    - https://gta.fandom.com/wiki/Ammu-Nation_Shooting_Ranges
+  - id: shooting-range-submachine-guns
+    name: 'Shooting range: Submachine guns'
+    notes: Three challenges, bronze medal or better.
+    links:
+    - https://gta.fandom.com/wiki/Ammu-Nation_Shooting_Ranges
+  - id: shooting-range-assault-rifles
+    name: 'Shooting range: Assault rifles'
+    notes: Three challenges, bronze medal or better.
+    links:
+    - https://gta.fandom.com/wiki/Ammu-Nation_Shooting_Ranges
+  - id: shooting-range-shotguns
+    name: 'Shooting range: Shotguns'
+    notes: Three challenges, bronze medal or better.
+    links:
+    - https://gta.fandom.com/wiki/Ammu-Nation_Shooting_Ranges
+  - id: shooting-range-light-machine-guns
+    name: 'Shooting range: Light machine guns'
+    notes: Three challenges, bronze medal or better.
+    links:
+    - https://gta.fandom.com/wiki/Ammu-Nation_Shooting_Ranges
+  - id: shooting-range-heavy-weapons
+    name: 'Shooting range: Heavy weapons'
+    notes: Three challenges, bronze medal or better.
+    links:
+    - https://gta.fandom.com/wiki/Ammu-Nation_Shooting_Ranges
+  - id: golf
+    name: 'Golf: finish nine holes at or under par'
+    links:
+    - https://gta.fandom.com/wiki/Golf
+  - id: tennis
+    name: Win a game of tennis
+    notes: One game is enough, not a set or match.
+    links:
+    - https://gta.fandom.com/wiki/Tennis
+  - id: darts
+    name: Win a game of darts
+    links:
+    - https://gta.fandom.com/wiki/Darts
+  - id: triathlons
+    name: Complete all 3 triathlons
+    notes: Third place or better.
+    links:
+    - https://gta.fandom.com/wiki/Triathlon
+  - id: street-races
+    name: Complete all 5 street races
+    notes: Third place or better.
+    links:
+    - https://gta.fandom.com/wiki/Hao_Street_Races
+  - id: off-road-races
+    name: Complete all 6 off-road races
+    notes: Third place or better.
+    links:
+    - https://gta.fandom.com/wiki/Offroad_Races
+  - id: sea-races
+    name: Complete all 4 sea races
+    notes: Third place or better.
+    links:
+    - https://gta.fandom.com/wiki/Sea_Races
+  - id: flight-school
+    name: Complete all 12 Flight School lessons
+    notes: Bronze medal or better.
+    links:
+    - https://gta.fandom.com/wiki/Flight_School
+  - id: parachute-jumps
+    name: Complete all 13 parachute jumps
+    notes: 7 helicopter jumps and 6 base jumps.
+    links:
+    - https://gta.fandom.com/wiki/Parachute_Jumps
+  - id: private-dance
+    name: Get a private dance at the strip club
+    links:
+    - https://gta.fandom.com/wiki/Vanilla_Unicorn
+- id: misc
+  name: Miscellaneous
+  items:
+  - id: properties
+    name: Buy any 5 properties
+    notes: The Vanilla Unicorn doesn't count.
+    links:
+    - https://gta.fandom.com/wiki/Properties_in_GTA_V
+  - id: website-vehicle
+    name: Buy a vehicle from a website
+    links:
+    - https://gta.fandom.com/wiki/Websites_in_GTA_V
+  - id: spaceship-parts
+    name: Collect all 50 spaceship parts
+    links:
+    - https://gta.fandom.com/wiki/Spaceship_Parts
+    needs:
+      of:
+      - check:achievements/ach15
+  - id: letter-scraps
+    name: Collect all 50 letter scraps
+    links:
+    - https://gta.fandom.com/wiki/Letter_Scraps
+  - id: chop
+    name: Walk and play fetch with Chop
+    links:
+    - https://gta.fandom.com/wiki/Chop
+  - id: booty-call
+    name: Complete a booty call
+    links:
+    - https://gta.fandom.com/wiki/Booty_Call
+  - id: prostitute
+    name: Receive a prostitute's service
+    links:
+    - https://gta.fandom.com/wiki/Prostitutes
+  - id: store-robbery
+    name: Hold up a store
+    notes: One is enough.
+    links:
+    - https://gta.fandom.com/wiki/Robberies
+  - id: under-the-bridge
+    name: Complete 25 of the 50 Under the Bridge flights
+    links:
+    - https://gta.fandom.com/wiki/Under_the_Bridge
+    needs:
+      of:
+      - check:achievements/ach29
+  - id: knife-flights
+    name: Complete 8 of the 15 Knife Flights
+    links:
+    - https://gta.fandom.com/wiki/Knife_Flights
+    needs:
+      of:
+      - check:achievements/ach29
+  - id: stunt-jumps
+    name: Complete 25 of the 50 stunt jumps
+    links:
+    - https://gta.fandom.com/wiki/Stunt_Jumps_in_GTA_V
+    needs:
+      of:
+      - check:achievements/ach19
+  - id: cinema
+    name: Visit the cinema
+    links:
+    - https://gta.fandom.com/wiki/Movies_(GTA_V)
+- id: friends
+  name: Friend activities
+  items:
+  - id: friend-bar
+    name: Visit a bar with a friend
+    links:
+    - https://gta.fandom.com/wiki/Friendships_in_GTA_V
+  - id: friend-movie
+    name: Watch a movie with a friend
+    links:
+    - https://gta.fandom.com/wiki/Friendships_in_GTA_V
+  - id: friend-strip-club
+    name: Visit the strip club with a friend
+    links:
+    - https://gta.fandom.com/wiki/Friendships_in_GTA_V
+  - id: friend-darts
+    name: Play darts with a friend
+    links:
+    - https://gta.fandom.com/wiki/Friendships_in_GTA_V
