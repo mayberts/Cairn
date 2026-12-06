@@ -734,7 +734,7 @@ def test_steam_errors_are_reported(tmp_path, caplog):
     c.put("/api/profile", json={"steam_id": STEAM_ID})
     with caplog.at_level("WARNING", logger="cairn"):
         r = c.post(BASE + "/sync/steam")
-    assert r.status_code == 502 and r.json()["detail"] == "Profile is not public"
+    assert r.status_code == 424 and r.json()["detail"] == "Profile is not public"
     assert "Steam sync default valley/main failed: Profile is not public" in caplog.text
 
 
@@ -2533,7 +2533,7 @@ def test_onedrive_problems_are_shown_not_raised(tmp_path, monkeypatch):
     c.put(base + "/onedrive", json={"folder": FOLDER, "file": "SRDR19999"})
     app.state.sync_onedrive()  # a missing file is recorded, not raised
     assert "isn't in" in c.get(base + "/progress").json()["save"]["onedrive"]["error"]
-    assert c.post(base + "/sync/onedrive").status_code == 502
+    assert c.post(base + "/sync/onedrive").status_code == 424
 
     c.put(base + "/onedrive", json={"folder": FOLDER, "file": "SRDR10015"})
     assert c.post(base + "/sync/onedrive").status_code == 400  # not a readable save
@@ -2544,7 +2544,7 @@ def test_onedrive_problems_are_shown_not_raised(tmp_path, monkeypatch):
     app2 = create_app(REPO_PACKS, tmp_path / "db.sqlite", onedrive_client="app-id", onedrive_tenant="tenant-x",
                       onedrive_http=ms, onedrive_minutes=0)
     c2 = TestClient(app2)
-    assert c2.post(base + "/sync/onedrive").status_code == 502
+    assert c2.post(base + "/sync/onedrive").status_code == 424
     assert "connect OneDrive again" in c2.get("/api/onedrive").json()["account"]["error"]
 
     # Disconnecting forgets the sign-in and the link; clearing the folder only the link.
@@ -2606,4 +2606,4 @@ def test_onedrive_single_tenant_app_without_a_tenant_says_what_to_set(tmp_path):
     c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite", onedrive_client="app-id", onedrive_tenant="",
                               onedrive_http=Refuses(), onedrive_minutes=0))
     r = c.post("/api/onedrive/connect")
-    assert r.status_code == 502 and "CAIRN_ONEDRIVE_TENANT" in r.json()["detail"]
+    assert r.status_code == 424 and "CAIRN_ONEDRIVE_TENANT" in r.json()["detail"]

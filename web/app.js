@@ -61,8 +61,8 @@ async function api(method, path, body) {
     try {
       const j = await res.json();
       detail = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail);
-    } catch (_) { /* not JSON */ }
-    throw new Error(detail);
+    } catch (_) { /* not JSON: a proxy's error page, say */ }
+    throw new Error(detail || `the server answered ${res.status}`);
   }
   return res.status === 204 ? null : res.json();
 }

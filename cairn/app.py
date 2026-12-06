@@ -41,6 +41,10 @@ from .steam import STEAM_ID_RE, Fetcher, SteamError, can_sync, fetch_summary, fe
 
 log = logging.getLogger("cairn")
 
+# Steam or Microsoft refused or failed. Not 502: proxies such as Cloudflare replace a 502's
+# body with their own page, and the player would lose the reason.
+UPSTREAM_FAILED = 424
+
 ROOT = Path(__file__).resolve().parent.parent
 
 ProfileQ = Query("default", pattern=r"^[A-Za-z0-9_-]{1,64}$")
@@ -639,7 +643,7 @@ def create_app(
             result = sync_mode(progress, profile, mode, steam_id, steam_key, steam_fetch)
         except SteamError as exc:
             log.warning("Steam sync %s %s/%s failed: %s", profile, game_id, mode_id, exc)
-            raise HTTPException(502, str(exc))
+            raise HTTPException(UPSTREAM_FAILED, str(exc))
         return {**result.to_api(), "summary": summarise(mode, progress.done(profile, mode)),
                 "reveal": progress.reveal(profile, mode)}
 
@@ -691,7 +695,7 @@ def create_app(
             return need_drive().start_login(user.profile)
         except od.OneDriveError as exc:
             log.warning("OneDrive connect for %s failed: %s", user.profile, exc)
-            raise HTTPException(502, str(exc))
+            raise HTTPException(UPSTREAM_FAILED, str(exc))
 
     @app.post("/api/onedrive/connect/poll")
     def onedrive_poll(user: User = Depends(current_user)) -> dict:
@@ -699,7 +703,7 @@ def create_app(
             result = need_drive().poll_login(user.profile)
         except od.OneDriveError as exc:
             log.warning("OneDrive sign-in for %s failed: %s", user.profile, exc)
-            raise HTTPException(502, str(exc))
+            raise HTTPException(UPSTREAM_FAILED, str(exc))
         return {"status": result, **drive.status(user.profile)}
 
     @app.delete("/api/onedrive")
@@ -738,7 +742,7 @@ def create_app(
             result = onedrive_import(link, mode, force=True)
         except od.OneDriveError as exc:
             log.warning("OneDrive check %s %s/%s failed: %s", user.profile, game_id, mode_id, exc)
-            raise HTTPException(502, str(exc))
+            raise HTTPException(UPSTREAM_FAILED, str(exc))
         except saves.SaveError as exc:
             raise HTTPException(400, str(exc))
         return {**result, "summary": summarise(mode, progress.done(user.profile, mode)),
