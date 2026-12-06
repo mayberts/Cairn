@@ -129,8 +129,26 @@ class Http:
             raise OneDriveError(f"could not reach Microsoft: {exc}") from exc
 
 
+def from_web_address(value: str) -> str:
+    """A folder's path from its address in OneDrive for work or school on the web, where the
+    folder is the id parameter: /personal/<user>/Documents/<path>. Its "Documents" library is the
+    drive's root, so <path> is relative to the root. Other addresses can't be read this way."""
+    url = urllib.parse.urlsplit(value.strip())
+    ids = urllib.parse.parse_qs(url.query).get("id") or [urllib.parse.unquote(url.path)]
+    found = re.match(r"^/personal/[^/]+/Documents(/.*)?$", ids[0])
+    if not found:
+        raise ValueError("couldn't find a folder in that address: open the folder in OneDrive on the web and "
+                         "copy the address bar, or type the path, like Documents/Rockstar Games")
+    return found.group(1) or ""
+
+
 def clean_folder(folder: str) -> str:
-    """A OneDrive folder path relative to the drive root, without leading or trailing slashes."""
+    """A OneDrive folder path relative to the drive root, without leading or trailing slashes.
+    A pasted OneDrive web address is turned into its path."""
+    if re.match(r"^https?://", folder.strip(), re.I):
+        folder = from_web_address(folder)
+    elif "?" in folder:  # OneDrive names can't hold one; it's a pasted address missing its start
+        raise ValueError("folder must be a path inside your OneDrive, like Documents/Rockstar Games")
     parts = [p.strip() for p in folder.replace("\\", "/").split("/") if p.strip()]
     if any(p in (".", "..") for p in parts) or len("/".join(parts)) > 400:
         raise ValueError("folder must be a path inside your OneDrive, like Documents/Rockstar Games")

@@ -2655,3 +2655,16 @@ def test_onedrive_download_keeps_the_token_off_the_redirect():
             od.Http().get_bytes(url + "/blob", 3)
     finally:
         server.shutdown()
+
+
+def test_onedrive_folder_accepts_a_pasted_web_address():
+    from cairn.onedrive import clean_folder
+
+    web = ("https://contoso-my.sharepoint.com/my?id=%2Fpersonal%2Fpat%5Fcontoso%5Fcom%2FDocuments%2FDocuments"
+           "%2FRockstar%20Games%2FRed%20Dead%20Redemption%202%2FProfiles%2F1234ABCD&share=x")
+    assert clean_folder(web) == "Documents/Rockstar Games/Red Dead Redemption 2/Profiles/1234ABCD"
+    assert clean_folder("https://contoso-my.sharepoint.com/personal/pat_contoso_com/Documents/Saves") == "Saves"
+    assert clean_folder(" /Documents\\Saves/ ") == "Documents/Saves"
+    for bad in ("https://example.com/whatever", "Documents/a?b", "../x", "https://contoso-my.sharepoint.com/my?id=%2Fpersonal%2Fp%2FDocuments%2F..%2Fx"):
+        with pytest.raises(ValueError):
+            clean_folder(bad)
