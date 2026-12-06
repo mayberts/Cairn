@@ -257,12 +257,23 @@ def save_link(category: str, marker_id: str) -> str | None:
     return None
 
 
+# Where the game keeps a chest's strongbox further from RDOMap's pin than a link reaches (about
+# 5 m): the box's position in world metres, from the owner's save (December 2026). Chest 12's
+# footlocker is 5.7 m from the pin, chest 22's strongbox 25 m.
+CHEST_SPOTS = {
+    "chest-12": (-1954.1, 1872.8),
+    "chest-22": (-948.4, 2170.5),
+}
+
+
 def opened_link(category: str, marker: dict) -> str | None:
     """A wilderness chest ticks from the strongbox the save keeps opened at its spot: the
     marker's position back in world metres (RDOMap's gameToMap, inverted), as saves.py names
     it. The save's found flag for wilderness_chest_NN is never set (docs/research/rdr2-save-format.md)."""
     if category != "wilderness_chests" or not re.fullmatch(r"chest-\d\d", marker["id"]):
         return None
+    if marker["id"] in CHEST_SPOTS:
+        return saves.rdr2_opened_cell(*CHEST_SPOTS[marker["id"]])
     lat, lng = marker["pos"]
     return saves.rdr2_opened_cell((lng - 111.29) / 0.01552, (lat + 63.6) / 0.01552)
 
