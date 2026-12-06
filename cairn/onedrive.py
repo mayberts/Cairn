@@ -121,7 +121,8 @@ class Http:
                 raise OneDriveError(err.get("message") or f"OneDrive said {exc.code}", err.get("code", "")) from exc
             if isinstance(err, str):  # OAuth: {"error": "authorization_pending", ...}
                 raise OneDriveError(body.get("error_description", err).split("\r\n")[0], err) from exc
-            raise OneDriveError(f"Microsoft said {exc.code} {exc.reason}", str(exc.code)) from exc
+            raise OneDriveError(f"Microsoft said {exc.code} {exc.reason} for {req.full_url.split('?')[0]}",
+                                str(exc.code)) from exc
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             raise OneDriveError(f"could not reach Microsoft: {exc}") from exc
 
@@ -208,7 +209,15 @@ class OneDrive:
         return f"{LOGIN}/{self.tenant}/oauth2/v2.0/{name}"
 
     def start_login(self, profile: str) -> dict:
-        r = self.http.post_form(self._endpoint("devicecode"), {"client_id": self.client_id, "scope": SCOPES})
+        try:
+            r = self.http.post_form(self._endpoint("devicecode"), {"client_id": self.client_id, "scope": SCOPES})
+        except OneDriveError as exc:
+            if "AADSTS50059" in str(exc) and self.tenant in ("common", "organizations", "consumers"):
+                # A single-tenant app can't sign in through the shared endpoints.
+                raise OneDriveError("the Microsoft app only accepts its own organisation's accounts: set "
+                                    "CAIRN_ONEDRIVE_TENANT to its Directory (tenant) ID and restart Cairn",
+                                    exc.code) from exc
+            raise
         if not r.get("device_code") or not r.get("user_code"):
             raise OneDriveError("Microsoft didn't start the sign-in")
         expires = time.time() + int(r.get("expires_in", 900))
