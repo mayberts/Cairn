@@ -734,7 +734,7 @@ def test_steam_errors_are_reported(tmp_path, caplog):
     c.put("/api/profile", json={"steam_id": STEAM_ID})
     with caplog.at_level("WARNING", logger="cairn"):
         r = c.post(BASE + "/sync/steam")
-    assert r.status_code == 502 and r.json()["detail"] == "Profile is not public"
+    assert r.status_code == 424 and r.json()["detail"] == "Profile is not public"
     assert "Steam sync default valley/main failed: Profile is not public" in caplog.text
 
 
@@ -2390,7 +2390,7 @@ class FakeMicrosoft:
         self.od = od
         self.files = files  # path under the drive root -> contents
         self.etags = {p: "e1" for p in files}
-        self.signed_in = False  # has the player entered the code yet?
+        self.challenge = None  # the PKCE challenge from the sign-in URL the browser was sent to
         self.refresh_ok = True
         self.downloads = 0
         self.tokens_issued = 0
@@ -2402,13 +2402,16 @@ class FakeMicrosoft:
 
     def post_form(self, url, form):
         assert form["client_id"] == "app-id" and "/tenant-x/oauth2/v2.0/" in url
-        if url.endswith("/devicecode"):
+        if form["grant_type"] == "authorization_code":
+            import base64
+            import hashlib
+
             assert form["scope"] == "Files.Read offline_access"
-            return {"device_code": "dc", "user_code": "ABCD-EFGH", "verification_uri": "https://microsoft.com/devicelogin",
-                    "expires_in": 900, "interval": 0}
-        if form["grant_type"] == self.od.DEVICE_GRANT:
-            if not self.signed_in:
-                raise self.od.OneDriveError("pending", "authorization_pending")
+            assert form["redirect_uri"] == "http://testserver/auth/onedrive/callback"
+            # PKCE: only the server that made the challenge knows the verifier.
+            made = base64.urlsafe_b64encode(hashlib.sha256(form["code_verifier"].encode()).digest()).rstrip(b"=")
+            if form["code"] != "good-code" or made.decode() != self.challenge:
+                raise self.od.OneDriveError("bad code", "invalid_grant")
             return self._tokens()
         assert form["grant_type"] == "refresh_token" and form["refresh_token"].startswith("rt")
         if not self.refresh_ok:
@@ -2462,19 +2465,66 @@ def onedrive_app(tmp_path, monkeypatch, files):
     return TestClient(app), app, ms
 
 
+def onedrive_login(c, ms, back="rdr1/story"):
+    """Start a sign-in; returns the state Microsoft would send back."""
+    r = c.get(f"/auth/onedrive/login?back={back}", follow_redirects=False)
+    assert r.status_code == 302
+    url = urllib.parse.urlsplit(r.headers["location"])
+    assert url.netloc == "login.microsoftonline.com" and url.path == "/tenant-x/oauth2/v2.0/authorize"
+    q = dict(urllib.parse.parse_qsl(url.query))
+    assert q["client_id"] == "app-id" and q["response_type"] == "code" and q["code_challenge_method"] == "S256"
+    assert q["scope"] == "Files.Read offline_access" and q["redirect_uri"] == "http://testserver/auth/onedrive/callback"
+    ms.challenge = q["code_challenge"]
+    return q["state"]
+
+
+def onedrive_result(r):
+    assert r.status_code == 303
+    url = urllib.parse.urlsplit(r.headers["location"])
+    return urllib.parse.parse_qs(url.query)["onedrive"][0], url.fragment
+
+
 def connect_onedrive(c, ms):
-    r = c.post("/api/onedrive/connect").json()
-    assert r["user_code"] == "ABCD-EFGH" and r["verification_uri"].startswith("https://microsoft.com/")
-    assert c.post("/api/onedrive/connect/poll").json()["status"] == "pending"
-    ms.signed_in = True
-    r = c.post("/api/onedrive/connect/poll").json()
-    assert r["status"] == "connected" and r["account"]["name"] == "Player One"
+    state = onedrive_login(c, ms)
+    r = c.get(f"/auth/onedrive/callback?code=good-code&state={state}", follow_redirects=False)
+    assert onedrive_result(r) == ("connected", "rdr1/story")
+    status = c.get("/api/onedrive").json()
+    assert status["connected"] and status["account"]["name"] == "Player One"
+
+
+def test_onedrive_sign_in_is_tied_to_the_browser_and_used_once(tmp_path, monkeypatch):
+    c, app, ms = onedrive_app(tmp_path, monkeypatch, {"SRDR10015": [1]})
+    state = onedrive_login(c, ms, back="../evil")
+    # A state this browser didn't start (no cookie, or another value) is refused.
+    other = TestClient(app)
+    assert onedrive_result(other.get(f"/auth/onedrive/callback?code=good-code&state={state}",
+                                     follow_redirects=False))[0] == "expired"
+    assert onedrive_result(c.get("/auth/onedrive/callback?code=good-code&state=forged",
+                                 follow_redirects=False))[0] == "expired"
+    # Microsoft's refusal comes back as a fixed code (its text only goes to the log).
+    state = onedrive_login(c, ms)
+    r = c.get(f"/auth/onedrive/callback?error=access_denied&error_description=AADSTS53003:+blocked&state={state}",
+              follow_redirects=False)
+    assert onedrive_result(r) == ("blocked", "rdr1/story")
+    state = onedrive_login(c, ms)
+    r = c.get(f"/auth/onedrive/callback?error=invalid_request&error_description=AADSTS50194:+single&state={state}",
+              follow_redirects=False)
+    assert onedrive_result(r)[0] == "tenant"
+    # A code that doesn't go with this sign-in's PKCE verifier fails; a state can't be used twice.
+    state = onedrive_login(c, ms, back="../evil")
+    ms.challenge = "someone-else"
+    r = c.get(f"/auth/onedrive/callback?code=good-code&state={state}", follow_redirects=False)
+    assert onedrive_result(r) == ("failed", "")  # an odd back link is dropped
+    assert c.get("/api/onedrive").json()["connected"] is False
+    c.cookies.set("cairn_onedrive", state)
+    assert onedrive_result(c.get(f"/auth/onedrive/callback?code=good-code&state={state}",
+                                 follow_redirects=False))[0] == "expired"
 
 
 def test_onedrive_off_unless_configured(client):
     assert client.get("/api/config").json()["onedrive"] is False
     assert client.get("/api/onedrive").json() == {"enabled": False}
-    assert client.post("/api/onedrive/connect").status_code == 400
+    assert client.get("/auth/onedrive/login").status_code == 400
 
 
 def test_onedrive_connects_and_imports_a_pinned_save_only_when_it_changes(tmp_path, monkeypatch):
@@ -2533,7 +2583,7 @@ def test_onedrive_problems_are_shown_not_raised(tmp_path, monkeypatch):
     c.put(base + "/onedrive", json={"folder": FOLDER, "file": "SRDR19999"})
     app.state.sync_onedrive()  # a missing file is recorded, not raised
     assert "isn't in" in c.get(base + "/progress").json()["save"]["onedrive"]["error"]
-    assert c.post(base + "/sync/onedrive").status_code == 502
+    assert c.post(base + "/sync/onedrive").status_code == 424
 
     c.put(base + "/onedrive", json={"folder": FOLDER, "file": "SRDR10015"})
     assert c.post(base + "/sync/onedrive").status_code == 400  # not a readable save
@@ -2544,7 +2594,7 @@ def test_onedrive_problems_are_shown_not_raised(tmp_path, monkeypatch):
     app2 = create_app(REPO_PACKS, tmp_path / "db.sqlite", onedrive_client="app-id", onedrive_tenant="tenant-x",
                       onedrive_http=ms, onedrive_minutes=0)
     c2 = TestClient(app2)
-    assert c2.post(base + "/sync/onedrive").status_code == 502
+    assert c2.post(base + "/sync/onedrive").status_code == 424
     assert "connect OneDrive again" in c2.get("/api/onedrive").json()["account"]["error"]
 
     # Disconnecting forgets the sign-in and the link; clearing the folder only the link.
@@ -2556,7 +2606,19 @@ def test_onedrive_routes_need_sign_in_when_sign_in_is_on(tmp_path, monkeypatch, 
     monkeypatch.setenv("CAIRN_ONEDRIVE_CLIENT_ID", "app-id")
     c = TestClient(auth_app(packs, tmp_path / "c.db", FakeOpenID(), steam_fetch=FakeSteam()))
     assert c.get("/api/onedrive").status_code == 401
-    assert c.post("/api/onedrive/connect").status_code in (401, 403)
+    # Starting a sign-in needs a Cairn session: without one it goes back to the sign-in page.
+    app = auth_app(packs, tmp_path / "d.db", FakeOpenID(), steam_fetch=FakeSteam())
+    r = TestClient(app, base_url=PUBLIC).get("/auth/onedrive/login", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/"
+    # Opened on another host (a LAN address), it first moves to the public one, where the cookie must live.
+    r = TestClient(app).get("/auth/onedrive/login?back=valley/main", follow_redirects=False)
+    assert r.headers["location"] == PUBLIC + "/auth/onedrive/login?hop=1&back=valley/main"
+    # Signed in: off to Microsoft, returning to the public address, with a __Host- state cookie.
+    friend = signed_in(app, FRIEND)
+    r = friend.get("/auth/onedrive/login", follow_redirects=False)
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(r.headers["location"]).query))
+    assert q["redirect_uri"] == PUBLIC + "/auth/onedrive/callback"
+    assert "__Host-cairn_onedrive=" in r.headers["set-cookie"] and "secure" in r.headers["set-cookie"].lower()
 
 
 def test_onedrive_download_keeps_the_token_off_the_redirect():
@@ -2593,17 +2655,3 @@ def test_onedrive_download_keeps_the_token_off_the_redirect():
             od.Http().get_bytes(url + "/blob", 3)
     finally:
         server.shutdown()
-
-
-def test_onedrive_single_tenant_app_without_a_tenant_says_what_to_set(tmp_path):
-    from cairn import onedrive as od
-
-    class Refuses:
-        def post_form(self, url, form):
-            assert "/common/" in url
-            raise od.OneDriveError("AADSTS50059: No tenant-identifying information found", "invalid_request")
-
-    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite", onedrive_client="app-id", onedrive_tenant="",
-                              onedrive_http=Refuses(), onedrive_minutes=0))
-    r = c.post("/api/onedrive/connect")
-    assert r.status_code == 502 and "CAIRN_ONEDRIVE_TENANT" in r.json()["detail"]
