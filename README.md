@@ -146,13 +146,13 @@ If your saves sync to OneDrive (a Documents folder backed up by OneDrive does th
 Set it up once on the server, by registering an app in Microsoft Entra:
 
 1. Open https://entra.microsoft.com, then **Identity** > **Applications** > **App registrations** > **New registration**. Name it `Cairn`. For an account in your own Microsoft 365 organisation, pick "Accounts in this organizational directory only"; to allow personal Microsoft accounts as well, pick the option that includes them. Leave the redirect URI empty.
-2. Under **Authentication**, set **Allow public client flows** to **Yes** and save. (Cairn signs in with a code you enter at Microsoft's sign-in page, so it needs no redirect URI and no client secret.)
+2. Under **Authentication**, **Add a platform** > **Mobile and desktop applications**, and enter the redirect URI `<CAIRN_PUBLIC_URL>/auth/onedrive/callback`, e.g. `https://cairn.example.com/auth/onedrive/callback`. (That platform makes Cairn a public client using PKCE, so there's no client secret to keep. Without `CAIRN_PUBLIC_URL`, the address is the one you open Cairn at.)
 3. Under **API permissions**, add **Microsoft Graph** > **Delegated permissions** > `Files.Read` and `offline_access`. (`User.Read` is added by default; it can stay or go.)
 4. Set `CAIRN_ONEDRIVE_CLIENT_ID` to the app's **Application (client) ID**. For a single-organisation app, set `CAIRN_ONEDRIVE_TENANT` to its **Directory (tenant) ID**. Restart Cairn.
 
 Then each player, in the **Save file** panel of a mode that reads saves:
 
-1. **Connect OneDrive**, open the link it shows, enter the code and sign in with the account your saves sync to.
+1. **Connect OneDrive** takes you to Microsoft's sign-in page. Sign in with the account your saves sync to, and Microsoft sends you back to Cairn.
 2. Fill in the folder, relative to the top of your OneDrive, and the save's file name, then **Save**. For example `Documents/Rockstar Games/Red Dead Redemption 2/Profiles/1234ABCD` and `SRDR30015`. (A business OneDrive that backs up Documents may put it at `Documents/Documents/…`: copy the path from OneDrive's web view.) A name with `*` picks the newest match, so `SRDR3*` follows whichever save the game wrote last.
 3. **Check now** imports it straight away. After that Cairn checks by itself, and only downloads the file when OneDrive says it changed.
 

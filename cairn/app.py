@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import re
+import secrets
 import threading
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -389,6 +390,73 @@ def create_app(
         )
         return resp
 
+    # ---- OneDrive sign-in (ADR 0005): Microsoft's authorization code flow with PKCE ----
+
+    ONEDRIVE_COOKIE = "__Host-cairn_onedrive" if secure_cookie else "cairn_onedrive"
+    MODE_REF = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$")
+
+    def browser_profile(request: Request) -> str | None:
+        """Whose OneDrive a sign-in is for. /auth/ routes are outside the /api/ guard, so check here."""
+        if auth != "steam":
+            return request.query_params.get("profile") or "default"
+        steam_id = accounts.session_steam_id(request.cookies.get(SESSION_COOKIE))
+        return profile_for(steam_id) if steam_id and (anyone or steam_id in allowed) else None
+
+    def onedrive_done(result: str, back: str = "") -> RedirectResponse:
+        # Only fixed result codes go in the URL; Microsoft's own text goes to the log.
+        resp = RedirectResponse(f"/?onedrive={quote(result)}" + (f"#{back}" if MODE_REF.match(back) else ""),
+                                status_code=303)
+        resp.delete_cookie(ONEDRIVE_COOKIE, path="/", secure=secure_cookie, httponly=True)
+        return resp
+
+    @app.get("/auth/onedrive/login")
+    def onedrive_login(request: Request) -> RedirectResponse:
+        d = need_drive()
+        back = request.query_params.get("back", "")
+        if public_url:
+            # The state cookie must be on the host Microsoft returns to (see steam_login).
+            seen = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
+            if host_of(seen) != host_of(public_url) and request.query_params.get("hop") != "1":
+                return RedirectResponse(f"{public_url}/auth/onedrive/login?hop=1&back={quote(back)}", status_code=302)
+        profile = browser_profile(request)
+        if profile is None:
+            return RedirectResponse("/", status_code=303)
+        base = public_url or str(request.base_url).rstrip("/")
+        url, state = d.start_login(profile, base + "/auth/onedrive/callback", back if MODE_REF.match(back) else "")
+        resp = RedirectResponse(url, status_code=302)
+        resp.set_cookie(ONEDRIVE_COOKIE, state, max_age=od.LOGIN_MINUTES * 60, httponly=True, secure=secure_cookie,
+                        samesite="lax", path="/")
+        return resp
+
+    @app.get("/auth/onedrive/callback")
+    def onedrive_callback(request: Request) -> RedirectResponse:
+        d = need_drive()
+        q = request.query_params
+        state = q.get("state", "")
+        if not state or not secrets.compare_digest(state, request.cookies.get(ONEDRIVE_COOKIE, "")):
+            log.warning("OneDrive sign-in refused: its state doesn't match this browser's")
+            return onedrive_done("expired")
+        flow = d.take_login(state)
+        if flow is None:
+            return onedrive_done("expired")
+        back = flow["back"]
+        if auth == "steam" and browser_profile(request) != flow["profile"]:
+            log.warning("OneDrive sign-in refused: finished by a different Cairn account than started it")
+            return onedrive_done("failed", back)
+        if q.get("error"):
+            reason = q.get("error_description", "")[:500]
+            log.warning("OneDrive sign-in for %s refused by Microsoft: %s %s", flow["profile"], q.get("error")[:100], reason)
+            code = ("tenant" if "AADSTS50059" in reason or "AADSTS50194" in reason
+                    else "blocked" if "AADSTS53" in reason
+                    else "declined" if q.get("error") in ("access_denied", "consent_required") else "failed")
+            return onedrive_done(code, back)
+        try:
+            d.finish_login(flow, q.get("code", ""))
+        except od.OneDriveError as exc:
+            log.warning("OneDrive sign-in for %s failed: %s", flow["profile"], exc)
+            return onedrive_done("failed", back)
+        return onedrive_done("connected", back)
+
     @app.post("/auth/logout")
     def logout(request: Request) -> JSONResponse:
         if accounts:
@@ -688,23 +756,6 @@ def create_app(
         if drive is None:
             return {"enabled": False}
         return {"enabled": True, **drive.status(user.profile)}
-
-    @app.post("/api/onedrive/connect")
-    def onedrive_connect(user: User = Depends(current_user)) -> dict:
-        try:
-            return need_drive().start_login(user.profile)
-        except od.OneDriveError as exc:
-            log.warning("OneDrive connect for %s failed: %s", user.profile, exc)
-            raise HTTPException(UPSTREAM_FAILED, str(exc))
-
-    @app.post("/api/onedrive/connect/poll")
-    def onedrive_poll(user: User = Depends(current_user)) -> dict:
-        try:
-            result = need_drive().poll_login(user.profile)
-        except od.OneDriveError as exc:
-            log.warning("OneDrive sign-in for %s failed: %s", user.profile, exc)
-            raise HTTPException(UPSTREAM_FAILED, str(exc))
-        return {"status": result, **drive.status(user.profile)}
 
     @app.delete("/api/onedrive")
     def onedrive_disconnect(user: User = Depends(current_user)) -> dict:

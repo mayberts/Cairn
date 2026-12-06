@@ -1,13 +1,14 @@
 """Fetch save files from the player's OneDrive (Microsoft Graph), so imports happen without uploads.
 
-The server owner registers an app in Microsoft Entra (public client, delegated Files.Read and
-offline_access, "Allow public client flows" on) and sets CAIRN_ONEDRIVE_CLIENT_ID, plus
+The server owner registers an app in Microsoft Entra (delegated Files.Read and offline_access, and
+the redirect URI <public URL>/auth/onedrive/callback on the "Mobile and desktop applications"
+platform, so it's a public client with no secret) and sets CAIRN_ONEDRIVE_CLIENT_ID, plus
 CAIRN_ONEDRIVE_TENANT for a single-tenant app. Each player then:
 
-1. Connects: Cairn starts the OAuth 2.0 device code flow and shows a code; the player enters it
-   at Microsoft's sign-in page on any device. The browser polls Cairn, which asks Microsoft's
-   token endpoint until the player has signed in. No redirect URL, so nothing about Cairn's own
-   address has to be registered with Microsoft.
+1. Connects: Cairn sends the browser to Microsoft's sign-in page (OAuth 2.0 authorization code
+   flow with PKCE), and Microsoft sends it back to /auth/onedrive/callback with a code. A state
+   value, kept both on the server and in a cookie, ties the return to the browser and account
+   that started it; the PKCE verifier proves to Microsoft that this server started it.
 2. Picks a folder and a file name per mode, e.g. "Documents/Rockstar Games/Red Dead Redemption 2/
    Profiles/3675CD0A" and "SRDR30015". A name with * or ? picks the newest matching file.
 
@@ -28,6 +29,7 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import sqlite3
 import threading
 import time
@@ -42,7 +44,7 @@ from cryptography.fernet import Fernet, InvalidToken
 LOGIN = "https://login.microsoftonline.com"
 GRAPH = "https://graph.microsoft.com/v1.0"
 SCOPES = "Files.Read offline_access"
-DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code"
+LOGIN_MINUTES = 15
 FILE_RE = re.compile(r"^[^/\\:<>\"|]{1,200}$")
 TENANT_RE = re.compile(r"^[A-Za-z0-9.-]{1,100}$")
 
@@ -198,69 +200,49 @@ class OneDrive:
         self._fernet = Fernet(key or secret_key(db_path))
         self._conn = sqlite3.connect(str(db_path), check_same_thread=False, timeout=10)
         self._lock = threading.Lock()
-        self._pending: dict[str, dict] = {}  # profile -> device code flow in progress
+        self._pending: dict[str, dict] = {}  # state -> sign-in in progress
         self._access: dict[str, tuple[str, float]] = {}  # profile -> (access token, expires at)
         with self._lock, self._conn:
             self._conn.executescript(SCHEMA)
 
-    # ---- signing in ----
+    # ---- signing in: authorization code flow with PKCE ----
 
     def _endpoint(self, name: str) -> str:
         return f"{LOGIN}/{self.tenant}/oauth2/v2.0/{name}"
 
-    def start_login(self, profile: str) -> dict:
-        try:
-            r = self.http.post_form(self._endpoint("devicecode"), {"client_id": self.client_id, "scope": SCOPES})
-        except OneDriveError as exc:
-            if "AADSTS50059" in str(exc) and self.tenant in ("common", "organizations", "consumers"):
-                # A single-tenant app can't sign in through the shared endpoints.
-                raise OneDriveError("the Microsoft app only accepts its own organisation's accounts: set "
-                                    "CAIRN_ONEDRIVE_TENANT to its Directory (tenant) ID and restart Cairn",
-                                    exc.code) from exc
-            raise
-        if not r.get("device_code") or not r.get("user_code"):
-            raise OneDriveError("Microsoft didn't start the sign-in")
-        expires = time.time() + int(r.get("expires_in", 900))
-        interval = max(0, int(r.get("interval", 5)))
+    def start_login(self, profile: str, redirect_uri: str, back: str = "") -> tuple[str, str]:
+        """Begin a sign-in: returns (Microsoft's sign-in URL, state). The caller keeps the state
+        in the browser too (a cookie) and the callback must bring back both."""
+        state = secrets.token_urlsafe(24)
+        verifier = secrets.token_urlsafe(64)  # 86 characters: PKCE allows 43 to 128
+        challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
         with self._lock:
-            self._pending[profile] = {"device_code": r["device_code"], "expires": expires, "interval": interval,
-                                      "next": 0.0}
-        return {"user_code": r["user_code"], "verification_uri": r.get("verification_uri", "https://microsoft.com/devicelogin"),
-                "expires_in": int(expires - time.time()), "interval": interval}
+            t = time.time()
+            for old in [k for k, f in self._pending.items() if f["expires"] < t]:
+                del self._pending[old]
+            self._pending[state] = {"profile": profile, "verifier": verifier, "redirect_uri": redirect_uri,
+                                    "back": back, "expires": t + LOGIN_MINUTES * 60}
+        params = {
+            "client_id": self.client_id, "response_type": "code", "redirect_uri": redirect_uri,
+            "response_mode": "query", "scope": SCOPES, "state": state,
+            "code_challenge": challenge, "code_challenge_method": "S256", "prompt": "select_account",
+        }
+        return f"{self._endpoint('authorize')}?{urllib.parse.urlencode(params)}", state
 
-    def poll_login(self, profile: str) -> str:
-        """One check on a sign-in in progress: "pending", "connected", "expired" or "declined"."""
+    def take_login(self, state: str) -> dict | None:
+        """The sign-in a callback's state belongs to, once: None if unknown, used or expired."""
         with self._lock:
-            flow = self._pending.get(profile)
-            if flow is None:
-                return "connected" if self.account(profile) else "expired"
-            if time.time() > flow["expires"]:
-                del self._pending[profile]
-                return "expired"
-            if time.time() < flow["next"]:  # the browser polls faster than Microsoft allows
-                return "pending"
-            flow["next"] = time.time() + flow["interval"]
-        try:
-            r = self.http.post_form(self._endpoint("token"), {
-                "grant_type": DEVICE_GRANT, "client_id": self.client_id, "device_code": flow["device_code"]})
-        except OneDriveError as exc:
-            if exc.code == "authorization_pending":
-                return "pending"
-            if exc.code == "slow_down":  # RFC 8628; Microsoft doesn't document it, but costs nothing
-                flow["interval"] += 5
-                return "pending"
-            with self._lock:
-                self._pending.pop(profile, None)
-            if exc.code in ("authorization_declined", "access_denied"):
-                return "declined"
-            if exc.code in ("expired_token", "bad_verification_code"):
-                return "expired"
-            raise
-        with self._lock:
-            self._pending.pop(profile, None)
-        self._store_tokens(profile, r)
-        self._name_account(profile)
-        return "connected"
+            flow = self._pending.pop(state, None)
+        return flow if flow and flow["expires"] > time.time() else None
+
+    def finish_login(self, flow: dict, code: str) -> None:
+        """Swap the code Microsoft sent back for tokens, proving with the PKCE verifier that
+        this server started the sign-in."""
+        r = self.http.post_form(self._endpoint("token"), {
+            "grant_type": "authorization_code", "client_id": self.client_id, "code": code,
+            "redirect_uri": flow["redirect_uri"], "code_verifier": flow["verifier"], "scope": SCOPES})
+        self._store_tokens(flow["profile"], r)
+        self._name_account(flow["profile"])
 
     def _store_tokens(self, profile: str, r: dict) -> None:
         if not r.get("refresh_token") or not r.get("access_token"):
@@ -319,9 +301,8 @@ class OneDrive:
         return {"name": row[0], "connected_at": row[1], "error": row[2]} if row else None
 
     def status(self, profile: str) -> dict:
-        with self._lock:
-            pending = profile in self._pending and self._pending[profile]["expires"] > time.time()
-        return {"connected": self.account(profile) is not None, "account": self.account(profile), "pending": pending}
+        account = self.account(profile)
+        return {"connected": account is not None, "account": account}
 
     def disconnect(self, profile: str) -> None:
         """Forget the sign-in and every linked file. (The player can also revoke Cairn's access
@@ -329,7 +310,6 @@ class OneDrive:
         with self._lock, self._conn:
             self._conn.execute("DELETE FROM onedrive_accounts WHERE profile = ?", (profile,))
             self._conn.execute("DELETE FROM onedrive_links WHERE profile = ?", (profile,))
-            self._pending.pop(profile, None)
             self._access.pop(profile, None)
 
     # ---- linked files ----

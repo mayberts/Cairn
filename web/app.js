@@ -1290,12 +1290,16 @@ async function refreshAfterImport() {
 
 // ---------- OneDrive: fetch the save automatically (ADR 0005) ----------
 
-let oneDriveLogin = null;  // the sign-in in progress: { user_code, verification_uri, interval, until }
-
-function oneDriveProblem(text) {
-  const line = $("#onedrive-status");
-  if (line) { line.className = "hint error"; line.textContent = text; }
-}
+// What the last OneDrive sign-in came back with (?onedrive=… after Microsoft returns), shown once.
+let oneDriveNotice = null;
+const ONEDRIVE_RESULTS = {
+  connected: "Connected. Now pick the folder and file name.",
+  declined: "The sign-in was cancelled, or permission wasn't given.",
+  blocked: "Your organisation's sign-in rules (Conditional Access) blocked it. The server log (docker logs cairn) has Microsoft's error code.",
+  tenant: "The Microsoft app only accepts its own organisation's accounts: set CAIRN_ONEDRIVE_TENANT to its Directory (tenant) ID and restart Cairn.",
+  expired: "The sign-in took too long, or was finished in another browser. Connect again.",
+  failed: "Connecting failed. The server log (docker logs cairn) has Microsoft's reason.",
+};
 
 async function renderOneDrive() {
   const box = $("#onedrive-box");
@@ -1310,33 +1314,19 @@ async function renderOneDrive() {
   if (!status.enabled) { box.replaceChildren(); return; }
   const heading = el("h3", {}, "OneDrive");
   const accountError = status.account && status.account.error;
+  const notice = oneDriveNotice;
+  oneDriveNotice = null;
+  const noticeLine = (text, error) => el("p", { class: error ? "hint error" : "hint", id: "onedrive-status" }, text);
   if (!status.connected) {
-    if (oneDriveLogin && Date.now() < oneDriveLogin.until) {
-      const cancel = el("button", { type: "button", onclick: () => { oneDriveLogin = null; renderOneDrive(); } }, "Cancel");
-      box.replaceChildren(heading, el("p", { class: "hint" }, "Open ",
-        el("a", { href: oneDriveLogin.verification_uri, target: "_blank", rel: "noopener" }, oneDriveLogin.verification_uri),
-        ", enter the code ", el("strong", { class: "code" }, oneDriveLogin.user_code),
-        " and sign in with the Microsoft account your saves sync to. Cairn only asks to read your files."),
-        el("div", { class: "buttons" }, cancel), el("p", { class: "hint", id: "onedrive-status" }, "Waiting for you to sign in…"));
-      return;
-    }
-    oneDriveLogin = null;
-    const connect = el("button", { type: "button", onclick: async (e) => {
-      e.target.disabled = true;
-      try {
-        const r = await api("POST", "/api/onedrive/connect");
-        oneDriveLogin = { ...r, until: Date.now() + r.expires_in * 1000 };
-        await renderOneDrive();
-        pollOneDrive(Math.max(r.interval, 2));
-      } catch (err) {
-        e.target.disabled = false;
-        oneDriveProblem(`Could not start: ${err.message}`);
-      }
+    const connect = el("button", { type: "button", onclick: () => {
+      // To Microsoft's sign-in page and back; the server keeps what it needs to finish.
+      location.href = `/auth/onedrive/login?back=${encodeURIComponent(modeRef())}`;
     } }, "Connect OneDrive");
     box.replaceChildren(heading,
-      el("p", { class: "hint" }, "Connect the OneDrive your saves sync to, and Cairn fetches the save and imports it whenever it changes."),
+      el("p", { class: "hint" }, "Connect the OneDrive your saves sync to, and Cairn fetches the save and imports it whenever it changes. Cairn only asks to read your files."),
       el("div", { class: "buttons" }, connect),
-      el("p", { class: accountError ? "hint error" : "hint", id: "onedrive-status" }, accountError || ""));
+      notice ? noticeLine(ONEDRIVE_RESULTS[notice] || ONEDRIVE_RESULTS.failed, notice !== "connected")
+        : noticeLine(accountError || "", Boolean(accountError)));
     return;
   }
   const link = state.save.onedrive;
@@ -1346,6 +1336,7 @@ async function renderOneDrive() {
     placeholder: "File, e.g. SRDR30015 (SRDR3* = newest)" });
   const line = el("p", { class: (link && link.error) || accountError ? "hint error" : "hint", id: "onedrive-status" },
     accountError ? accountError
+      : notice === "connected" && !link ? ONEDRIVE_RESULTS.connected
       : !link ? "Pick the folder and file name to fetch."
       : link.error ? `Last check failed: ${link.error}`
       : link.checked_at ? `Checked ${new Date(link.checked_at).toLocaleString()}. Cairn checks every few minutes and imports the save when it changes.`
@@ -1386,33 +1377,6 @@ async function renderOneDrive() {
     el("p", { class: "hint" }, `Connected${status.account.name ? ` as ${status.account.name}` : ""}.`),
     el("div", { class: "steam-row" }, folder), el("div", { class: "steam-row" }, name, save),
     el("div", { class: "buttons" }, check, disconnect), line);
-}
-
-async function pollOneDrive(seconds) {
-  while (oneDriveLogin && Date.now() < oneDriveLogin.until) {
-    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
-    if (!oneDriveLogin) return;  // cancelled
-    let r;
-    try {
-      r = await api("POST", "/api/onedrive/connect/poll");
-    } catch (err) {
-      oneDriveLogin = null;
-      await renderOneDrive();
-      oneDriveProblem(`Sign-in failed: ${err.message}`);
-      return;
-    }
-    if (r.status === "pending") continue;
-    oneDriveLogin = null;
-    await renderOneDrive();
-    if (r.status === "declined") oneDriveProblem("Sign-in was declined.");
-    else if (r.status !== "connected") oneDriveProblem("The code expired: connect again.");
-    return;
-  }
-  if (oneDriveLogin) {
-    oneDriveLogin = null;
-    await renderOneDrive();
-    oneDriveProblem("The code expired: connect again.");
-  }
 }
 
 // Chrome and Edge's file picker reopens in the folder last used for the same id, so the
@@ -1817,6 +1781,15 @@ function canEdit() {
 
 async function init() {
   state.config = await api("GET", "/api/config");
+  {
+    const params = new URLSearchParams(location.search);
+    if (params.has("onedrive")) {
+      oneDriveNotice = params.get("onedrive");
+      params.delete("onedrive");
+      const rest = params.toString();
+      history.replaceState(null, "", location.pathname + (rest ? `?${rest}` : "") + location.hash);
+    }
+  }
   if (state.config.auth === "steam") {
     const params = new URLSearchParams(location.search);
     const error = params.get("signin_error");
