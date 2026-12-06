@@ -2593,3 +2593,17 @@ def test_onedrive_download_keeps_the_token_off_the_redirect():
             od.Http().get_bytes(url + "/blob", 3)
     finally:
         server.shutdown()
+
+
+def test_onedrive_single_tenant_app_without_a_tenant_says_what_to_set(tmp_path):
+    from cairn import onedrive as od
+
+    class Refuses:
+        def post_form(self, url, form):
+            assert "/common/" in url
+            raise od.OneDriveError("AADSTS50059: No tenant-identifying information found", "invalid_request")
+
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite", onedrive_client="app-id", onedrive_tenant="",
+                              onedrive_http=Refuses(), onedrive_minutes=0))
+    r = c.post("/api/onedrive/connect")
+    assert r.status_code == 502 and "CAIRN_ONEDRIVE_TENANT" in r.json()["detail"]

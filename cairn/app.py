@@ -690,6 +690,7 @@ def create_app(
         try:
             return need_drive().start_login(user.profile)
         except od.OneDriveError as exc:
+            log.warning("OneDrive connect for %s failed: %s", user.profile, exc)
             raise HTTPException(502, str(exc))
 
     @app.post("/api/onedrive/connect/poll")
@@ -697,6 +698,7 @@ def create_app(
         try:
             result = need_drive().poll_login(user.profile)
         except od.OneDriveError as exc:
+            log.warning("OneDrive sign-in for %s failed: %s", user.profile, exc)
             raise HTTPException(502, str(exc))
         return {"status": result, **drive.status(user.profile)}
 
@@ -735,6 +737,7 @@ def create_app(
         try:
             result = onedrive_import(link, mode, force=True)
         except od.OneDriveError as exc:
+            log.warning("OneDrive check %s %s/%s failed: %s", user.profile, game_id, mode_id, exc)
             raise HTTPException(502, str(exc))
         except saves.SaveError as exc:
             raise HTTPException(400, str(exc))
