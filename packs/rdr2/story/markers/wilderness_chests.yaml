@@ -48,7 +48,7 @@
 - id: chest-12
   name: Wilderness chest 12
   pos: [-34.6215, 80.9552]
-  save: opened:-391,373
+  save: opened:-391,375
 - id: chest-13
   name: Wilderness chest 13
   pos: [-51.3078, 143.6581]
@@ -88,7 +88,7 @@
 - id: chest-22
   name: Wilderness chest 22
   pos: [-29.5375, 96.4758]
-  save: opened:-191,439
+  save: opened:-190,434
 - id: chest-23
   name: Wilderness chest 23
   pos: [-68.1084, 76.7683]

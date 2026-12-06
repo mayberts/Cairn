@@ -1553,7 +1553,9 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
         discovered=[0xCB45F1D9, 0x12345678],  # a dreamcatcher, and some other place
         # Chest 57's strongbox 2 m from its pin; a camp chest beside chest 13 (not a chest model).
         objects=[("p_strongboxsm_rusted_01x", -614.9, -38.3), ("p_chest03x", 2088.0, 794.0),
-                 ("s_footlocker05x", 523.7, 375.0)])  # chest 59 is a footlocker
+                 ("s_footlocker05x", 523.7, 375.0),  # chest 59 is a footlocker
+                 # Chests 12 and 22, where the owner's save keeps them: 5.7 m and 25 m from RDOMap's pins.
+                 ("s_footlockersnow03x", -1954.1, 1872.8), ("p_strongbox_snow_01x", -948.4, 2170.5)])
     r = c.post("/api/games/rdr2/modes/story/sync/save", content=save)
     assert r.status_code == 200, r.text
     assert sorted(r.json()["added"]) == [
@@ -1566,6 +1568,8 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
         "marker:graves/grave-06",
         "marker:orchids/cigar-03",
         "marker:rock_carvings/carving-05",
+        "marker:wilderness_chests/chest-12",
+        "marker:wilderness_chests/chest-22",
         "marker:wilderness_chests/chest-57",
         "marker:wilderness_chests/chest-59",
     ]
