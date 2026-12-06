@@ -2379,3 +2379,217 @@ def test_gta5_map_pins_importer_places_and_matches_pins():
     m["markers"][1]["popup"]["description"] = "[[File:A_2.png]]"
     with pytest.raises(SystemExit, match="two pins"):
         mod.matched_by_photo(m, table, "p")
+
+
+class FakeMicrosoft:
+    """Stands in for Microsoft's token endpoint and Graph: one OneDrive holding `files`."""
+
+    def __init__(self, files: dict[str, bytes]):
+        from cairn import onedrive as od
+
+        self.od = od
+        self.files = files  # path under the drive root -> contents
+        self.etags = {p: "e1" for p in files}
+        self.signed_in = False  # has the player entered the code yet?
+        self.refresh_ok = True
+        self.downloads = 0
+        self.tokens_issued = 0
+
+    def _tokens(self) -> dict:
+        self.tokens_issued += 1
+        return {"access_token": f"at{self.tokens_issued}", "refresh_token": f"rt{self.tokens_issued}",
+                "expires_in": 3600}
+
+    def post_form(self, url, form):
+        assert form["client_id"] == "app-id" and "/tenant-x/oauth2/v2.0/" in url
+        if url.endswith("/devicecode"):
+            assert form["scope"] == "Files.Read offline_access"
+            return {"device_code": "dc", "user_code": "ABCD-EFGH", "verification_uri": "https://microsoft.com/devicelogin",
+                    "expires_in": 900, "interval": 0}
+        if form["grant_type"] == self.od.DEVICE_GRANT:
+            if not self.signed_in:
+                raise self.od.OneDriveError("pending", "authorization_pending")
+            return self._tokens()
+        assert form["grant_type"] == "refresh_token" and form["refresh_token"].startswith("rt")
+        if not self.refresh_ok:
+            raise self.od.OneDriveError("expired", "invalid_grant")
+        return self._tokens()
+
+    def _item(self, path):
+        return {"name": path.rsplit("/", 1)[-1], "eTag": self.etags[path], "size": len(self.files[path]),
+                "file": {}, "lastModifiedDateTime": f"2026-12-0{len(self.etags[path])}T00:00:00Z",
+                "@microsoft.graph.downloadUrl": "https://download.example/" + path}
+
+    def get_json(self, url, token):
+        from urllib.parse import unquote
+
+        assert token.startswith("at")
+        if url.endswith("/me/drive?$select=owner"):
+            return {"owner": {"user": {"displayName": "Player One"}}}
+        path = unquote(url.split("/me/drive/root:/", 1)[1])
+        if path.endswith(":/children?$top=999"):
+            folder = path.removesuffix(":/children?$top=999")
+            kids = [p for p in self.files if p.rsplit("/", 1)[0] == folder]
+            if not kids:
+                raise self.od.OneDriveError("not found", "itemNotFound")
+            return {"value": [{k: v for k, v in self._item(p).items() if not k.startswith("@")} for p in kids]}
+        if path not in self.files:
+            raise self.od.OneDriveError("not found", "itemNotFound")
+        return self._item(path)
+
+    def get_bytes(self, url, limit, token=None):
+        from urllib.parse import unquote
+
+        self.downloads += 1
+        if url.startswith("https://download.example/"):
+            assert token is None  # pre-authenticated: the token isn't sent there
+            return self.files[url.removeprefix("https://download.example/")]
+        assert token.startswith("at") and url.endswith(":/content")  # Graph's own download
+        return self.files[unquote(url.split("/me/drive/root:/", 1)[1]).removesuffix(":/content")]
+
+
+FOLDER = "Documents/Rockstar Games/Red Dead Redemption/Profiles/ABC"
+
+
+def onedrive_app(tmp_path, monkeypatch, files):
+    key = bytes(range(32, 64))
+    monkeypatch.setenv("CAIRN_RDR1_SAVE_KEY", key.hex())
+    monkeypatch.delenv("CAIRN_SECRET_KEY", raising=False)
+    ms = FakeMicrosoft({f"{FOLDER}/{n}": (make_rdr1_save(key, m) if isinstance(m, list) else m)
+                        for n, m in files.items()})
+    app = create_app(REPO_PACKS, tmp_path / "db.sqlite", onedrive_client="app-id", onedrive_tenant="tenant-x",
+                     onedrive_http=ms, onedrive_minutes=0)
+    return TestClient(app), app, ms
+
+
+def connect_onedrive(c, ms):
+    r = c.post("/api/onedrive/connect").json()
+    assert r["user_code"] == "ABCD-EFGH" and r["verification_uri"].startswith("https://microsoft.com/")
+    assert c.post("/api/onedrive/connect/poll").json()["status"] == "pending"
+    ms.signed_in = True
+    r = c.post("/api/onedrive/connect/poll").json()
+    assert r["status"] == "connected" and r["account"]["name"] == "Player One"
+
+
+def test_onedrive_off_unless_configured(client):
+    assert client.get("/api/config").json()["onedrive"] is False
+    assert client.get("/api/onedrive").json() == {"enabled": False}
+    assert client.post("/api/onedrive/connect").status_code == 400
+
+
+def test_onedrive_connects_and_imports_a_pinned_save_only_when_it_changes(tmp_path, monkeypatch):
+    c, app, ms = onedrive_app(tmp_path, monkeypatch, {"SRDR10015": [1, 2], "SRDR10016": [1, 2, 3]})
+    base = "/api/games/rdr1/modes/story"
+    assert c.get("/api/config").json()["onedrive"] is True
+    # A link needs a connection first.
+    assert c.put(base + "/onedrive", json={"folder": FOLDER, "file": "SRDR10015"}).status_code == 400
+    connect_onedrive(c, ms)
+
+    # The refresh token is stored encrypted, in its own table, with the key outside the database.
+    import sqlite3
+    stored = sqlite3.connect(tmp_path / "db.sqlite").execute("SELECT token FROM onedrive_accounts").fetchone()[0]
+    assert "rt1" not in stored and (tmp_path / "cairn-secret.key").exists()
+    assert "onedrive" not in json.dumps(c.get("/api/backup").json())
+
+    assert c.put(base + "/onedrive", json={"folder": "../x", "file": "SRDR10015"}).status_code == 400
+    assert c.put(base + "/onedrive", json={"folder": FOLDER, "file": "a/b"}).status_code == 400
+    r = c.put(base + "/onedrive", json={"folder": "/" + FOLDER + "/", "file": "SRDR10015", "tz": 0})
+    assert r.json()["onedrive"]["folder"] == FOLDER
+    assert c.get(base + "/progress").json()["save"]["onedrive"]["file"] == "SRDR10015"
+
+    # The background check imports the pinned file (not the newer one beside it)...
+    app.state.sync_onedrive()
+    done = set(c.get(base + "/progress").json()["done"])
+    assert "check:story/exodus-in-america" in done and "check:story/new-friends-old-problems" in done
+    assert c.get(base + "/progress").json()["save"]["last_import"]["found"] == 2
+    assert ms.downloads == 1
+    # ...and leaves it alone until its eTag changes.
+    app.state.sync_onedrive()
+    assert ms.downloads == 1
+    ms.etags[f"{FOLDER}/SRDR10015"] = "e2"
+    app.state.sync_onedrive()
+    assert ms.downloads == 2
+
+    # "Check now" always fetches.
+    r = c.post(base + "/sync/onedrive")
+    assert r.status_code == 200, r.text
+    assert r.json()["file"] == "SRDR10015" and r.json()["onedrive"]["error"] is None
+
+
+def test_onedrive_pattern_picks_the_newest_matching_save(tmp_path, monkeypatch):
+    c, app, ms = onedrive_app(tmp_path, monkeypatch, {"SRDR10015": [1], "SRDR10016": [1, 2, 3], "notes.txt": b"x"})
+    base = "/api/games/rdr1/modes/story"
+    connect_onedrive(c, ms)
+    ms.etags[f"{FOLDER}/SRDR10016"] = "e22"  # modified later than the others
+    c.put(base + "/onedrive", json={"folder": FOLDER, "file": "SRDR1*"})
+    r = c.post(base + "/sync/onedrive").json()
+    assert r["file"] == "SRDR10016" and r["found"] == 3
+
+
+def test_onedrive_problems_are_shown_not_raised(tmp_path, monkeypatch):
+    c, app, ms = onedrive_app(tmp_path, monkeypatch, {"SRDR10015": b"not a save"})
+    base = "/api/games/rdr1/modes/story"
+    connect_onedrive(c, ms)
+    c.put(base + "/onedrive", json={"folder": FOLDER, "file": "SRDR19999"})
+    app.state.sync_onedrive()  # a missing file is recorded, not raised
+    assert "isn't in" in c.get(base + "/progress").json()["save"]["onedrive"]["error"]
+    assert c.post(base + "/sync/onedrive").status_code == 502
+
+    c.put(base + "/onedrive", json={"folder": FOLDER, "file": "SRDR10015"})
+    assert c.post(base + "/sync/onedrive").status_code == 400  # not a readable save
+    assert c.get(base + "/progress").json()["save"]["onedrive"]["error"]
+
+    # Microsoft ending the sign-in shows on the account, and a new access token is needed for it.
+    ms.refresh_ok = False
+    app2 = create_app(REPO_PACKS, tmp_path / "db.sqlite", onedrive_client="app-id", onedrive_tenant="tenant-x",
+                      onedrive_http=ms, onedrive_minutes=0)
+    c2 = TestClient(app2)
+    assert c2.post(base + "/sync/onedrive").status_code == 502
+    assert "connect OneDrive again" in c2.get("/api/onedrive").json()["account"]["error"]
+
+    # Disconnecting forgets the sign-in and the link; clearing the folder only the link.
+    assert c2.delete("/api/onedrive").json()["connected"] is False
+    assert c2.get(base + "/progress").json()["save"]["onedrive"] is None
+
+
+def test_onedrive_routes_need_sign_in_when_sign_in_is_on(tmp_path, monkeypatch, packs):
+    monkeypatch.setenv("CAIRN_ONEDRIVE_CLIENT_ID", "app-id")
+    c = TestClient(auth_app(packs, tmp_path / "c.db", FakeOpenID(), steam_fetch=FakeSteam()))
+    assert c.get("/api/onedrive").status_code == 401
+    assert c.post("/api/onedrive/connect").status_code in (401, 403)
+
+
+def test_onedrive_download_keeps_the_token_off_the_redirect():
+    """Graph's /content redirects to a storage URL: the bearer token must not follow it."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    from cairn import onedrive as od
+
+    seen = {}
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen[self.path] = self.headers.get("Authorization")
+            if self.path == "/content":
+                self.send_response(302)
+                self.send_header("Location", "/blob")
+                self.end_headers()
+            else:
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"SAVE")
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{server.server_port}"
+        assert od.Http().get_bytes(url + "/content", 100, "tok") == b"SAVE"
+        assert seen == {"/content": "Bearer tok", "/blob": None}
+        with pytest.raises(od.OneDriveError, match="too big"):
+            od.Http().get_bytes(url + "/blob", 3)
+    finally:
+        server.shutdown()
