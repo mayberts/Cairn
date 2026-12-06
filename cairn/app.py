@@ -35,6 +35,7 @@ def host_of(value: str) -> str:
         if netloc.endswith(default):
             netloc = netloc[: -len(default)]
     return netloc
+from . import onedrive as od
 from . import saves
 from .steam import STEAM_ID_RE, Fetcher, SteamError, can_sync, fetch_summary, fetch_unlocked, sync_mode
 
@@ -76,6 +77,12 @@ class SettingsIn(BaseModel):
     reveal: str
 
 
+class OneDriveLinkIn(BaseModel):
+    folder: str | None = Field(None, max_length=500)  # empty: stop fetching this mode's save
+    file: str | None = Field(None, max_length=200)
+    tz: int | None = None  # the browser's getTimezoneOffset(), for the save's local timestamp
+
+
 class ProfileIn(BaseModel):
     steam_id: str | None = None  # SteamID64; null unlinks
 
@@ -114,6 +121,10 @@ def create_app(
     users: list[str] | set[str] | None = None,
     openid_ask: Verifier = ask_steam,
     summary_fetch=fetch_summary,
+    onedrive_client: str | None = None,
+    onedrive_tenant: str | None = None,
+    onedrive_http: od.Http | None = None,
+    onedrive_minutes: float | None = None,
 ) -> FastAPI:
     # Defaults assume a source checkout; the Docker image sets these.
     web_dir = Path(os.environ.get("CAIRN_WEB_DIR", ROOT / "web"))
@@ -169,6 +180,52 @@ def create_app(
                     except SteamError as exc:
                         log.warning("Steam sync %s %s/%s failed: %s", profile, game.id, mode.id, exc)
 
+    # ---- OneDrive save sync (ADR 0005) ----
+    onedrive_client = (onedrive_client if onedrive_client is not None
+                       else os.environ.get("CAIRN_ONEDRIVE_CLIENT_ID", "")).strip()
+    onedrive_tenant = (onedrive_tenant or os.environ.get("CAIRN_ONEDRIVE_TENANT", "") or "common").strip()
+    if onedrive_minutes is None:
+        onedrive_minutes = float(os.environ.get("CAIRN_ONEDRIVE_MINUTES", "10") or 0)
+    drive = od.OneDrive(db_path, onedrive_client, onedrive_tenant, onedrive_http) if onedrive_client else None
+
+    def find_mode(game_id: str, mode_id: str) -> Mode | None:
+        game = store.games.get(game_id)
+        return game.modes.get(mode_id) if game else None
+
+    def onedrive_import(link: od.Link, mode: Mode, force: bool = False) -> dict | None:
+        """Fetch a linked save and import it if it changed. None when it hadn't. Records the
+        check, and raises OneDriveError or SaveError with a message for the player."""
+        try:
+            fetched = drive.fetch(link, saves.max_bytes(mode.save_format()), force)
+            if fetched is None:
+                drive.record(link)
+                return None
+            result = saves.import_save(progress, link.profile, mode, fetched.data, fetched.name, link.tz_offset)
+        except (od.OneDriveError, saves.SaveError) as exc:
+            drive.record(link, error=str(exc))
+            raise
+        drive.record(link, etag=fetched.etag)
+        return {**result, "file": fetched.name}
+
+    def sync_onedrive() -> None:
+        """Background check of every linked save. With sign-in on, only players with a current
+        session, as for Steam."""
+        active = {profile_for(s) for s in accounts.active_steam_ids()} if accounts else None
+        for link in drive.links():
+            mode = find_mode(link.game, link.mode)
+            if mode is None or not mode.save_items() or not saves.available(mode.save_format()):
+                continue
+            if active is not None and link.profile not in active:
+                continue
+            try:
+                result = onedrive_import(link, mode)
+                if result and result["added"]:
+                    log.warning("OneDrive sync %s %s/%s: +%d", link.profile, link.game, link.mode, len(result["added"]))
+            except (od.OneDriveError, saves.SaveError) as exc:
+                log.warning("OneDrive sync %s %s/%s failed: %s", link.profile, link.game, link.mode, exc)
+            except Exception:  # one player's bad file mustn't stop the others' syncs
+                log.exception("OneDrive sync %s %s/%s failed", link.profile, link.game, link.mode)
+
     stop = threading.Event()
 
     @asynccontextmanager
@@ -181,11 +238,22 @@ def create_app(
                     sync_everything()
                     wait = sync_hours * 3600
             threading.Thread(target=loop, name="steam-sync", daemon=True).start()
+        if drive and onedrive_minutes > 0:
+            def drive_loop() -> None:
+                wait = 90.0
+                while not stop.wait(wait):
+                    try:
+                        sync_onedrive()
+                    except Exception:
+                        log.exception("OneDrive sync failed")
+                    wait = onedrive_minutes * 60
+            threading.Thread(target=drive_loop, name="onedrive-sync", daemon=True).start()
         yield
         stop.set()
 
     app = FastAPI(title="Cairn", lifespan=lifespan)
     app.state.sync_everything = sync_everything
+    app.state.sync_onedrive = sync_onedrive
 
     # ---- sign-in ----
     # "none": no accounts; progress belongs to the ?profile= query parameter
@@ -362,7 +430,8 @@ def create_app(
     @app.get("/api/config")
     def config() -> dict:
         return {"editing": editing, "steam": bool(steam_key), "auth": auth,
-                "saves": sorted(f for f in saves.READERS if saves.available(f))}
+                "saves": sorted(f for f in saves.READERS if saves.available(f)),
+                "onedrive": drive is not None}
 
     @app.get("/api/profile")
     def get_profile(user: User = Depends(current_user)) -> dict:
@@ -451,6 +520,7 @@ def create_app(
                 # Why import can't run yet, for the UI: None when it can.
                 "problem": saves.problem(mode.save_format()),
                 "last_import": json.loads(progress.get_setting(profile, mode, "save_last_import") or "null"),
+                "onedrive": link.to_api() if drive and (link := drive.link(profile, game_id, mode_id)) else None,
             },
         }
 
@@ -601,6 +671,76 @@ def create_app(
             raise HTTPException(400, str(exc))
         return {**result, "summary": summarise(mode, progress.done(profile, mode)),
                 "reveal": progress.reveal(profile, mode)}
+
+    # ---- OneDrive ----
+
+    def need_drive() -> od.OneDrive:
+        if drive is None:
+            raise HTTPException(400, "OneDrive sync is not set up on the server: set CAIRN_ONEDRIVE_CLIENT_ID")
+        return drive
+
+    @app.get("/api/onedrive")
+    def onedrive_status(user: User = Depends(current_user)) -> dict:
+        if drive is None:
+            return {"enabled": False}
+        return {"enabled": True, **drive.status(user.profile)}
+
+    @app.post("/api/onedrive/connect")
+    def onedrive_connect(user: User = Depends(current_user)) -> dict:
+        try:
+            return need_drive().start_login(user.profile)
+        except od.OneDriveError as exc:
+            raise HTTPException(502, str(exc))
+
+    @app.post("/api/onedrive/connect/poll")
+    def onedrive_poll(user: User = Depends(current_user)) -> dict:
+        try:
+            result = need_drive().poll_login(user.profile)
+        except od.OneDriveError as exc:
+            raise HTTPException(502, str(exc))
+        return {"status": result, **drive.status(user.profile)}
+
+    @app.delete("/api/onedrive")
+    def onedrive_disconnect(user: User = Depends(current_user)) -> dict:
+        need_drive().disconnect(user.profile)
+        return drive.status(user.profile)
+
+    @app.put(base + "/onedrive")
+    def set_onedrive_link(game_id: str, mode_id: str, body: OneDriveLinkIn, user: User = Depends(current_user)) -> dict:
+        mode = get_mode(game_id, mode_id)
+        d = need_drive()
+        if not mode.save_items():
+            raise HTTPException(400, "this mode has nothing to import from a save")
+        if not (body.folder or "").strip():
+            d.unlink(user.profile, game_id, mode_id)
+            return {"onedrive": None}
+        if d.account(user.profile) is None:
+            raise HTTPException(400, "connect OneDrive first")
+        try:
+            link = d.set_link(user.profile, game_id, mode_id, body.folder, body.file or "", body.tz)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc))
+        return {"onedrive": link.to_api()}
+
+    @app.post(base + "/sync/onedrive")
+    def sync_onedrive_now(game_id: str, mode_id: str, user: User = Depends(current_user)) -> dict:
+        """Fetch the linked save now and import it, changed or not."""
+        mode = get_mode(game_id, mode_id)
+        d = need_drive()
+        if not saves.available(mode.save_format()):
+            raise HTTPException(400, "save import is not set up on the server")
+        link = d.link(user.profile, game_id, mode_id)
+        if link is None:
+            raise HTTPException(400, "pick a OneDrive folder and file first")
+        try:
+            result = onedrive_import(link, mode, force=True)
+        except od.OneDriveError as exc:
+            raise HTTPException(502, str(exc))
+        except saves.SaveError as exc:
+            raise HTTPException(400, str(exc))
+        return {**result, "summary": summarise(mode, progress.done(user.profile, mode)),
+                "reveal": progress.reveal(user.profile, mode),
+                "onedrive": d.link(user.profile, game_id, mode_id).to_api()}
 
     @app.post(base + "/markers", status_code=201)
     def add_marker(game_id: str, mode_id: str, body: MarkerIn, user: User = Depends(current_user)) -> dict:

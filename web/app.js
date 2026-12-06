@@ -1270,8 +1270,149 @@ function renderSave() {
     if (chosen) await uploadSave(chosen);
   } });
   const browse = el("button", { type: "button", class: "primary", onclick: () => pickSave(file) }, "Upload save file…");
+  const drive = state.config.onedrive && !state.save.problem ? el("div", { class: "onedrive", id: "onedrive-box" }) : "";
   body.replaceChildren(file, el("div", { class: "buttons" }, browse), status, (last && tickedList(last.ticked)) || "",
-    state.save.problem ? "" : el("p", { class: "hint" }, "Or drop a save anywhere on the page."));
+    state.save.problem ? "" : el("p", { class: "hint" }, "Or drop a save anywhere on the page."), drive);
+  if (drive) renderOneDrive();
+}
+
+// Redraw everything an import can change.
+async function refreshAfterImport() {
+  await reloadProgress();
+  if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
+  renderSidebar();
+  renderProgress();
+  renderMarkers();
+  if (state.view === "checklist") renderChecklists();
+  if (state.view === "history") renderHistory();
+  renderSave();
+}
+
+// ---------- OneDrive: fetch the save automatically (ADR 0005) ----------
+
+let oneDriveLogin = null;  // the sign-in in progress: { user_code, verification_uri, interval, until }
+
+function oneDriveProblem(text) {
+  const line = $("#onedrive-status");
+  if (line) { line.className = "hint error"; line.textContent = text; }
+}
+
+async function renderOneDrive() {
+  const box = $("#onedrive-box");
+  if (!box) return;
+  let status;
+  try {
+    status = await api("GET", "/api/onedrive");
+  } catch (err) {
+    box.replaceChildren(el("p", { class: "hint error" }, `OneDrive: ${err.message}`));
+    return;
+  }
+  if (!status.enabled) { box.replaceChildren(); return; }
+  const heading = el("h3", {}, "OneDrive");
+  const accountError = status.account && status.account.error;
+  if (!status.connected) {
+    if (oneDriveLogin && Date.now() < oneDriveLogin.until) {
+      const cancel = el("button", { type: "button", onclick: () => { oneDriveLogin = null; renderOneDrive(); } }, "Cancel");
+      box.replaceChildren(heading, el("p", { class: "hint" }, "Open ",
+        el("a", { href: oneDriveLogin.verification_uri, target: "_blank", rel: "noopener" }, oneDriveLogin.verification_uri),
+        ", enter the code ", el("strong", { class: "code" }, oneDriveLogin.user_code),
+        " and sign in with the Microsoft account your saves sync to. Cairn only asks to read your files."),
+        el("div", { class: "buttons" }, cancel), el("p", { class: "hint", id: "onedrive-status" }, "Waiting for you to sign in…"));
+      return;
+    }
+    oneDriveLogin = null;
+    const connect = el("button", { type: "button", onclick: async (e) => {
+      e.target.disabled = true;
+      try {
+        const r = await api("POST", "/api/onedrive/connect");
+        oneDriveLogin = { ...r, until: Date.now() + r.expires_in * 1000 };
+        await renderOneDrive();
+        pollOneDrive(Math.max(r.interval, 2));
+      } catch (err) {
+        e.target.disabled = false;
+        oneDriveProblem(`Could not start: ${err.message}`);
+      }
+    } }, "Connect OneDrive");
+    box.replaceChildren(heading,
+      el("p", { class: "hint" }, "Connect the OneDrive your saves sync to, and Cairn fetches the save and imports it whenever it changes."),
+      el("div", { class: "buttons" }, connect),
+      el("p", { class: accountError ? "hint error" : "hint", id: "onedrive-status" }, accountError || ""));
+    return;
+  }
+  const link = state.save.onedrive;
+  const folder = el("input", { type: "text", value: link ? link.folder : "", "aria-label": "OneDrive folder",
+    placeholder: "Folder, e.g. Documents/Rockstar Games/…/Profiles/1234ABCD" });
+  const name = el("input", { type: "text", value: link ? link.file : "", "aria-label": "Save file name",
+    placeholder: "File, e.g. SRDR30015 (SRDR3* = newest)" });
+  const line = el("p", { class: (link && link.error) || accountError ? "hint error" : "hint", id: "onedrive-status" },
+    accountError ? accountError
+      : !link ? "Pick the folder and file name to fetch."
+      : link.error ? `Last check failed: ${link.error}`
+      : link.checked_at ? `Checked ${new Date(link.checked_at).toLocaleString()}. Cairn checks every few minutes and imports the save when it changes.`
+      : "Not checked yet: Cairn checks every few minutes, or check now.");
+  const save = el("button", { type: "button", onclick: async () => {
+    try {
+      const r = await api("PUT", `${modeUrl()}/onedrive`, { folder: folder.value, file: name.value, tz: new Date().getTimezoneOffset() });
+      state.save.onedrive = r.onedrive;
+      renderOneDrive();
+    } catch (err) {
+      oneDriveProblem(err.message);
+    }
+  } }, link ? "Update" : "Save");
+  const check = el("button", { type: "button", class: "primary", disabled: !link, onclick: async (e) => {
+    e.target.disabled = true;
+    line.className = "hint";
+    line.textContent = "Fetching the save from OneDrive…";
+    try {
+      const r = await api("POST", `${modeUrl()}/sync/onedrive`);
+      await refreshAfterImport();
+      $("#save-status").textContent += r.added.length ? "" : " Nothing new.";
+    } catch (err) {
+      await reloadProgress();  // the failed check is recorded with its reason
+      renderSave();
+    }
+  } }, "Check now");
+  const disconnect = el("button", { type: "button", onclick: async () => {
+    if (!confirm("Disconnect OneDrive? Cairn forgets the sign-in and the folders you picked.")) return;
+    try {
+      await api("DELETE", "/api/onedrive");
+      state.save.onedrive = null;
+      renderOneDrive();
+    } catch (err) {
+      oneDriveProblem(err.message);
+    }
+  } }, "Disconnect");
+  box.replaceChildren(heading,
+    el("p", { class: "hint" }, `Connected${status.account.name ? ` as ${status.account.name}` : ""}.`),
+    el("div", { class: "steam-row" }, folder), el("div", { class: "steam-row" }, name, save),
+    el("div", { class: "buttons" }, check, disconnect), line);
+}
+
+async function pollOneDrive(seconds) {
+  while (oneDriveLogin && Date.now() < oneDriveLogin.until) {
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+    if (!oneDriveLogin) return;  // cancelled
+    let r;
+    try {
+      r = await api("POST", "/api/onedrive/connect/poll");
+    } catch (err) {
+      oneDriveLogin = null;
+      await renderOneDrive();
+      oneDriveProblem(`Sign-in failed: ${err.message}`);
+      return;
+    }
+    if (r.status === "pending") continue;
+    oneDriveLogin = null;
+    await renderOneDrive();
+    if (r.status === "declined") oneDriveProblem("Sign-in was declined.");
+    else if (r.status !== "connected") oneDriveProblem("The code expired: connect again.");
+    return;
+  }
+  if (oneDriveLogin) {
+    oneDriveLogin = null;
+    await renderOneDrive();
+    oneDriveProblem("The code expired: connect again.");
+  }
 }
 
 // Chrome and Edge's file picker reopens in the folder last used for the same id, so the
@@ -1299,14 +1440,7 @@ async function uploadSave(chosen) {
     if (res.status === 401) { showSignIn(); throw new Error("Please sign in."); }
     const r = await res.json();
     if (!res.ok) throw new Error(typeof r.detail === "string" ? r.detail : res.statusText);
-    await reloadProgress();
-    if (state.pack.spoilers) $("#spoiler-select").value = state.reveal;
-    renderSidebar();
-    renderProgress();
-    renderMarkers();
-    if (state.view === "checklist") renderChecklists();
-    if (state.view === "history") renderHistory();
-    renderSave();
+    await refreshAfterImport();
     $("#save-status").textContent += r.added.length ? "" : " Nothing new.";
   } catch (err) {
     $("#save-status").textContent = `Import failed: ${err.message}`;

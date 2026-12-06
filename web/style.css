@@ -177,6 +177,11 @@ button.primary { background: var(--accent); color: var(--on-accent); border-colo
 }
 .steam .hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
 .steam .hint.error { color: var(--danger); }
+.steam .onedrive { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.steam .onedrive h3 { font-size: 13px; margin: 0 0 6px; }
+.steam .onedrive a { color: var(--accent); word-break: break-all; }
+.steam .onedrive .code { font-family: ui-monospace, monospace; letter-spacing: 1px; color: var(--text); }
+.steam .onedrive .buttons { margin-top: 6px; }
 button:disabled { opacity: .5; cursor: default; }
 #checklist .badge {
   margin-left: auto; font-size: 11px; color: var(--muted); border: 1px solid var(--border);

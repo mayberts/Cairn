@@ -96,6 +96,10 @@ Sessions last 30 days and are stored on the server (hashed), so signing out ends
 | `STEAM_API_KEY` | unset | Steam Web API key (https://steamcommunity.com/dev/apikey). Turns on Steam achievement sync. Keep it out of the repo. |
 | `CAIRN_RDR1_SAVE_KEY` | unset | 64 hex digits. Turns on Red Dead Redemption (PC) save import: upload a save to tick off finished story missions. The key is built into the game and Cairn does not ship it; see "Save files". Keep it out of the repo. |
 | `CAIRN_RDR2_SAVE_KEY` | unset | 64 hex digits. The same for Red Dead Redemption 2 (PC) saves, with that game's own key. Keep it out of the repo. |
+| `CAIRN_ONEDRIVE_CLIENT_ID` | unset | Application (client) ID of your Microsoft Entra app. Turns on fetching saves from OneDrive (see "Saves from OneDrive"). Not a secret. |
+| `CAIRN_ONEDRIVE_TENANT` | `common` | Your Directory (tenant) ID for a single-tenant app, or `common`, `organizations` or `consumers`. |
+| `CAIRN_ONEDRIVE_MINUTES` | `10` | Minutes between checks of each linked save. `0` leaves only **Check now**. |
+| `CAIRN_SECRET_KEY` | unset | Encrypts stored OneDrive sign-ins. Unset, Cairn generates a key file, `cairn-secret.key`, next to the database. Changing it means everyone connects OneDrive again. |
 | `CAIRN_AUTH` | `none` | `steam` requires everyone to sign in through Steam (see "Sharing with friends"). `none` is for a single user on a trusted network: no accounts. |
 | `CAIRN_PUBLIC_URL` | unset | The address people open Cairn at. Required with `CAIRN_AUTH=steam`, because Steam returns to it after sign-in. |
 | `CAIRN_ADMINS` | unset | Comma-separated SteamID64s that may sign in and edit markers when sign-in is on. The first one takes over pre-sign-in progress. |
@@ -135,11 +139,30 @@ The format is described in [docs/research/rdr2-save-format.md](docs/research/rdr
 
 **Stardew Valley.** Nothing to set up: saves are plain XML. Upload the main file in `%AppData%\StardewValley\Saves\<Name>_<number>\` (Windows), `~/.config/StardewValley/Saves/` (Linux) or `~/.local/share/StardewValley/Saves/` (macOS): the one named like the folder, not `SaveGameInfo`. Cairn ticks off fish caught, items shipped, museum donations, dishes cooked, recipes crafted at least once and Community Center bundle ingredients (standard bundles; a remixed bundle that isn't in the checklist is skipped). Saves can be large, so up to 50 MB is accepted. See [docs/research/stardew-save-format.md](docs/research/stardew-save-format.md).
 
+### Saves from OneDrive
+
+If your saves sync to OneDrive (a Documents folder backed up by OneDrive does this), Cairn can fetch the save itself: it checks the file every `CAIRN_ONEDRIVE_MINUTES` and imports it when it changes, the same import as an upload. Cairn only asks for permission to read your files.
+
+Set it up once on the server, by registering an app in Microsoft Entra:
+
+1. Open https://entra.microsoft.com, then **Identity** > **Applications** > **App registrations** > **New registration**. Name it `Cairn`. For an account in your own Microsoft 365 organisation, pick "Accounts in this organizational directory only"; to allow personal Microsoft accounts as well, pick the option that includes them. Leave the redirect URI empty.
+2. Under **Authentication**, set **Allow public client flows** to **Yes** and save. (Cairn signs in with a code you enter at Microsoft's sign-in page, so it needs no redirect URI and no client secret.)
+3. Under **API permissions**, add **Microsoft Graph** > **Delegated permissions** > `Files.Read` and `offline_access`. (`User.Read` is added by default; it can stay or go.)
+4. Set `CAIRN_ONEDRIVE_CLIENT_ID` to the app's **Application (client) ID**. For a single-organisation app, set `CAIRN_ONEDRIVE_TENANT` to its **Directory (tenant) ID**. Restart Cairn.
+
+Then each player, in the **Save file** panel of a mode that reads saves:
+
+1. **Connect OneDrive**, open the link it shows, enter the code and sign in with the account your saves sync to.
+2. Fill in the folder, relative to the top of your OneDrive, and the save's file name, then **Save**. For example `Documents/Rockstar Games/Red Dead Redemption 2/Profiles/1234ABCD` and `SRDR30015`. (A business OneDrive that backs up Documents may put it at `Documents/Documents/…`: copy the path from OneDrive's web view.) A name with `*` picks the newest match, so `SRDR3*` follows whichever save the game wrote last.
+3. **Check now** imports it straight away. After that Cairn checks by itself, and only downloads the file when OneDrive says it changed.
+
+The sign-in is kept as an encrypted refresh token in the database. It's left out of backups, and **Disconnect** deletes it. You can also revoke Cairn's access from your Microsoft account. With sign-in on, background checks only cover players who've signed in within 30 days, as for Steam. The design is recorded in [ADR 0005](docs/adr/0005-onedrive-save-sync.md).
+
 ## Backup and export
 
 The **Backup** panel at the bottom of the sidebar:
 
-- **Download backup** saves all your progress, every game and mode, as a JSON file: what's done, when and by what (you, Steam or a save file), what you unticked, your notes and your spoiler reveal level. Steam links and sign-in aren't included.
+- **Download backup** saves all your progress, every game and mode, as a JSON file: what's done, when and by what (you, Steam or a save file), what you unticked, your notes and your spoiler reveal level. Steam links, sign-in and OneDrive connections aren't included.
 - **Restore…** adds a backup's progress to yours, on this server or another. It never removes or unticks anything: entries already done keep their date, and a reveal level you've already set stays. Restoring the same file twice adds nothing.
 - **Export this mode as a spreadsheet (CSV)** lists every entry in the mode with done, when and who ticked it. Entries past your reveal level that aren't done are named "Hidden entry".
 
