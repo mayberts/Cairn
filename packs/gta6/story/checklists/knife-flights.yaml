@@ -4,6 +4,7 @@
 name: Knife Flights
 group: Stunts
 order: 32
+markers: knife_flights
 sections:
 - id: all
   name: Knife Flights

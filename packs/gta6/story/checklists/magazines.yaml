@@ -4,6 +4,7 @@
 name: Magazines
 group: Collectibles
 order: 24
+markers: magazines
 sections:
 - id: style
   name: Style magazines (scan with WAiNK for new styles)

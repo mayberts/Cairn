@@ -4,6 +4,7 @@
 name: Doubloons
 group: Collectibles
 order: 21
+markers: doubloons
 sections:
 - id: all
   name: Doubloons

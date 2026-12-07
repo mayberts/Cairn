@@ -4,6 +4,7 @@
 name: Collectible cards
 group: Collectibles
 order: 23
+markers: collectible_cards
 sections:
 - id: jack-of-hearts
   name: Jack of Hearts
@@ -1133,8 +1134,11 @@ sections:
     name: Sapphire - Gold
     notes: Near Bobcat Key.
   - id: card-top-hooker-chastity-standard
-    name: Chastity - Standard
+    name: Chastity - Standard (Elwood Lewis Village)
     notes: Near Elwood Lewis Village.
+  - id: card-top-hooker-chastity-standard-02
+    name: Chastity - Standard (Decor District)
+    notes: Near Decor District.
   - id: card-top-hooker-sapphire-bronze
     name: Sapphire - Bronze
     notes: Near North Kelly County.

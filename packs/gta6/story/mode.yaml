@@ -1,2 +1,20 @@
 id: story
 name: Story
+
+# Each checklist owns its pin category (markers: in the checklist file), which does the counting, so
+# the categories are tracked: false. The long stunt lists start hidden. Pins and checklists come from
+# tools/import_gta6_gtavimap.py.
+categories:
+  - {id: cocaine_flamingos, name: Cocaine flamingos, group: Collectibles, colour: "#ff6fa8", tracked: false, icon: star}
+  - {id: doubloons, name: Doubloons, group: Collectibles, colour: "#ffd54f", tracked: false, icon: coin}
+  - {id: luxury_watches, name: Luxury watches, group: Collectibles, colour: "#b39ddb", tracked: false, icon: ring}
+  - {id: collectible_cards, name: Collectible cards, group: Collectibles, colour: "#4fc3f7", tracked: false, icon: card}
+  - {id: magazines, name: Magazines, group: Collectibles, colour: "#a5d6a7", tracked: false, icon: paper}
+  - {id: waink_scans, name: WAiNK scans, group: Collectibles, colour: "#80deea", tracked: false, icon: camera}
+  - {id: geographies_of_trash, name: Geographies of Trash, group: Collectibles, colour: "#bcaaa4", tracked: false, icon: box}
+  - {id: diving, name: Diving, group: Collectibles, colour: "#64b5f6", tracked: false, icon: fish}
+  - {id: odds_and_ends, name: Odds and ends, group: Collectibles, colour: "#ffab91", tracked: false, icon: question}
+  - {id: stunt_jumps, name: Stunt jumps, group: Stunts, colour: "#ff8a65", tracked: false, icon: signpost}
+  - {id: base_jumps, name: Base jumps, group: Stunts, colour: "#ce93d8", tracked: false, icon: flag, shown: false}
+  - {id: knife_flights, name: Knife Flights, group: Stunts, colour: "#90a4ae", tracked: false, icon: flag, shown: false}
+  - {id: under_the_bridges, name: Under the Bridges, group: Stunts, colour: "#9fa8da", tracked: false, icon: flag, shown: false}

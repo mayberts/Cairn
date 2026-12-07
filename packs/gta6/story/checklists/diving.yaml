@@ -4,6 +4,7 @@
 name: Diving
 group: Collectibles
 order: 27
+markers: diving
 sections:
 - id: discoveries
   name: Underwater discoveries (swim close to register)

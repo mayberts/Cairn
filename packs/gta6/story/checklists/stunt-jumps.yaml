@@ -4,6 +4,7 @@
 name: Stunt jumps
 group: Stunts
 order: 30
+markers: stunt_jumps
 sections:
 - id: all
   name: Stunt jumps

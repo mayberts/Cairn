@@ -4,6 +4,7 @@
 name: Geographies of Trash
 group: Collectibles
 order: 26
+markers: geographies_of_trash
 sections:
 - id: all
   name: Geographies of Trash

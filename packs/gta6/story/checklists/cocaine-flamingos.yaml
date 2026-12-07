@@ -4,6 +4,7 @@
 name: Cocaine flamingos
 group: Collectibles
 order: 20
+markers: cocaine_flamingos
 sections:
 - id: all
   name: Cocaine flamingos

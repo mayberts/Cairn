@@ -4,6 +4,7 @@
 name: Odds and ends
 group: Collectibles
 order: 28
+markers: odds_and_ends
 sections:
 - id: book-swaps
   name: Book swaps
