@@ -5,7 +5,7 @@
 """Give your own Cairn server a sharp GTA VI map: gtadb.org's map of Leonida at full detail.
 
 Usage:
-    uv run tools/add_gtadb_map.py PACKS_DIR [--cache DIR]
+    uv run tools/add_gtadb_map.py PACKS_DIR [--cache DIR] [--zip FILE]
     (in the container: pip install pillow, then python tools/add_gtadb_map.py /data/packs)
 
 PACKS_DIR is the `packs` folder of your Cairn data volume. The GTA VI pack's map is one
@@ -19,6 +19,10 @@ again rebuilds the tiles.
 The tiles are the wiki's images, so they stay in your data volume: never commit them
 (.gitignore covers packs/*/assets/gtadb/). They're credited the same way as the overview
 (see docs/research/gta6-sources.md). --cache DIR keeps the downloaded tiles and reuses them.
+
+--zip FILE uses a zip of the wiki's tiles (GTA6_map_z6_<column>_<row>.webp) instead of
+downloading them. The wiki's image server puts some networks behind a Cloudflare check that
+only a browser passes; from those, get the zip from a machine that can download the tiles.
 """
 
 from __future__ import annotations
@@ -29,8 +33,10 @@ import math
 import re
 import shutil
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 API = "https://gta.fandom.com/api.php"
@@ -92,6 +98,20 @@ def download(sources: dict[tuple[int, int], tuple[str, int]], cache: Path) -> di
         files[(col, row)] = path
         if i % 40 == 0 or i == len(sources):
             print(f"  {i}/{len(sources)} source tiles")
+    return files
+
+
+def from_zip(archive: Path, cache: Path) -> dict[tuple[int, int], Path]:
+    """The source tiles in a zip, unpacked into cache: {(column, row): path}."""
+    cache.mkdir(parents=True, exist_ok=True)
+    files = {}
+    with zipfile.ZipFile(archive) as z:
+        for info in z.infolist():
+            where = None if info.is_dir() else source_name(info.filename.rsplit("/", 1)[-1])
+            if where:
+                path = cache / f"{where[0]}_{where[1]}.webp"
+                path.write_bytes(z.read(info))
+                files[where] = path
     return files
 
 
@@ -201,6 +221,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("packs", type=Path, help="the packs folder of your Cairn data volume")
     ap.add_argument("--cache", type=Path, help="keep the downloaded tiles here")
+    ap.add_argument("--zip", type=Path, help="use this zip of the wiki's tiles instead of downloading them")
     args = ap.parse_args()
     try:
         import PIL  # noqa: F401
@@ -209,12 +230,24 @@ def main() -> None:
     game_dir = args.packs / "gta6"
     if not (game_dir / "game.yaml").is_file():
         sys.exit(f"{game_dir} has no game.yaml: point this at the packs folder that holds gta6/")
-    print("  listing the wiki's tiles…")
-    sources = list_sources()
-    if len(sources) < 300:
-        sys.exit(f"the wiki listed only {len(sources)} tiles (expected 320); nothing was changed")
     cache = args.cache or Path.cwd() / ".gtadb-cache"
-    files = download(sources, cache)
+    if args.zip:
+        files = from_zip(args.zip, cache)
+        if len(files) < 300:
+            sys.exit(f"{args.zip} has only {len(files)} of the wiki's tiles (expected 320); nothing was changed")
+    else:
+        print("  listing the wiki's tiles…")
+        sources = list_sources()
+        if len(sources) < 300:
+            sys.exit(f"the wiki listed only {len(sources)} tiles (expected 320); nothing was changed")
+        try:
+            files = download(sources, cache)
+        except urllib.error.HTTPError as e:
+            if e.code == 403:
+                sys.exit("the wiki's image server refused the download (403; from some networks it asks for a "
+                         "browser check). Use --zip with the tiles from a machine that can download them. "
+                         "Nothing was changed.")
+            raise
     out = game_dir / "assets" / "gtadb"
     shutil.rmtree(out, ignore_errors=True)
     counts = {MAX_ZOOM: build_deepest(files, out)}

@@ -2102,6 +2102,15 @@ def test_gtadb_map_tiles_style_the_gta6_image_map(tmp_path):
     assert tool.source_name("GTA6_map_z6_16_21.webp") == (16, 21)
     assert tool.source_name("GTA6_map_z4_1_2.webp") is None and tool.source_name("GTA6_map_z6_1_2.png") is None
     assert list(tool.spans(0, 2048, 2048)) == [0] and list(tool.spans(2000, 2100, 2048)) == [0, 1]
+    # --zip: the wiki's tiles from a zip, wherever they sit in it; other files are ignored.
+    import zipfile
+
+    archive = tmp_path / "tiles.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr("gtadb/GTA6_map_z6_3_4.webp", b"RIFF....WEBP")
+        z.writestr("CREDITS.txt", "gtadb.org")
+    unpacked = tool.from_zip(archive, tmp_path / "cache")
+    assert list(unpacked) == [(3, 4)] and unpacked[(3, 4)].read_bytes() == b"RIFF....WEBP"
 
     packs = tmp_path / "packs"
     shutil.copytree(REPO_PACKS / "gta6", packs / "gta6")
