@@ -214,6 +214,8 @@ docker exec cairn python tools/add_gtadb_map.py /data/packs
 
 (From a checkout instead, `uv run tools/add_gtadb_map.py /path/to/cairn-data/packs`, which installs Pillow for the run.) Restart Cairn afterwards. The tiles and `gta6/map-styles.yaml` stay in your data volume and pack upgrades leave them alone; don't commit them. Pillow installed with `pip` lasts until the container is recreated, which is fine: you only need it while the tool runs.
 
+From some networks the wiki's image server answers with a Cloudflare browser check (the tool stops with a 403). Then get a zip of the wiki's `GTA6_map_z6_*.webp` tiles from a machine that can download them, put it in your data volume and add `--zip /data/gtadb-tiles.zip`.
+
 ## Development
 
 ```bash
