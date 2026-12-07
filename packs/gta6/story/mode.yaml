@@ -5,7 +5,8 @@ name: Story
 # the categories are tracked: false. The long stunt lists start hidden. Pins and checklists come from
 # tools/import_gta6_gtavimap.py.
 categories:
-  - {id: cocaine_flamingos, name: Cocaine flamingos, group: Collectibles, colour: "#ff6fa8", tracked: false, icon: star}
+  - {id: cocaine_flamingos, name: Cocaine flamingos, group: Collectibles, colour: "#ff6fa8", tracked: false, icon: star,
+      description: "Destroy the white-beaked flamingo to reveal the package inside."}
   - {id: doubloons, name: Doubloons, group: Collectibles, colour: "#ffd54f", tracked: false, icon: coin}
   - {id: luxury_watches, name: Luxury watches, group: Collectibles, colour: "#b39ddb", tracked: false, icon: ring}
   - {id: collectible_cards, name: Collectible cards, group: Collectibles, colour: "#4fc3f7", tracked: false, icon: card}
@@ -16,5 +17,7 @@ categories:
   - {id: odds_and_ends, name: Odds and ends, group: Collectibles, colour: "#ffab91", tracked: false, icon: question}
   - {id: stunt_jumps, name: Stunt jumps, group: Stunts, colour: "#ff8a65", tracked: false, icon: signpost}
   - {id: base_jumps, name: Base jumps, group: Stunts, colour: "#ce93d8", tracked: false, icon: flag, shown: false}
-  - {id: knife_flights, name: Knife Flights, group: Stunts, colour: "#90a4ae", tracked: false, icon: flag, shown: false}
-  - {id: under_the_bridges, name: Under the Bridges, group: Stunts, colour: "#9fa8da", tracked: false, icon: flag, shown: false}
+  - {id: knife_flights, name: Knife Flights, group: Stunts, colour: "#90a4ae", tracked: false, icon: flag, shown: false,
+      description: "Flip your plane 90 degrees and slip through the narrow gap between tall buildings."}
+  - {id: under_the_bridges, name: Under the Bridges, group: Stunts, colour: "#9fa8da", tracked: false, icon: flag, shown: false,
+      description: "Fly under the bridge and come out the other side unscathed."}

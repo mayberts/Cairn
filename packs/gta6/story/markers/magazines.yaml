@@ -5,135 +5,180 @@
 - id: style-magazine-jason-08
   name: "Magazine 8 (Jason)"
   pos: [-2019.19, 1626.46]
+  notes: "Near Elwood Lewis Village."
 - id: style-magazine-jason-11
   name: "Magazine 11 (Jason)"
   pos: [-1709.83, 1421.57]
+  notes: "Near Balsero."
 - id: style-magazine-jason-07
   name: "Magazine 7 (Jason, Hair)"
   pos: [-1738.99, 1417.72]
+  notes: "Near Balsero."
 - id: style-magazine-lucia-08
   name: "Magazine 8 (Lucia)"
   pos: [-1740.05, 1568.05]
+  notes: "Near Salton."
 - id: style-magazine-lucia-07
   name: "Magazine 7 (Lucia, Hair)"
   pos: [-1296.88, 1026.11]
+  notes: "Near Wild Hog Point. Check the ground around the pool."
 - id: style-magazine-lucia-03
   name: "Magazine 3 (Lucia, Hair)"
   pos: [-1508.31, 1772.77]
+  notes: "Near Decor District."
 - id: style-magazine-lucia-14
   name: "Magazine 14 (Lucia)"
   pos: [-1540.14, 1739.76]
+  notes: "Near Stockyard. Go to the office upstairs in the warehouse."
 - id: style-magazine-jason-10
   name: "Magazine 10 (Jason)"
   pos: [-1485.59, 1771.16]
+  notes: "Near Decor District. At the center of the shopping complex, look by the round structure with steps."
 - id: style-magazine-jason-06
   name: "Magazine 6 (Jason, Hair)"
   pos: [-1645.3, 1764.58]
+  notes: "Near Bayside."
 - id: style-magazine-lucia-04
   name: "Magazine 4 (Lucia, Hair)"
   pos: [-1538.11, 2093.29]
+  notes: "Near Washington Beach."
 - id: style-magazine-jason-04
   name: "Magazine 4 (Jason, Hair)"
   pos: [-1653.38, 2057.03]
+  notes: "Near Ocean Beach."
 - id: style-magazine-lucia-02
   name: "Magazine 2 (Lucia, Hair)"
   pos: [-1836.95, 2063.9]
+  notes: "Near Ocean Beach."
 - id: style-magazine-lucia-11
   name: "Magazine 11 (Lucia)"
   pos: [-1795.67, 2025.72]
+  notes: "Near Ocean Beach."
 - id: style-magazine-lucia-05
   name: "Magazine 5 (Lucia, Hair)"
   pos: [-1585.41, 1663.46]
+  notes: "Near La Perle. Look on the ground floor."
 - id: style-magazine-jason-03
   name: "Magazine 3 (Jason, Hair)"
   pos: [-2166.44, 1537.59]
+  notes: "Near Southside."
 - id: style-magazine-jason-12
   name: "Magazine 12 (Jason)"
   pos: [-2583.63, 1486.89]
+  notes: "Near Shoeless Keys. Check the bed inside the trailer."
 - id: style-magazine-jason-02
   name: "Magazine 2 (Jason, Hair)"
   pos: [-2603.88, 1531.87]
+  notes: "Near Shoeless Keys. Climb onto the roof of the circular building."
 - id: style-magazine-lucia-12
   name: "Magazine 12 (Lucia)"
   pos: [-2700.91, 1403.49]
+  notes: "Near Key Lento. Look on the bed at the marked spot."
 - id: style-magazine-lucia-15
   name: "Magazine 15 (Lucia)"
   pos: [-2876.67, 1037.18]
+  notes: "Near Maroon Key."
 - id: style-magazine-jason-01
   name: "Magazine 1 (Jason, Hair)"
   pos: [-1256.58, 781.69]
+  notes: "Near Wild Hog Point."
 - id: style-magazine-lucia-09
   name: "Magazine 9 (Lucia)"
   pos: [-1163.15, 904.99]
+  notes: "Near Draper Island."
 - id: style-magazine-lucia-06
   name: "Magazine 6 (Lucia, Hair)"
   pos: [-2296.37, 1394.78]
+  notes: "Near South Vice-Dale County. Check the coffee table."
 - id: style-magazine-lucia-13
   name: "Magazine 13 (Lucia)"
   pos: [-2317.62, 1420.59]
+  notes: "Near South Vice-Dale County. Use the entrance across from the police station."
 - id: style-magazine-lucia-01
   name: "Magazine 1 (Lucia, Hair)"
   pos: [-1764.2, 724.46]
+  notes: "Near Belpoint. Look on the third floor counting the ground floor as the first."
 - id: style-magazine-lucia-10
   name: "Magazine 10 (Lucia)"
   pos: [-1373.64, 1575.93]
+  notes: "Near South Leonard County."
 - id: style-magazine-jason-09
   name: "Magazine 9 (Jason)"
   pos: [-2266.25, 1050.2]
+  notes: "Near Bobcat Key."
 - id: style-magazine-jason-13
   name: "Magazine 13 (Jason)"
   pos: [-2246.57, 1081.91]
+  notes: "Near Bobcat Key. Check the chair inside the bedroom."
 - id: style-magazine-jason-05
   name: "Magazine 5 (Jason, Hair)"
   pos: [-2186.98, 1756.59]
+  notes: "Near Catalan Key. Look on the bed beside the pool."
 - id: tattoo-magazine-okchiloha-bay
   name: "Tattoo Magazine - Okchiloha Bay"
   pos: [-616.79, 1027.1]
+  notes: "Near Featherstone Islands."
 - id: tattoo-magazine-wandering-cowboy-wandering-cowgirl
   name: "Wandering Cowboy & Wandering Cowgirl"
   pos: [-564.41, 1221.62]
+  notes: "Near Saint Attaway Islands."
 - id: tattoo-magazine-grayson
   name: "Tattoo Magazine - Grayson"
   pos: [-808.48, 967.7]
+  notes: "Near South West Lummox County. Look under the table inside Benson Rentals. The magazine unlocks Jason's Zombie Deer tattoo."
 - id: tattoo-magazine-south-west-lummox-county
   name: "Tattoo Magazine - South West Lummox County"
   pos: [-849.6, 1007.96]
+  notes: "Near South West Lummox County."
 - id: tattoo-magazine-mount-kalaga-national-park
   name: "Tattoo Magazine - Mount Kalaga National Park"
   pos: [-844.36, 1182.22]
+  notes: "Near Manifest Reservoir. Climb the tower and check the top platform."
 - id: tattoo-magazine-kelly-river
   name: "Tattoo Magazine - Kelly River"
   pos: [-1234.95, 1058.5]
+  notes: "Near Manifest Reservoir. Look on the ground by the entrance of the yellow tent."
 - id: tattoo-magazine-frogswater
   name: "Tattoo Magazine - Frogswater"
   pos: [-1242.07, 1145.75]
+  notes: "Near North Kelly County. Check the table for the tattoo magazine."
 - id: tattoo-magazine-the-tower-tarot-the-high-priestess-tarot
   name: "The Tower Tarot & The High Priestess Tarot"
   pos: [-1018.72, 1155.91]
+  notes: "Near Manifest Reservoir. Check the cards lying on the mattress."
 - id: tattoo-magazine-gellhorn
   name: "Tattoo Magazine - Gellhorn"
   pos: [-1318.72, 924.58]
+  notes: "Near Wild Hog Point."
 - id: tattoo-magazine-sandbars
   name: "Tattoo Magazine - Sandbars"
   pos: [-1539.2, 470.27]
+  notes: "Near Crude Islands. Search the camp beside the crashed hovercraft."
 - id: tattoo-magazine-even-death-cant-part-us-one-life-one-love
   name: "Even Death Can't Part Us & One Life, One Love"
   pos: [-845.0, 1412.68]
+  notes: "Near Kalaga Reservoir."
 - id: tattoo-magazine-washington-beach
   name: "Tattoo Magazine - Washington Beach"
   pos: [-1405.6, 1997.25]
+  notes: "Near Washington Beach."
 - id: tattoo-magazine-permit-keys
   name: "Tattoo Magazine - Permit Keys"
   pos: [-2711.39, 935.16]
+  notes: "Near Permit Keys."
 - id: tattoo-magazine-port-gellhorn
   name: "Tattoo Magazine - Port Gellhorn"
   pos: [-1164.7, 875.07]
+  notes: "Near Draper Island."
 - id: tattoo-magazine-backyard-wrestler-belt-luchadora
   name: "Backyard Wrestler Belt & Luchadora"
   pos: [-2300.18, 1392.3]
+  notes: "Near South Vice-Dale County. Look on the sofa beside the B.A.M. flag."
 - id: tattoo-magazine-men-from-mars-women-from-venus
   name: "Men From Mars & Women From Venus"
   pos: [-1205.31, 1336.08]
+  notes: "Near North Kelly County."
 - id: tattoo-magazine-humanatee-seductive-mermaid
   name: "Humanatee & Seductive Mermaid"
   pos: [-2049.84, 1834.88]
+  notes: "Near Gloriana Key. Go around the building with the mermaid statues to find the entrance."

@@ -5,375 +5,500 @@
 - id: flamingo-001
   name: "Cocaine flamingo 1"
   pos: [-1803.84, 1252.4]
+  notes: "Near West Vice-Dale County."
 - id: flamingo-002
   name: "Cocaine flamingo 2"
   pos: [-1797.24, 1807.88]
+  notes: "Near Downtown."
 - id: flamingo-003
   name: "Cocaine flamingo 3"
   pos: [-1978.92, 1699.79]
+  notes: "Near Tequesta."
 - id: flamingo-004
   name: "Cocaine flamingo 4"
   pos: [-2086.92, 1640.18]
+  notes: "Near Peacock Bay."
 - id: flamingo-005
   name: "Cocaine flamingo 5"
   pos: [-2148.49, 1603.58]
+  notes: "Near Peacock Bay."
 - id: flamingo-006
   name: "Cocaine flamingo 6"
   pos: [-423.69, 1184.82]
+  notes: "Near Saint Attaway Islands."
 - id: flamingo-007
   name: "Cocaine flamingo 7"
   pos: [-599.12, 1008.15]
+  notes: "Near Featherstone Islands."
 - id: flamingo-008
   name: "Cocaine flamingo 8"
   pos: [-615.93, 1019.31]
+  notes: "Near Featherstone Islands."
 - id: flamingo-009
   name: "Cocaine flamingo 9"
   pos: [-615.28, 1028.7]
+  notes: "Near Featherstone Islands."
 - id: flamingo-010
   name: "Cocaine flamingo 10"
   pos: [-614.48, 1033.49]
+  notes: "Near Featherstone Islands."
 - id: flamingo-011
   name: "Cocaine flamingo 11"
   pos: [-582.46, 1006.47]
+  notes: "Near Featherstone Islands."
 - id: flamingo-012
   name: "Cocaine flamingo 12"
   pos: [-617.36, 1022.22]
+  notes: "Near Featherstone Islands."
 - id: flamingo-013
   name: "Cocaine flamingo 13"
   pos: [-616.39, 1024.92]
+  notes: "Near Featherstone Islands."
 - id: flamingo-014
   name: "Cocaine flamingo 14"
   pos: [-628.46, 1115.59]
+  notes: "Near Featherstone Islands."
 - id: flamingo-015
   name: "Cocaine flamingo 15"
   pos: [-576.05, 1357.74]
+  notes: "Near Saint Attaway Islands."
 - id: flamingo-016
   name: "Cocaine flamingo 16"
   pos: [-576.23, 1358.19]
+  notes: "Near Saint Attaway Islands."
 - id: flamingo-017
   name: "Cocaine flamingo 17"
   pos: [-781.17, 998.18]
+  notes: "Near South West Lummox County."
 - id: flamingo-018
   name: "Cocaine flamingo 18"
   pos: [-841.54, 1285.28]
+  notes: "Near Kalaga Reservoir."
 - id: flamingo-019
   name: "Cocaine flamingo 19"
   pos: [-713.04, 1246.38]
+  notes: "Near Kalaga Reservoir."
 - id: flamingo-020
   name: "Cocaine flamingo 20"
   pos: [-709.49, 1241.52]
+  notes: "Near Kalaga Reservoir."
 - id: flamingo-021
   name: "Cocaine flamingo 21"
   pos: [-617.46, 1429.15]
+  notes: "Near Saint Attaway Islands."
 - id: flamingo-022
   name: "Cocaine flamingo 22"
   pos: [-551.33, 1207.91]
+  notes: "Near Saint Attaway Islands."
 - id: flamingo-023
   name: "Cocaine flamingo 23"
   pos: [-1701.5, 1388.32]
+  notes: "Near Balsero."
 - id: flamingo-024
   name: "Cocaine flamingo 24"
   pos: [-1685.8, 1391.02]
+  notes: "Near Balsero."
 - id: flamingo-025
   name: "Cocaine flamingo 25"
   pos: [-1700.25, 1382.24]
+  notes: "Near Balsero."
 - id: flamingo-026
   name: "Cocaine flamingo 26"
   pos: [-1717.84, 1400.23]
+  notes: "Near Balsero."
 - id: flamingo-027
   name: "Cocaine flamingo 27"
   pos: [-2570.64, 1493.77]
+  notes: "Near Shoeless Keys."
 - id: flamingo-028
   name: "Cocaine flamingo 28"
   pos: [-2659.55, 1486.2]
+  notes: "Near Key Lento."
 - id: flamingo-029
   name: "Cocaine flamingo 29"
   pos: [-2704.86, 1401.57]
+  notes: "Near Key Lento."
 - id: flamingo-030
   name: "Cocaine flamingo 30"
   pos: [-2768.71, 1380.96]
+  notes: "Near Artist Village."
 - id: flamingo-031
   name: "Cocaine flamingo 31"
   pos: [-2736.06, 1365.88]
+  notes: "Near Artist Village."
 - id: flamingo-032
   name: "Cocaine flamingo 32"
   pos: [-1090.73, 953.99]
+  notes: "Near Manifest Reservoir."
 - id: flamingo-033
   name: "Cocaine flamingo 33"
   pos: [-1056.83, 1505.66]
+  notes: "Near North Leonard County."
 - id: flamingo-034
   name: "Cocaine flamingo 34"
   pos: [-1374.85, 1384.63]
+  notes: "Near South Leonard County."
 - id: flamingo-035
   name: "Cocaine flamingo 35"
   pos: [-1177.23, 619.23]
+  notes: "Near Draper Island."
 - id: flamingo-036
   name: "Cocaine flamingo 36"
   pos: [-1572.43, 1626.27]
+  notes: "Near La Perle."
 - id: flamingo-037
   name: "Cocaine flamingo 37"
   pos: [-1313.7, 1470.64]
+  notes: "Near South Leonard County."
 - id: flamingo-038
   name: "Cocaine flamingo 38"
   pos: [-1775.1, 1096.08]
+  notes: "Near West Vice-Dale County."
 - id: flamingo-039
   name: "Cocaine flamingo 39"
   pos: [-2369.91, 1521.88]
+  notes: "Near South Vice-Dale County."
 - id: flamingo-040
   name: "Cocaine flamingo 40"
   pos: [-2304.03, 1288.19]
+  notes: "Near South Vice-Dale County."
 - id: flamingo-041
   name: "Cocaine flamingo 41"
   pos: [-2302.61, 1291.88]
+  notes: "Near South Vice-Dale County."
 - id: flamingo-042
   name: "Cocaine flamingo 42"
   pos: [-2537.93, 1239.22]
+  notes: "Near Shoeless Keys."
 - id: flamingo-043
   name: "Cocaine flamingo 43"
   pos: [-2259.52, 1219.93]
+  notes: "Near North Mariana County."
 - id: flamingo-044
   name: "Cocaine flamingo 44"
   pos: [-2162.54, 1479.82]
+  notes: "Near Southside."
 - id: flamingo-045
   name: "Cocaine flamingo 45"
   pos: [-1609.07, 1240.16]
+  notes: "Near Buckskin Swamp."
 - id: flamingo-046
   name: "Cocaine flamingo 46"
   pos: [-1602.54, 1233.12]
+  notes: "Near Buckskin Swamp."
 - id: flamingo-047
   name: "Cocaine flamingo 47"
   pos: [-1290.95, 1926.21]
+  notes: "Near Leaf Links."
 - id: flamingo-048
   name: "Cocaine flamingo 48"
   pos: [-1286.58, 1935.72]
+  notes: "Near Leaf Links."
 - id: flamingo-049
   name: "Cocaine flamingo 49"
   pos: [-1509.34, 2041.95]
+  notes: "Near Washington Beach."
 - id: flamingo-050
   name: "Cocaine flamingo 50"
   pos: [-1303.63, 1807.78]
+  notes: "Near Leaf Links."
 - id: flamingo-051
   name: "Cocaine flamingo 51"
   pos: [-1246.1, 1823.46]
+  notes: "Near Leaf Links."
 - id: flamingo-052
   name: "Cocaine flamingo 52"
   pos: [-1303.77, 1808.8]
+  notes: "Near Leaf Links."
 - id: flamingo-053
   name: "Cocaine flamingo 53"
   pos: [-1323.04, 1822.61]
+  notes: "Near Leaf Links."
 - id: flamingo-054
   name: "Cocaine flamingo 54"
   pos: [-958.83, 1799.75]
+  notes: "Near Little Hardin Island."
 - id: flamingo-055
   name: "Cocaine flamingo 55"
   pos: [-962.23, 1797.34]
+  notes: "Near Little Hardin Island."
 - id: flamingo-056
   name: "Cocaine flamingo 56"
   pos: [-906.64, 1901.0]
+  notes: "Near Little Hardin Island."
 - id: flamingo-057
   name: "Cocaine flamingo 57"
   pos: [-907.87, 1900.17]
+  notes: "Near Little Hardin Island."
 - id: flamingo-058
   name: "Cocaine flamingo 58"
   pos: [-1489.65, 1766.97]
+  notes: "Near Decor District."
 - id: flamingo-059
   name: "Cocaine flamingo 59"
   pos: [-1655.07, 1724.61]
+  notes: "Near Crosstown."
 - id: flamingo-060
   name: "Cocaine flamingo 60"
   pos: [-1666.63, 1701.1]
+  notes: "Near Crosstown."
 - id: flamingo-061
   name: "Cocaine flamingo 61"
   pos: [-1688.84, 1747.86]
+  notes: "Near Crosstown."
 - id: flamingo-062
   name: "Cocaine flamingo 62"
   pos: [-1709.77, 2052.18]
+  notes: "Near Ocean Beach."
 - id: flamingo-063
   name: "Cocaine flamingo 63"
   pos: [-1791.15, 2054.1]
+  notes: "Near Ocean Beach."
 - id: flamingo-064
   name: "Cocaine flamingo 64"
   pos: [-1642.24, 2036.29]
+  notes: "Near Ocean Beach."
 - id: flamingo-065
   name: "Cocaine flamingo 65"
   pos: [-1536.89, 1704.25]
+  notes: "Near La Perle."
 - id: flamingo-066
   name: "Cocaine flamingo 66"
   pos: [-1590.29, 1677.87]
+  notes: "Near La Perle."
 - id: flamingo-067
   name: "Cocaine flamingo 67"
   pos: [-1624.36, 1672.76]
+  notes: "Near Crosstown."
 - id: flamingo-068
   name: "Cocaine flamingo 68"
   pos: [-1673.94, 1552.7]
+  notes: "Near Rockridge."
 - id: flamingo-069
   name: "Cocaine flamingo 69"
   pos: [-1704.59, 1632.87]
+  notes: "Near Rockridge."
 - id: flamingo-070
   name: "Cocaine flamingo 70"
   pos: [-1810.51, 1619.29]
+  notes: "Near Little Cuba."
 - id: flamingo-071
   name: "Cocaine flamingo 71"
   pos: [-1894.05, 1637.73]
+  notes: "Near Abajo Village."
 - id: flamingo-072
   name: "Cocaine flamingo 72"
   pos: [-1924.53, 1607.57]
+  notes: "Near Elwood Lewis Village."
 - id: flamingo-073
   name: "Cocaine flamingo 73"
   pos: [-2089.18, 1554.55]
+  notes: "Near Southside."
 - id: flamingo-074
   name: "Cocaine flamingo 74"
   pos: [-2095.36, 1519.76]
+  notes: "Near Southside."
 - id: flamingo-075
   name: "Cocaine flamingo 75"
   pos: [-2126.63, 1532.84]
+  notes: "Near Southside."
 - id: flamingo-076
   name: "Cocaine flamingo 76"
   pos: [-2833.17, 901.28]
+  notes: "Near Permit Keys."
 - id: flamingo-077
   name: "Cocaine flamingo 77"
   pos: [-2835.17, 899.21]
+  notes: "Near Permit Keys."
 - id: flamingo-078
   name: "Cocaine flamingo 78"
   pos: [-2805.59, 623.71]
+  notes: "Near Riquezas Keys."
 - id: flamingo-079
   name: "Cocaine flamingo 79"
   pos: [-1880.95, 633.96]
+  notes: "Near Belpoint."
 - id: flamingo-080
   name: "Cocaine flamingo 80"
   pos: [-1861.5, 531.8]
+  notes: "Near Belpoint."
 - id: flamingo-081
   name: "Cocaine flamingo 81"
   pos: [-1857.67, 535.77]
+  notes: "Near Belpoint."
 - id: flamingo-082
   name: "Cocaine flamingo 82"
   pos: [-1882.5, 629.93]
+  notes: "Near Belpoint."
 - id: flamingo-083
   name: "Cocaine flamingo 83"
   pos: [-1880.07, 647.89]
+  notes: "Near Belpoint."
 - id: flamingo-084
   name: "Cocaine flamingo 84"
   pos: [-1735.22, 520.34]
+  notes: "Near Belpoint."
 - id: flamingo-085
   name: "Cocaine flamingo 85"
   pos: [-1733.72, 519.28]
+  notes: "Near Belpoint."
 - id: flamingo-086
   name: "Cocaine flamingo 86"
   pos: [-1855.16, 577.97]
+  notes: "Near Belpoint."
 - id: flamingo-087
   name: "Cocaine flamingo 87"
   pos: [-1855.88, 535.94]
+  notes: "Near Belpoint."
 - id: flamingo-088
   name: "Cocaine flamingo 88"
   pos: [-1883.35, 633.84]
+  notes: "Near Belpoint."
 - id: flamingo-089
   name: "Cocaine flamingo 89"
   pos: [-2520.21, 1566.24]
+  notes: "Near Corsair Key."
 - id: flamingo-090
   name: "Cocaine flamingo 90"
   pos: [-2715.52, 935.64]
+  notes: "Near Permit Keys."
 - id: flamingo-091
   name: "Cocaine flamingo 91"
   pos: [-2898.74, 1198.59]
+  notes: "Near Abismo Key."
 - id: flamingo-092
   name: "Cocaine flamingo 92"
   pos: [-1391.17, 858.36]
+  notes: "Near Wild Hog Point."
 - id: flamingo-093
   name: "Cocaine flamingo 93"
   pos: [-1313.42, 855.02]
+  notes: "Near Wild Hog Point."
 - id: flamingo-094
   name: "Cocaine flamingo 94"
   pos: [-1260.39, 849.42]
+  notes: "Near Wild Hog Point."
 - id: flamingo-095
   name: "Cocaine flamingo 95"
   pos: [-1193.16, 857.75]
+  notes: "Near Draper Island."
 - id: flamingo-096
   name: "Cocaine flamingo 96"
   pos: [-1213.08, 863.83]
+  notes: "Near Wild Hog Point."
 - id: flamingo-097
   name: "Cocaine flamingo 97"
   pos: [-1155.27, 878.98]
+  notes: "Near Draper Island."
 - id: flamingo-098
   name: "Cocaine flamingo 98"
   pos: [-1228.19, 812.8]
+  notes: "Near Wild Hog Point."
 - id: flamingo-099
   name: "Cocaine flamingo 99"
   pos: [-1259.69, 784.76]
+  notes: "Near Wild Hog Point."
 - id: flamingo-100
   name: "Cocaine flamingo 100"
   pos: [-1273.75, 882.66]
+  notes: "Near Wild Hog Point."
 - id: flamingo-101
   name: "Cocaine flamingo 101"
   pos: [-2257.52, 1404.76]
+  notes: "Near South Vice-Dale County."
 - id: flamingo-102
   name: "Cocaine flamingo 102"
   pos: [-2289.42, 1410.31]
+  notes: "Near South Vice-Dale County."
 - id: flamingo-103
   name: "Cocaine flamingo 103"
   pos: [-2330.58, 1409.69]
+  notes: "Near South Vice-Dale County."
 - id: flamingo-104
   name: "Cocaine flamingo 104"
   pos: [-1196.85, 1305.45]
+  notes: "Near North Kelly County."
 - id: flamingo-105
   name: "Cocaine flamingo 105"
   pos: [-1216.56, 1320.8]
+  notes: "Near North Kelly County."
 - id: flamingo-106
   name: "Cocaine flamingo 106"
   pos: [-1178.52, 1414.92]
+  notes: "Near North Leonard County."
 - id: flamingo-107
   name: "Cocaine flamingo 107"
   pos: [-1246.29, 1465.58]
+  notes: "Near South Leonard County."
 - id: flamingo-108
   name: "Cocaine flamingo 108"
   pos: [-1716.05, 748.19]
+  notes: "Near Belpoint."
 - id: flamingo-109
   name: "Cocaine flamingo 109"
   pos: [-1787.28, 769.48]
+  notes: "Near Belpoint."
 - id: flamingo-110
   name: "Cocaine flamingo 110"
   pos: [-1721.29, 760.66]
+  notes: "Near Belpoint."
 - id: flamingo-111
   name: "Cocaine flamingo 111"
   pos: [-1719.01, 778.18]
+  notes: "Near South Kelly County."
 - id: flamingo-112
   name: "Cocaine flamingo 112"
   pos: [-1742.09, 758.39]
+  notes: "Near Belpoint."
 - id: flamingo-113
   name: "Cocaine flamingo 113"
   pos: [-1799.9, 828.51]
+  notes: "Near South Kelly County."
 - id: flamingo-114
   name: "Cocaine flamingo 114"
   pos: [-1367.79, 1615.05]
+  notes: "Near South Leonard County."
 - id: flamingo-115
   name: "Cocaine flamingo 115"
   pos: [-1408.89, 1598.86]
+  notes: "Near South Leonard County."
 - id: flamingo-116
   name: "Cocaine flamingo 116"
   pos: [-2161.37, 1107.69]
+  notes: "Near North Mariana County."
 - id: flamingo-117
   name: "Cocaine flamingo 117"
   pos: [-2252.42, 1058.56]
+  notes: "Near Bobcat Key."
 - id: flamingo-118
   name: "Cocaine flamingo 118"
   pos: [-2318.74, 1046.89]
+  notes: "Near Bobcat Key."
 - id: flamingo-119
   name: "Cocaine flamingo 119"
   pos: [-2309.73, 1105.4]
+  notes: "Near Bobcat Key."
 - id: flamingo-120
   name: "Cocaine flamingo 120"
   pos: [-2244.89, 1081.13]
+  notes: "Near Bobcat Key."
 - id: flamingo-121
   name: "Cocaine flamingo 121"
   pos: [-2245.97, 1104.87]
+  notes: "Near North Mariana County."
 - id: flamingo-122
   name: "Cocaine flamingo 122"
   pos: [-1652.39, 1904.99]
+  notes: "Near Rialto Islands."
 - id: flamingo-123
   name: "Cocaine flamingo 123"
   pos: [-2027.46, 1926.17]
+  notes: "Near Gloriana Key."
 - id: flamingo-124
   name: "Cocaine flamingo 124"
   pos: [-2049.45, 1809.55]
+  notes: "Near Catalan Key."
 - id: flamingo-125
   name: "Cocaine flamingo 125"
   pos: [-2049.52, 1809.13]
+  notes: "Near Catalan Key."

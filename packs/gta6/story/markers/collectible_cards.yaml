@@ -5,1446 +5,1928 @@
 - id: card-jack-of-hearts-lexi-campbell-gold
   name: "Lexi Campbell - Gold"
   pos: [-1222.64, 846.21]
+  notes: "Near Wild Hog Point. At the abandoned Gellhorn Drive-In, check the safe in the side building's storeroom."
 - id: card-jack-of-hearts-vanessa-gold
   name: "Vanessa - Gold"
   pos: [-1619.85, 1748.41]
+  notes: "Near Bayside. At Uncle Jack's Liquor in Bayside, check the safe in the back room. The safe code is 7869."
 - id: card-jack-of-hearts-kadisha-pink
   name: "Kadisha - Pink"
   pos: [-1900.99, 1587.1]
+  notes: "Near Elwood Lewis Village. Under the US-35 ramp, check the mattress in the red trailer."
 - id: card-jack-of-hearts-brianna-blue-deep-red
   name: "Brianna Blue - Deep Red"
   pos: [-2362.12, 1202.53]
+  notes: "Near Shoeless Keys. Check the rear shelf inside the shed on the Pelican Valley island."
 - id: card-jack-of-hearts-kadisha-deep-red
   name: "Kadisha - Deep Red"
   pos: [-2054.02, 1204.46]
+  notes: "Near North Mariana County. In southern Breakwater Quarry, check the railcar beside the backpack."
 - id: card-jack-of-hearts-lexi-campbell-bronze
   name: "Lexi Campbell - Bronze"
   pos: [-904.34, 1489.54]
+  notes: "Near North Leonard County. Search the mattress in the underground bunker in the woods."
 - id: card-jack-of-hearts-malena-deep-red
   name: "Malena - Deep Red"
   pos: [-1373.2, 1573.95]
+  notes: "Near South Leonard County. In the yellow Belville house, check beneath the mannequin hand on the bedroom workbench."
 - id: card-jack-of-hearts-jada-watts-bronze
   name: "Jada Watts - Bronze"
   pos: [-1252.24, 789.58]
+  notes: "Near Wild Hog Point. In the brown house on Pennwort St, check the bedside table."
 - id: card-jack-of-hearts-jada-watts-silver
   name: "Jada Watts - Silver"
   pos: [-2257.52, 991.13]
+  notes: "Near Bobcat Key. On Bobcat Key's south shore, check the sand in front of the fishing gnome."
 - id: card-jack-of-hearts-zaria-ri-ri-luckett-silver
   name: "Zaria \"RI RI\" Luckett - Silver"
   pos: [-1292.71, 840.07]
+  notes: "Near Wild Hog Point. Check the corner of the abandoned yellow railcar beside the backpack."
 - id: card-jack-of-hearts-vanessa-bronze
   name: "Vanessa - Bronze"
   pos: [-927.08, 1467.19]
+  notes: "Near North Leonard County. At the farm lot corner, check the wall shelf inside the outhouse."
 - id: card-jack-of-hearts-zaria-ri-ri-luckett-bronze
   name: "Zaria \"RI RI\" Luckett - Bronze"
   pos: [-1688.69, 1511.16]
+  notes: "Near Balsero. Look on the billboard catwalk above Bare With Me in Balsero."
 - id: card-jack-of-hearts-jada-watts-gold
   name: "Jada Watts - Gold"
   pos: [-1353.68, 1034.52]
+  notes: "Near Buckskin Swamp. Climb the radio tower beside CR 62 and look in the platform corner."
 - id: card-jack-of-hearts-malena-pink
   name: "Malena - Pink"
   pos: [-762.6, 1357.5]
+  notes: "Near Kalaga Reservoir. Check the wall ledge of the fire lookout tower in the northeast of Mount Kalaga National Park."
 - id: card-jack-of-hearts-monali-a-silver
   name: "MonaLi$a - Silver"
   pos: [-610.04, 1036.49]
+  notes: "Near Featherstone Islands. Climb the beached freighter and check beside the backpack on the upper deck."
 - id: card-jack-of-hearts-christel-deep-red
   name: "Christel - Deep Red"
   pos: [-1600.73, 1683.34]
+  notes: "Near La Perle. Check the rooftop railing of Imperial Plaza on NW 9th Avenue."
 - id: card-jack-of-hearts-vanessa-silver
   name: "Vanessa - Silver"
   pos: [-1978.56, 1606.39]
+  notes: "Near Elwood Lewis Village. Look along the narrow ledge on the highest roof of Juliet Terrance Apartments."
 - id: card-jack-of-hearts-pricilla-pace-gold
   name: "Pricilla Pace - Gold"
   pos: [-1732.93, 867.26]
+  notes: "Near South Kelly County. Climb the tower behind the Leonida Brewing Company warehouse."
 - id: card-jack-of-hearts-jemila-purple
   name: "Jemila - Purple"
   pos: [-1661.84, 2078.55]
+  notes: "Near Ocean Beach. Go upstairs behind Fairbanks Pharmacy and look below the electrical box."
 - id: card-jack-of-hearts-brianna-blue-purple
   name: "Brianna Blue - Purple"
   pos: [-1835.1, 844.78]
+  notes: "Near South Kelly County. At the Xero on South Cunningham Drive, check the staff-room corkboard."
 - id: card-jack-of-hearts-christel-pink
   name: "Christel - Pink"
   pos: [-1780.7, 1517.41]
+  notes: "Near Salton. Behind the RON on NW 15th Ave, look on the staff toilet seat."
 - id: card-jack-of-hearts-kelly-pink
   name: "Kelly - Pink"
   pos: [-1435.76, 1597.95]
+  notes: "Near South Leonard County. Check the bathroom floor after forcing the door."
 - id: card-jack-of-hearts-lexi-campbell-silver
   name: "Lexi Campbell - Silver"
   pos: [-1680.13, 1316.17]
+  notes: "Near Leonida. At Cougar's Cave, check the desk in the private room."
 - id: card-jack-of-hearts-kelly-deep-red
   name: "Kelly - Deep Red"
   pos: [-1162.36, 861.43]
+  notes: "Near Draper Island. Check the bottom dresser drawer in the red and white mobile home north of Port Gellhorn."
 - id: card-jack-of-hearts-monali-a-bronze
   name: "MonaLi$a - Bronze"
   pos: [-1769.29, 1016.78]
+  notes: "Near South Kelly County. Check the men's restroom beside the trails in southern Kelly County."
 - id: card-jack-of-hearts-malena-purple
   name: "Malena - Purple"
   pos: [-1541.42, 1340.86]
+  notes: "Near Buckskin Swamp. Near Hickory Road, check the door at the top of the spiral stairs below the cell tower."
 - id: card-jack-of-hearts-kelly-purple
   name: "Kelly - Purple"
   pos: [-1948.27, 1634.79]
+  notes: "Near Elwood Lewis Village. Climb the red containers by the I-97 bridge. Look under the chair."
 - id: card-jack-of-hearts-brianna-blue-pink
   name: "Brianna Blue - Pink"
   pos: [-608.72, 1283.8]
+  notes: "Near Saint Attaway Islands. In the ruined cabin off Rockledge Road, check the magazine under the chair."
 - id: card-jack-of-hearts-monali-a-gold
   name: "MonaLi$a - Gold"
   pos: [-2971.59, 1276.71]
+  notes: "Near Abismo Key. On the island southeast of Abismo Key, check under the chair by the beached boat."
 - id: card-jack-of-hearts-pricilla-pace-bronze
   name: "Pricilla Pace - Bronze"
   pos: [-708.27, 1394.74]
+  notes: "Near Kalaga Reservoir. Look on the porch rail of the faded pink house off Sassafrass Road."
 - id: card-jack-of-hearts-christel-purple
   name: "Christel - Purple"
   pos: [-1759.58, 2046.35]
+  notes: "Near Ocean Beach. At Sixth & Harper, look under the chair above the rooftop elevators."
 - id: card-jack-of-hearts-jemila-pink
   name: "Jemila - Pink"
   pos: [-2106.12, 1597.94]
+  notes: "Near Peacock Bay. Look along the rooftop railing of the yellow L-shaped block on SW 5th Avenue."
 - id: card-jack-of-hearts-kadisha-purple
   name: "Kadisha - Purple"
   pos: [-1320.44, 975.75]
+  notes: "Near Wild Hog Point. Look on the windowsill inside the abandoned garage off Butternut Road."
 - id: card-jack-of-hearts-jemila-deep-red
   name: "Jemila - Deep Red"
   pos: [-1653.06, 1619.49]
+  notes: "Near Rockridge. Check the upstairs balcony railing right above the Lisette's Food Store sign."
 - id: card-jack-of-hearts-zaria-ri-ri-luckett-gold
   name: "Zaria \"RI RI\" Luckett - Gold"
   pos: [-975.59, 1841.54]
+  notes: "Near Little Hardin Island. Look in the sand by the lone chair at the south tip of Little Hardin Island."
 - id: card-jack-of-hearts-pricilla-pace-silver
   name: "Pricilla Pace - Silver"
   pos: [-2712.06, 939.04]
+  notes: "Near Permit Keys. Check the book box on the north beach of the middle Permit Keys island."
 - id: card-corkers-anthony-herndon-gold
   name: "Anthony Herndon - Gold"
   pos: [-1945.4, 1667.37]
+  notes: "Near Elwood Lewis Village. Search the rear of the garage."
 - id: card-corkers-anthony-herndon-bronze
   name: "Anthony Herndon - Bronze"
   pos: [-1182.05, 1056.17]
+  notes: "Near Manifest Reservoir. At the farmhouse on US-70, check the workbench in the barn-shaped garage."
 - id: card-corkers-franklin-turner-gold
   name: "Franklin Turner - Gold"
   pos: [-1763.22, 725.61]
+  notes: "Near Belpoint. Look upstairs for the table below the floral picture."
 - id: card-corkers-terrence-jackson-navy-blue
   name: "Terrence Jackson - Navy Blue"
   pos: [-2086.26, 1165.65]
+  notes: "Near North Mariana County. At the station, look on the ground between the bench and red gym bag."
 - id: card-corkers-samuel-buono-navy-blue
   name: "Samuel Buono - Navy Blue"
   pos: [-2291.47, 1154.99]
+  notes: "Near North Mariana County. On Seabell Avenue, look on the porch bench beside the gnome."
 - id: card-corkers-jonah-clemmons-silver
   name: "Jonah Clemmons - Silver"
   pos: [-2274.75, 1125.82]
+  notes: "Near North Mariana County. On Watson Bay's north island, check the bedroom table in the riverside house."
 - id: card-corkers-terrence-jackson-deep-red
   name: "Terrence Jackson - Deep Red"
   pos: [-1418.67, 1721.6]
+  notes: "Near Decor District. Behind the pink house east of Belville, look between the pool loungers."
 - id: card-corkers-samuel-buono-silver
   name: "Samuel Buono - Silver"
   pos: [-2162.4, 1218.12]
+  notes: "Near North Mariana County. Climb to the radio tower's highest platform."
 - id: card-corkers-xavier-gomez-standard
   name: "Xavier Gomez - Standard"
   pos: [-2284.26, 1364.95]
+  notes: "Near South Vice-Dale County. In the Hamlet Car Wash staff room, check the side of the fridge."
 - id: card-corkers-franklin-turner-bronze
   name: "Franklin Turner - Bronze"
   pos: [-1384.08, 1561.42]
+  notes: "Near South Leonard County. Check the desk with a bat on the right side of the garage."
 - id: card-corkers-si-woo-choo-standard
   name: "Si-Woo Choo - Standard"
   pos: [-1428.28, 2057.19]
+  notes: "Near Washington Beach. Look along the ledge around the closed Sandy Snacks kiosk."
 - id: card-corkers-carlos-larios-gold
   name: "Carlos Larios - Gold"
   pos: [-1690.19, 1656.46]
+  notes: "Near Rockridge. Look beside the chair on the rooftop."
 - id: card-corkers-carlos-larios-silver
   name: "Carlos Larios - Silver"
   pos: [-1742.04, 1490.19]
+  notes: "Near Balsero. Check the walls inside the warehouse."
 - id: card-corkers-terrence-jackson-silver
   name: "Terrence Jackson - Silver"
   pos: [-774.2, 1632.73]
+  notes: "Near East Lummox County. In the ranch's front yard, check the stacked wood inside the container."
 - id: card-corkers-victor-maravilla-standard
   name: "Victor Maravilla - Standard"
   pos: [-1199.78, 1312.57]
+  notes: "Near North Kelly County. Search the bench by Ambrosia's baseball field."
 - id: card-corkers-franklin-turner-silver
   name: "Franklin Turner - Silver"
   pos: [-1231.53, 1844.33]
+  notes: "Near Leaf Links. Search inside the garage."
 - id: card-corkers-anthony-herndon-silver
   name: "Anthony Herndon - Silver"
   pos: [-1924.22, 1462.51]
+  notes: "Near VCIA. At the airport, look under the folder in the room behind Lost & Found."
 - id: card-corkers-jesus-de-fuente-standard
   name: "Jesus De Fuente - Standard"
   pos: [-2291.65, 1435.38]
+  notes: "Near South Vice-Dale County. Go to the end of the upstairs balcony at the yellow apartments on Galerina Street."
 - id: card-corkers-jonah-clemmons-navy-blue
   name: "Jonah Clemmons - Navy Blue"
   pos: [-2162.18, 1523.31]
+  notes: "Near Southside. On the Sloppy Joe's Steakhouse roof, check by the folding chair near the access door."
 - id: card-corkers-miguel-ayala-standard
   name: "Miguel Ayala - Standard"
   pos: [-628.14, 1394.18]
+  notes: "Near Saint Attaway Islands. At the Moreau Pass ranger station, check the patio's stone railing by the river."
 - id: card-corkers-samuel-buono-deep-red
   name: "Samuel Buono - Deep Red"
   pos: [-1925.66, 1683.91]
+  notes: "Near Elwood Lewis Village. Check the north bench on the west side of Tequesta station."
 - id: card-corkers-aoi-watanabe-standard
   name: "Aoi Watanabe - Standard"
   pos: [-2043.83, 1613.17]
+  notes: "Near Peacock Bay. Look in the highest cabana facing the plaza."
 - id: card-corkers-carlos-larios-bronze
   name: "Carlos Larios - Bronze"
   pos: [-1658.95, 2018.4]
+  notes: "Near Ocean Beach. At the Ocean Beach baseball field, check the bag on the ground in the west dugout."
 - id: card-corkers-jonah-clemmons-deep-red
   name: "Jonah Clemmons - Deep Red"
   pos: [-1953.59, 1607.08]
+  notes: "Near Elwood Lewis Village. On SW 4th Street, check the card holder beside the chessboard under the blue shelter."
 - id: card-panic-quinton-allen-bronze
   name: "Quinton Allen - Bronze"
   pos: [-634.96, 1483.19]
+  notes: "Near Frampton Islands. Open the safe inside the trailer."
 - id: card-panic-quinton-allen-gold
   name: "Quinton Allen - Gold"
   pos: [-1507.27, 1206.41]
+  notes: "Near Buckskin Swamp. Enter the abandoned house from the roof. The safe code is 23554."
 - id: card-panic-quinton-allen-silver
   name: "Quinton Allen - Silver"
   pos: [-1144.22, 1394.14]
+  notes: "Near North Kelly County. At the motel, pick up the signal with Focus and speak to the man in the bathroom about the safe. The safe code is 4242."
 - id: card-panic-lloyd-robinson-standard
   name: "Lloyd Robinson - Standard"
   pos: [-1909.74, 1728.68]
+  notes: "Near Tequesta Retreat. Check the desk inside the Catalan Boulevard bridge control tower."
 - id: card-panic-carl-camp-standard
   name: "Carl Camp - Standard"
   pos: [-1164.56, 1372.15]
+  notes: "Near North Kelly County. Behind the Colonel Crystal Rec Center, check the top row of the north bleachers."
 - id: card-panic-damarion-carter-yellow
   name: "Damarion Carter - Yellow"
   pos: [-1210.23, 1829.75]
+  notes: "Near Leaf Links. Above I-97 in Waning Sands, check the corner of the billboard catwalk."
 - id: card-panic-jakob-markic-yellow
   name: "Jakob Markic - Yellow"
   pos: [-758.19, 1632.75]
+  notes: "Near East Lummox County. At the gray house east of Lake Tallaloko, look at the base of the basketball hoop."
 - id: card-panic-santiago-lopez-standard
   name: "Santiago Lopez - Standard"
   pos: [-2627.2, 1455.29]
+  notes: "Near Shoeless Keys. Search the nightstand in the trailer bedroom."
 - id: card-panic-chibuike-bello-bronze
   name: "Chibuike Bello - Bronze"
   pos: [-1233.33, 1350.69]
+  notes: "Near North Kelly County. Check the fridge in the middle trailer."
 - id: card-panic-damarion-carter-purple
   name: "Damarion Carter - Purple"
   pos: [-1712.48, 2024.35]
+  notes: "Near Ocean Beach. On Grape Street, look along the right upstairs balcony of the yellow-and-teal apartments."
 - id: card-panic-terrance-ericks-gold
   name: "Terrance Ericks - Gold"
   pos: [-1881.21, 1607.38]
+  notes: "Near Abajo Village. Check the ledge at the top of the east tower of Aguilar Apartments."
 - id: card-panic-marquise-bernard-standard
   name: "Marquise Bernard - Standard"
   pos: [-2645.97, 1511.19]
+  notes: "Near Key Lento. At the end of the dock, check the barrel outside Kenton's shop."
 - id: card-panic-oluwa-mohammed-standard
   name: "Oluwa Mohammed - Standard"
   pos: [-1689.26, 1629.52]
+  notes: "Near Rockridge. On NW 5th Street, check the desk inside the middle apartment on the ground floor."
 - id: card-panic-chibuike-bello-gold
   name: "Chibuike Bello - Gold"
   pos: [-1091.6, 1834.14]
+  notes: "Near Little Hardin Island. Look inside the garage."
 - id: card-panic-nikkander-orlov-purple
   name: "Nikkander Orlov - Purple"
   pos: [-1273.75, 1803.97]
+  notes: "Near Leaf Links. Check beside the workbench at the back of the garage."
 - id: card-panic-terrance-ericks-bronze
   name: "Terrance Ericks - Bronze"
   pos: [-1608.12, 1661.82]
+  notes: "Near La Perle. Force the garage open and check beside the door."
 - id: card-panic-terrance-ericks-silver
   name: "Terrance Ericks - Silver"
   pos: [-1477.21, 1750.73]
+  notes: "Near Decor District. At Brock's Antiques, check the clipboard in the staff room."
 - id: card-panic-jakob-markic-silver
   name: "Jakob Markic - Silver"
   pos: [-1750.3, 1597.44]
+  notes: "Near Little Cuba. On Northbrook Drive, check the washing machine beneath the stairs between the two blocks."
 - id: card-panic-nikkander-orlov-silver
   name: "Nikkander Orlov - Silver"
   pos: [-2253.88, 1232.58]
+  notes: "Near South Vice-Dale County. Look on the shelves at the rear of the garage."
 - id: card-panic-nikkander-orlov-yellow
   name: "Nikkander Orlov - Yellow"
   pos: [-2102.18, 1557.76]
+  notes: "Near Southside. Check the patio rail behind the pink house on SW 12th Street."
 - id: card-panic-chibuike-bello-silver
   name: "Chibuike Bello - Silver"
   pos: [-1740.02, 1617.52]
+  notes: "Near Little Cuba. Above Little Cuba Payday Loans, check the roof edge beside the ladder."
 - id: card-panic-jackson-belton-standard
   name: "Jackson Belton - Standard"
   pos: [-1762.21, 1645.08]
+  notes: "Near Little Cuba. Check the upstairs balcony railing of the white brick house on NW 3rd Avenue."
 - id: card-panic-damarion-carter-silver
   name: "Damarion Carter - Silver"
   pos: [-1446.14, 2001.56]
+  notes: "Near Washington Beach. At Avast Apartments, check the folder on the cabinet in the rooftop courtyard."
 - id: card-panic-jakob-markic-purple
   name: "Jakob Markic - Purple"
   pos: [-1985.81, 1673.89]
+  notes: "Near Tequesta. Look at the end of the north bench inside Tequesta station."
 - id: card-narcos-leroy-rook-silver
   name: "Leroy Rook - Silver"
   pos: [-2230.5, 1536.77]
+  notes: "Near South Vice-Dale County. Check the safe in the office adjoining the main garage."
 - id: card-narcos-leroy-rook-gold
   name: "Leroy Rook - Gold"
   pos: [-1418.46, 1633.23]
+  notes: "Near South Leonard County. Search the house's bedroom safe."
 - id: card-narcos-leroy-rook-bronze
   name: "Leroy Rook - Bronze"
   pos: [-2282.74, 1134.2]
+  notes: "Near North Mariana County. Look for the safe in the upstairs office. The safe code is 0135."
 - id: card-narcos-andre-stevenson-standard
   name: "Andre Stevenson - Standard"
   pos: [-1216.56, 1800.61]
+  notes: "Near Leaf Links. At the outdoor mall, look beneath the mannequins outside Baller World."
 - id: card-narcos-dylan-ezequiel-mack-jr-gold
   name: "Dylan Ezequiel Mack Jr. - Gold"
   pos: [-1546.98, 2081.9]
+  notes: "Near Washington Beach. Check the book by the electrical box on the highest Amphitrite Apartment roof."
 - id: card-narcos-nicky-mcvee-silver
   name: "Nicky McVee - Silver"
   pos: [-2298.83, 1145.26]
+  notes: "Near North Mariana County. Look on the fridge inside the house."
 - id: card-narcos-kyle-lewicki-teal
   name: "Kyle Lewicki - Teal"
   pos: [-1586.09, 1754.31]
+  notes: "Near Bayside. Look on the bench facing the showers."
 - id: card-narcos-kyle-lewicki-silver
   name: "Kyle Lewicki - Silver"
   pos: [-1188.69, 862.15]
+  notes: "Near Draper Island. Check the top row of the southern bleachers beside the Washburn Avenue courts."
 - id: card-narcos-kyle-lewicki-orange
   name: "Kyle Lewicki - Orange"
   pos: [-1781.96, 788.35]
+  notes: "Near South Kelly County. Check the table in the back corner between This Grace Boutique and Antheia."
 - id: card-narcos-beck-r-heffer-teal
   name: "Beck R. Heffer - Teal"
   pos: [-1753.09, 1712.88]
+  notes: "Near Downtown. Check the end of the west bench at Courthouse station."
 - id: card-narcos-nicky-mcvee-gold
   name: "Nicky McVee - Gold"
   pos: [-1650.67, 1994.27]
+  notes: "Near Starfish Island. Search the basketball courts on the roof."
 - id: card-narcos-beck-r-heffer-orange
   name: "Beck R. Heffer - Orange"
   pos: [-1295.41, 889.58]
+  notes: "Near Wild Hog Point. Check the noticeboard beyond the alarmed staff door."
 - id: card-narcos-dylan-ezequiel-mack-jr-bronze
   name: "Dylan Ezequiel Mack Jr. - Bronze"
   pos: [-1743.71, 1774.22]
+  notes: "Near Downtown. Look around the foot of the giant hoop at Sahara Arena."
 - id: card-narcos-christoph-schulz-standard
   name: "Christoph Schulz - Standard"
   pos: [-1747.34, 1776.29]
+  notes: "Near Downtown. Check the staff room opposite the entrance."
 - id: card-narcos-dylan-ezequiel-mack-jr-silver
   name: "Dylan Ezequiel Mack Jr. - Silver"
   pos: [-1819.1, 830.02]
+  notes: "Near South Kelly County. Search beside the living-room TV."
 - id: card-narcos-otis-adams-orange
   name: "Otis Adams - Orange"
   pos: [-1506.63, 2047.57]
+  notes: "Near Washington Beach. Check the upper balcony railing of the pink apartments."
 - id: card-narcos-bryson-powers-standard
   name: "Bryson Powers - Standard"
   pos: [-1627.32, 2131.49]
+  notes: "Near Ocean Beach. Check the lifeguard booth if the motel is inaccessible."
 - id: card-narcos-antoine-bello-standard
   name: "Antoine Bello - Standard"
   pos: [-1920.66, 1640.04]
+  notes: "Near Elwood Lewis Village. At the basketball court, check by the green bench and white backpack."
 - id: card-narcos-beck-r-heffer-silver
   name: "Beck R. Heffer - Silver"
   pos: [-2324.82, 1428.7]
+  notes: "Near South Vice-Dale County. Check the upper ledge of the tower above the Te Invito storefront in Hamlet."
 - id: card-narcos-branko-roncevic-standard
   name: "Branko Roncevic - Standard"
   pos: [-1627.93, 1672.89]
+  notes: "Near Crosstown. Look along the railing on the red house's front porch."
 - id: card-narcos-nicky-mcvee-bronze
   name: "Nicky McVee - Bronze"
   pos: [-2084.93, 1614.26]
+  notes: "Near Peacock Bay. On the Ortega Rooms rear roof, check beneath the folding chair."
 - id: card-narcos-otis-adams-silver
   name: "Otis Adams - Silver"
   pos: [-1823.59, 1680.11]
+  notes: "Near Abajo Village. From the alley, enter the maintenance room and check the locker on the right."
 - id: card-narcos-carl-kasey-standard
   name: "Carl Kasey - Standard"
   pos: [-2678.63, 1464.1]
+  notes: "Near Key Lento. At Key Lento Public Park, check the ground by the bags beside the picnic table near the court."
 - id: card-narcos-otis-adams-teal
   name: "Otis Adams - Teal"
   pos: [-1917.1, 1466.83]
+  notes: "Near VCIA. Look on the black chair against the wall of the airport's central terminal."
 - id: card-manatees-dominic-brizzolato-bronze
   name: "Dominic Brizzolato - Bronze"
   pos: [-1762.1, 2070.59]
+  notes: "The safe code is 1739. Near Ocean Beach. Open the larger safe in the store's back room."
 - id: card-manatees-maleek-rivers-gold
   name: "Maleek Rivers - Gold"
   pos: [-1880.55, 2106.33]
+  notes: "In the Ocean Beach storage unit, the safe code is 02605. You can also open it by blowing up the gas cylinder beside it. Near Ocean Beach."
 - id: card-manatees-tusi-taufua-green
   name: "Tusi Taufua - Green"
   pos: [-781.01, 1017.18]
+  notes: "Near South West Lummox County. Check the lower shelves under the awning of the old house on SR-45 in Grayson."
 - id: card-manatees-reggie-pierce-standard
   name: "Reggie Pierce - Standard"
   pos: [-1638.12, 1578.89]
+  notes: "Near Rockridge. Check the bench along the glass walkway."
 - id: card-manatees-maleek-rivers-silver
   name: "Maleek Rivers - Silver"
   pos: [-1157.61, 1400.81]
+  notes: "Near North Kelly County. Climb the Vital Lines radio tower and check the electrical box at the top."
 - id: card-manatees-delord-nathan-alford-standard
   name: "Delord Nathan Alford - Standard"
   pos: [-1249.03, 1506.06]
+  notes: "Near South Leonard County. Use the roof to get inside the house with the barking dog."
 - id: card-manatees-anthony-ross-silver
   name: "Anthony Ross - Silver"
   pos: [-1639.94, 1715.27]
+  notes: "Near Crosstown. Check the fridge on the second floor."
 - id: card-manatees-georgie-macklerath-bronze
   name: "Georgie Macklerath - Bronze"
   pos: [-2293.35, 1787.07]
+  notes: "Near Corsair Key. At the house on the Corsair Key dock, look between the chairs on the upper patio."
 - id: card-manatees-ali-zeidan-standard
   name: "Ali Zeidan - Standard"
   pos: [-1584.04, 1681.38]
+  notes: "Near La Perle. Inspect the interior walls of the house."
 - id: card-manatees-gouwan-marcus-standard
   name: "Gouwan Marcus - Standard"
   pos: [-1816.56, 860.73]
+  notes: "Near South Kelly County. By the Jackals stadium, look below the railing atop the water tank."
 - id: card-manatees-georgie-macklerath-silver
   name: "Georgie Macklerath - Silver"
   pos: [-2677.59, 1474.4]
+  notes: "Near Key Lento. Check the fridge inside the house."
 - id: card-manatees-manniken-stills-standard
   name: "Manniken Stills - Standard"
   pos: [-1858.5, 1178.51]
+  notes: "Near West Vice-Dale County. At the worksite by Riverbend Road's Pay 'n' Spray, check the corkboard in the portable office."
 - id: card-manatees-jacob-schneeman-standard
   name: "Jacob Schneeman - Standard"
   pos: [-1653.53, 1596.98]
+  notes: "Near Rockridge. Check the southwest railing on the parking garage roof beside Fleeca Field."
 - id: card-manatees-dominic-brizzolato-gold
   name: "Dominic Brizzolato - Gold"
   pos: [-2061.17, 1816.16]
+  notes: "Near Catalan Key. At the Oceanarium, check beneath the turtle sign inside the shark mouth."
 - id: card-manatees-anthony-ross-dusty-pink
   name: "Anthony Ross - Dusty Pink"
   pos: [-1636.7, 1881.89]
+  notes: "Near Rialto Islands. Look behind the parked cars inside the garage."
 - id: card-manatees-maleek-rivers-bronze
   name: "Maleek Rivers - Bronze"
   pos: [-1182.1, 1429.48]
+  notes: "Near North Leonard County. Enter through the back and check the shelf in the room with the sports trophies."
 - id: card-manatees-tusi-taufua-dusty-pink
   name: "Tusi Taufua - Dusty Pink"
   pos: [-1995.25, 1655.46]
+  notes: "Near Tequesta. Search near the pool table across from the gym."
 - id: card-manatees-dominic-brizzolato-silver
   name: "Dominic Brizzolato - Silver"
   pos: [-1893.88, 993.7]
+  notes: "Near North Mariana County. At the Nehrling River worksite, check the desk at the end of the portable office hallway."
 - id: card-manatees-anthony-ross-green
   name: "Anthony Ross - Green"
   pos: [-2400.13, 1155.14]
+  notes: "Near Shoeless Keys. Check the small home beside the tent. The resident may turn hostile."
 - id: card-manatees-john-morgan-silver
   name: "John Morgan - Silver"
   pos: [-1250.53, 1809.59]
+  notes: "Near Leaf Links. On Mamey Circle, check the side patio by the condo's sliding door."
 - id: card-manatees-georgie-macklerath-gold
   name: "Georgie Macklerath - Gold"
   pos: [-1255.36, 1338.97]
+  notes: "Near North Kelly County. Look along the garage wall."
 - id: card-manatees-tusi-taufua-silver
   name: "Tusi Taufua - Silver"
   pos: [-686.34, 1632.67]
+  notes: "Near East Lummox County. Inspect the corkboard by the boatyard entrance."
 - id: card-manatees-john-morgan-green
   name: "John Morgan - Green"
   pos: [-1617.32, 1938.06]
+  notes: "Near Rialto Islands. In the garage of the cream villa on Rialto Causeway, check the upper-right corner of the framed Morgan jersey."
 - id: card-manatees-john-morgan-dusty-pink
   name: "John Morgan - Dusty Pink"
   pos: [-1617.49, 1938.1]
+  notes: "Near Rialto Islands. In the garage of the cream villa on Rialto Causeway, check the upper-left corner of the framed Morgan jersey, beside the Green card."
 - id: card-wrath-robbie-stine-gold
   name: "Robbie Stine - Gold"
   pos: [-1579.99, 1709.12]
+  notes: "Near La Perle. Check the safe in the house with the dog. Try 0695 or check the note inside for the combination."
 - id: card-wrath-james-bowery-deep-red
   name: "James Bowery - Deep Red"
   pos: [-2094.49, 1576.03]
+  notes: "Near Southside. Look under the bench on the northwest side of the pond off El Joven Boulevard."
 - id: card-wrath-anthony-poke-ii-deep-red
   name: "Anthony Poke II - Deep Red"
   pos: [-1550.21, 2014.47]
+  notes: "Near Washington Beach. On Ajax Gym's top floor, take the hallway behind the treadmills and check the board between the first two doors."
 - id: card-wrath-christian-yee-silver
   name: "Christian Yee - Silver"
   pos: [-1835.53, 873.48]
+  notes: "Near South Kelly County. At the Jackals field, check the top row of the east bleachers."
 - id: card-wrath-bryan-barnett-gold
   name: "B'Ryan Barnett - Gold"
   pos: [-1678.13, 1625.9]
+  notes: "Near Rockridge. In central Rockridge, check the corner of the billboard catwalk."
 - id: card-wrath-armando-ibarra-jr-standard
   name: "Armando Ibarra Jr. - Standard"
   pos: [-2125.08, 1901.81]
+  notes: "Near Gloriana Key. In the south Gloriana Key lifeguard booth, look beside the laptop."
 - id: card-wrath-bryan-barnett-silver
   name: "B'Ryan Barnett - Silver"
   pos: [-1980.63, 846.44]
+  notes: "Near Bobcat Key. Check the window ledge of the Perry's burger truck on Loggerhead Road."
 - id: card-wrath-bryan-barnett-bronze
   name: "B'Ryan Barnett - Bronze"
   pos: [-1616.4, 1714.23]
+  notes: "Near Crosstown. On the Cappa Appliance roof, look under the chair by the access door."
 - id: card-wrath-thien-trinh-silver
   name: "Thien Trinh - Silver"
   pos: [-1449.74, 1075.02]
+  notes: "Near Buckskin Swamp. Look along the front porch railing of the blue farmhouse near US-183."
 - id: card-wrath-robbie-stine-bronze
   name: "Robbie Stine - Bronze"
   pos: [-2181.63, 1770.43]
+  notes: "Near Catalan Key. Force the garage door and look on the table inside."
 - id: card-wrath-james-bowery-navy-blue
   name: "James Bowery - Navy Blue"
   pos: [-1318.76, 1809.78]
+  notes: "Near Leaf Links. On Mamey Circle, check the covered hot tub behind the gray-and-white house."
 - id: card-wrath-tayson-briggs-standard
   name: "Tayson Briggs - Standard"
   pos: [-1906.42, 1608.66]
+  notes: "Near Elwood Lewis Village. At Partytown U.S.A., check the railing on the upstairs back patio."
 - id: card-wrath-thien-trinh-gold
   name: "Thien Trinh - Gold"
   pos: [-2302.14, 1034.53]
+  notes: "Near Bobcat Key. Climb the tower on the north side of The Bitehouse roof."
 - id: card-wrath-dartanyon-pearson-standard
   name: "Dartanyon Pearson - Standard"
   pos: [-2720.99, 1390.94]
+  notes: "Near Artist Village. Upstairs in the house on Sunset Drive, check the lower shelf of the TV cabinet by the stack of books."
 - id: card-wrath-thien-trinh-bronze
   name: "Thien Trinh - Bronze"
   pos: [-792.49, 1000.97]
+  notes: "Near South West Lummox County. At the old Grayson church, check the unmarked gravestone in the cemetery."
 - id: card-wrath-anthony-poke-ii-silver
   name: "Anthony Poke II - Silver"
   pos: [-1479.18, 2098.29]
+  notes: "Near Washington Beach. Check the counter in the lifeguard building on northeast Washington Beach."
 - id: card-wrath-atonga-alaalatoa-standard
   name: "Atonga Alaalatoa - Standard"
   pos: [-1401.15, 1563.44]
+  notes: "Near South Leonard County. In the top row of the stands, check beside the backpack."
 - id: card-wrath-bruce-goosen-standard
   name: "Bruce Goosen - Standard"
   pos: [-1889.57, 1888.25]
+  notes: "Near Port Vice City. At Fire Rescue Station 35, check the uniform shelf behind reception."
 - id: card-wrath-robbie-stine-silver
   name: "Robbie Stine - Silver"
   pos: [-792.02, 1212.03]
+  notes: "Near Kalaga Reservoir. Take the ladder up to the office."
 - id: card-wrath-christian-yee-deep-red
   name: "Christian Yee - Deep Red"
   pos: [-2274.76, 1482.23]
+  notes: "Near South Vice-Dale County. Check the bulletin board at the rear of the grocery store."
 - id: card-wrath-anthony-poke-ii-navy-blue
   name: "Anthony Poke II - Navy Blue"
   pos: [-2140.39, 1594.53]
+  notes: "Near Peacock Bay. On Emory Avenue, look by the entrance of the villa with the U-shaped driveway."
 - id: card-wrath-christian-yee-navy-blue
   name: "Christian Yee - Navy Blue"
   pos: [-1723.31, 2033.94]
+  notes: "Near Ocean Beach. Behind the red-and-white apartments on Spirea Lane, check under the stairs."
 - id: card-wrath-james-bowery-silver
   name: "James Bowery - Silver"
   pos: [-1774.28, 2077.86]
+  notes: "Near Ocean Beach. At Greenwood Tower South, look under the chair on the first residential floor's rear balcony."
 - id: card-wrath-alvin-orlowski-standard
   name: "Alvin Orlowski - Standard"
   pos: [-1588.73, 1662.85]
+  notes: "Near La Perle. Search room 16 on the third floor."
 - id: card-pounders-laki-maivia-bronze
   name: "Laki Maivia - Bronze"
   pos: [-2535.86, 1242.19]
+  notes: "Near Shoeless Keys. In the trailer on the southwest shore of Cottonmouth Lake, open the safe beneath the microwave with 44017."
 - id: card-pounders-maximus-goldbart-deep-red
   name: "Maximus Goldbart - Deep Red"
   pos: [-1974.2, 1597.79]
+  notes: "Near Elwood Lewis Village. Outside the city parking garage on SW 7th Ave, check the holder on the chess table."
 - id: card-pounders-rider-butler-bronze
   name: "Rider Butler - Bronze"
   pos: [-1734.9, 1406.26]
+  notes: "Near Balsero. In the red trailer on NW 22nd Place, check the middle shelf in the living room."
 - id: card-pounders-dravy-mease-deep-red
   name: "Dravy Mease - Deep Red"
   pos: [-2380.25, 1424.52]
+  notes: "Near South Vice-Dale County. At Skeeter's in Hamlet, look by the railing beside the table on the front patio."
 - id: card-pounders-sione-apa-silver
   name: "Sione Apa - Silver"
   pos: [-1648.71, 1660.15]
+  notes: "Near Crosstown. On Rialto Causeway, go to apartment 23 on the top floor and check the table in the back room."
 - id: card-pounders-randolph-topolski-silver
   name: "Randolph Topolski - Silver"
   pos: [-1033.76, 949.94]
+  notes: "Near South West Lummox County. Climb the tractor to reach the upper room of the barn. The card is near the magazine."
 - id: card-pounders-rider-butler-silver
   name: "Rider Butler - Silver"
   pos: [-895.46, 1696.23]
+  notes: "Near Little Hardin Island. At Millport station, look between the bench and the payphone beside the tracks."
 - id: card-pounders-maximus-goldbart-silver
   name: "Maximus Goldbart - Silver"
   pos: [-2744.07, 881.23]
+  notes: "Near Permit Keys. Check the outdoor TV stand at ground level."
 - id: card-pounders-randolph-topolski-gold
   name: "Randolph Topolski - Gold"
   pos: [-1942.94, 1718.23]
+  notes: "Near Tequesta. At Fenestra Plaza, check the magazine by the roof door below the helipad."
 - id: card-pounders-dravy-mease-yellow
   name: "Dravy Mease - Yellow"
   pos: [-1749.25, 2101.87]
+  notes: "Near Ocean Beach. By the beach gym, check the locker at the back of the container."
 - id: card-pounders-lionel-taber-standard
   name: "Lionel Taber - Standard"
   pos: [-2592.15, 1533.46]
+  notes: "Near Shoeless Keys. Look on top of the toilet."
 - id: card-pounders-sione-apa-deep-red
   name: "Sione Apa - Deep Red"
   pos: [-1951.39, 1655.94]
+  notes: "Near Elwood Lewis Village. At Vice Seven Condominiums, check the bench in the gym's south locker room."
 - id: card-pounders-dravy-mease-silver
   name: "Dravy Mease - Silver"
   pos: [-1415.93, 1987.68]
+  notes: "Near Washington Beach. Behind the yellow apartments on Cubera Lane, check the corner of the upstairs south balcony."
 - id: card-pounders-granian-beach-standard
   name: "Granian Beach - Standard"
   pos: [-2233.92, 1076.47]
+  notes: "Near Bobcat Key. In the white house on Kingston Road, check the bedroom floor between the weight plate and the red bag."
 - id: card-pounders-maximus-goldbart-yellow
   name: "Maximus Goldbart - Yellow"
   pos: [-1250.43, 1896.82]
+  notes: "Near Leaf Links. At the waterfront mansion on Flamingo Parkway, check the back shelf in the northeast garage."
 - id: card-pounders-laki-maivia-gold
   name: "Laki Maivia - Gold"
   pos: [-1599.5, 1926.68]
+  notes: "Near Rialto Islands. In the Rialto Causeway mansion gym, check the white TV cabinet beside the fitness magazines."
 - id: card-pounders-rider-butler-gold
   name: "Rider Butler - Gold"
   pos: [-1695.16, 2023.01]
+  notes: "Near Ocean Beach. Check the base of the palm tree next to Hummingbird Park Pool."
 - id: card-pounders-benjamin-quintana-standard
   name: "Benjamin Quintana - Standard"
   pos: [-1126.23, 1400.53]
+  notes: "Near North Kelly County. By the Copperheads field, check the pavilion windowsill."
 - id: card-pounders-laki-maivia-silver
   name: "Laki Maivia - Silver"
   pos: [-1803.11, 2066.22]
+  notes: "Near Ocean Beach. On the light blue building at Atlantic and Viola, check the gym bag in the roof courtyard."
 - id: card-pounders-sione-apa-yellow
   name: "Sione Apa - Yellow"
   pos: [-802.35, 973.55]
+  notes: "Near South West Lummox County. At Stick's Bar, check the magazine on the deck beside the side door."
 - id: card-pounders-zander-paton-standard
   name: "Zander Paton - Standard"
   pos: [-1055.37, 1847.91]
+  notes: "Near Little Hardin Island. On Waning Sands' eastern island, look on the stone rail behind the pavilion."
 - id: card-pounders-tyson-brooks-standard
   name: "Tyson Brooks - Standard"
   pos: [-926.09, 1662.54]
+  notes: "Near North Leonard County. In the detached garage near I-297, check the counter in the corner."
 - id: card-pounders-randolph-topolski-bronze
   name: "Randolph Topolski - Bronze"
   pos: [-2188.66, 1404.56]
+  notes: "Near South Vice-Dale County. In the maintenance shed on Farmers Walk, look under the folding chair."
 - id: card-pounders-bingo-johnson-standard
   name: "Bingo Johnson - Standard"
   pos: [-1233.79, 811.02]
+  notes: "Near Wild Hog Point. Look above the fridge in the kitchen."
 - id: card-nine1nine-lenora-deep-red
   name: "Lenora - Deep Red"
   pos: [-1961.5, 1764.3]
+  notes: "Near Tequesta Retreat. At the foot of Saint Malo I, check the yellow sofa."
 - id: card-nine1nine-clarissa-gold
   name: "Clarissa - Gold"
   pos: [-2015.56, 1106.15]
+  notes: "Near North Mariana County. On the Leonida Industrial Services roof, look under the chair near the edge."
 - id: card-nine1nine-lavinia-purple
   name: "Lavinia - Purple"
   pos: [-711.39, 1247.44]
+  notes: "Near Kalaga Reservoir. In southern Moreau, search the shelf inside the red railcar that crashed into the river."
 - id: card-nine1nine-meghan-bronze
   name: "Meghan - Bronze"
   pos: [-1634.54, 1709.37]
+  notes: "Near Crosstown. Look on the second shelf in the upstairs storeroom beside Vice City Pawn."
 - id: card-nine1nine-louise-silver
   name: "Louise - Silver"
   pos: [-1170.13, 1575.57]
+  notes: "Near North Leonard County. At the Lake Leonida dock rest stop, check the toilet with the gnome."
 - id: card-nine1nine-meghan-silver
   name: "Meghan - Silver"
   pos: [-1305.97, 1953.7]
+  notes: "Near Leaf Links. By the south seawall in Waning Sands, look beside the mattress below the gnome."
 - id: card-nine1nine-braelynn-purple
   name: "Braelynn - Purple"
   pos: [-847.04, 1609.24]
+  notes: "Near East Lummox County. In the ruined Millport church, check beside the mattress on the top floor."
 - id: card-nine1nine-serena-silver
   name: "Serena - Silver"
   pos: [-840.43, 940.92]
+  notes: "Near South West Lummox County. Check the recliner seat."
 - id: card-nine1nine-aimie-purple
   name: "Aimie - Purple"
   pos: [-1715.73, 749.66]
+  notes: "Near Belpoint. On Vela Rota Drive, look on the bed on the colorful house's rear balcony."
 - id: card-nine1nine-serena-bronze
   name: "Serena - Bronze"
   pos: [-855.27, 1448.1]
+  notes: "Near Kalaga Reservoir. Look on the ground by the blue sofa outside the barn on Forest Mill Road."
 - id: card-nine1nine-lenora-pink
   name: "Lenora - Pink"
   pos: [-1652.04, 1660.67]
+  notes: "Near Crosstown. On Rialto Causeway, go to apartment 21 on the top floor and check the table beside the moving box."
 - id: card-nine1nine-clarissa-bronze
   name: "Clarissa - Bronze"
   pos: [-1837.69, 1641.2]
+  notes: "Near Abajo Village. On the yellow apartment roof in Little Cuba, look by the lawn chairs."
 - id: card-nine1nine-braelynn-deep-red
   name: "Braelynn - Deep Red"
   pos: [-1018.83, 1156.11]
+  notes: "Near Manifest Reservoir. Climb the wrecked car to the top floor of Hoffman Observatory and check by the magazine."
 - id: card-nine1nine-julia-silver
   name: "Julia - Silver"
   pos: [-2054.96, 1621.69]
+  notes: "Near Peacock Bay. At Bounty Plaza, check the railing of the rooftop lookout."
 - id: card-nine1nine-louise-gold
   name: "Louise - Gold"
   pos: [-1744.46, 1451.98]
+  notes: "Near Balsero. Look on the parapet atop the north tower of Merlin's Palace."
 - id: card-nine1nine-chrissie-purple
   name: "Chrissie - Purple"
   pos: [-1027.95, 1041.67]
+  notes: "Near Manifest Reservoir. Enter through the narrow opening in the hillside above the tracks in Manifest Canyon. Look beside the crate near the campfire."
 - id: card-nine1nine-georgia-pink
   name: "Georgia - Pink"
   pos: [-1613.86, 1635.99]
+  notes: "Near La Perle. In the rundown house in south La Perle, check the sleeping bag on the mattress."
 - id: card-nine1nine-aimie-pink
   name: "Aimie - Pink"
   pos: [-2581.49, 1477.04]
+  notes: "Near Shoeless Keys. Check the men's restroom at the Rusty Anchor."
 - id: card-nine1nine-georgia-purple
   name: "Georgia - Purple"
   pos: [-2691.04, 1442.18]
+  notes: "Near Key Lento. Enter through the open door at the back of the property."
 - id: card-nine1nine-chrissie-pink
   name: "Chrissie - Pink"
   pos: [-1237.87, 851.84]
+  notes: "Near Wild Hog Point. Inside the red trailer on Baywood Road, look between the chair cushions."
 - id: card-nine1nine-jesenia-gold
   name: "Jesenia - Gold"
   pos: [-1598.45, 1870.0]
+  notes: "Near Rialto Islands. Go upstairs in the mansion on the northwest side of Vespucci Island and check beside the stereo."
 - id: card-nine1nine-lavinia-deep-red
   name: "Lavinia - Deep Red"
   pos: [-1013.82, 701.78]
+  notes: "Near Draper Island. At the Draper Refinery, check the desk in the maintenance warehouse office."
 - id: card-nine1nine-meghan-gold
   name: "Meghan - Gold"
   pos: [-1634.03, 1028.63]
+  notes: "Near South Kelly County. Climb the tower behind the King Gator Adventure Golf sign on US-183."
 - id: card-nine1nine-louise-bronze
   name: "Louise - Bronze"
   pos: [-1900.71, 1638.65]
+  notes: "Near Elwood Lewis Village. On Westbrook Drive, look at the edge of the vacant building's highest roof."
 - id: card-nine1nine-aimie-deep-red
   name: "Aimie - Deep Red"
   pos: [-1621.25, 1204.67]
+  notes: "Near Buckskin Swamp. Check the bench at the small Buckskin Swamp picnic area."
 - id: card-nine1nine-georgia-deep-red
   name: "Georgia - Deep Red"
   pos: [-875.19, 1669.7]
+  notes: "Near East Lummox County. In front of the white trailer on Forest Mill Road, look under the chair by the door."
 - id: card-nine1nine-julia-bronze
   name: "Julia - Bronze"
   pos: [-1304.12, 741.76]
+  notes: "Near Wild Hog Point. At Wild Hog Point airfield, check beside the magazine in the shack by the control tower."
 - id: card-nine1nine-jesenia-bronze
   name: "Jesenia - Bronze"
   pos: [-1584.01, 1587.24]
+  notes: "Near Rockridge. At the water testing site, look under the chair on top of tank AC-2C."
 - id: card-nine1nine-clarissa-silver
   name: "Clarissa - Silver"
   pos: [-1705.28, 727.67]
+  notes: "Near Belpoint. In the yellow villa in northwest Capri, check beside the magazine on the garage counter."
 - id: card-nine1nine-lavinia-pink
   name: "Lavinia - Pink"
   pos: [-861.61, 1640.94]
+  notes: "Near East Lummox County. At the abandoned Millport gas station, check the barrel in the back room."
 - id: card-nine1nine-braelynn-pink
   name: "Braelynn - Pink"
   pos: [-1553.3, 830.63]
+  notes: "Near South Kelly County. At Gellhorn Raceway, check the ledge behind the Xero Gas sign."
 - id: card-nine1nine-julia-gold
   name: "Julia - Gold"
   pos: [-1727.44, 2034.71]
+  notes: "Near Ocean Beach. At Ocean Beach Apartments, check between the magazines by the bed in the rooftop courtyard."
 - id: card-nine1nine-jesenia-silver
   name: "Jesenia - Silver"
   pos: [-2685.26, 992.96]
+  notes: "Near Permit Keys. On the sandbar north of the Permit Keys, look beside the magazine on the orange round table."
 - id: card-nine1nine-chrissie-deep-red
   name: "Chrissie - Deep Red"
   pos: [-670.58, 1247.29]
+  notes: "Near Saint Attaway Islands. At MacAlister Gold Mine, check the red blanket in the cave."
 - id: card-nine1nine-lenora-purple
   name: "Lenora - Purple"
   pos: [-1925.62, 1656.32]
+  notes: "Near Elwood Lewis Village. Behind Basix Food & Pharmacy, check the rail at the top of the side steps."
 - id: card-nine1nine-serena-gold
   name: "Serena - Gold"
   pos: [-2215.18, 1645.73]
+  notes: "Near Peacock Estates. Check the counter in the garage with mannequins on Palladia Lane."
 - id: card-delights-amber-standard
   name: "Amber - Standard"
   pos: [-1576.77, 1533.76]
+  notes: "Near South Leonard County. At the Agricore mining tower, look under the chair on the ledge by the door."
 - id: card-delights-kandi-standard
   name: "Kandi - Standard"
   pos: [-1812.88, 1629.2]
+  notes: "Near Little Cuba. In the apartment above Farmacia Tu Salud, check the top of the toilet."
 - id: card-delights-harley-standard
   name: "Harley - Standard"
   pos: [-1280.98, 871.04]
+  notes: "Near Wild Hog Point. Inside Delights Cabaret, look on the seat against the wall."
 - id: card-delights-cyrus-standard
   name: "Cyrus - Standard"
   pos: [-1891.97, 1565.52]
+  notes: "Near Salton. Check the fridge in the purple apartment on the top floor."
 - id: card-delights-chip-standard
   name: "Chip - Standard"
   pos: [-2247.25, 1082.01]
+  notes: "Near Bobcat Key. In the riverside house off Kingston Road, check the toilet seat."
 - id: card-delights-lance-standard
   name: "Lance - Standard"
   pos: [-1879.98, 2127.57]
+  notes: "Near Ocean Beach. Check by the phone on the desk in the lifeguard stand on the south end of Vice Beach."
 - id: card-delights-lucky-standard
   name: "Lucky - Standard"
   pos: [-1575.41, 1698.98]
+  notes: "Near La Perle. Check the dresser beside the bed in the trailer on Caldonia Boulevard."
 - id: card-delights-nevaeh-standard
   name: "Nevaeh - Standard"
   pos: [-581.1, 1233.08]
+  notes: "Near Saint Attaway Islands. Check the workbench in the damaged barn above Bonanza."
 - id: card-delights-daisy-standard
   name: "Daisy - Standard"
   pos: [-1525.03, 1716.94]
+  notes: "Near Stockyard. Behind the La Perle Xero, check the corkboard in the kitchenette."
 - id: card-delights-officer-xxx-standard
   name: "Officer XXX - Standard"
   pos: [-1279.7, 868.77]
+  notes: "Near Wild Hog Point. Check near the faucet on the bathroom counter at Delights Cabaret."
 - id: card-delights-thelma-standard
   name: "Thelma - Standard"
   pos: [-2694.23, 1418.23]
+  notes: "Near Key Lento. At the top of Badger R&D Tower, inspect the spot by the small TV in the control room."
 - id: card-delights-mario-standard
   name: "Mario - Standard"
   pos: [-2082.95, 1489.72]
+  notes: "Near Southside. Check the roof edge of the Vice-Dale water and sewage building."
 - id: card-delights-tracy-standard
   name: "Tracy - Standard"
   pos: [-1867.59, 1624.44]
+  notes: "Near Abajo Village. At the Vice-Dale Water Dept., check the floor of the upstairs storeroom."
 - id: card-delights-cleo-standard
   name: "Cleo - Standard"
   pos: [-843.82, 1383.05]
+  notes: "Near Kalaga Reservoir. Search the small warehouse by the river."
 - id: card-delights-vicki-standard
   name: "Vicki - Standard"
   pos: [-2107.56, 1536.3]
+  notes: "Near Southside. Look beneath the chair on the highest roof of the Southside apartments."
 - id: card-delights-crystal-standard
   name: "Crystal - Standard"
   pos: [-1830.85, 1735.83]
+  notes: "Near Downtown. In the alley off East Royale Street, look under the chair on the stone balcony."
 - id: card-delights-nicole-standard
   name: "Nicole - Standard"
   pos: [-2273.94, 1411.15]
+  notes: "Near South Vice-Dale County. In the middle block on Formosa Avenue, go upstairs to the second apartment from the right and check the nightstand."
 - id: card-delights-perla-standard
   name: "Perla - Standard"
   pos: [-1590.6, 1463.54]
+  notes: "Near Balsero. Check the electrical box at the control building above the rail yard."
 - id: card-flamingos-harold-toye-silver
   name: "Harold Toye - Silver"
   pos: [-813.58, 975.63]
+  notes: "Near South West Lummox County. Look near the radio outside the front of the house."
 - id: card-flamingos-angel-cienfuegos-silver
   name: "Angel Cienfuegos - Silver"
   pos: [-1370.67, 1630.35]
+  notes: "Near South Leonard County. In the garage, check the edge of the white desk beside the black filing cabinet."
 - id: card-flamingos-elias-delgado-silver
   name: "Elias Delgado - Silver"
   pos: [-2258.06, 1069.09]
+  notes: "Near Bobcat Key. At JD's Fabrication, look on the lower shelf of the garage workbench."
 - id: card-flamingos-sammy-woodsworth-standard
   name: "Sammy Woodsworth - Standard"
   pos: [-1275.0, 853.57]
+  notes: "Near Wild Hog Point. Force the garage open and look on the shelf."
 - id: card-flamingos-ulysses-whitlock-gold
   name: "Ulysses Whitlock - Gold"
   pos: [-1190.28, 1328.11]
+  notes: "Near North Kelly County. Check the upper platform of the radio tower."
 - id: card-flamingos-mateo-caballero-gold
   name: "Mateo Caballero - Gold"
   pos: [-2283.2, 1083.95]
+  notes: "Near Bobcat Key. Climb the Watson Bay water tower and search the bird's nest."
 - id: card-flamingos-ulysses-whitlock-bronze
   name: "Ulysses Whitlock - Bronze"
   pos: [-1765.03, 793.53]
+  notes: "Near South Kelly County. Between Nola and Oscar's Seafood, check the corkboard in the storeroom."
 - id: card-flamingos-julian-cruz-gold
   name: "Julian Cruz - Gold"
   pos: [-1795.32, 1623.43]
+  notes: "Near Little Cuba. Reach the office from the parking lot and check the noticeboard."
 - id: card-flamingos-angel-cienfuegos-light-blue
   name: "Angel Cienfuegos - Light Blue"
   pos: [-1683.56, 1284.61]
+  notes: "Near Leonida. At the Xero on Omega Parkway, check the microwave in the staff break room."
 - id: card-flamingos-julian-hall-standard
   name: "Julian Hall - Standard"
   pos: [-1673.56, 1401.5]
+  notes: "Near Balsero. Search the break room behind the wall by the cash register."
 - id: card-flamingos-mateo-caballero-bronze
   name: "Mateo Caballero - Bronze"
   pos: [-1232.61, 1150.88]
+  notes: "Near North Kelly County. Look beside the baseball bat."
 - id: card-flamingos-bill-norton-standard
   name: "Bill Norton - Standard"
   pos: [-2109.1, 1517.91]
+  notes: "Near Southside. Above the E-Z Kwik, check the arch ledge at the end of the upper balcony."
 - id: card-flamingos-elias-delgado-pink
   name: "Elias Delgado - Pink"
   pos: [-1717.61, 2023.84]
+  notes: "Near Ocean Beach. At the rear of the complex, check the ground beside the sofa under the yellow building's awning."
 - id: card-flamingos-thunder-lee-standard
   name: "Thunder Lee - Standard"
   pos: [-1407.3, 1639.82]
+  notes: "Near South Leonard County. Check the end of the bench in the baseball dugout."
 - id: card-flamingos-elias-delgado-light-blue
   name: "Elias Delgado - Light Blue"
   pos: [-1440.19, 1160.09]
+  notes: "Near Buckskin Swamp. Look beside the can on the railing of the lookout over the water."
 - id: card-flamingos-jude-flores-standard
   name: "Jude Flores - Standard"
   pos: [-2680.02, 1426.48]
+  notes: "Near Key Lento. At the back right of the car park, look beside apartment 1's glass door."
 - id: card-flamingos-julian-cruz-bronze
   name: "Julian Cruz - Bronze"
   pos: [-1236.56, 799.12]
+  notes: "Near Wild Hog Point. In the red-and-white trailer near Gellhorn Avenue, look on the bookcase's top shelf."
 - id: card-flamingos-harold-toye-pink
   name: "Harold Toye - Pink"
   pos: [-1290.91, 1926.36]
+  notes: "Near Leaf Links. Look inside the garage with the pink flamingo."
 - id: card-flamingos-mateo-caballero-silver
   name: "Mateo Caballero - Silver"
   pos: [-1608.12, 1641.43]
+  notes: "Near La Perle. Check the bedroom window."
 - id: card-flamingos-ulysses-whitlock-silver
   name: "Ulysses Whitlock - Silver"
   pos: [-1993.99, 1698.66]
+  notes: "Near Tequesta. Take the spiral stairs onto the Penny Haus roof. Check under the chair on the ledge."
 - id: card-flamingos-angel-cienfuegos-pink
   name: "Angel Cienfuegos - Pink"
   pos: [-2887.73, 1054.54]
+  notes: "Near Maroon Key. Check beside the building railing above the beach."
 - id: card-flamingos-harold-toye-light-blue
   name: "Harold Toye - Light Blue"
   pos: [-2080.46, 1627.93]
+  notes: "Near Peacock Bay. Behind Open Door Immigration Services, look under the folding chair."
 - id: card-flamingos-julian-cruz-silver
   name: "Julian Cruz - Silver"
   pos: [-2310.2, 1092.36]
+  notes: "Near Bobcat Key. At the back of the shopping building, look on the left balcony at the top level."
 - id: card-flamingos-charlie-spears-standard
   name: "Charlie Spears - Standard"
   pos: [-1803.23, 1622.9]
+  notes: "Check the front of the kitchen fridge. Near Little Cuba."
 - id: card-swingers-blake-balls-silver
   name: "Blake Balls - Silver"
   pos: [-1740.04, 753.86]
+  notes: "Near Belpoint. At the pink house on Clovis Way, check the second garage shelf beside the blue bins near the door."
 - id: card-swingers-christian-freeman-deep-red
   name: "Christian Freeman - Deep Red"
   pos: [-1799.8, 1684.88]
+  notes: "Near Abajo Village. On the Central Line platform at Vice Civic Center, check the concrete end of the bench by the south stairs."
 - id: card-swingers-garth-buxton-standard
   name: "Garth Buxton - Standard"
   pos: [-2297.73, 1109.01]
+  notes: "Near North Mariana County. Search the first house's front porch."
 - id: card-swingers-lalo-velasco-bronze
   name: "Lalo Velasco - Bronze"
   pos: [-1214.25, 1343.02]
+  notes: "Near North Kelly County. Check the area beside the TV."
 - id: card-swingers-duke-king-silver
   name: "Duke King - Silver"
   pos: [-1933.29, 1179.17]
+  notes: "Near North Mariana County. At Breakwater Quarry, check the filing cabinet in the modular building."
 - id: card-swingers-ichiro-yamada-gold
   name: "Ichiro Yamada - Gold"
   pos: [-1266.9, 1818.26]
+  notes: "Near Leaf Links. Look on the sofa inside the garage."
 - id: card-swingers-christian-delgado-standard
   name: "Christian Delgado - Standard"
   pos: [-2481.82, 1434.49]
+  notes: "Near Shoeless Keys. Check the tops of the green lockers."
 - id: card-swingers-seo-jun-kim-standard
   name: "Seo-Jun Kim - Standard"
   pos: [-1649.51, 2018.13]
+  notes: "Near Ocean Beach. Above the Hummingbird Park bleachers, check the magazine under the chair on the catwalk."
 - id: card-swingers-blake-balls-gold
   name: "Blake Balls - Gold"
   pos: [-1212.41, 1327.85]
+  notes: "Near North Kelly County. Search the bedrooms of the blue house with Buddy Krever signs."
 - id: card-swingers-duke-king-deep-red
   name: "Duke King - Deep Red"
   pos: [-1191.73, 1420.76]
+  notes: "Near North Leonard County. In the garage, look beside the orange cap."
 - id: card-swingers-lalo-velasco-gold
   name: "Lalo Velasco - Gold"
   pos: [-1844.99, 805.64]
+  notes: "Near South Kelly County. In the waterfront villa on Ravella Drive, check the second shelf in the garage."
 - id: card-swingers-christian-freeman-silver
   name: "Christian Freeman - Silver"
   pos: [-1223.29, 875.78]
+  notes: "Near Wild Hog Point. Climb to the highest walkway on the Gellhorn Drive-In sign."
 - id: card-swingers-christian-freeman-navy-blue
   name: "Christian Freeman - Navy Blue"
   pos: [-2283.78, 1053.15]
+  notes: "Near Bobcat Key. Behind the blue apartments on Longship Drive, check the ledge below the wall."
 - id: card-swingers-steven-kendricks-standard
   name: "Steven Kendricks - Standard"
   pos: [-1722.64, 2085.61]
+  notes: "Near Ocean Beach. Look on the windowsill in the highest tower at Wheeler Apartments."
 - id: card-swingers-mario-rugama-silver
   name: "Mario Rugama - Silver"
   pos: [-871.8, 1620.31]
+  notes: "Near North Leonard County. Check the north side of the gas station."
 - id: card-swingers-ichiro-yamada-bronze
   name: "Ichiro Yamada - Bronze"
   pos: [-1651.83, 1887.96]
+  notes: "Near Rialto Islands. Check inside the garage."
 - id: card-swingers-mario-rugama-navy-blue
   name: "Mario Rugama - Navy Blue"
   pos: [-1313.91, 1786.88]
+  notes: "Near Leaf Links. Check the garage counter of the white villa at the end of Caravel Court."
 - id: card-swingers-ichiro-yamada-silver
   name: "Ichiro Yamada - Silver"
   pos: [-1854.41, 1841.75]
+  notes: "Near Port Vice City. Look on the table in the baggage building."
 - id: card-swingers-juan-carlos-garcia-standard
   name: "Juan Carlos Garcia - Standard"
   pos: [-1832.1, 1707.87]
+  notes: "Near Abajo Village. Check the ground by the North Vice Avenue bus stop bench."
 - id: card-swingers-blake-balls-bronze
   name: "Blake Balls - Bronze"
   pos: [-755.83, 1634.73]
+  notes: "Near East Lummox County. At the gray house east of Lake Tallaloko, check the shoe rack by the back door."
 - id: card-swingers-lalo-velasco-silver
   name: "Lalo Velasco - Silver"
   pos: [-1749.22, 2088.74]
+  notes: "Near Ocean Beach. At the Atlantis Hotel, look along the low wall in the upstairs outdoor corridor."
 - id: card-swingers-mario-rugama-deep-red
   name: "Mario Rugama - Deep Red"
   pos: [-1538.67, 2018.07]
+  notes: "Near Washington Beach. Behind Sole Bros on Vineyard Drive, check under the chair on the middle roof."
 - id: card-swingers-duke-king-navy-blue
   name: "Duke King - Navy Blue"
   pos: [-2286.4, 1462.91]
+  notes: "Near South Vice-Dale County. On the Pollo Diablo roof in Hamlet, check the electrical box."
 - id: card-swingers-ricardo-zamudio-standard
   name: "Ricardo Zamudio - Standard"
   pos: [-1697.32, 1400.37]
+  notes: "Near Balsero. Just inside the market, check the desk with the radio."
 - id: card-penetrators-dangelou-miles-standard
   name: "D'Angelou Miles - Standard"
   pos: [-1218.56, 1844.6]
+  notes: "In Waning Sands, look on the L-shaped sofa on the top-floor balcony of the beige house by the canal on Catalan Blvd. Near Leaf Links."
 - id: card-penetrators-wenyen-deng-standard
   name: "Wenyen Deng - Standard"
   pos: [-2325.36, 1051.77]
+  notes: "Near Bobcat Key. By Yellow Jack Sports Bar, check the electrical box on the platform over the water."
 - id: card-penetrators-lamont-berry-standard
   name: "Lamont Berry - Standard"
   pos: [-1766.61, 1609.31]
+  notes: "Near Little Cuba. In the blue-and-white house on Northbrook Drive, check the side of the fridge."
 - id: card-penetrators-dimitri-petrov-standard
   name: "Dimitri Petrov - Standard"
   pos: [-1342.49, 1616.7]
+  notes: "Near South Leonard County. Search the seats beside the basketball court."
 - id: card-penetrators-rion-yapa-silver
   name: "Rion Yapa - Silver"
   pos: [-1676.53, 1672.21]
+  notes: "Near Crosstown. Check the garage below the bridge."
 - id: card-penetrators-noah-marcus-gold
   name: "Noah Marcus - Gold"
   pos: [-2781.76, 616.38]
+  notes: "Near Riquezas Keys. On the southern Riquezas island, look under the blue chair atop the solitary tower."
 - id: card-penetrators-rion-yapa-navy-blue
   name: "Rion Yapa - Navy Blue"
   pos: [-1484.65, 1967.0]
+  notes: "Near Washington Beach. At St. Vitus Medical Center, look under the blue chair behind the Hawthorne Wing."
 - id: card-penetrators-noah-marcus-bronze
   name: "Noah Marcus - Bronze"
   pos: [-1627.72, 1897.01]
+  notes: "Near Rialto Islands. Search inside the garage."
 - id: card-penetrators-lev-volkov-silver
   name: "Lev Volkov - Silver"
   pos: [-1730.42, 729.1]
+  notes: "Near Belpoint. In the garage gym, check the counter beside the cardboard box, left of the supplements."
 - id: card-penetrators-taylor-blanc-standard
   name: "Taylor Blanc - Standard"
   pos: [-2127.57, 1560.14]
+  notes: "Near Southside. Look inside the gas station's office."
 - id: card-penetrators-asher-rodriguez-standard
   name: "Asher Rodriguez - Standard"
   pos: [-1967.51, 1666.47]
+  notes: "Near Elwood Lewis Village. Below Vice Seven, check the ledge by the pay station on the top parking level."
 - id: card-penetrators-noah-marcus-silver
   name: "Noah Marcus - Silver"
   pos: [-1925.61, 1765.74]
+  notes: "Near Tequesta Retreat. Check the table under the gazebo on the patio by Lotus Two."
 - id: card-penetrators-remy-herbert-silver
   name: "Remy Herbert - Silver"
   pos: [-1776.52, 1639.33]
+  notes: "Near Little Cuba. Upstairs in the motel, look in the room with a computer on the desk."
 - id: card-penetrators-alexander-avain-navy-blue
   name: "Alexander Avain - Navy Blue"
   pos: [-2256.74, 1427.8]
+  notes: "Near South Vice-Dale County. Search the staff area at the service station."
 - id: card-penetrators-demario-richardson-gold
   name: "Demario Richardson - Gold"
   pos: [-1356.39, 860.49]
+  notes: "Near Wild Hog Point. At Buck's Pawn Shop, check the middle shelf in the back storeroom."
 - id: card-penetrators-remy-herbert-navy-blue
   name: "Remy Herbert - Navy Blue"
   pos: [-1741.83, 763.9]
+  notes: "Near Belpoint. In the villa on Clovis Way, check the counter in the garage gym."
 - id: card-penetrators-demario-richardson-bronze
   name: "Demario Richardson - Bronze"
   pos: [-1938.82, 1612.54]
+  notes: "Near Elwood Lewis Village. On SW 7th Avenue, check the middle shelf in the easternmost storage container."
 - id: card-penetrators-lev-volkov-bronze
   name: "Lev Volkov - Bronze"
   pos: [-1601.99, 1683.09]
+  notes: "Near La Perle. Go to the second floor and look beside the TV."
 - id: card-penetrators-alexander-avain-bright-orange
   name: "Alexander Avain - Bright Orange"
   pos: [-1745.36, 2009.16]
+  notes: "Near Ocean Beach. Near apartment 16, check under the sofa on the upstairs balcony."
 - id: card-penetrators-demario-richardson-silver
   name: "Demario Richardson - Silver"
   pos: [-1635.12, 2058.27]
+  notes: "Near Ocean Beach. On the Thompson Avenue roof, look under the folding chair by the access door."
 - id: card-penetrators-alexander-avain-silver
   name: "Alexander Avain - Silver"
   pos: [-1623.87, 1695.74]
+  notes: "Near Crosstown. Search the third-floor rooms."
 - id: card-penetrators-remy-herbert-bright-orange
   name: "Remy Herbert - Bright Orange"
   pos: [-2753.74, 1398.6]
+  notes: "Near Artist Village. Behind Crastenburg Key Lento Resort, check beside the white backpack on the basketball court."
 - id: card-penetrators-rion-yapa-bright-orange
   name: "Rion Yapa - Bright Orange"
   pos: [-1326.8, 1917.17]
+  notes: "Near Leaf Links. By the gazebo on the eastern Waning Sands island, check the stone ledge beside the ladder."
 - id: card-penetrators-lev-volkov-gold
   name: "Lev Volkov - Gold"
   pos: [-1453.96, 1934.7]
+  notes: "Near Leaf Links. At the basketball court, look by the chair for the paper on the ground."
 - id: card-futbol-ayokunumi-kasimu-standard
   name: "Ayokunumi Kasimu - Standard"
   pos: [-1275.01, 801.46]
+  notes: "Look next to the backpack on the top row of the eastern bleachers in western Port Gellhorn. Near Wild Hog Point."
 - id: card-futbol-anne-florence-teal
   name: "Anne Florence - Teal"
   pos: [-1888.55, 1683.08]
+  notes: "Near Abajo Village. Check the locker-room bench at Zenith gym."
 - id: card-futbol-ellie-burke-teal
   name: "Ellie Burke - Teal"
   pos: [-1836.66, 1635.79]
+  notes: "Near Little Cuba. On the upper terrace, enter the unlocked apartment and check its fridge."
 - id: card-futbol-oskar-wolff-teal
   name: "Oskar Wolff - Teal"
   pos: [-1331.2, 1801.64]
+  notes: "Near Leaf Links. In the mansion yard on Caravel Court, look on the grate beside the goal."
 - id: card-futbol-lupin-juarez-standard
   name: "Lupin Juarez - Standard"
   pos: [-2582.97, 1488.4]
+  notes: "Near Shoeless Keys. Check the TV stand in the mobile home across from the Rusty Anchor in Key Lento."
 - id: card-futbol-renata-vasquez-dusty-pink
   name: "Renata Vasquez - Dusty Pink"
   pos: [-1472.36, 1766.9]
+  notes: "Near Decor District. On the rooftop, check beside the goal and ball."
 - id: card-futbol-emma-croydon-gold
   name: "Emma Croydon - Gold"
   pos: [-1746.37, 1694.33]
+  notes: "Near Downtown. On the Badger roof, check by the doorway below the white sphere."
 - id: card-futbol-badge-bronze
   name: "Badge - Bronze"
   pos: [-1914.16, 1720.21]
+  notes: "Near Tequesta. At The Place, check next to the backpack and bench on the rooftop pitch."
 - id: card-futbol-emma-croydon-dusty-pink
   name: "Emma Croydon - Dusty Pink"
   pos: [-1750.04, 2043.26]
+  notes: "Near Ocean Beach. Check the back of the gym."
 - id: card-futbol-gerry-northgate-standard
   name: "Gerry Northgate - Standard"
   pos: [-1910.44, 2124.61]
+  notes: "Near Dalton Island. Inside the lifeguard station in southern Ocean Beach, check under the magazine on the desk."
 - id: card-futbol-anne-florence-dusty-pink
   name: "Anne Florence - Dusty Pink"
   pos: [-1812.69, 1778.37]
+  notes: "Near Downtown. At Shoreline Market, check the blue counter of the water taxi booth."
 - id: card-futbol-badge-silver
   name: "Badge - Silver"
   pos: [-879.46, 1325.0]
+  notes: "Near Kalaga Reservoir. Climb the ladder to the hut's loft and check the base of the wall."
 - id: card-futbol-ian-harris-silver
   name: "Ian Harris - Silver"
   pos: [-1706.19, 2127.64]
+  notes: "Near Ocean Beach. Search inside the orange lifeguard tower."
 - id: card-futbol-badge-dusty-pink
   name: "Badge - Dusty Pink"
   pos: [-1738.9, 1416.17]
+  notes: "Near Balsero. In the blue house at NW 25th Pl and NW 26th St, check the bedroom nightstand."
 - id: card-futbol-badge-gold
   name: "Badge - Gold"
   pos: [-774.33, 1530.97]
+  notes: "Near East Lummox County. Access to the cabin west of Lake Tallaloko is part of an Easter egg side quest. Once inside, check the bottom shelf in the living room."
 - id: card-futbol-leon-correo-gold
   name: "Leon Correo - Gold"
   pos: [-1844.39, 829.81]
+  notes: "Near South Kelly County. In the mansion on Ravella Drive, check the marble TV stand upstairs."
 - id: card-futbol-ian-harris-dusty-pink
   name: "Ian Harris - Dusty Pink"
   pos: [-1635.51, 2028.86]
+  notes: "Near Ocean Beach. Look in the apartment on the top floor."
 - id: card-futbol-leon-correo-dusty-pink
   name: "Leon Correo - Dusty Pink"
   pos: [-1467.0, 1974.93]
+  notes: "Near Washington Beach. Check in front of the first-floor apartment's living-room TV."
 - id: card-futbol-ian-harris-gold
   name: "Ian Harris - Gold"
   pos: [-1452.4, 1831.84]
+  notes: "Near Decor District. Search the garage at the marked property."
 - id: card-futbol-emma-croydon-silver
   name: "Emma Croydon - Silver"
   pos: [-1282.93, 1829.08]
+  notes: "Near Leaf Links. Look inside the garage."
 - id: card-futbol-leon-correo-silver
   name: "Leon Correo - Silver"
   pos: [-2150.0, 1605.27]
+  notes: "Near Peacock Bay. In the suites behind the Emory Avenue complex, check the corkboard by room 017."
 - id: card-futbol-ellie-burke-dusty-pink
   name: "Ellie Burke - Dusty Pink"
   pos: [-1388.82, 1506.67]
+  notes: "Near South Leonard County. Behind the yellow house on Caledonia Boulevard, check the patio steps."
 - id: card-futbol-sue-prettyman-standard
   name: "Sue Prettyman - Standard"
   pos: [-2083.28, 1551.19]
+  notes: "Near Southside. Check by the stack of magazines on the right of the front door."
 - id: card-futbol-ellie-burke-silver
   name: "Ellie Burke - Silver"
   pos: [-1210.15, 1328.52]
+  notes: "Near North Kelly County. Search inside the house with American-themed decor."
 - id: card-futbol-renata-vasquez-silver
   name: "Renata Vasquez - Silver"
   pos: [-2146.39, 1482.64]
+  notes: "Near Southside. Off Cicada Avenue, look on Strall Randy's grave beside the soccer ball."
 - id: card-futbol-oskar-wolff-silver
   name: "Oskar Wolff - Silver"
   pos: [-1571.65, 2034.32]
+  notes: "Near Washington Beach. At the Hadley on Oleander Blvd, check the second step up to the apartment patio."
 - id: card-futbol-oskar-wolff-dusty-pink
   name: "Oskar Wolff - Dusty Pink"
   pos: [-1718.63, 828.37]
+  notes: "Near South Kelly County. In the upstairs office of the waterside warehouse in Capri, check the bottom of the noticeboard beside the water cooler."
 - id: card-futbol-renata-vasquez-teal
   name: "Renata Vasquez - Teal"
   pos: [-1898.09, 896.7]
+  notes: "Near Bobcat Key. On the farm off Pigeon Plum Road, check the shed corner by the folding chair."
 - id: card-futbol-anne-florence-silver
   name: "Anne Florence - Silver"
   pos: [-2028.67, 1981.47]
+  notes: "Near Gloriana Key. Check the interior of the lifeguard tower."
 - id: card-futbol-badge-teal
   name: "Badge - Teal"
   pos: [-1574.08, 1679.63]
+  notes: "Look beside the safe in the gaming room. Near La Perle."
 - id: card-wrestling-chico-bonez-standard
   name: "Chico Bonez - Standard"
   pos: [-2298.13, 1392.64]
+  notes: "Near South Vice-Dale County. Search the bleachers near the wrestling ring."
 - id: card-wrestling-shovel-standard
   name: "Shovel - Standard"
   pos: [-1362.4, 687.81]
+  notes: "Near Wild Hog Point. At the tip of Wild Hog Point, check the trailer's side table between the chairs."
 - id: card-wrestling-chrissy-deangelo-standard
   name: "Chrissy DeAngelo - Standard"
   pos: [-902.1, 1392.68]
+  notes: "Near Kalaga Reservoir. At Boulder Cabin, look on the porch floor between the door and the backpack beside the bench."
 - id: card-wrestling-cherry-o-glade-standard
   name: "Cherry O' Glade - Standard"
   pos: [-2116.53, 1230.31]
+  notes: "Near North Mariana County. Look inside the abandoned railcar."
 - id: card-wrestling-danny-mclean-standard
   name: "Danny McLean - Standard"
   pos: [-2258.53, 1165.72]
+  notes: "Near North Mariana County. Go to the gym behind the house and look beside the punching bag."
 - id: card-wrestling-luke-x-standard
   name: "Luke X - Standard"
   pos: [-879.46, 980.42]
+  notes: "Near South West Lummox County. Check the trailer's bedroom."
 - id: card-wrestling-judas-sterling-standard
   name: "Judas Sterling - Standard"
   pos: [-2076.51, 1892.47]
+  notes: "Near Gloriana Key. Take the ladder from the rusty walkway above the Gloriana Key stadium bleachers. Look by the garden gnomes and hammer."
 - id: card-wrestling-blood-smith-standard
   name: "Blood Smith - Standard"
   pos: [-1094.14, 1002.52]
+  notes: "Near Manifest Reservoir. Inside the red-tarp treehouse, look on the floor beside the magazines."
 - id: card-wrestling-katie-k-standard
   name: "Katie K - Standard"
   pos: [-1677.36, 1588.9]
+  notes: "Near Rockridge. At Harper Simmons Legal Services in Rockridge, check the corner ledge above the entrance."
 - id: card-wrestling-lheavy-standard
   name: "L.Heavy - Standard"
   pos: [-2232.73, 1034.17]
+  notes: "Near Bobcat Key. In northwest Watson Bay, check the ledge below the crane beside the ladder over the water."
 - id: card-wrestling-jd-wild-standard
   name: "J.D. Wild - Standard"
   pos: [-2406.98, 1372.37]
+  notes: "Near Shoeless Keys. Off Aminita Road, look in the severed alligator head inside the shack."
 - id: card-wrestling-axel-hughes-standard
   name: "Axel Hughes - Standard"
   pos: [-1214.74, 1355.43]
+  notes: "Near North Kelly County. Check the sofa outside the trailer."
 - id: card-top-hooker-kalvyn-standard
   name: "Kalvyn - Standard"
   pos: [-1812.23, 2062.79]
+  notes: "Climb the ladder and look for the card next to the chair. Near Ocean Beach."
 - id: card-top-hooker-kalisha-bronze
   name: "Kalisha - Bronze"
   pos: [-845.06, 1412.94]
+  notes: "Near Kalaga Reservoir. In the woods of Mount Kalaga National Park, check the sleeping bag at the campsite."
 - id: card-top-hooker-boris-silver
   name: "Boris - Silver"
   pos: [-891.93, 1652.88]
+  notes: "Near North Leonard County. Inside the empty tank on Chestnut Drive, check the metal latch."
 - id: card-top-hooker-kalisha-gold
   name: "Kalisha - Gold"
   pos: [-1810.84, 873.15]
+  notes: "Near South Kelly County. Climb to the top of the Capri water tower."
 - id: card-top-hooker-sapphire-silver
   name: "Sapphire - Silver"
   pos: [-675.52, 1246.38]
+  notes: "Near Saint Attaway Islands. Check the trunk of the red car pinned under rocks."
 - id: card-top-hooker-beverly-bronze
   name: "Beverly - Bronze"
   pos: [-1320.1, 1503.45]
+  notes: "Near South Leonard County. Beside the fallen chair on the tower's top platform."
 - id: card-top-hooker-boris-bronze
   name: "Boris - Bronze"
   pos: [-1378.16, 1944.62]
+  notes: "Near Leaf Links. Behind the 247 and Xero on Atlantic Avenue, look on the staff-room mattress."
 - id: card-top-hooker-beverly-silver
   name: "Beverly - Silver"
   pos: [-2056.14, 1373.22]
+  notes: "Near VCIA. On Farmers Walk, check the second shelf in the barn-shaped garage behind the vacant house."
 - id: card-top-hooker-crystal-standard
   name: "Crystal - Standard"
   pos: [-982.98, 1258.39]
+  notes: "Near North Kelly County. Search beside the toilet in the bathroom."
 - id: card-top-hooker-drake-silver
   name: "Drake - Silver"
   pos: [-2740.89, 1479.16]
+  notes: "Near Key Lento. Check near the chair at the campsite's fire pit."
 - id: card-top-hooker-angel-bronze
   name: "Angel - Bronze"
   pos: [-1231.15, 442.51]
+  notes: "Near Sandbars. On the left side of the serving counter at the Blue Shell Oyster Farms kiosk."
 - id: card-top-hooker-sapphire-gold
   name: "Sapphire - Gold"
   pos: [-2163.78, 1055.58]
+  notes: "Near Bobcat Key. Reach the broken tower ladder by climbing onto a vehicle, then go to the top."
 - id: card-top-hooker-chastity-standard
   name: "Chastity - Standard (Elwood Lewis Village)"
   pos: [-1910.43, 1635.25]
+  notes: "Near Elwood Lewis Village. Check the rim of the red dumpster, beneath a mannequin's hand. If you missed the card in the Decor District warehouse, look here."
 - id: card-top-hooker-chastity-standard-02
   name: "Chastity - Standard (Decor District)"
   pos: [-1508.99, 1779.25]
+  notes: "Near Decor District. Look beside the laptop in the mannequin warehouse. If you missed it here, check the red dumpster in Salton."
 - id: card-top-hooker-sapphire-bronze
   name: "Sapphire - Bronze"
   pos: [-1187.59, 1253.8]
+  notes: "Near North Kelly County. Check beside the bed in the basement."
 - id: card-top-hooker-diego-standard
   name: "Diego - Standard"
   pos: [-1915.84, 1691.68]
+  notes: "Near Elwood Lewis Village. Check the magazine at ground level inside the South Vice Avenue bridge control tower."
 - id: card-top-hooker-angel-silver
   name: "Angel - Silver"
   pos: [-2064.75, 1107.67]
+  notes: "Near North Mariana County. Behind Dome Depot, look under the chair inside the walled electrical yard."
 - id: card-top-hooker-bambi-standard
   name: "Bambi - Standard"
   pos: [-1719.08, 2006.0]
+  notes: "Near Ocean Beach. Behind Ciao Mangione!, climb the alley stairs and check the ledge."
 - id: card-top-hooker-boris-gold
   name: "Boris - Gold"
   pos: [-2155.51, 1302.32]
+  notes: "Near South Vice-Dale County. Check the entrance ledge of the small building in the vacant lot off NW 3rd Avenue."
 - id: card-top-hooker-drake-gold
   name: "Drake - Gold"
   pos: [-642.56, 1237.55]
+  notes: "Near Saint Attaway Islands. At MacAlister Gold Mine, check the workbench inside the rundown house."
 - id: card-top-hooker-kalisha-silver
   name: "Kalisha - Silver"
   pos: [-599.44, 1149.82]
+  notes: "Near Featherstone Islands. Check the mooring post at the end of the concrete dock west of Bonanza."
 - id: card-top-hooker-drake-bronze
   name: "Drake - Bronze"
   pos: [-1003.02, 1108.01]
+  notes: "Near Manifest Reservoir. Look inside the bathroom."
 - id: card-top-hooker-skyla-standard
   name: "Skyla - Standard"
   pos: [-1950.76, 1640.84]
+  notes: "Near Elwood Lewis Village. At the Velvet Palm motel reception, look under the pink chair."
 - id: card-top-hooker-angel-gold
   name: "Angel - Gold"
   pos: [-1623.46, 1842.16]
+  notes: "Near Rialto Islands. Check the rooftop railing of the mansion in central Catalan Island."
 - id: card-top-hooker-beverly-gold
   name: "Beverly - Gold"
   pos: [-2602.26, 631.64]
+  notes: "Near Riquezas Keys. Check the spot next to the chair."
 - id: card-ratface-todd-lang-maroon
   name: "Todd Lang - Maroon"
   pos: [-1176.87, 1747.38]
+  notes: "Near Little Hardin Island. Look under the side table on the screened pool porch of the white villa on Fairview Dr."
 - id: card-ratface-todd-lang-purple
   name: "Todd Lang - Purple"
   pos: [-1033.91, 1789.84]
+  notes: "Near Little Hardin Island. Climb the wooden structure facing the beach and inspect the bench at the top."
 - id: card-ratface-wokester-purple
   name: "Wokester - Purple"
   pos: [-1555.08, 1684.76]
+  notes: "Near La Perle. Open the garage and look on the middle shelf."
 - id: card-ratface-illuminaughty-blue
   name: "Illuminaughty - Blue"
   pos: [-2273.12, 1403.59]
+  notes: "Near South Vice-Dale County. Go upstairs and check the kitchen fridge."
 - id: card-ratface-silver-age-betrayal-blue
   name: "Silver Age Betrayal - Blue"
   pos: [-1790.31, 2043.02]
+  notes: "Near Ocean Beach. Check on top of the microwave in the LTD staff break room."
 - id: card-ratface-diddler-purple
   name: "Diddler - Purple"
   pos: [-1681.67, 1707.22]
+  notes: "Near Crosstown. Check the corner of the billboard catwalk at NE 2nd Ave and NE 9th St."
 - id: card-ratface-swallow-purple
   name: "Swallow - Purple"
   pos: [-1248.64, 812.92]
+  notes: "Near Wild Hog Point. Search the living-room shelves."
 - id: card-ratface-swallow-maroon
   name: "Swallow - Maroon"
   pos: [-1784.44, 1482.35]
+  notes: "Near Salton. At Airport Village station, look behind the fire alarm next to the elevator."
 - id: card-ratface-wokester-maroon
   name: "Wokester - Maroon"
   pos: [-2302.62, 1093.97]
+  notes: "Near Bobcat Key. At Randy's Big Gas Mart, check the filing cabinet in the staff hallway."
 - id: card-ratface-disastrous-duo-maroon
   name: "Disastrous Duo - Maroon"
   pos: [-1670.79, 780.35]
+  notes: "Near South Kelly County. Check the small table beside the sofa."
 - id: card-ratface-diddler-maroon
   name: "Diddler - Maroon"
   pos: [-1816.97, 939.49]
+  notes: "Near South Kelly County. At the Terrapin Road corn maze, check the railing atop the lookout tower."
 - id: card-ratface-death-of-swallow-purple
   name: "Death of Swallow - Purple"
   pos: [-1710.33, 1712.25]
+  notes: "Near Crosstown. Check the upstairs desk."
 - id: card-ratface-silver-age-betrayal-purple
   name: "Silver Age Betrayal - Purple"
   pos: [-2253.93, 1147.83]
+  notes: "Near North Mariana County. Search inside the garage."
 - id: card-ratface-ifred-maroon
   name: "iFred - Maroon"
   pos: [-2230.45, 1084.67]
+  notes: "Near North Mariana County. Look near the rabbit hutch."
 - id: card-ratface-ratface-maroon
   name: "Ratface - Maroon"
   pos: [-1755.22, 706.83]
+  notes: "Near Belpoint. Behind the yellow villa on Coconut Cove Court, look on top of the doghouse."
 - id: card-ratface-the-ratster-blue
   name: "The Ratster - Blue"
   pos: [-1726.82, 801.51]
+  notes: "Near South Kelly County. At LTD Food Mart in Capri, look on the microwave in the staff area."
 - id: card-ratface-captain-kreuks-maroon
   name: "Captain Kreuks - Maroon"
   pos: [-2400.29, 1661.14]
+  notes: "Near Corsair Key. Check the soap dispenser in the women's restroom by the Corsair Key boat ramp."
 - id: card-ratface-silver-age-betrayal-maroon
   name: "Silver Age Betrayal - Maroon"
   pos: [-1960.52, 810.44]
+  notes: "Near Bobcat Key. Check the toilet in the women's restroom."
 - id: card-ratface-captain-kreuks-blue
   name: "Captain Kreuks - Blue"
   pos: [-1589.75, 1650.58]
+  notes: "Near La Perle. On the roof, find the radio and inspect the nearby wall."
 - id: card-ratface-ifred-blue
   name: "iFred - Blue"
   pos: [-1792.91, 1803.39]
+  notes: "Near Downtown. Check the maintenance building's roof edge near Tamarro Spritz and the Dock Ring."
 - id: card-ratface-the-ratster-purple
   name: "The Ratster - Purple"
   pos: [-1566.07, 1242.63]
+  notes: "Near Buckskin Swamp. Climb the lookout tower and look by the can and rock in the southwest corner."
 - id: card-ratface-swallow-blue
   name: "Swallow - Blue"
   pos: [-1990.32, 1598.39]
+  notes: "Near Elwood Lewis Village. At Juliet Terrance Apartments, check the picnic table on the south front patio."
 - id: card-ratface-death-of-swallow-maroon
   name: "Death of Swallow - Maroon"
   pos: [-2089.7, 1531.77]
+  notes: "Near Southside. In the green house on SW 9th Ave, check the folder on the living-room cabinet."
 - id: card-ratface-ifred-purple
   name: "iFred - Purple"
   pos: [-1712.9, 1417.04]
+  notes: "Near Balsero. Check the middle shelf in the bedroom of the red trailer on NW 21st Place."
 - id: card-ratface-todd-lang-blue
   name: "Todd Lang - Blue"
   pos: [-1935.74, 1643.48]
+  notes: "Near Elwood Lewis Village. Search the store's back room."
 - id: card-ratface-ratface-blue
   name: "Ratface - Blue"
   pos: [-2227.86, 1283.66]
+  notes: "Near South Vice-Dale County. At Marshland Animal Park, check behind the feeder by the python enclosure."
 - id: card-ratface-disastrous-duo-purple
   name: "Disastrous Duo - Purple"
   pos: [-1784.04, 980.52]
+  notes: "Near South Kelly County. At the Terrapin Road campground, check the rail behind building 2."
 - id: card-ratface-disastrous-duo-blue
   name: "Disastrous Duo - Blue"
   pos: [-1208.19, 1336.91]
+  notes: "Near North Kelly County. Climb to the top of the spaceship-shaped house."
 - id: card-ratface-wokester-blue
   name: "Wokester - Blue"
   pos: [-2747.3, 1375.46]
+  notes: "Near Artist Village. Check the end of the white bench under the sunflower mural on the side of The Wonder Whale in Key Lento."
 - id: card-ratface-illuminaughty-maroon
   name: "Illuminaughty - Maroon"
   pos: [-1538.26, 1753.76]
+  notes: "Near Stockyard. Below the mural at NE 5th and Coral Avenue, look by the gnome on the roof ledge."
 - id: card-ratface-the-ratster-maroon
   name: "The Ratster - Maroon"
   pos: [-787.34, 1613.19]
+  notes: "Near East Lummox County. Look under the blue chair by the maintenance building above the sewer access."
 - id: card-ratface-death-of-swallow-blue
   name: "Death of Swallow - Blue"
   pos: [-2732.12, 1428.18]
+  notes: "Near Key Lento. In the yellow house on Surfside Drive, look under the fallen bookcase in the dining room."
 - id: card-ratface-illuminaughty-purple
   name: "Illuminaughty - Purple"
   pos: [-1367.97, 1586.83]
+  notes: "Near South Leonard County. Look on the board beside the computers."
 - id: card-ratface-captain-kreuks-purple
   name: "Captain Kreuks - Purple"
   pos: [-1605.8, 1633.71]
+  notes: "Near La Perle. Look on the back step of the blue and teal house on NW 11th Pl in La Perle."
 - id: card-ratface-diddler-blue
   name: "Diddler - Blue"
   pos: [-2079.55, 1888.83]
+  notes: "Near Gloriana Key. In Gloriana Key, check in front of the locker below the bay-facing bleachers."
 - id: card-ratface-ratface-purple
   name: "Ratface - Purple"
   pos: [-749.96, 1634.53]
+  notes: "Near East Lummox County. Look on the cat tower behind the blue house at Tidewater Drive."
 - id: card-americas-hero-right-wing-red
   name: "Right Wing - Red (North Mariana County)"
   pos: [-2153.92, 1204.14]
+  notes: "Near North Mariana County. Search the staff area at the service station."
 - id: card-americas-hero-right-wing-red-02
   name: "Right Wing - Red (Crosstown)"
   pos: [-1625.26, 1738.17]
+  notes: "Near Crosstown. Check the half-round table near the fire alarm in the ground-floor lobby."
 - id: card-americas-hero-great-uncle-sam-red
   name: "Great Uncle Sam - Red"
   pos: [-1551.64, 2050.26]
+  notes: "Near Washington Beach. Behind the Oldby Island RON, check the floor by the staff toilet."
 - id: card-americas-hero-red-white-boom-blue
   name: "Red White & Boom - Blue"
   pos: [-1741.46, 1533.94]
+  notes: "Near Salton. Look by the plastic chair on the roof of the Domestic Timbers warehouse."
 - id: card-americas-hero-right-wing-blue
   name: "Right Wing - Blue"
   pos: [-1594.71, 933.93]
+  notes: "Near South Kelly County. Look in a corner at the top of the old tower west of the prison."
 - id: card-americas-hero-they-red
   name: "They - Red"
   pos: [-1725.99, 1391.74]
+  notes: "Near Balsero. Above Tisha-Wocka Flea Market, check the corner of the billboard catwalk."
 - id: card-americas-hero-immigrantasma-blue
   name: "Immigrantasma - Blue"
   pos: [-1182.85, 1367.42]
+  notes: "Near North Kelly County. Climb onto the top of the tower in Ambrosia."
 - id: card-americas-hero-right-vs-left-red
   name: "Right vs. Left - Red"
   pos: [-1332.7, 843.39]
+  notes: "Near Wild Hog Point. Look inside the car."
 - id: card-americas-hero-the-educated-woman-blue
   name: "The Educated Woman - Blue"
   pos: [-1709.94, 1693.2]
+  notes: "Near Crosstown. At Globe Oil in Crosstown, look beside the laptop in the staff office."
 - id: card-americas-hero-great-uncle-sam-white
   name: "Great Uncle Sam - White"
   pos: [-1186.6, 1446.13]
+  notes: "Near North Leonard County. At Anakala Sam's, check the railing left of the entrance."
 - id: card-americas-hero-right-wings-truck-white
   name: "Right Wing's Truck - White"
   pos: [-2038.88, 1385.97]
+  notes: "Near VCIA. On Farmers Walk, check the blue sofa on the side patio of the red house."
 - id: card-americas-hero-president-quinn-blue
   name: "President Quinn - Blue"
   pos: [-687.14, 1535.44]
+  notes: "Near East Lummox County. Look at the end of the catwalk between the billboards above US-628."
 - id: card-americas-hero-they-blue
   name: "They - Blue"
   pos: [-1775.18, 1650.86]
+  notes: "Near Little Cuba. Behind the Little Cuba RON, check the side of the kitchenette fridge."
 - id: card-americas-hero-red-white-boom-red
   name: "Red White & Boom - Red"
   pos: [-1494.64, 1217.51]
+  notes: "Near Buckskin Swamp. Look inside the men's restroom."
 - id: card-americas-hero-right-vs-left-blue
   name: "Right vs. Left - Blue"
   pos: [-2290.9, 1073.75]
+  notes: "Near Bobcat Key. Behind the abandoned Beachie's bar, check the barrel on the patio."
 - id: card-americas-hero-red-white-boom-white
   name: "Red White & Boom - White"
   pos: [-1189.57, 868.73]
+  notes: "Near Draper Island. In the mobile home north of Port Gellhorn, look on the washer by the laundry basket."
 - id: card-americas-hero-right-vs-left-white
   name: "Right vs. Left - White"
   pos: [-805.21, 1596.98]
+  notes: "Near East Lummox County. Look on the bathroom floor."
 - id: card-americas-hero-president-quinn-red
   name: "President Quinn - Red"
   pos: [-2270.04, 1373.56]
+  notes: "Near South Vice-Dale County. On the roof, look beneath the garden gnome."
 - id: card-americas-hero-right-wing-white
   name: "Right Wing - White"
   pos: [-782.77, 1342.79]
+  notes: "Near Kalaga Reservoir. Check the board by the outside of the store."
 - id: card-americas-hero-the-educated-woman-white
   name: "The Educated Woman - White"
   pos: [-2636.52, 1462.75]
+  notes: "Near Shoeless Keys. Check the steps leading into the second trailer."
 - id: card-americas-hero-president-blunt-blue
   name: "President Blunt - Blue"
   pos: [-1109.26, 887.85]
+  notes: "Near Draper Island. Check the sofa at the battlefield reenactment site north of Port Gellhorn."
 - id: card-americas-hero-burning-desire-white
   name: "Burning Desire - White"
   pos: [-1268.39, 1797.52]
+  notes: "Near Leaf Links. Look inside the garage."
 - id: card-americas-hero-immigrantasma-red
   name: "Immigrantasma - Red"
   pos: [-2882.16, 1035.61]
+  notes: "Near Maroon Key. Look on top of the toilet tank in the public restroom at Abismo Key State Park."
 - id: card-americas-hero-immigrantasma-white
   name: "Immigrantasma - White"
   pos: [-1576.39, 1679.19]
+  notes: "Near La Perle. Check the fridge inside the house."
 - id: card-americas-hero-they-white
   name: "They - White"
   pos: [-2094.98, 1599.11]
+  notes: "Near Peacock Bay. Look on the side of the fridge in Aralia Court apartment 6."
 - id: card-americas-hero-president-quinn-white
   name: "President Quinn - White"
   pos: [-928.8, 1108.25]
+  notes: "Near Manifest Reservoir. In the hunters’ warehouse in Mount Kalaga National Park, check the desk by the computers."
 - id: card-americas-hero-flamer-blue
   name: "Flamer - Blue"
   pos: [-2018.87, 1807.33]
+  notes: "Near Tequesta Retreat. On the north Catalan Key dock, check the railing by the Dunk can."
 - id: card-americas-hero-burning-desire-red
   name: "Burning Desire - Red"
   pos: [-1734.43, 833.36]
+  notes: "Near South Kelly County. On the roof terrace, look on the floor next to the magazines by the wooden chair."
 - id: card-americas-hero-president-blunt-white
   name: "President Blunt - White"
   pos: [-1715.47, 797.64]
+  notes: "Near South Kelly County. Look next to the bottle on the side windowsill at Cor Blimey!"
 - id: card-americas-hero-right-wings-truck-red
   name: "Right Wing's Truck - Red"
   pos: [-1072.51, 1222.52]
+  notes: "Near North Kelly County. At the Thrillbilly lookout, check the corner post on the highest level."
 - id: card-americas-hero-the-educated-woman-red
   name: "The Educated Woman - Red"
   pos: [-1546.2, 1769.35]
+  notes: "Near Stockyard. Take the ladder in the alley on the right."
 - id: card-americas-hero-great-uncle-sam-blue
   name: "Great Uncle Sam - Blue"
   pos: [-944.85, 1444.76]
+  notes: "Near North Leonard County. Check the workbench in the detached garage opposite the farmhouse."
 - id: card-americas-hero-president-blunt-red
   name: "President Blunt - Red"
   pos: [-1317.95, 890.68]
+  notes: "Near Wild Hog Point. Check the billboard catwalk above I-404 southeast of Port Gellhorn."
 - id: card-americas-hero-right-wings-truck-blue
   name: "Right Wing's Truck - Blue"
   pos: [-1123.38, 1366.43]
+  notes: "Near North Kelly County. At Ambrosia Raceway, check the bottom shelf in the service area beneath the HALT banner."
 - id: card-americas-hero-flamer-red
   name: "Flamer - Red"
   pos: [-799.31, 983.5]
+  notes: "Near South West Lummox County. At Williams Guest House, check the shelf upstairs."
 - id: card-americas-hero-flamer-white
   name: "Flamer - White"
   pos: [-2256.22, 1211.43]
+  notes: "Near North Mariana County. At Paradise RV Park, check the noticeboard beside the communal sink."
 - id: card-americas-hero-burning-desire-blue
   name: "Burning Desire - Blue"
   pos: [-1194.47, 1415.73]
+  notes: "Near North Leonard County. At the gas station, take the staff door right of the till and check the break room at the end."
 - id: card-ed-comics-capsule-light-blue
   name: "Capsule - Light Blue"
   pos: [-1952.94, 1642.62]
+  notes: "Near Elwood Lewis Village. Check the chess table in the space between the buildings."
 - id: card-ed-comics-capsule-pink
   name: "Capsule - Pink"
   pos: [-1238.49, 1356.51]
+  notes: "Near North Kelly County. Look on top of the toilet cistern."
 - id: card-ed-comics-fornicator-orange
   name: "Fornicator - Orange"
   pos: [-1647.26, 1024.35]
+  notes: "Near South Kelly County. At the gas station entrance, look on the gray bin next to the gumball machine."
 - id: card-ed-comics-vaccerine-light-blue
   name: "Vaccerine - Light Blue"
   pos: [-2305.8, 1453.3]
+  notes: "Near South Vice-Dale County. Go behind Ammu-Nation and climb the billboard's support tower."
 - id: card-ed-comics-general-surgeon-orange
   name: "General Surgeon - Orange"
   pos: [-2243.05, 1323.91]
+  notes: "Near South Vice-Dale County. Search the office at the back of the service station."
 - id: card-ed-comics-ratface-gold
   name: "Ratface - Gold"
   pos: [-1746.33, 2025.01]
+  notes: "Near Ocean Beach. Climb the radio tower on the Vice Beach police station roof."
 - id: card-ed-comics-diagnosis-orange
   name: "Diagnosis - Orange"
   pos: [-2501.76, 1417.45]
+  notes: "Near Shoeless Keys. Look inside the bird's nest on the top roof of the Grassrivers Visitor Center."
 - id: card-ed-comics-dr-placebo-pink
   name: "Dr. Placebo - Pink"
   pos: [-1523.53, 1797.95]
+  notes: "Near Decor District. Look on the shelving inside the gas station office."
 - id: card-ed-comics-femi-nemesis-bronze
   name: "Femi-Nemesis - Bronze"
   pos: [-2820.93, 1166.22]
+  notes: "Near Maroon Key. On the rusted tower by Aerostat Road on Maroon Key, look on the platform floor beside the blue chair."
 - id: card-ed-comics-ratface-bronze
   name: "Ratface - Bronze"
   pos: [-1628.21, 1635.89]
+  notes: "Near Rockridge. Inside the abandoned shed, check the wall to the left."
 - id: card-ed-comics-diagnosis-pink
   name: "Diagnosis - Pink"
   pos: [-2195.23, 1521.02]
+  notes: "Near South Vice-Dale County. In southeastern Bluegrass, check the corner of the billboard catwalk above I-97."
 - id: card-ed-comics-side-effect-orange
   name: "Side Effect - Orange"
   pos: [-1659.97, 1618.58]
+  notes: "Near Rockridge. Check the restroom in the staff area."
 - id: card-ed-comics-general-surgeon-pink
   name: "General Surgeon - Pink"
   pos: [-1401.91, 865.56]
+  notes: "Near Wild Hog Point. Search the far-left trailer."
 - id: card-ed-comics-femi-nemesis-gold
   name: "Femi-Nemesis - Gold"
   pos: [-1631.27, 1613.8]
+  notes: "Near Rockridge. Use the ladder on the east wall to reach the roof."
 - id: card-ed-comics-vaccerine-orange
   name: "Vaccerine - Orange"
   pos: [-1785.71, 795.69]
+  notes: "Near South Kelly County. Behind the Elegance salon, check the corner roof of the small yellow building."
 - id: card-ed-comics-general-surgeon-light-blue
   name: "General Surgeon - Light Blue"
   pos: [-1774.38, 1146.0]
+  notes: "Near West Vice-Dale County. Check the corkboard inside the storage room."
 - id: card-ed-comics-mri-light-blue
   name: "MR.I - Light Blue"
   pos: [-1655.84, 1209.44]
+  notes: "Near Buckskin Swamp. Check the barrel halfway along the boardwalk in southern Buckskin Swamp."
 - id: card-ed-comics-right-wing-bronze
   name: "Right Wing - Bronze"
   pos: [-2593.94, 1510.39]
+  notes: "Near Shoeless Keys. Look under the giant cup on the roof of the 247 gas station in northern Key Lento."
 - id: card-ed-comics-side-effect-pink
   name: "Side Effect - Pink"
   pos: [-766.56, 1625.36]
+  notes: "Near East Lummox County. Check the ledge in front of Finn's Diner by the closed Tallaloko station."
 - id: card-ed-comics-vaccerine-pink
   name: "Vaccerine - Pink"
   pos: [-1911.34, 885.96]
+  notes: "Near Bobcat Key. Look inside the shed."
 - id: card-ed-comics-diagnosis-light-blue
   name: "Diagnosis - Light Blue"
   pos: [-1575.41, 1713.6]
+  notes: "Near La Perle. Check the inside of the trailer."
 - id: card-ed-comics-dr-placebo-light-blue
   name: "Dr. Placebo - Light Blue"
   pos: [-1631.86, 1633.48]
+  notes: "Near Rockridge. Use the rear entrance and check the shelf inside."
 - id: card-ed-comics-side-effect-light-blue
   name: "Side Effect - Light Blue"
   pos: [-1247.11, 849.31]
+  notes: "Near Wild Hog Point. Search the trailer's bedroom."
 - id: card-ed-comics-dr-placebo-orange
   name: "Dr. Placebo - Orange"
   pos: [-1822.13, 1184.5]
+  notes: "Near West Vice-Dale County. Check the shelves inside the buildings."
 - id: card-ed-comics-right-wing-silver
   name: "Right Wing - Silver"
   pos: [-2063.44, 1623.38]
+  notes: "Near Peacock Bay. Behind Totemica, look in the wooden crate at the end of the alley."
 - id: card-ed-comics-funny-bones-orange
   name: "Funny Bones - Orange"
   pos: [-1138.96, 874.35]
+  notes: "Near Draper Island. On the Port Gellhorn water tower, look under the chair at the top."
 - id: card-ed-comics-capsule-orange
   name: "Capsule - Orange"
   pos: [-1383.79, 1832.61]
+  notes: "Near Leaf Links. Look in the parking lot for the bucket and shovel."
 - id: card-ed-comics-mri-pink
   name: "MR.I - Pink"
   pos: [-1508.6, 1785.15]
+  notes: "Near Decor District. Climb to the top of the wooden scaffolding."
 - id: card-ed-comics-fornicator-light-blue
   name: "Fornicator - Light Blue"
   pos: [-1703.36, 1244.32]
+  notes: "Near Leonida. At King Gator Adventure Golf, check the barrel inside the tower at the center."
 - id: card-ed-comics-fornicator-pink
   name: "Fornicator - Pink"
   pos: [-1487.98, 712.29]
+  notes: "Near Wild Hog Point. Check the sand by the sofa on the shore off Pitchpole Rd in Gellhorn."
 - id: card-ed-comics-ratface-silver
   name: "Ratface - Silver"
   pos: [-2311.71, 1429.45]
+  notes: "Near South Vice-Dale County. Check beside the chair on the roof between Sara's Unisex Salon and Layin' Ink."
 - id: card-ed-comics-femi-nemesis-silver
   name: "Femi-Nemesis - Silver"
   pos: [-1901.18, 1584.16]
+  notes: "Near Salton. In the green-and-white trailer on SW 19th Street, check the washing machine."
 - id: card-ed-comics-mri-orange
   name: "MR.I - Orange"
   pos: [-1737.76, 1719.79]
+  notes: "Near Downtown. On the Snakepit roof, look on the ledge behind the chair."
 - id: card-ed-comics-right-wing-gold
   name: "Right Wing - Gold"
   pos: [-1889.12, 1562.17]
+  notes: "Near Salton. On the ground floor of Park Apartments, look on the table by the door behind the bench with the teddy bear."
 - id: card-ed-comics-funny-bones-pink
   name: "Funny Bones - Pink"
   pos: [-2310.31, 1391.51]
+  notes: "Near South Vice-Dale County. Search the floor of the shop's restroom."
 - id: card-ed-comics-funny-bones-light-blue
   name: "Funny Bones - Light Blue"
   pos: [-1745.56, 1411.91]
+  notes: "Near Balsero. Open the bottom kitchen drawer in the white mobile home off NW 24th Pl in Balsero."

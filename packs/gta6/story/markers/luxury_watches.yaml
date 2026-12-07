@@ -5,117 +5,156 @@
 - id: watch-crowex-octane-orca
   name: "Crowex Octane 'Orca' - Kingpin Bowling"
   pos: [-1335.9, 869.13]
+  notes: "Near Wild Hog Point. Check the corner table in the back room beside the lanes."
 - id: watch-crowex-octane-midas
   name: "Crowex Octane 'Midas' - Leonida Carrier Warehouse"
   pos: [-1705.13, 1466.87]
+  notes: "Near Balsero. Look on the table behind the safe room."
 - id: watch-b-g-ark-royal-ashore-01
   name: "B&G Ark Royal Ashore - Saber Shipping Facility"
   pos: [-1718.76, 1577.28]
+  notes: "Near Rockridge. Check the table by the stairs, near the board with the safe codes."
 - id: watch-crowex-ambassador
   name: "Crowex Ambassador - Casa Guardia"
   pos: [-1748.31, 1640.26]
+  notes: "Near Little Cuba. Look on the workbench in the room with the ladder."
 - id: watch-b-g-ark-royal-quantum
   name: "B&G Ark Royal Quantum - Watson Bay Safehouse"
   pos: [-2237.46, 1133.77]
+  notes: "Near North Mariana County. Check the desk with the monitors upstairs."
 - id: watch-crowex-octane-elite
   name: "Crowex Octane Elite - Palmer Fishing Warehouse"
   pos: [-2264.79, 1014.66]
+  notes: "Near Bobcat Key. Go upstairs in the northern warehouse building."
 - id: watch-novak-laurent-argonaut
   name: "Novak Laurent Argonaut - Kamar Devon Community Center"
   pos: [-2096.51, 1558.17]
+  notes: "Near Southside. Check the table by the monitor in the south room."
 - id: watch-b-g-ark-royal-ashore-02
   name: "B&G Ark Royal Ashore - Southside Trap House"
   pos: [-2124.09, 1555.0]
+  notes: "Near Southside."
 - id: watch-crowex-ambassador-breakfast
   name: "Crowex Ambassador 'Breakfast' - Marbelle Hotel"
   pos: [-1710.17, 1712.29]
+  notes: "Near Crosstown. The watch is in the ground-floor safe. Look for the code on the roof."
 - id: watch-b-g-ark-royal-ashore-03
   name: "B&G Ark Royal Ashore - Capri Sound"
   pos: [-1855.2, 578.56]
+  notes: "Near Belpoint. Look inside the safe."
 - id: watch-novak-01
   name: "Novak - Rockridge"
   pos: [-1695.11, 1651.46]
+  notes: "Near Rockridge. Check the safe in the room to your right."
 - id: watch-novak-02
   name: "Novak - Little Cuba"
   pos: [-1812.96, 1629.34]
+  notes: "Near Little Cuba. Look inside the safe."
 - id: watch-ark-royal-ashore-chrono-navy
   name: "B&G Ark Royal Ashore Chronograph - Navy"
   pos: [-1843.18, 828.15]
+  notes: "Near South Kelly County. In the villa on Ravella Drive, check the table by the upstairs bedroom window."
 - id: watch-ark-royal-ashore-commodore
   name: "B&G Ark Royal Ashore Commodore - Battleship"
   pos: [-1925.23, 1462.9]
+  notes: "Near VCIA. Before airport security, go into the staff room behind Lost & Found and check the tables."
 - id: watch-ark-royal-quantum-navy
   name: "B&G Ark Royal Quantum - Navy"
   pos: [-1454.95, 1936.35]
+  notes: "Near Leaf Links. Check the cabinet in the garage of the Delamore Drive mansion, beside the parked car."
 - id: watch-ark-royal-ashore-titanic
   name: "B&G Ark Royal Ashore Titanic - Black Rose"
   pos: [-1290.45, 1805.29]
+  notes: "Near Leaf Links. Inside the white villa on Mamey Circle, check the dresser opposite the bed."
 - id: watch-ark-royal-ashore-croc-o-dial
   name: "B&G Ark Royal Ashore Croc-O-Dial - Seafoam"
   pos: [-1764.83, 724.38]
+  notes: "Near Belpoint. Check the bedside table in the upstairs bedroom of the waterfront villa on Coconut Cove Court."
 - id: watch-ark-royal-ashore-chrono-rose
   name: "B&G Ark Royal Ashore Chronograph - Rose"
   pos: [-1637.79, 1903.0]
+  notes: "Near Rialto Islands. Look on the table by the window in the upstairs bedroom on Neptune Circle."
 - id: watch-ark-royal-ashore-charlie
   name: "B&G Ark Royal Ashore Charlie - Ocean Fog"
   pos: [-2049.11, 2088.09]
+  notes: "Near Dalton Island. Search the small beach camp on Dalton Island near the soccer ball and beach bag."
 - id: watch-ark-royal-quantum-red-ambrosia
   name: "B&G Ark Royal Quantum - Red - Ambrosia"
   pos: [-1204.13, 1426.0]
+  notes: "Near North Leonard County. Check the safe while the resident is playing in VR. The pin marks the encounter."
 - id: watch-crowex-submerge-domestobot
   name: "Crowex Submerge - Yellow Gold & Green"
   pos: [-1757.36, 1550.02]
+  notes: "Near Salton. Enter the machine shop beneath the highway and give Domestobot the middle finger to open its compartment."
 - id: watch-crowex-ambassador-sprunk
   name: "Crowex Ambassador Sprunk - Platinum"
   pos: [-778.15, 1524.8]
+  notes: "Near East Lummox County. Check the bedside table upstairs at Forest Fern Cabin, by Lake Tallaloko."
 - id: watch-crowex-submerge-ratface
   name: "Crowex Submerge Ratface - Steel & Black"
   pos: [-1790.87, 2019.65]
+  notes: "Near Ocean Beach. Take the west elevator at Luxx Artemis Heights to the penthouse, then look between the bags by the terrace couch."
 - id: watch-crowex-octane-kaleidoscope
   name: "Crowex Octane Kaleidoscope - Sapphires & Gold"
   pos: [-1599.51, 1924.93]
+  notes: "Near Rialto Islands. Look on the round table by the red chair in the upstairs bedroom of the Casanova Island mansion."
 - id: watch-crowex-ambassador-rose-gold
   name: "Crowex Ambassador - Rose Gold"
   pos: [-1854.61, 1842.44]
+  notes: "Near Port Vice City. At Port Vice City Terminal E, check the shelves in the baggage storage room."
 - id: watch-crowex-ambassador-diamonds-gold
   name: "Crowex Ambassador - Diamonds & Gold"
   pos: [-1599.91, 1869.4]
+  notes: "Near Rialto Islands. In the waterfront villa on Neptune Circle, look on the TV stand in the upstairs bedroom."
 - id: watch-crowex-octane-plutus
   name: "Crowex Octane Plutus - Platinum"
   pos: [-1892.46, 1565.95]
+  notes: "Near Salton. Go to the top floor of Park Apartments and check the vanity in the bedroom."
 - id: watch-crowex-ambassador-diamonds-platinum
   name: "Crowex Ambassador - Diamonds & Platinum"
   pos: [-1742.28, 713.97]
+  notes: "Near Belpoint. Look on the TV stand in the upstairs bedroom of the villa at the end of Coconut Cove Court."
 - id: watch-novak-laurent-argonaut-steel
   name: "Novak Laurent Argonaut - Steel"
   pos: [-1740.31, 766.33]
+  notes: "Near Belpoint. In the pale yellow house on Clovis Way, look on the master bed near the shopping bags."
 - id: watch-novak-laurent-alcazar
   name: "Novak Laurent Alcazar - Steel & Opaline Salmon"
   pos: [-2591.53, 1533.18]
+  notes: "Near Shoeless Keys. Use the outside stairs of the Dolphin Drive party house. Check the first bedroom on the left, near the Pêche magazine."
 - id: watch-novak-laurent-argonaut-haute-fantaisie
   name: "Novak Laurent Argonaut - Haute Fantaisie"
   pos: [-2217.12, 1741.27]
+  notes: "Near Catalan Key. Check the couch on the mansion’s upper balcony overlooking the pool."
 - id: watch-novak-laurent-haute-grandeur-green
   name: "Novak Laurent Haute Grandeur - Platinum & Lacquered Green"
   pos: [-1833.92, 2040.34]
+  notes: "Near Ocean Beach. At Condatis, look on the L-shaped couch on the west rooftop terrace."
 - id: watch-novak-laurent-haute-grandeur-blue
   name: "Novak Laurent Haute Grandeur - Platinum & Lacquered Blue"
   pos: [-760.68, 1672.02]
+  notes: "Near East Lummox County. At Millport docks, cut open the yellow container at the top of the stack. Use a telehandler to get up there."
 - id: watch-novak-laurent-haute-grandeur-gene
   name: "Novak Laurent Haute Grandeur - Platinum & Lacquered Red"
   pos: [-1929.93, 1645.77]
+  notes: "Near Elwood Lewis Village. Give Gene a ride home during his random encounter and cover for him when his wife answers the door."
 - id: watch-ark-royal-quantum-red-key-lento
   name: "B&G Ark Royal Quantum - Red - Key Lento"
   pos: [-2606.07, 1522.18]
+  notes: "Near Shoeless Keys. Check the safe while the resident is playing in VR. The pin marks the encounter."
 - id: watch-ark-royal-quantum-red-capri-west
   name: "B&G Ark Royal Quantum - Red - West Capri"
   pos: [-1803.8, 815.54]
+  notes: "Near South Kelly County. Check the safe while the resident is playing in VR. The pin marks the encounter."
 - id: watch-ark-royal-quantum-red-capri
   name: "B&G Ark Royal Quantum - Red - Capri"
   pos: [-1797.14, 831.75]
+  notes: "Near South Kelly County. Check the safe while the resident is playing in VR. The pin marks the encounter."
 - id: watch-ark-royal-ashore-silver-beach
   name: "B&G Ark Royal Ashore - Silver"
   pos: [-1601.55, 2117.45]
+  notes: "Near Washington Beach. As Jason, visit the beach alone in the morning and follow the barking dog."
 - id: watch-crowex-octane-bobby-ambrose
   name: "Crowex Octane Bobby Ambrose"
   pos: [-1781.1, 800.15]
+  notes: "Near South Kelly County. In Dubious Provenance, give Halifax the statue at the Capri antique shop to receive the watch."

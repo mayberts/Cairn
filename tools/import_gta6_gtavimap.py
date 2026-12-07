@@ -55,6 +55,15 @@ class Data:
     def name(self, key: str) -> str:
         return self.en.get(f"base.{key}.name", "").strip()
 
+    def hint(self, key: str) -> str:
+        """Where exactly to look ("Check the end of the west bench at Courthouse station."),
+        when the data has it. Wiki-style [[links]] become plain text, and a "see this [[link]]"
+        sentence goes, since the page it points at isn't here."""
+        text = self.en.get(f"base.{key}.hint", "")
+        text = re.sub(r"[^.]*\bsee this \[\[[^]]*\]\][^.]*\.?", "", text)  # points at a page we don't have
+        text = re.sub(r"\[\[(?:[^]|]*\|)?([^]]*)\]\]", r"\1", text)
+        return " ".join(text.split())
+
     def area(self, m: dict) -> str:
         return min(self.areas, key=lambda a: math.hypot(a[0] - m["x"], a[1] - m["y"]))[2]
 
@@ -92,7 +101,7 @@ def entries(d: Data, file: str, key: str, label: str | None = None, expected: in
         desc = d.en.get(f"base.{m['key']}.desc", "").strip()
         if "native content data" in desc:  # the site's own caveat, not a description of the place
             desc = ""
-        text = " ".join(t for t in (desc, f"Near {d.area(m)}.", notes) if t)
+        text = " ".join(t for t in (desc, f"Near {d.area(m)}.", d.hint(m["key"]), notes) if t)
         out.append({"id": i, "name": name, "notes": text, "_area": d.area(m), "_pos": pin(m)})
     names = [e["name"] for e in out]
     for e in out:  # two entries with one name (the data has a few): tell them apart by area
@@ -112,7 +121,7 @@ def trash_art(d: Data) -> list[dict]:
         k = kind.group(1).replace("_", " ")
         counts[k] = counts.get(k, 0) + 1
         out.append({"id": item_id(m["key"]), "name": f"{k.capitalize()} {int(kind.group(2))}",
-                    "notes": f"Near {d.area(m)}.", "_pos": pin(m)})
+                    "notes": " ".join(t for t in (f"Near {d.area(m)}.", d.hint(m["key"])) if t), "_pos": pin(m)})
     if len(out) != 112:
         raise SystemExit(f"Geographies of Trash: expected 112, got {len(out)}")
     return out
@@ -132,13 +141,15 @@ def write(packs: Path, stem: str, name: str, group: str, order: int, sections: l
     mode = packs / "gta6" / "story"
     (mode / "checklists").mkdir(parents=True, exist_ok=True)
     (mode / "markers").mkdir(parents=True, exist_ok=True)
-    pins = [{"id": it["id"], "name": it["name"], "pos": it.pop("_pos")} for sec in sections for it in sec["items"]]
+    pins = [{"id": it["id"], "name": it["name"], "pos": it.pop("_pos"), "notes": it["notes"]}
+            for sec in sections for it in sec["items"]]
     body = {"name": name, "group": group, "order": order, "markers": category_id(stem), "sections": sections}
     path = mode / "checklists" / f"{stem}.yaml"
     path.write_text(HEADER + yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=120))
     (mode / "markers" / f"{category_id(stem)}.yaml").write_text(
         HEADER + "# Positions: in-game metres onto the GTA Wiki's overview image (see the importer).\n" +
-        "".join(f"- id: {p['id']}\n  name: {json.dumps(p['name'], ensure_ascii=False)}\n  pos: {p['pos']}\n" for p in pins))
+        "".join(f"- id: {p['id']}\n  name: {json.dumps(p['name'], ensure_ascii=False)}\n  pos: {p['pos']}\n"
+                f"  notes: {json.dumps(p['notes'], ensure_ascii=False)}\n" for p in pins))
     print(f"wrote {path}: {sum(len(s['items']) for s in sections)} entries and pins")
 
 

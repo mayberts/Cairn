@@ -11,91 +11,91 @@ sections:
   items:
   - id: waink-sahara-arena
     name: Sahara Arena
-    notes: Near Downtown.
+    notes: Near Downtown. Scan the sign above the front of Sahara Arena.
   - id: waink-downtown-periscope
     name: Downtown Periscope
-    notes: Near Downtown.
+    notes: Near Downtown. Scan the top of the lookout from ground level in the park on Catalan Blvd.
   - id: waink-dock-ring
     name: Dock Ring
-    notes: Near Waxman Island.
+    notes: Near Waxman Island. Look for the Ferris wheel at the end of the waterfront dock.
   - id: waink-iaas-friends-of-freedom
     name: IAA's Friends of Freedom
     notes: Near Downtown.
   - id: waink-kalaga-lookout
     name: Kalaga Lookout
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. At the mountain ruins, scan the painted rock under the ledge.
   - id: waink-bonanza-giant
     name: Bonanza Giant
-    notes: Near Saint Attaway Islands.
+    notes: Near Saint Attaway Islands. Look for the wooden statue on the wooded hill south of Bonanza.
   - id: waink-lawton-co-paper-mill
     name: Lawton Co. Paper Mill
-    notes: Near Kalaga Reservoir.
+    notes: Near Kalaga Reservoir. Look for the paper mill ruins beside the river southwest of Moreau.
   - id: waink-grayson-assembly
     name: Grayson Assembly
     notes: Near South West Lummox County.
   - id: waink-grayson-cairns
     name: Grayson Cairns
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. Look for the pile of stones on the hill between the four roads.
   - id: waink-outlaws-cabin
     name: Outlaw's Cabin
     notes: Near Saint Attaway Islands.
   - id: waink-hoffman-observatory
     name: Hoffman Observatory
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. Look for the old observatory off the dirt road in western North Kelly County.
   - id: waink-farmer-scrumpys-apple-orchard
     name: Farmer Scrumpy's Apple Orchard
     notes: Near South West Lummox County.
   - id: waink-howe-dairy-farms-big-udder
     name: Howe Dairy Farm's Big Udder
-    notes: Near North Kelly County.
+    notes: Near North Kelly County. Scan the spotted silo on Howe Dairy Farm off CR 62.
   - id: waink-tuckers-citrus-farms-water-tower
     name: Tucker's Citrus Farms Water Tower
-    notes: Near Buckskin Swamp.
+    notes: Near Buckskin Swamp. Scan the water tower from the ground at Tucker's Citrus Farms.
   - id: waink-wild-hog-point-radar-base
     name: Wild Hog Point Radar Base
-    notes: Near Wild Hog Point.
+    notes: Near Wild Hog Point. Scan the dome at the top of the radar tower near Wild Hog Point airport.
   - id: waink-sky-ride
     name: Sky Ride
-    notes: Near Buckskin Swamp.
+    notes: Near Buckskin Swamp. Scan the top of the Sky Ride in the park by the Emerald River.
   - id: waink-vice-city-sign
     name: Vice City Sign
-    notes: Near West Vice-Dale County.
+    notes: Near West Vice-Dale County. Look for the large Vice City sign at the airport.
   - id: waink-pelican-valley-observation-tower
     name: Pelican Valley Observation Tower
-    notes: Near North Mariana County.
+    notes: Near North Mariana County. Take the walkway off Sweetbay Road and scan the tower from above.
   - id: waink-tallaloko-amphitheater
     name: Tallaloko Amphitheater
-    notes: Near Kalaga Reservoir.
+    notes: Near Kalaga Reservoir. At the amphitheater ruins, find the central building with the bell.
   - id: waink-unidentified-building
     name: Unidentified Building
-    notes: Near Little Hardin Island.
+    notes: Near Little Hardin Island. On the southern Little Hardin island, find the tunnel door.
   - id: waink-st-lucia-lighthouse
     name: St. Lucia Lighthouse
     notes: Near Little Hardin Island.
   - id: waink-fleeca-field
     name: Fleeca Field
-    notes: Near Rockridge.
+    notes: Near Rockridge. Find the baseball stadium in Rockridge.
   - id: waink-riquezas-keys-radome
     name: Riquezas Keys Radome
-    notes: Near Riquezas Keys.
+    notes: Near Riquezas Keys. Find the radar dome at the facility on the south edge of Riquezas Keys.
   - id: waink-badger-r-d-tower
     name: Badger R&D Tower
-    notes: Near Key Lento.
+    notes: Near Key Lento. Find the concrete tower west of central Key Lento.
   - id: waink-bobcat-key-experimental-home
     name: Bobcat Key Experimental Home
     notes: Near Bobcat Key.
   - id: waink-belpoint-lighthouse
     name: Belpoint Lighthouse
-    notes: Near Belpoint.
+    notes: Near Belpoint. Find the metal lighthouse at the southern point of Belpoint.
   - id: waink-thicc-herbie
     name: Thicc Herbie
-    notes: Near Maroon Key.
+    notes: Near Maroon Key. Scan the blimp from the lot by Sunbelt Hwy on Abismo Key.
   - id: waink-gellhorn-fun-fair
     name: Gellhorn Fun Fair
-    notes: Near Wild Hog Point.
+    notes: Near Wild Hog Point. Aim for the center of the Ferris wheel at the abandoned Gellhorn fair.
   - id: waink-old-goliath
     name: Old Goliath
-    notes: Near North Kelly County.
+    notes: Near North Kelly County. Find the tall tree at Magnolia Road and Sycamore Avenue.
   - id: waink-aqua-stadium
     name: Aqua Stadium
     notes: Near Gloriana Key.
@@ -107,145 +107,145 @@ sections:
   items:
   - id: waink-c0-b8-fairing
     name: C0-B8 Fairing
-    notes: Near Featherstone Islands.
+    notes: Near Featherstone Islands. Search the west coast of the large eastern island in Featherstone.
   - id: waink-wreck-of-the-meerwunder
     name: Wreck of the Meerwunder
     notes: Scan the stranded cargo ship north of Grayson. Near Featherstone Islands.
   - id: waink-c0-b8-debris
     name: C0-B8 Debris
-    notes: Near Featherstone Islands.
+    notes: Near Featherstone Islands. Look for the buried debris in the middle of a small Featherstone island.
   - id: waink-pet-cemetery
     name: Pet Cemetery
     notes: Near South West Lummox County.
   - id: waink-c0-b8-engine
     name: C0-B8 Engine
-    notes: Near Featherstone Islands.
+    notes: Near Featherstone Islands. Search the mountains by the MacAlister Gold Mine for the buried engine.
   - id: waink-fairy-lane
     name: Fairy Lane
-    notes: Near South West Lummox County.
+    notes: Near South West Lummox County. Look between the two arches for the red fairy house.
   - id: waink-fossilized-prints
     name: Fossilized Prints
-    notes: Near Featherstone Islands.
+    notes: Near Featherstone Islands. Look for the prints in the rock under the bridge southwest of Moreau.
   - id: waink-imperial-spanish-ruins
     name: Imperial Spanish Ruins
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. Enter the base of the ruined tower and point the scanner up.
   - id: waink-lovers-lookout
     name: Lovers Lookout
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. Find the wooden arch on the cliff southwest of Mount Kalaga National Park.
   - id: waink-big-entrance
     name: Big Entrance
-    notes: Near Dalton Island.
+    notes: Near Dalton Island. Scan the plaque at the base of Big Entrance on Dalton Island.
   - id: waink-anti-sugar-residence
     name: Anti Sugar Residence
-    notes: Near North Kelly County.
+    notes: Near North Kelly County. Look for the lone house in the construction site west of Ambrosia.
   - id: waink-dino-golf
     name: Dino Golf
-    notes: Near North Kelly County.
+    notes: Near North Kelly County. Scan the Dino Adventure Golf sign in southern Frogswater.
   - id: waink-hovercraft-crash
     name: Hovercraft Crash
-    notes: Near Crude Islands.
+    notes: Near Crude Islands. Look for the wreck at the north end of the southern Sandbars island.
   - id: waink-selkie-hole
     name: Selkie Hole
-    notes: Near Buckskin Swamp.
+    notes: Near Buckskin Swamp. At Selkie Hole, scan the light from the dock.
   - id: waink-deserted-home
     name: Deserted Home
-    notes: Near Buckskin Swamp.
+    notes: Near Buckskin Swamp. Find the house covered in leaves near the swamp southwest of Emerald Springs.
   - id: waink-vibrant-pond
     name: Vibrant Pond
-    notes: Near Shoeless Keys.
+    notes: Near Shoeless Keys. Scan the warning sign by the lake on the southern island of Gullet Marsh.
   - id: waink-camp-moonflower
     name: Camp Moonflower
-    notes: Near Buckskin Swamp.
+    notes: Near Buckskin Swamp. Scan the Camp Moonflower sign along Emerald Springs Drive.
   - id: waink-intriguing-substance
     name: Intriguing Substance
-    notes: Near East Lummox County.
+    notes: Near East Lummox County. Look for the green ooze on the wall below the sewer steps.
   - id: waink-promotional-sand-vehicles
     name: Promotional Sand Vehicles
     notes: Near Ocean Beach.
   - id: waink-goose-key-carcass
     name: Goose Key Carcass
-    notes: Near Mile Zero Air Station.
+    notes: Near Mile Zero Air Station. Look for the carcass on the north shore of Mile Zero Air Station.
   - id: waink-christmas-house
     name: Christmas House
-    notes: Near Key Lento.
+    notes: Near Key Lento. Look for the Christmas lights in the center of Key Lento.
   - id: waink-plunge-masters-deep-sea-chalet
     name: Plunge Masters Deep Sea Chalet
-    notes: Near Artist Village.
+    notes: Near Artist Village. Scan the mural on the side of the Plunge-Masters dive center.
   - id: waink-dead-sharks
     name: Dead Sharks
     notes: Near Shoeless Keys.
   - id: waink-noflusher-homestead
     name: NoFlusher Homestead
-    notes: Near Shoeless Keys.
+    notes: Near Shoeless Keys. Scan the main house on the Y-shaped island in Wetman Bay.
   - id: waink-wetman-bay-carcass
     name: Wetman Bay Carcass
-    notes: Near Shoeless Keys.
+    notes: Near Shoeless Keys. Check the south shore of the central island in Wetman Bay.
   - id: waink-desert-island-piano
     name: Desert Island Piano
-    notes: Near Shoeless Keys.
+    notes: Near Shoeless Keys. Look for the piano in the middle of a small island west of the Shoeless Keys.
   - id: waink-derelict-spy-vessel
     name: Derelict Spy Vessel
     notes: Near Permit Keys.
   - id: waink-beach-party-site
     name: Beach Party Site
-    notes: Near Permit Keys.
+    notes: Near Permit Keys. Find the wooden platform on the beach by the dock, on the east side of the middle island.
   - id: waink-abismo-key-carcass
     name: Abismo Key Carcass
-    notes: Near Abismo Key.
+    notes: Near Abismo Key. Look for the carcass along the south shore of Abismo Key.
   - id: waink-fingerpost
     name: Fingerpost
-    notes: Near Permit Keys.
+    notes: Near Permit Keys. Find the sign at the center of the large middle island of the Permit Keys.
   - id: waink-spaceship-house
     name: Spaceship House
-    notes: Near North Kelly County.
+    notes: Near North Kelly County. Check the roof where Maple Lane meets Cedar Street.
   - id: waink-halloween-house
     name: Halloween House
     notes: Scan the decorated house in Capri. Near South Kelly County.
   - id: waink-belville-topiary
     name: Belville Topiary
-    notes: Near South Leonard County.
+    notes: Near South Leonard County. On Harmony Drive, look behind the white house for the snake-shaped hedge.
   - id: waink-unidentified-animal-pen-uap
     name: Unidentified Animal Pen (UAP)
-    notes: Near North Mariana County.
+    notes: Near North Mariana County. On Kingston Road, look behind the light blue house for the barn shaped like a UFO.
   - id: waink-mermaid-display
     name: Mermaid Display
-    notes: Near Gloriana Key.
+    notes: Near Gloriana Key. At the Oceanarium loading docks, check the tank in the back of the warehouse.
 - id: sculptures
   name: Sculptures
   items:
   - id: waink-mother-rushwood
     name: Mother Rushwood
-    notes: Near East Lummox County.
+    notes: Near East Lummox County. Look for the wooden statue by the freight yard on Tallaloko Lake Road.
   - id: waink-leonida-snow
     name: Leonida Snow
-    notes: Near Downtown.
+    notes: Near Downtown. Scan the sculpture in the park at Mariner's Hwy and Catalan Blvd.
   - id: waink-pixel-fountain
     name: Pixel Fountain
-    notes: Near Elwood Lewis Village.
+    notes: Near Elwood Lewis Village. Look for the cube fountain at Catalan Blvd and South Vice Ave.
   - id: waink-colossus
     name: Colossus
-    notes: Near Peacock Bay.
+    notes: Near Peacock Bay. Find the bronze sculpture at Marina Vista Circle and South Vice Avenue.
   - id: waink-chariot-to-valhalla
     name: Chariot to Valhalla
-    notes: Near South West Lummox County.
+    notes: Near South West Lummox County. Find the memorial sculpture beside Rockledge Road.
   - id: waink-junkyard-t-rex
     name: Junkyard T-Rex
-    notes: Near Kalaga Reservoir.
+    notes: Near Kalaga Reservoir. Take the side road off Sassafrass Road to find the hubcap dinosaur.
   - id: waink-thrillbilly-mascot
     name: Thrillbilly Mascot
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. Look for the tire figure beside the Thrillbilly track.
   - id: waink-monument-of-leonidan-supremacy
     name: Monument of Leonidan Supremacy
-    notes: Near South West Lummox County.
+    notes: Near South West Lummox County. Find the globe monument surrounded by horses along SR-73.
   - id: waink-monument-of-leonida
     name: Monument Of Leonida
-    notes: Near Wild Hog Point.
+    notes: Near Wild Hog Point. Find the pillar at the cliff edge in the woods north of Gellhorn.
   - id: waink-buckskin-swamp-totem
     name: Buckskin Swamp Totem
-    notes: Near Buckskin Swamp.
+    notes: Near Buckskin Swamp. Find the totem with a plaque in Buckskin Swamp.
   - id: waink-gimme-all-your-oil
     name: Gimme All Your Oil
-    notes: Near Decor District.
+    notes: Near Decor District. Look for the giant gun aimed at a ground mural in the Decor District.
   - id: waink-catalan-blvd-garden
     name: Catalan Blvd Garden
     notes: Near Bayside.
@@ -254,34 +254,34 @@ sections:
     notes: Near Crosstown.
   - id: waink-princess-robot-bubblegum-statue
     name: Princess Robot Bubblegum Statue
-    notes: Near Washington Beach.
+    notes: Near Washington Beach. Look for the three statues by the Y Hotel parking lot.
   - id: waink-vice-museum-of-art-sculpture
     name: Vice Museum of Art Sculpture
-    notes: Near Washington Beach.
+    notes: Near Washington Beach. Look for the emoji sculpture outside the Vice Museum of Art.
   - id: waink-neptune-rises
     name: Neptune Rises
-    notes: Near Washington Beach.
+    notes: Near Washington Beach. Look for Neptune under the Flamingo Parkway bridge.
   - id: waink-large-lure
     name: Large Lure
-    notes: Near Ocean Beach.
+    notes: Near Ocean Beach. Find the oversized lure in the park at the south tip of Ocean Beach.
   - id: waink-fatal-incursion-plaque
     name: Fatal Incursion Plaque
-    notes: Near Artist Village.
+    notes: Near Artist Village. Scan the statues by the plaques on the south shore of Key Lento.
   - id: waink-the-wonder-whale
     name: The Wonder Whale
-    notes: Near Artist Village.
+    notes: Near Artist Village. Look for the whale statue near Lemon Street and Sunbelt Highway.
   - id: waink-triangler-sculpture
     name: TriAngler Sculpture
     notes: Near Corsair Key.
   - id: waink-grassrivers-visitor-center-statue
     name: Grassrivers Visitor Center Statue
-    notes: Near Shoeless Keys.
+    notes: Near Shoeless Keys. Find the statue on Old Fort Road opposite the visitor center.
   - id: waink-the-grand-turkey-of-capri
     name: The Grand Turkey of Capri
-    notes: Near South Kelly County.
+    notes: Near South Kelly County. Find the turkey statue in Capri's waterfront park.
   - id: waink-blanco-memorial
     name: Blanco Memorial
-    notes: Near Rialto Islands.
+    notes: Near Rialto Islands. Scan the monument in the center of Salton Memorial Island.
 - id: no-flusher
   name: No Flusher tags (Vice Beach)
   items:
@@ -308,7 +308,7 @@ sections:
     notes: Near Ocean Beach.
   - id: waink-no-flusher-tag-ocean-beach-4
     name: No Flusher Tag - Ocean Beach 4
-    notes: Near Ocean Beach.
+    notes: Near Ocean Beach. On Grape St., check the ground by the parking spaces in front of the jeweler.
   - id: waink-no-flusher-tag-ocean-beach-2
     name: No Flusher Tag - Ocean Beach 2
     notes: Near Ocean Beach.

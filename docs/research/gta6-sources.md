@@ -29,6 +29,14 @@ entry is ticked by hand.
   - diving: underwater discoveries (33) and Kenton's treasures (7);
   - odds and ends: book swaps (7), 1010 murals (5), playlist flyers (7) and meditations (11);
   - stunts: stunt jumps (130), base jumps (25), Knife Flights (40) and Under the Bridges (202).
+- **Notes.** Each entry and its pin say the nearest area (the closest district in `regions.json`).
+  749 also say where exactly to look, from the `base.<key>.hint` strings in `locales/en.json`:
+  every collectible card, 38 watches, 97 Geographies of Trash pieces, 75 WAiNK scans, 20
+  magazines, all 30 odds and ends and Kenton's treasures. Doubloons, flamingos and the stunt
+  lists have no hints. Wiki-style `[[links]]` become plain text, and a "see this [[link]]"
+  sentence is dropped. The `marker_desc` lines for flamingos, Knife Flights and Under the
+  Bridges are the categories' descriptions in `mode.yaml`. A few hints name a chapter or a
+  mission, saying when the item can be reached; no hint names an ending or reveals a story.
 - **Ids and names.**
   - Entry ids are the data's own keys, so a later import with map pins can tie each pin to its
     entry.

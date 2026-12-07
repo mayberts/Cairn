@@ -11,94 +11,102 @@ sections:
   items:
   - id: book-swap-01
     name: Book swap 1
-    notes: Near Southside.
+    notes: Near Southside. Look outside the red house at SW 3rd Ave and SW 12th Ave.
   - id: book-swap-02
     name: Book swap 2
-    notes: Near Rialto Islands.
+    notes: Near Rialto Islands. Find the lighthouse bookcase at Rialto Cswy and Neptune Cir.
   - id: book-swap-03
     name: Book swap 3
-    notes: Near North Leonard County.
+    notes: Near North Leonard County. On Reservoir St, find the boat-shaped bookcase between two trees.
   - id: book-swap-04
     name: Book swap 4
-    notes: Near South Kelly County.
+    notes: Near South Kelly County. Check the coffin-shaped bookcase outside the Halloween House in Capri.
   - id: book-swap-05
     name: Book swap 5
-    notes: Near Bobcat Key.
+    notes: Near Bobcat Key. At Longship Dr and Beaumont Ave, check outside the white house with a flag.
   - id: book-swap-06
     name: Book swap 6
-    notes: Near Leaf Links.
+    notes: Near Leaf Links. Find the mushroom-shaped bookcase in front of the cream house on Mamey Cir.
   - id: book-swap-07
     name: Book swap 7
-    notes: Near Shoeless Keys.
+    notes: Near Shoeless Keys. Look for the turtle-shaped bookcase by the roadside in front of the house.
 - id: murals
   name: 1010 murals (photograph them)
   items:
   - id: mural-1010-01
     name: 1010 mural 1
-    notes: Near Rockridge.
+    notes: Near Rockridge. From the Parlor Apartments roof, photograph the colorful roof across the street.
   - id: mural-1010-02
     name: 1010 mural 2
-    notes: Near Downtown.
+    notes: Near Downtown. From the corner of the New Quay Plaza roof, photograph the painted building below.
   - id: mural-1010-03
     name: 1010 mural 3
-    notes: Near Abajo Village.
+    notes: Near Abajo Village. At the Piker Financial Center, climb the radio tower and photograph the painted roof below.
   - id: mural-1010-04
     name: 1010 mural 4
-    notes: Near Washington Beach.
+    notes: Near Washington Beach. From the sidewalk on Barlow Street, photograph the wall of the parking garage.
   - id: mural-1010-05
     name: 1010 mural 5
-    notes: Near Crosstown.
+    notes: Near Crosstown. On NE 2nd Avenue, use the sidewalk marker to photograph the station as the painted train arrives.
 - id: playlists
   name: Unique playlists (flyers and posters)
   items:
   - id: playlist-01
     name: Playlist flyer 1
-    notes: Near Little Cuba.
+    notes: Near Little Cuba. Past The Vault reception, look on the wall at the top of the stairs.
   - id: playlist-02
     name: Playlist flyer 2
-    notes: Near Crosstown.
+    notes: Near Crosstown. At The Vault, check the entrance hall wall across from reception.
   - id: playlist-03
     name: Playlist flyer 3
-    notes: Near Crosstown.
+    notes: Near Crosstown. At The Vault, look on the wall of the left hallway behind the DJ booth.
   - id: playlist-04
     name: Playlist flyer 4
-    notes: Near Crosstown.
+    notes: Near Crosstown. Go upstairs at Jack of Hearts and check the instrument case in the studio.
   - id: playlist-05
     name: Playlist flyer 5
-    notes: Near La Perle.
+    notes: Near La Perle. Check the Drip Drops counter at Jule Shopping Center.
   - id: playlist-06
     name: Playlist flyer 6
-    notes: Near La Perle.
+    notes: Near La Perle. Check the table at the entrance to Twa Ponya Tattoo.
   - id: playlist-07
     name: Playlist flyer 7
-    notes: Near La Perle.
+    notes: Near La Perle. At Aunt Zola's Soul Food, check the bulletin board by the entrance.
 - id: meditations
   name: Meditations
   items:
   - id: meditation-swamp
     name: Swamp Meditation
-    notes: Meditate at this spot in Buckskin Swamp. Meditation can help improve your focus. Near Buckskin Swamp.
+    notes: Meditate at this spot in Buckskin Swamp. Meditation can help improve your focus. Near Buckskin Swamp. Go to the
+      wooden dock beside the Buckskin Swamp lookout. You can reach it by boat.
   - id: meditation-water-wheel
     name: Water Wheel Meditation
-    notes: Meditate at this spot in south Moreau. Meditation can help improve your focus. Near Kalaga Reservoir.
+    notes: Meditate at this spot in south Moreau. Meditation can help improve your focus. Near Kalaga Reservoir. Follow the
+      river to the old water wheel next to the Lawton paper mill ruins.
   - id: meditation-waterfall
     name: Waterfall Meditation
     notes: Meditate at this spot northwest of Tallaloko. Meditation can help improve your focus. Near East Lummox County.
+      Go northwest of Tallaloko to the riverbank overlooking the waterfall.
   - id: meditation-seaside
     name: Seaside Meditation
-    notes: Meditate at this spot in Waning Sands. Meditation can help improve your focus. Near Little Hardin Island.
+    notes: Meditate at this spot in Waning Sands. Meditation can help improve your focus. Near Little Hardin Island. Find
+      the rocks on the beach east of Waning Sands.
   - id: meditation-red-rocks
     name: Red Rocks Meditation
-    notes: Meditate at this spot in Manifest Canyon. Meditation can help improve your focus. Near Manifest Reservoir.
+    notes: Meditate at this spot in Manifest Canyon. Meditation can help improve your focus. Near Manifest Reservoir. Look
+      near the railroad crossing at the highway in Manifest Canyon.
   - id: meditation-jutting-cliff
     name: Jutting Cliff Meditation
     notes: Meditate at this spot in Mount Kalaga National Park. Meditation can help improve your focus. Near Kalaga Reservoir.
+      North of Kalaga Reservoir, look for the cliff by a tower overlooking the mine.
   - id: meditation-worn-stone
     name: Worn Stone Meditation
-    notes: Meditate at this spot in Camp Moonflower. Meditation can help improve your focus. Near Buckskin Swamp.
+    notes: Meditate at this spot in Camp Moonflower. Meditation can help improve your focus. Near Buckskin Swamp. At Camp
+      Moonflower, head down to the edge of the Emerald River.
   - id: meditation-smooth-sand
     name: Smooth Sand Meditation
-    notes: Meditate at this spot west of Capri. Meditation can help improve your focus. Near Belpoint.
+    notes: Meditate at this spot west of Capri. Meditation can help improve your focus. Near Belpoint. Swim or take a boat
+      to the sandbar west of Capri, north of Belpoint.
   - id: meditation-jasons-house
     name: Meditation (Jason's House)
     notes: In Chapter 1, follow Lucia to the balcony and accept her invitation to meditate. Near Shoeless Keys.
@@ -109,4 +117,4 @@ sections:
   - id: meditation-ascent
     name: Ascent Meditation
     notes: At the stone circle on Mount Kalaga. The final meditation unlocks after the other meditation spots. Near Kalaga
-      Reservoir.
+      Reservoir. At the summit of Mount Kalaga, find the circle of stones.

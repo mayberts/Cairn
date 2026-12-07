@@ -23,16 +23,16 @@ sections:
     notes: Near Salton.
   - id: style-magazine-lucia-07
     name: Magazine 7 (Lucia, Hair)
-    notes: Near Wild Hog Point.
+    notes: Near Wild Hog Point. Check the ground around the pool.
   - id: style-magazine-lucia-03
     name: Magazine 3 (Lucia, Hair)
     notes: Near Decor District.
   - id: style-magazine-lucia-14
     name: Magazine 14 (Lucia)
-    notes: Near Stockyard.
+    notes: Near Stockyard. Go to the office upstairs in the warehouse.
   - id: style-magazine-jason-10
     name: Magazine 10 (Jason)
-    notes: Near Decor District.
+    notes: Near Decor District. At the center of the shopping complex, look by the round structure with steps.
   - id: style-magazine-jason-06
     name: Magazine 6 (Jason, Hair)
     notes: Near Bayside.
@@ -50,19 +50,19 @@ sections:
     notes: Near Ocean Beach.
   - id: style-magazine-lucia-05
     name: Magazine 5 (Lucia, Hair)
-    notes: Near La Perle.
+    notes: Near La Perle. Look on the ground floor.
   - id: style-magazine-jason-03
     name: Magazine 3 (Jason, Hair)
     notes: Near Southside.
   - id: style-magazine-jason-12
     name: Magazine 12 (Jason)
-    notes: Near Shoeless Keys.
+    notes: Near Shoeless Keys. Check the bed inside the trailer.
   - id: style-magazine-jason-02
     name: Magazine 2 (Jason, Hair)
-    notes: Near Shoeless Keys.
+    notes: Near Shoeless Keys. Climb onto the roof of the circular building.
   - id: style-magazine-lucia-12
     name: Magazine 12 (Lucia)
-    notes: Near Key Lento.
+    notes: Near Key Lento. Look on the bed at the marked spot.
   - id: style-magazine-lucia-15
     name: Magazine 15 (Lucia)
     notes: Near Maroon Key.
@@ -74,13 +74,13 @@ sections:
     notes: Near Draper Island.
   - id: style-magazine-lucia-06
     name: Magazine 6 (Lucia, Hair)
-    notes: Near South Vice-Dale County.
+    notes: Near South Vice-Dale County. Check the coffee table.
   - id: style-magazine-lucia-13
     name: Magazine 13 (Lucia)
-    notes: Near South Vice-Dale County.
+    notes: Near South Vice-Dale County. Use the entrance across from the police station.
   - id: style-magazine-lucia-01
     name: Magazine 1 (Lucia, Hair)
-    notes: Near Belpoint.
+    notes: Near Belpoint. Look on the third floor counting the ground floor as the first.
   - id: style-magazine-lucia-10
     name: Magazine 10 (Lucia)
     notes: Near South Leonard County.
@@ -89,10 +89,10 @@ sections:
     notes: Near Bobcat Key.
   - id: style-magazine-jason-13
     name: Magazine 13 (Jason)
-    notes: Near Bobcat Key.
+    notes: Near Bobcat Key. Check the chair inside the bedroom.
   - id: style-magazine-jason-05
     name: Magazine 5 (Jason, Hair)
-    notes: Near Catalan Key.
+    notes: Near Catalan Key. Look on the bed beside the pool.
 - id: tattoo
   name: Tattoo magazines (scan with WAiNK for tattoos)
   items:
@@ -104,28 +104,29 @@ sections:
     notes: Near Saint Attaway Islands.
   - id: tattoo-magazine-grayson
     name: Tattoo Magazine - Grayson
-    notes: Near South West Lummox County.
+    notes: Near South West Lummox County. Look under the table inside Benson Rentals. The magazine unlocks Jason's Zombie
+      Deer tattoo.
   - id: tattoo-magazine-south-west-lummox-county
     name: Tattoo Magazine - South West Lummox County
     notes: Near South West Lummox County.
   - id: tattoo-magazine-mount-kalaga-national-park
     name: Tattoo Magazine - Mount Kalaga National Park
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. Climb the tower and check the top platform.
   - id: tattoo-magazine-kelly-river
     name: Tattoo Magazine - Kelly River
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. Look on the ground by the entrance of the yellow tent.
   - id: tattoo-magazine-frogswater
     name: Tattoo Magazine - Frogswater
-    notes: Near North Kelly County.
+    notes: Near North Kelly County. Check the table for the tattoo magazine.
   - id: tattoo-magazine-the-tower-tarot-the-high-priestess-tarot
     name: The Tower Tarot & The High Priestess Tarot
-    notes: Near Manifest Reservoir.
+    notes: Near Manifest Reservoir. Check the cards lying on the mattress.
   - id: tattoo-magazine-gellhorn
     name: Tattoo Magazine - Gellhorn
     notes: Near Wild Hog Point.
   - id: tattoo-magazine-sandbars
     name: Tattoo Magazine - Sandbars
-    notes: Near Crude Islands.
+    notes: Near Crude Islands. Search the camp beside the crashed hovercraft.
   - id: tattoo-magazine-even-death-cant-part-us-one-life-one-love
     name: Even Death Can't Part Us & One Life, One Love
     notes: Near Kalaga Reservoir.
@@ -140,10 +141,10 @@ sections:
     notes: Near Draper Island.
   - id: tattoo-magazine-backyard-wrestler-belt-luchadora
     name: Backyard Wrestler Belt & Luchadora
-    notes: Near South Vice-Dale County.
+    notes: Near South Vice-Dale County. Look on the sofa beside the B.A.M. flag.
   - id: tattoo-magazine-men-from-mars-women-from-venus
     name: Men From Mars & Women From Venus
     notes: Near North Kelly County.
   - id: tattoo-magazine-humanatee-seductive-mermaid
     name: Humanatee & Seductive Mermaid
-    notes: Near Gloriana Key.
+    notes: Near Gloriana Key. Go around the building with the mermaid statues to find the entrance.
