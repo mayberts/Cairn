@@ -44,9 +44,8 @@ entry is ticked by hand.
 
 ## Map (used: gtadb.org's map, via the GTA Wiki)
 
-- **Rockstar and GTAVIMap.** Rockstar serves no GTA VI tiles (`s.rsg.sc/sc/images/games/GTAVI/map/...`
-  returns 404). GTAVIMap's tiles are PMTiles on the author's own CDN, and its data permission
-  doesn't clearly cover them, so they aren't used.
+- **Rockstar.** Rockstar serves no GTA VI tiles (`s.rsg.sc/sc/images/games/GTAVI/map/...`
+  returns 404). For GTAVIMap's tiles, see the end of this section.
 - **gtadb.org.** gtadb.org hand-traced a map of Leonida. Its FAQ says "Can I reuse something I found
   on your website? Yes, you're welcome. Public domain, unless otherwise stated." The GTA Wiki's
   interactive map, [Map:GTA VI Places of Interest](https://gta.fandom.com/wiki/Map:GTA_VI_Places_of_Interest),
@@ -65,3 +64,15 @@ entry is ticked by hand.
   the scale came out at 2.000 to 2.001, and the offsets within 8 units of those round numbers. The
   median distance between the same thing on the two maps is about 20 m, because the two were placed
   independently. Pins land on roads, coasts and islands as expected.
+- **Detailed tiles (tools/add_gtadb_map.py, server-side only).** The wiki also hosts the map as
+  `GTA6_map_z6_<column>_<row>.webp`: 320 tiles of 2048 x 2048 at 1 wiki unit (0.5 m) to a pixel,
+  17 columns by 22 rows from the top left, 21 MB in all (the ones missing are open sea). The
+  tool lists them through the wiki API (`list=allimages`), downloads them, and cuts a Leaflet
+  pyramid over the overview image's pixels: zoom 0 is the image's own size, zoom 3 is 1.7 units
+  (0.85 m) to a pixel, 9,741 tiles of 256, about 47 MB. Shrunk back to the overview's size, the
+  pyramid matches the overview pixel for pixel (no offset does better). The tiles stay in the
+  server's data volume, like the overview, which stays on the wiki. They're credited the same way.
+- **Not used: GTAVIMap's map.** It is Rockstar's in-game map art ("Map imagery: Rockstar Games"
+  on the map), in PMTiles archives on the author's paid CDN (`map-tiles.b-cdn.net/assets/gtavi/`).
+  The "Use of data and source code" notice covers the data, not that imagery, so Cairn doesn't
+  load it.

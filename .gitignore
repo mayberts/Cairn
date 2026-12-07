@@ -6,9 +6,10 @@ __pycache__/
 *.db
 .env
 
-# Local-only map styles (tools/add_rdomap_styles.py): personal use, never commit
+# Local-only map styles (tools/add_rdomap_styles.py, tools/add_gtadb_map.py): never commit
 packs/*/map-styles.yaml
 packs/*/assets/rdomap/
+packs/*/assets/gtadb/
 
 # Written by Cairn when it seeds a packs folder (e.g. a local run against the repo)
 packs/.cairn-bundle.json

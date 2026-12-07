@@ -24,7 +24,7 @@ maps:
       height: 3313
       attribution: 'Map: <a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> and contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), via the <a href="https://gta.fandom.com/wiki/Map:GTA_VI_Places_of_Interest" target="_blank" rel="noopener">GTA Wiki</a>. Pins: <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap</a>'
     zoom: -2               # the whole state at first
-    max_zoom: 2            # the image is about 7 m to a pixel: closer only blurs it
+    max_zoom: 4            # the image alone is about 7 m to a pixel; tools/add_gtadb_map.py makes it sharp
     metres_per_unit: 6.8   # 13.6 wiki units to a pixel, 2 units to a metre (see the importer)
 
 # The game's look in Cairn: night-time Vice City, deep indigo with a sunset-pink accent. Contrast checked:
