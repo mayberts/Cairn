@@ -129,6 +129,9 @@ function setupMap() {
     maxZoom: cfg.max_zoom,
     maxBounds: cfg.bounds,
     maxBoundsViscosity: 0.8,
+    // A pinch stops at the zoom limits. Letting it overshoot and bounce back made phones ask for
+    // tile zooms that don't exist, and the map went blank at the closest zoom.
+    bounceAtZoomLimits: false,
     preferCanvas: true,
     attributionControl: true,
   }).setView(cfg.center, cfg.zoom);
@@ -371,7 +374,7 @@ function applyStyle() {
       bounds: cfg.bounds,
       minZoom: 0,  // zoomed further out, the image alone is as sharp
       minNativeZoom: 0,
-      maxNativeZoom: style.max_zoom ?? undefined,
+      maxNativeZoom: style.max_zoom ?? cfg.max_zoom,
       attribution: style.attribution,
     });
     baseLayer.addTo(map);
@@ -381,7 +384,8 @@ function applyStyle() {
     noWrap: true,
     keepBuffer: 4,  // keep more tiles around the view, so short pans don't reload
     bounds: cfg.tile_bounds || undefined,
-    maxNativeZoom: (style && style.max_zoom) ?? undefined,
+    // Never ask for tiles past the map's closest zoom: past it, scale those up.
+    maxNativeZoom: (style && style.max_zoom) ?? cfg.max_zoom,
     attribution: style ? style.attribution : cfg.attribution,
   });
   baseLayer.addTo(map);
