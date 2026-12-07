@@ -8,8 +8,24 @@ sources:
     url: https://jeanropke.github.io/GTAVIMap/
     licence: Reuse permitted by the author, subject to the rights of the game's owners
 
-# No maps yet: Rockstar serves no GTA VI map tiles, and GTAVIMap's tiles aren't covered by its data
-# permission. Entry ids are GTAVIMap's keys, so pins can be added later (docs/research/gta6-sources.md).
+  - name: GTA VI map (gtadb.org's map, CC BY 4.0, as the GTA Wiki's overview image; loaded at runtime, not copied)
+    url: https://gta.fandom.com/wiki/Map:GTA_VI_Places_of_Interest
+    licence: CC BY 4.0 (gtadb.org and contributors)
+
+# Rockstar serves no GTA VI map tiles. This is gtadb.org's hand-traced map of Leonida, which the GTA
+# Wiki hosts as one overview image for its interactive map. The browser loads it from the wiki; it is
+# never copied into this repo. Pins are GTAVIMap's positions (docs/research/gta6-sources.md).
+maps:
+  - id: leonida
+    name: Leonida
+    image:
+      url: https://static.wikia.nocookie.net/gtawiki/images/a/a6/GTA6_map_overview.webp/revision/latest
+      width: 2560
+      height: 3313
+      attribution: 'Map: <a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> and contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), via the <a href="https://gta.fandom.com/wiki/Map:GTA_VI_Places_of_Interest" target="_blank" rel="noopener">GTA Wiki</a>. Pins: <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap</a>'
+    zoom: -2               # the whole state at first
+    max_zoom: 2            # the image is about 7 m to a pixel: closer only blurs it
+    metres_per_unit: 6.8   # 13.6 wiki units to a pixel, 2 units to a metre (see the importer)
 
 # The game's look in Cairn: night-time Vice City, deep indigo with a sunset-pink accent. Contrast checked:
 # text on bg >= 14:1, accent as text on panel >= 4.5:1, on_accent text on accent >= 4.5:1.

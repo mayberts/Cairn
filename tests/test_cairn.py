@@ -2318,13 +2318,24 @@ def test_gta5_online_importer_groups_spots_by_collectible():
 
 def test_gta6_checklists_from_gtavimap():
     game = load_game(REPO_PACKS / "gta6")
-    assert not game.maps and not game.platforms
+    assert not game.platforms
+    # One map: the wiki's overview image, loaded from the wiki, never copied into the repo.
+    [leonida] = game.maps.values()
+    assert leonida.kind == "image" and leonida.url.startswith("https://static.wikia.nocookie.net/")
+    assert "gtadb.org" in leonida.attribution and "CC BY 4.0" in leonida.attribution
     mode = game.modes["story"]
-    sizes = {"cocaine-flamingos": 125, "doubloons": 99, "luxury-watches": 39, "collectible-cards": 481,
+    sizes = {"cocaine-flamingos": 125, "doubloons": 99, "luxury-watches": 39, "collectible-cards": 482,
              "magazines": 45, "waink-scans": 108, "geographies-of-trash": 112, "diving": 40, "odds-and-ends": 30,
              "stunt-jumps": 130, "base-jumps": 25, "knife-flights": 40, "under-the-bridges": 202}
     assert {c: len(ch.items()) for c, ch in mode.checklists.items()} == sizes
     assert len(mode.checklists["collectible-cards"].sections) == 18
+    # Every entry is a pin on the map, in the category its checklist owns, inside the image.
+    for checklist in mode.checklists.values():
+        cat = checklist.id.replace("-", "_")
+        assert mode.categories[cat].tracked is False
+        pins = {k.split("/", 1)[1]: v for k, v in mode.markers.items() if k.startswith(f"marker:{cat}/")}
+        assert set(pins) == {i.id for i in checklist.items()}, checklist.id
+        assert all(-3313 <= p.lat <= 0 and 0 <= p.lng <= 2560 for p in pins.values()), checklist.id
     # Ids are GTAVIMap's keys, so pins added later can be tied to their entries.
     assert {i.id for i in mode.checklists["cocaine-flamingos"].items()} == {f"flamingo-{n:03d}" for n in range(1, 126)}
     for checklist in mode.checklists.values():
@@ -2348,8 +2359,11 @@ def test_gta6_importer_names_entries_by_nearest_area(tmp_path):
         {"key": "watch_a", "x": 1, "y": 1}, {"key": "Watch_B", "x": 90, "y": 5}]}]))
     d = mod.Data(tmp_path)
     assert mod.entries(d, "w", "g", expected=2) == [
-        {"id": "watch-a", "name": "Watch (Downtown)", "notes": "On a shelf. Near Downtown."},
-        {"id": "watch-b", "name": "Watch (Ocean Beach)", "notes": "Near Ocean Beach."}]
+        {"id": "watch-a", "name": "Watch (Downtown)", "notes": "On a shelf. Near Downtown.", "_pos": mod.pin({"x": 1, "y": 1})},
+        {"id": "watch-b", "name": "Watch (Ocean Beach)", "notes": "Near Ocean Beach.", "_pos": mod.pin({"x": 90, "y": 5})}]
+    # In-game metres onto the overview image: the wiki map's origin is (-12288, -10240) m, 2 units a metre.
+    assert mod.pin({"x": -12288, "y": -10240}) == [round(-45056 / 13.6, 2), 0.0]
+    assert mod.pin({"x": 0, "y": 0}) == [round(-24576 / 13.6, 2), round(24576 / 13.6, 2)]
     assert [e["name"] for e in mod.entries(d, "w", "g", "Thing")] == ["Thing 1", "Thing 2"]
     with pytest.raises(SystemExit, match="expected 3 markers"):
         mod.entries(d, "w", "g", expected=3)

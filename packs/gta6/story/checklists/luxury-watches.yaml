@@ -4,6 +4,7 @@
 name: Luxury watches
 group: Collectibles
 order: 22
+markers: luxury_watches
 sections:
 - id: all
   name: Luxury watches

@@ -4,6 +4,7 @@
 name: WAiNK scans
 group: Collectibles
 order: 25
+markers: waink_scans
 sections:
 - id: landmarks
   name: Landmarks

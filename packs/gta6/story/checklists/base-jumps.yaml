@@ -4,6 +4,7 @@
 name: Base jumps
 group: Stunts
 order: 31
+markers: base_jumps
 sections:
 - id: all
   name: Base jumps
