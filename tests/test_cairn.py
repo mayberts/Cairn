@@ -2392,6 +2392,12 @@ def test_gta6_checklists_from_gtavimap():
         pins = {k.split("/", 1)[1]: v for k, v in mode.markers.items() if k.startswith(f"marker:{cat}/")}
         assert set(pins) == {i.id for i in checklist.items()}, checklist.id
         assert all(-3313 <= p.lat <= 0 and 0 <= p.lng <= 2560 for p in pins.values()), checklist.id
+        # A pin's popup says what its entry says (the nearest area, and where exactly when known).
+        notes = {i.id: i.notes for i in checklist.items()}
+        assert all(p.notes == notes[k] and "Near " in p.notes for k, p in pins.items()), checklist.id
+    card = mode.markers["marker:collectible_cards/card-narcos-beck-r-heffer-teal"]
+    assert card.notes == "Near Downtown. Check the end of the west bench at Courthouse station."
+    assert "[[" not in "".join(m.notes for m in mode.markers.values())
     # Ids are GTAVIMap's keys, so pins added later can be tied to their entries.
     assert {i.id for i in mode.checklists["cocaine-flamingos"].items()} == {f"flamingo-{n:03d}" for n in range(1, 126)}
     for checklist in mode.checklists.values():
@@ -2407,7 +2413,9 @@ def test_gta6_importer_names_entries_by_nearest_area(tmp_path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     (tmp_path / "en.json").write_text(json.dumps({"base.watch_a.name": "Watch", "base.Watch_B.name": "Watch",
-                                                  "base.watch_a.desc": "On a shelf."}))
+                                                  "base.watch_a.desc": "On a shelf.",
+                                                  "base.Watch_B.hint": "Look under the  table. If it's locked, see "
+                                                                       "this [[Easter egg]]. The [[pin|marker]] is close."}))
     (tmp_path / "regions.json").write_text(json.dumps([{"key": "districts", "markers": [
         {"title": "Leonida", "x": 0, "y": 0, "importance": "major"},
         {"title": "Downtown", "x": 10, "y": 10}, {"title": "Ocean Beach", "x": 100, "y": 0}]}]))
@@ -2416,7 +2424,8 @@ def test_gta6_importer_names_entries_by_nearest_area(tmp_path):
     d = mod.Data(tmp_path)
     assert mod.entries(d, "w", "g", expected=2) == [
         {"id": "watch-a", "name": "Watch (Downtown)", "notes": "On a shelf. Near Downtown.", "_pos": mod.pin({"x": 1, "y": 1})},
-        {"id": "watch-b", "name": "Watch (Ocean Beach)", "notes": "Near Ocean Beach.", "_pos": mod.pin({"x": 90, "y": 5})}]
+        {"id": "watch-b", "name": "Watch (Ocean Beach)",
+         "notes": "Near Ocean Beach. Look under the table. The marker is close.", "_pos": mod.pin({"x": 90, "y": 5})}]
     # In-game metres onto the overview image: the wiki map's origin is (-12288, -10240) m, 2 units a metre.
     assert mod.pin({"x": -12288, "y": -10240}) == [round(-45056 / 13.6, 2), 0.0]
     assert mod.pin({"x": 0, "y": 0}) == [round(-24576 / 13.6, 2), round(24576 / 13.6, 2)]

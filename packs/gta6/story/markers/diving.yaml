@@ -5,120 +5,160 @@
 - id: underwater-burg-facility-3
   name: "Burg Facility 3"
   pos: [-1313.98, 383.55]
+  notes: "Near Sandbars."
 - id: underwater-selfie-circle
   name: "Selfie Circle"
   pos: [-1520.77, 632.2]
+  notes: "Near Crude Islands."
 - id: underwater-kraken-sculpture
   name: "Kraken Sculpture"
   pos: [-2064.85, 2164.01]
+  notes: "Near Dalton Island."
 - id: underwater-burg-facility-2
   name: "Burg Facility 2"
   pos: [-999.66, 1930.6]
+  notes: "Near Little Hardin Island."
 - id: underwater-burg-facility-4
   name: "Burg Facility 4"
   pos: [-2513.77, 685.73]
+  notes: "Near Riquezas Keys."
 - id: underwater-burg-facility-1
   name: "Burg Facility 1"
   pos: [-2800.32, 516.97]
+  notes: "Near Riquezas Keys."
 - id: underwater-downed-private-jet
   name: "Downed Private Jet"
   pos: [-2977.76, 1322.39]
+  notes: "Near Abismo Key."
 - id: underwater-wrecked-galleon
   name: "Wrecked Galleon"
   pos: [-2999.32, 1166.63]
+  notes: "Near Abismo Key."
 - id: underwater-coral-farm
   name: "Coral Farm"
   pos: [-2919.15, 1235.19]
+  notes: "Near Abismo Key."
 - id: underwater-nuestra-senora-lujuriosa
   name: "Nuestra Señora Lujuriosa"
   pos: [-2822.63, 1398.38]
+  notes: "Near Artist Village."
 - id: underwater-sunken-passenger-jet
   name: "Sunken Passenger Jet"
   pos: [-2776.38, 1693.21]
+  notes: "Near Key Lento."
 - id: underwater-sunken-helicopter
   name: "Sunken Helicopter"
   pos: [-2685.91, 1590.67]
+  notes: "Near Key Lento."
 - id: underwater-freighter-wreck
   name: "Freighter Wreck"
   pos: [-2717.58, 1616.93]
+  notes: "Near Key Lento."
 - id: underwater-nuestra-senora-de-las-etica-laxa
   name: "Nuestra Señora de las Ética Laxa"
   pos: [-2910.14, 1329.74]
+  notes: "Near Abismo Key."
 - id: underwater-nuestra-senora-de-la-noche
   name: "Nuestra Señora de la Noche"
   pos: [-2859.91, 1419.84]
+  notes: "Near Artist Village."
 - id: underwater-sailboat-wreck
   name: "Sailboat Wreck"
   pos: [-2610.71, 1719.13]
+  notes: "Near Corsair Key."
 - id: underwater-burg-facility-5
   name: "Burg Facility 5"
   pos: [-2817.84, 1594.69]
+  notes: "Near Key Lento."
 - id: underwater-sunken-fishing-vessel
   name: "Sunken Fishing Vessel"
   pos: [-2840.33, 1450.33]
+  notes: "Near Key Lento."
 - id: underwater-urca-de-cinco-torres
   name: "Urca de Cinco Torres"
   pos: [-2808.18, 1428.33]
+  notes: "Near Key Lento."
 - id: underwater-urca-de-santa-sierra
   name: "Urca de Santa Sierra"
   pos: [-2839.21, 1531.28]
+  notes: "Near Key Lento."
 - id: underwater-sunken-fighter-plane
   name: "Sunken Fighter Plane"
   pos: [-2610.51, 1644.97]
+  notes: "Near Corsair Key."
 - id: underwater-wrecked-submarine
   name: "Wrecked Submarine"
   pos: [-2848.37, 1583.03]
+  notes: "Near Key Lento."
 - id: underwater-nuestra-senora-del-ocio
   name: "Nuestra Señora del Ocio"
   pos: [-2583.17, 1734.41]
+  notes: "Near Corsair Key."
 - id: underwater-sunken-yacht
   name: "Sunken Yacht"
   pos: [-2641.16, 1600.12]
+  notes: "Near Key Lento."
 - id: underwater-wrecked-sailing-ship
   name: "Wrecked Sailing Ship"
   pos: [-2652.44, 1658.23]
+  notes: "Near Key Lento."
 - id: underwater-submerged-fishing-boat
   name: "Submerged Fishing Boat"
   pos: [-2725.93, 1667.91]
+  notes: "Near Key Lento."
 - id: underwater-old-shipwreck
   name: "Old Shipwreck"
   pos: [-2742.76, 1689.17]
+  notes: "Near Key Lento."
 - id: underwater-aquatic-bones
   name: "Aquatic Bones"
   pos: [-2222.28, 709.57]
+  notes: "Near Bobcat Key."
 - id: underwater-bobcat-key-carcass
   name: "Bobcat Key Carcass"
   pos: [-2245.19, 962.05]
+  notes: "Near Bobcat Key."
 - id: underwater-capri-sound-carcass
   name: "Capri Sound Carcass"
   pos: [-1882.75, 665.71]
+  notes: "Near Belpoint."
 - id: underwater-leonida-bay-carcass
   name: "Leonida Bay Carcass"
   pos: [-2359.55, 943.91]
+  notes: "Near Bobcat Key."
 - id: underwater-underwater-hotel
   name: "Underwater Hotel"
   pos: [-2730.73, 1364.95]
+  notes: "Near Artist Village."
 - id: underwater-trolley-car-reefs
   name: "Trolley Car Reefs"
   pos: [-2664.84, 1175.51]
+  notes: "Near Maroon Key."
 - id: kenton-treasure-nuestra-senora-de-la-etica-laxa
   name: "Nuestra Señora de la Ética Laxa"
   pos: [-2910.56, 1329.59]
+  notes: "A sunken Spanish galleon off the Leonida Keys. Use the metal detector around the wreck to find the set. Near Abismo Key."
 - id: kenton-treasure-nuestra-senora-de-la-noche
   name: "Nuestra Señora de la Noche"
   pos: [-2859.99, 1419.36]
+  notes: "A popular Leonidan shipwreck of Imperial Spanish origin. Use the metal detector around the wreck to find the set. Near Artist Village."
 - id: kenton-treasure-urca-de-cinco-torres
   name: "Urca de Cinco Torres"
   pos: [-2808.19, 1427.88]
+  notes: "A wrecked Spanish treasure ship in the Keys. Use the metal detector around the wreck to find the set. Near Key Lento."
 - id: kenton-treasure-nuestra-senora-lujuriosa
   name: "Nuestra Señora Lujuriosa"
   pos: [-2822.6, 1398.21]
+  notes: "A Spanish cargo shipwreck in the Leonida coast. Use the metal detector around the wreck to find the set. Near Artist Village."
 - id: kenton-treasure-urca-de-santa-sierra
   name: "Urca de Santa Sierra"
   pos: [-2839.86, 1531.7]
+  notes: "A submerged Spanish vessel found in South Leonida. Use the metal detector around the wreck to find the set. Near Key Lento."
 - id: kenton-treasure-bobcat-dive-site
   name: "Bobcat Dive Site"
   pos: [-2186.52, 766.23]
+  notes: "Use the metal detector to find the treasures around this dive site. Near Bobcat Key."
 - id: kenton-treasure-belpoint-strait
   name: "Belpoint Strait"
   pos: [-1934.55, 685.94]
+  notes: "Use the metal detector to find the treasures around this dive site. Near Belpoint."

@@ -5,75 +5,100 @@
 - id: native-basejump-f86bb000-822715463
   name: "Arcadia Towers East"
   pos: [-1790.41, 1724.81]
+  notes: "Near Downtown."
 - id: native-basejump-f86bb000-1196188924
   name: "Piker Financial Center"
   pos: [-1877.13, 1734.01]
+  notes: "Near Abajo Village."
 - id: native-basejump-f86bb000-2555814338
   name: "Arcadia Towers South"
   pos: [-1795.24, 1713.35]
+  notes: "Near Downtown."
 - id: native-basejump-f86bb000-2887994288
   name: "Maven Residences"
   pos: [-1725.26, 1730.62]
+  notes: "Near Crosstown."
 - id: native-basejump-f86bb000-3242610876
   name: "Heath Bank"
   pos: [-1869.81, 1690.31]
+  notes: "Near Abajo Village."
 - id: native-basejump-f86bb000-3309555505
   name: "Vice Civic Center"
   pos: [-1797.94, 1672.21]
+  notes: "Near Little Cuba."
 - id: native-basejump-f86bb000-3784050572
   name: "Rico Huxley Hotels"
   pos: [-1888.0, 1722.19]
+  notes: "Near Abajo Village."
 - id: native-basejump-f86bd000-580167870
   name: "Eternity Apartments"
   pos: [-2013.15, 1631.68]
+  notes: "Near Elwood Lewis Village."
 - id: native-basejump-f86bd000-1271280536
   name: "Sahara Tower"
   pos: [-1970.97, 1690.41]
+  notes: "Near Tequesta."
 - id: native-basejump-f86bd000-1518590069
   name: "The Borough Condominiums"
   pos: [-2032.25, 1683.32]
+  notes: "Near Tequesta."
 - id: native-basejump-f86bd000-2587962667
   name: "Fenestra Plaza"
   pos: [-1944.4, 1711.28]
+  notes: "Near Tequesta."
 - id: native-basejump-f86bd000-2995803571
   name: "Tequesta Tides Hotel & Spa West"
   pos: [-1925.24, 1733.18]
+  notes: "Near Tequesta Retreat."
 - id: native-basejump-f86bd000-3568189820
   name: "Tequesta Tides Hotel & Spa South"
   pos: [-1933.68, 1735.03]
+  notes: "Near Tequesta Retreat."
 - id: native-basejump-f86bd000-3599050608
   name: "Tequesta Tides Hotel & Spa North"
   pos: [-1922.88, 1743.5]
+  notes: "Near Tequesta Retreat."
 - id: native-basejump-f86bf000-4051477197
   name: "Kalaga Outcrop"
   pos: [-756.57, 1356.87]
+  notes: "Near Kalaga Reservoir."
 - id: native-basejump-f86bf000-4055676035
   name: "Mount Kalaga"
   pos: [-853.9, 1297.96]
+  notes: "Near Kalaga Reservoir."
 - id: native-basejump-f86c0000-2862189780
   name: "Providence Canyon Antenna Mast"
   pos: [-988.4, 1036.75]
+  notes: "Near Manifest Reservoir."
 - id: native-basejump-f86c1000-2334028159
   name: "Bluegrass Antenna Mast"
   pos: [-2149.89, 1431.69]
+  notes: "Near Southside."
 - id: native-basejump-f86c2000-2777184026
   name: "The Sumerian"
   pos: [-1681.56, 1764.43]
+  notes: "Near Crosstown."
 - id: native-basejump-f86c2000-2824644295
   name: "Archipelago Apartments North"
   pos: [-1640.96, 1735.92]
+  notes: "Near Crosstown."
 - id: native-basejump-f86c2000-3794588117
   name: "One Stracathro Tower"
   pos: [-1645.1, 1746.47]
+  notes: "Near Crosstown."
 - id: native-basejump-f86c4000-745239602
   name: "La Villette"
   pos: [-1519.78, 2080.32]
+  notes: "Near Washington Beach."
 - id: native-basejump-f86c4000-2042065662
   name: "Crimson Palms"
   pos: [-1436.93, 2046.41]
+  notes: "Near Washington Beach."
 - id: native-basejump-f86c5000-2206758253
   name: "High Life Hotel"
   pos: [-1856.16, 2098.46]
+  notes: "Near Ocean Beach."
 - id: native-basejump-f86c6000-21465611
   name: "Valdemar on the River"
   pos: [-1849.19, 1643.46]
+  notes: "Near Abajo Village."

@@ -5,297 +5,396 @@
 - id: doubloon-7bdb3000
   name: "Doubloon 1"
   pos: [-808.51, 1789.89]
+  notes: "Near Little Hardin Island."
 - id: doubloon-6ea9959d
   name: "Doubloon 2"
   pos: [-809.82, 1789.78]
+  notes: "Near Little Hardin Island."
 - id: doubloon-ee851556
   name: "Doubloon 3"
   pos: [-810.79, 1788.96]
+  notes: "Near Little Hardin Island."
 - id: doubloon-5952eaf0
   name: "Doubloon 4"
   pos: [-811.38, 1788.36]
+  notes: "Near Little Hardin Island."
 - id: doubloon-4ae84e1b
   name: "Doubloon 5"
   pos: [-811.52, 1784.97]
+  notes: "Near Little Hardin Island."
 - id: doubloon-35a2238f
   name: "Doubloon 6"
   pos: [-1061.88, 1899.55]
+  notes: "Near Little Hardin Island."
 - id: doubloon-836e3f96
   name: "Doubloon 7"
   pos: [-1065.13, 1903.79]
+  notes: "Near Little Hardin Island."
 - id: doubloon-acca10fd
   name: "Doubloon 8"
   pos: [-1112.04, 1943.02]
+  notes: "Near Little Hardin Island."
 - id: doubloon-8d1452e2
   name: "Doubloon 9"
   pos: [-1114.99, 1939.27]
+  notes: "Near Little Hardin Island."
 - id: doubloon-d67d65b3
   name: "Doubloon 10"
   pos: [-1118.37, 1943.93]
+  notes: "Near Little Hardin Island."
 - id: doubloon-c003b770
   name: "Doubloon 11"
   pos: [-1212.16, 1996.82]
+  notes: "Near Leaf Links."
 - id: doubloon-d981ea6c
   name: "Doubloon 12"
   pos: [-1227.69, 1995.05]
+  notes: "Near Leaf Links."
 - id: doubloon-2cd60b88
   name: "Doubloon 13"
   pos: [-1247.45, 651.43]
+  notes: "Near Wild Hog Point."
 - id: doubloon-1e9b6f0f
   name: "Doubloon 14"
   pos: [-1261.71, 607.23]
+  notes: "Near Wild Hog Point."
 - id: doubloon-3a442664
   name: "Doubloon 15"
   pos: [-1317.24, 609.04]
+  notes: "Near Wild Hog Point."
 - id: doubloon-e8f303ab
   name: "Doubloon 16"
   pos: [-1430.93, 580.77]
+  notes: "Near Crude Islands."
 - id: doubloon-db1167e8
   name: "Doubloon 17"
   pos: [-1470.42, 576.01]
+  notes: "Near Crude Islands."
 - id: doubloon-55a4e2b4
   name: "Doubloon 18"
   pos: [-1494.37, 2162.2]
+  notes: "Near Washington Beach."
 - id: doubloon-e4db8123
   name: "Doubloon 19"
   pos: [-1501.26, 2165.27]
+  notes: "Near Washington Beach."
 - id: doubloon-f72925be
   name: "Doubloon 20"
   pos: [-1512.7, 2151.49]
+  notes: "Near Washington Beach."
 - id: doubloon-1069583e
   name: "Doubloon 21"
   pos: [-1554.61, 2156.41]
+  notes: "Near Washington Beach."
 - id: doubloon-bdb6ad33
   name: "Doubloon 22"
   pos: [-1594.29, 596.6]
+  notes: "Near Crude Islands."
 - id: doubloon-cc3f4a44
   name: "Doubloon 23"
   pos: [-1597.25, 552.74]
+  notes: "Near Crude Islands."
 - id: doubloon-afeb919d
   name: "Doubloon 24"
   pos: [-1605.05, 621.63]
+  notes: "Near Crude Islands."
 - id: doubloon-a1b1f526
   name: "Doubloon 25"
   pos: [-1742.38, 642.93]
+  notes: "Near Belpoint."
 - id: doubloon-96cbdf5a
   name: "Doubloon 26"
   pos: [-1746.91, 645.11]
+  notes: "Near Belpoint."
 - id: doubloon-31a21400
   name: "Doubloon 27"
   pos: [-1812.67, 674.81]
+  notes: "Near Belpoint."
 - id: doubloon-4ea84e0c
   name: "Doubloon 28"
   pos: [-1817.89, 685.14]
+  notes: "Near Belpoint."
 - id: doubloon-7e5fb421
   name: "Doubloon 29"
   pos: [-1912.92, 2184.18]
+  notes: "Near Dalton Island."
 - id: doubloon-6ca610ae
   name: "Doubloon 30"
   pos: [-1935.18, 2167.11]
+  notes: "Near Dalton Island."
 - id: doubloon-1ffe70b5
   name: "Doubloon 31"
   pos: [-2029.71, 744.16]
+  notes: "Near Bobcat Key."
 - id: doubloon-ac8189b1
   name: "Doubloon 32"
   pos: [-2052.71, 740.38]
+  notes: "Near Bobcat Key."
 - id: doubloon-9a28ebb3
   name: "Doubloon 33"
   pos: [-2088.11, 2013.55]
+  notes: "Near Gloriana Key."
 - id: doubloon-40d33ca5
   name: "Doubloon 34"
   pos: [-2112.14, 1977.33]
+  notes: "Near Gloriana Key."
 - id: doubloon-9547658c
   name: "Doubloon 35"
   pos: [-2114.76, 1971.11]
+  notes: "Near Gloriana Key."
 - id: doubloon-67850a08
   name: "Doubloon 36"
   pos: [-2120.85, 1970.4]
+  notes: "Near Gloriana Key."
 - id: doubloon-4c035305
   name: "Doubloon 37"
   pos: [-2137.85, 1957.47]
+  notes: "Near Gloriana Key."
 - id: doubloon-e9cb8e97
   name: "Doubloon 38"
   pos: [-2142.21, 1962.96]
+  notes: "Near Gloriana Key."
 - id: doubloon-2c90141f
   name: "Doubloon 39"
   pos: [-2156.95, 1939.92]
+  notes: "Near Gloriana Key."
 - id: doubloon-9cccea44
   name: "Doubloon 40"
   pos: [-2157.36, 844.54]
+  notes: "Near Bobcat Key."
 - id: doubloon-8042b130
   name: "Doubloon 41"
   pos: [-2159.72, 844.25]
+  notes: "Near Bobcat Key."
 - id: doubloon-76889dbc
   name: "Doubloon 42"
   pos: [-2162.21, 844.4]
+  notes: "Near Bobcat Key."
 - id: doubloon-23b7010d
   name: "Doubloon 43"
   pos: [-2163.91, 1836.22]
+  notes: "Near Catalan Key."
 - id: doubloon-5e4df79a
   name: "Doubloon 44"
   pos: [-2166.43, 1831.75]
+  notes: "Near Catalan Key."
 - id: doubloon-1519e52f
   name: "Doubloon 45"
   pos: [-2167.22, 1832.43]
+  notes: "Near Catalan Key."
 - id: doubloon-02db40b2
   name: "Doubloon 46"
   pos: [-2168.82, 1833.94]
+  notes: "Near Catalan Key."
 - id: doubloon-f98c2e14
   name: "Doubloon 47"
   pos: [-2170.01, 1842.39]
+  notes: "Near Catalan Key."
 - id: doubloon-65a7fbfb
   name: "Doubloon 48"
   pos: [-2238.55, 851.99]
+  notes: "Near Bobcat Key."
 - id: doubloon-49e4c475
   name: "Doubloon 49"
   pos: [-2325.3, 899.96]
+  notes: "Near Bobcat Key."
 - id: doubloon-ece21364
   name: "Doubloon 50"
   pos: [-2431.11, 1745.25]
+  notes: "Near Corsair Key."
 - id: doubloon-7efa3792
   name: "Doubloon 51"
   pos: [-2441.42, 1735.1]
+  notes: "Near Corsair Key."
 - id: doubloon-87644866
   name: "Doubloon 52"
   pos: [-2445.86, 1742.42]
+  notes: "Near Corsair Key."
 - id: doubloon-ff2fb7ff
   name: "Doubloon 53"
   pos: [-2447.0, 1732.88]
+  notes: "Near Corsair Key."
 - id: doubloon-8b915871
   name: "Doubloon 54"
   pos: [-2449.93, 787.32]
+  notes: "Near Riquezas Keys."
 - id: doubloon-35f2a584
   name: "Doubloon 55"
   pos: [-2457.91, 1741.63]
+  notes: "Near Corsair Key."
 - id: doubloon-624afe34
   name: "Doubloon 56"
   pos: [-2459.76, 1739.46]
+  notes: "Near Corsair Key."
 - id: doubloon-0737c80b
   name: "Doubloon 57"
   pos: [-2464.73, 1747.34]
+  notes: "Near Corsair Key."
 - id: doubloon-7de9bd22
   name: "Doubloon 58"
   pos: [-2468.51, 802.32]
+  notes: "Near Riquezas Keys."
 - id: doubloon-79d934f5
   name: "Doubloon 59"
   pos: [-2483.36, 760.64]
+  notes: "Near Riquezas Keys."
 - id: doubloon-380920be
   name: "Doubloon 60"
   pos: [-2491.55, 856.12]
+  notes: "Near Permit Keys."
 - id: doubloon-6b0f976e
   name: "Doubloon 61"
   pos: [-2496.17, 856.02]
+  notes: "Near Permit Keys."
 - id: doubloon-19b66d08
   name: "Doubloon 62"
   pos: [-2524.86, 1680.99]
+  notes: "Near Corsair Key."
 - id: doubloon-ed1113be
   name: "Doubloon 63"
   pos: [-2530.23, 1680.6]
+  notes: "Near Corsair Key."
 - id: doubloon-020141eb
   name: "Doubloon 64"
   pos: [-2535.23, 1664.61]
+  notes: "Near Corsair Key."
 - id: doubloon-34482668
   name: "Doubloon 65"
   pos: [-2608.15, 1569.06]
+  notes: "Near Shoeless Keys."
 - id: doubloon-26960b04
   name: "Doubloon 66"
   pos: [-2611.19, 1569.61]
+  notes: "Near Shoeless Keys."
 - id: doubloon-58ddef93
   name: "Doubloon 67"
   pos: [-2627.62, 1578.77]
+  notes: "Near Key Lento."
 - id: doubloon-7b5fb496
   name: "Doubloon 68"
   pos: [-2636.81, 1627.8]
+  notes: "Near Key Lento."
 - id: doubloon-877fd042
   name: "Doubloon 69"
   pos: [-2639.84, 1151.55]
+  notes: "Near Maroon Key."
 - id: doubloon-4932d03d
   name: "Doubloon 70"
   pos: [-2639.92, 1633.73]
+  notes: "Near Key Lento."
 - id: doubloon-ac819a45
   name: "Doubloon 71"
   pos: [-2668.55, 1171.41]
+  notes: "Near Maroon Key."
 - id: doubloon-b2cca6db
   name: "Doubloon 72"
   pos: [-2670.24, 1179.75]
+  notes: "Near Maroon Key."
 - id: doubloon-9e25fd8e
   name: "Doubloon 73"
   pos: [-2679.56, 1183.96]
+  notes: "Near Maroon Key."
 - id: doubloon-c0fd433c
   name: "Doubloon 74"
   pos: [-2718.24, 1211.79]
+  notes: "Near Maroon Key."
 - id: doubloon-85c9497d
   name: "Doubloon 75"
   pos: [-2731.48, 1615.27]
+  notes: "Near Key Lento."
 - id: doubloon-108fe08c
   name: "Doubloon 76"
   pos: [-2731.58, 1609.62]
+  notes: "Near Key Lento."
 - id: doubloon-803d3e65
   name: "Doubloon 77"
   pos: [-2731.81, 1605.92]
+  notes: "Near Key Lento."
 - id: doubloon-6d99990a
   name: "Doubloon 78"
   pos: [-2733.03, 1606.03]
+  notes: "Near Key Lento."
 - id: doubloon-93d66597
   name: "Doubloon 79"
   pos: [-2733.39, 1609.83]
+  notes: "Near Key Lento."
 - id: doubloon-d71f6f80
   name: "Doubloon 80"
   pos: [-2735.43, 1220.01]
+  notes: "Near Maroon Key."
 - id: doubloon-5c6d790a
   name: "Doubloon 81"
   pos: [-2735.74, 1162.23]
+  notes: "Near Maroon Key."
 - id: doubloon-8300462f
   name: "Doubloon 82"
   pos: [-2783.89, 1209.37]
+  notes: "Near Maroon Key."
 - id: doubloon-a7fc106a
   name: "Doubloon 83"
   pos: [-2793.38, 1276.93]
+  notes: "Near Artist Village."
 - id: doubloon-712da28a
   name: "Doubloon 84"
   pos: [-2793.71, 1188.29]
+  notes: "Near Maroon Key."
 - id: doubloon-06d9cd20
   name: "Doubloon 85"
   pos: [-2826.95, 1424.37]
+  notes: "Near Key Lento."
 - id: doubloon-d949f201
   name: "Doubloon 86"
   pos: [-2832.0, 1414.91]
+  notes: "Near Artist Village."
 - id: doubloon-be363bda
   name: "Doubloon 87"
   pos: [-2834.73, 1425.39]
+  notes: "Near Key Lento."
 - id: doubloon-f54329f3
   name: "Doubloon 88"
   pos: [-2834.89, 1435.21]
+  notes: "Near Key Lento."
 - id: doubloon-cfa8debf
   name: "Doubloon 89"
   pos: [-2840.32, 1440.27]
+  notes: "Near Key Lento."
 - id: doubloon-7589ab86
   name: "Doubloon 90"
   pos: [-2845.99, 1287.77]
+  notes: "Near Abismo Key."
 - id: doubloon-9a4674ff
   name: "Doubloon 91"
   pos: [-2848.16, 1240.17]
+  notes: "Near Abismo Key."
 - id: doubloon-8b76d760
   name: "Doubloon 92"
   pos: [-2859.01, 1267.81]
+  notes: "Near Abismo Key."
 - id: doubloon-b0bea0e7
   name: "Doubloon 93"
   pos: [-2937.55, 1310.74]
+  notes: "Near Abismo Key."
 - id: doubloon-61ac03cb
   name: "Doubloon 94"
   pos: [-2965.18, 1258.16]
+  notes: "Near Abismo Key."
 - id: doubloon-a70f8d89
   name: "Doubloon 95"
   pos: [-2982.59, 1276.1]
+  notes: "Near Abismo Key."
 - id: doubloon-8b50560b
   name: "Doubloon 96"
   pos: [-2987.35, 1275.29]
+  notes: "Near Abismo Key."
 - id: doubloon-a266043a
   name: "Doubloon 97"
   pos: [-2991.41, 1272.56]
+  notes: "Near Abismo Key."
 - id: doubloon-3ddd3c2e
   name: "Doubloon 98"
   pos: [-2992.08, 1271.71]
+  notes: "Near Abismo Key."
 - id: doubloon-536d674e
   name: "Doubloon 99"
   pos: [-2995.39, 1262.38]
+  notes: "Near Abismo Key."

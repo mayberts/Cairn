@@ -5,390 +5,520 @@
 - id: native-stuntjump-f989b000-171766542
   name: "Grayson Rail Tunnel"
   pos: [-772.03, 1067.79]
+  notes: "Near South West Lummox County."
 - id: native-stuntjump-f989b000-400286308
   name: "Harrison Harbor Parking"
   pos: [-1760.44, 2015.0]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f989b000-519318931
   name: "Kalaga River"
   pos: [-949.57, 1405.79]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f989b000-602161326
   name: "Valdemar on the River Parking North"
   pos: [-1848.11, 1643.79]
+  notes: "Near Abajo Village."
 - id: native-stuntjump-f989b000-681621522
   name: "Nolan Center Parking"
   pos: [-1628.46, 2023.84]
+  notes: "Near Rialto Islands."
 - id: native-stuntjump-f989b000-700038379
   name: "Bonanza Harbor"
   pos: [-560.53, 1222.87]
+  notes: "Near Saint Attaway Islands."
 - id: native-stuntjump-f989b000-761649425
   name: "Mount Kalaga Visitor Center"
   pos: [-801.94, 1327.9]
+  notes: "Near Kalaga Reservoir."
 - id: native-stuntjump-f989b000-763317047
   name: "Manifest Canyon"
   pos: [-1044.22, 1027.0]
+  notes: "Near Manifest Reservoir."
 - id: native-stuntjump-f989b000-764635393
   name: "Port Gellhorn Center Of Praise & Purpose"
   pos: [-1216.86, 890.75]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f989b000-1026475731
   name: "SW 4th Avenue Construction"
   pos: [-1915.73, 1662.1]
+  notes: "Near Elwood Lewis Village."
 - id: native-stuntjump-f989b000-1282059236
   name: "Kalaga Pond"
   pos: [-785.98, 1276.7]
+  notes: "Near Kalaga Reservoir."
 - id: native-stuntjump-f989b000-1419670685
   name: "The Free State of Henry Perculay"
   pos: [-923.51, 1446.64]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f989b000-1477501763
   name: "Interstate 404"
   pos: [-1768.42, 1287.79]
+  notes: "Near West Vice-Dale County."
 - id: native-stuntjump-f989b000-1631567465
   name: "Vice City Parking Department Tequesta"
   pos: [-2033.03, 1653.58]
+  notes: "Near Tequesta."
 - id: native-stuntjump-f989b000-1943259513
   name: "Vice Beach Park In"
   pos: [-1638.85, 2067.27]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f989b000-2093770707
   name: "Moreau Coal Mound"
   pos: [-674.49, 1340.87]
+  notes: "Near Saint Attaway Islands."
 - id: native-stuntjump-f989b000-2165671431
   name: "Kalaga Ridge"
   pos: [-882.58, 1120.03]
+  notes: "Near Manifest Reservoir."
 - id: native-stuntjump-f989b000-2332678255
   name: "Manifest Canyon Trail West"
   pos: [-1103.14, 1016.73]
+  notes: "Near Manifest Reservoir."
 - id: native-stuntjump-f989b000-2412251743
   name: "Ocean Beach MVP Park South"
   pos: [-1748.64, 2078.91]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f989b000-2500718798
   name: "Tequesta Park In"
   pos: [-1953.6, 1770.41]
+  notes: "Near Tequesta Retreat."
 - id: native-stuntjump-f989b000-2654436090
   name: "Tequesta MVP Park"
   pos: [-1982.44, 1691.75]
+  notes: "Near Tequesta."
 - id: native-stuntjump-f989b000-2687198725
   name: "Downtown MVP Park"
   pos: [-1885.21, 1741.27]
+  notes: "Near Abajo Village."
 - id: native-stuntjump-f989b000-2824852968
   name: "Kalaga Ramp"
   pos: [-816.6, 1206.66]
+  notes: "Near Manifest Reservoir."
 - id: native-stuntjump-f989b000-2859769849
   name: "Abandoned Radio Station"
   pos: [-1330.07, 711.1]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f989b000-3010089886
   name: "Dolly and Darrel Zimmermann Parking"
   pos: [-1516.43, 1981.1]
+  notes: "Near Washington Beach."
 - id: native-stuntjump-f989b000-3315570446
   name: "7777 Ocean Beach Parking"
   pos: [-1614.46, 2016.25]
+  notes: "Near Washington Beach."
 - id: native-stuntjump-f989b000-3445125570
   name: "US Route 628"
   pos: [-668.74, 1355.23]
+  notes: "Near Saint Attaway Islands."
 - id: native-stuntjump-f989b000-3448474315
   name: "Ocean Beach MVP Park North"
   pos: [-1587.69, 2034.78]
+  notes: "Near Washington Beach."
 - id: native-stuntjump-f989b000-3529849337
   name: "Vice City Parking Department Ocean Beach"
   pos: [-1706.58, 2072.53]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f989b000-3534472220
   name: "Cruda Y Asi"
   pos: [-1735.69, 2024.65]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f989b000-3825014075
   name: "Dock Coal Company Freeway"
   pos: [-713.08, 1316.8]
+  notes: "Near Kalaga Reservoir."
 - id: native-stuntjump-f989b000-3868606705
   name: "Kelly River"
   pos: [-1341.47, 1288.93]
+  notes: "Near South Leonard County."
 - id: native-stuntjump-f989b000-4067726700
   name: "South Ambrosia Broken Bridge"
   pos: [-1372.62, 1344.6]
+  notes: "Near South Leonard County."
 - id: native-stuntjump-f989b000-4081804257
   name: "Moreau Broken Bridge"
   pos: [-677.73, 1365.33]
+  notes: "Near Kalaga Reservoir."
 - id: native-stuntjump-f989b000-4146920955
   name: "Gellhorn Campsite"
   pos: [-1368.05, 985.07]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f989b000-4168349399
   name: "Manifest Canyon Trail East"
   pos: [-1094.23, 1041.19]
+  notes: "Near Manifest Reservoir."
 - id: native-stuntjump-f98a0000-2637453983
   name: "VCIA Concourse"
   pos: [-1941.95, 1525.44]
+  notes: "Near VCIA."
 - id: native-stuntjump-f98a0000-3630498456
   name: "DTH Depot Parking"
   pos: [-1989.62, 1538.58]
+  notes: "Near VCIA."
 - id: native-stuntjump-f98a0000-3700227808
   name: "Go Postal"
   pos: [-1960.57, 1333.46]
+  notes: "Near VCIA."
 - id: native-stuntjump-f98a3000-966439620
   name: "Shoreline Park Amphitheater"
   pos: [-1836.05, 1784.6]
+  notes: "Near Downtown."
 - id: native-stuntjump-f98a4000-4095554412
   name: "Peacock Estates"
   pos: [-2191.26, 1612.69]
+  notes: "Near Peacock Estates."
 - id: native-stuntjump-f98a5000-2489809864
   name: "North Moreau Broken Bridge"
   pos: [-578.67, 1303.55]
+  notes: "Near Saint Attaway Islands."
 - id: native-stuntjump-f98a5000-3360365542
   name: "MacAlister Gold Mine"
   pos: [-638.12, 1239.71]
+  notes: "Near Saint Attaway Islands."
 - id: native-stuntjump-f98a8000-921670226
   name: "Apollo Aggregates South"
   pos: [-1686.7, 1520.61]
+  notes: "Near Balsero."
 - id: native-stuntjump-f98a8000-1791436000
   name: "Leone Street"
   pos: [-1654.8, 1502.93]
+  notes: "Near Balsero."
 - id: native-stuntjump-f98a9000-2406540065
   name: "South Ambrosia Water Treatment"
   pos: [-1238.54, 1309.1]
+  notes: "Near North Kelly County."
 - id: native-stuntjump-f98ab000-1929872951
   name: "Draper Island"
   pos: [-1060.88, 727.62]
+  notes: "Near Draper Island."
 - id: native-stuntjump-f98ab000-2072229357
   name: "Axiom House"
   pos: [-1055.17, 670.32]
+  notes: "Near Draper Island."
 - id: native-stuntjump-f98ae000-4101279223
   name: "Lake Leonida Lock Northwest"
   pos: [-1034.95, 1434.52]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f98b0000-4270623829
   name: "North Kelly County Ledge"
   pos: [-1083.81, 1177.26]
+  notes: "Near North Kelly County."
 - id: native-stuntjump-f98b5000-3102452641
   name: "Gellhorn International Raceway"
   pos: [-1622.37, 879.68]
+  notes: "Near South Kelly County."
 - id: native-stuntjump-f98b9000-2454313679
   name: "Anderson Murphy Construction"
   pos: [-2242.25, 1479.68]
+  notes: "Near South Vice-Dale County."
 - id: native-stuntjump-f98b9000-3069514605
   name: "Peregrine Bay Coastal"
   pos: [-2399.86, 1533.37]
+  notes: "Near Corsair Key."
 - id: native-stuntjump-f98bc000-1130964418
   name: "US Route 82 Construction"
   pos: [-2102.02, 1161.13]
+  notes: "Near North Mariana County."
 - id: native-stuntjump-f98bc000-1331771956
   name: "Nehrling River"
   pos: [-1849.55, 1070.11]
+  notes: "Near West Vice-Dale County."
 - id: native-stuntjump-f98bc000-2329163012
   name: "Goliath Global Quarry Conveyor"
   pos: [-1905.99, 1189.02]
+  notes: "Near North Mariana County."
 - id: native-stuntjump-f98bc000-2679258583
   name: "Goliath Global Quarry Railroad"
   pos: [-2054.82, 1208.24]
+  notes: "Near North Mariana County."
 - id: native-stuntjump-f98bc000-3228221023
   name: "Goliath Global Quarry Heap"
   pos: [-1983.47, 1177.7]
+  notes: "Near North Mariana County."
 - id: native-stuntjump-f98bc000-3313266689
   name: "Goliath Global Quarry Lakeside"
   pos: [-1957.97, 1111.25]
+  notes: "Near North Mariana County."
 - id: native-stuntjump-f98bf000-858637962
   name: "Richard Barebone Overpass South"
   pos: [-988.58, 1748.4]
+  notes: "Near Little Hardin Island."
 - id: native-stuntjump-f98bf000-1947328028
   name: "Lake Bonner Construction East"
   pos: [-1336.66, 1826.93]
+  notes: "Near Leaf Links."
 - id: native-stuntjump-f98c3000-15270395
   name: "Opulence Construction"
   pos: [-1471.98, 1816.42]
+  notes: "Near Decor District."
 - id: native-stuntjump-f98c4000-2308532323
   name: "Vice-Dale Police Parking"
   pos: [-1694.12, 1684.71]
+  notes: "Near Crosstown."
 - id: native-stuntjump-f98c4000-2921040461
   name: "Blackwell Sandrock"
   pos: [-1616.62, 1737.01]
+  notes: "Near Crosstown."
 - id: native-stuntjump-f98c5000-3688476624
   name: "Hoopla Construction"
   pos: [-1548.64, 2108.79]
+  notes: "Near Washington Beach."
 - id: native-stuntjump-f98c6000-309456425
   name: "Port Vice City Plus Parking"
   pos: [-1878.84, 1840.52]
+  notes: "Near Port Vice City."
 - id: native-stuntjump-f98c6000-3427100789
   name: "Mariner's Highway"
   pos: [-1882.92, 1805.36]
+  notes: "Near Tequesta Retreat."
 - id: native-stuntjump-f98ca000-293369142
   name: "Interstate 97 West"
   pos: [-1493.43, 1722.0]
+  notes: "Near Stockyard."
 - id: native-stuntjump-f98ca000-570913432
   name: "La Perle Parking Lot"
   pos: [-1577.69, 1639.43]
+  notes: "Near La Perle."
 - id: native-stuntjump-f98ca000-3545465883
   name: "Interstate 97 East"
   pos: [-1501.53, 1726.78]
+  notes: "Near Stockyard."
 - id: native-stuntjump-f98cb000-1062176136
   name: "Gator Plaza Parking"
   pos: [-2163.78, 1528.3]
+  notes: "Near Southside."
 - id: native-stuntjump-f98cb000-1960471130
   name: "Banner Hotel & Spa Parking"
   pos: [-1912.81, 1562.66]
+  notes: "Near Salton."
 - id: native-stuntjump-f98cb000-2571688764
   name: "Vice City Parking Department Salton"
   pos: [-1964.61, 1597.38]
+  notes: "Near Elwood Lewis Village."
 - id: native-stuntjump-f98cb000-3956389977
   name: "Skorpen Brothers Recycling"
   pos: [-2091.15, 1488.65]
+  notes: "Near Southside."
 - id: native-stuntjump-f98cf000-3157252943
   name: "Schlott Construction Key Lento"
   pos: [-2717.45, 1406.2]
+  notes: "Near Key Lento."
 - id: native-stuntjump-f98d0000-1570235985
   name: "Ocean Sound Road"
   pos: [-2495.84, 1600.85]
+  notes: "Near Corsair Key."
 - id: native-stuntjump-f98d3000-3539500457
   name: "Gellhorn Drive-In Theatre"
   pos: [-1215.69, 850.14]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f98d4000-83151425
   name: "Hamlet Backyard"
   pos: [-2269.04, 1375.28]
+  notes: "Near South Vice-Dale County."
 - id: native-stuntjump-f989b000-453368917
   name: "Thundergolf"
   pos: [-1180.66, 1782.66]
+  notes: "Near Little Hardin Island."
 - id: native-stuntjump-f989b000-1174878494
   name: "Schlott Construction West Vice-Dale County"
   pos: [-1736.66, 1216.16]
+  notes: "Near West Vice-Dale County."
 - id: native-stuntjump-f989b000-1283506138
   name: "West Vice-Dale County Broken Bridge"
   pos: [-1786.6, 1070.08]
+  notes: "Near South Kelly County."
 - id: native-stuntjump-f989b000-1349387612
   name: "West Kalaga Logging"
   pos: [-801.79, 1278.9]
+  notes: "Near Kalaga Reservoir."
 - id: native-stuntjump-f989b000-1361999423
   name: "Key Lento Bridge East"
   pos: [-2830.54, 1270.95]
+  notes: "Near Abismo Key."
 - id: native-stuntjump-f989b000-1367155087
   name: "Howe Dairy"
   pos: [-1316.24, 1070.23]
+  notes: "Near North Kelly County."
 - id: native-stuntjump-f989b000-1383148357
   name: "Vice City Parking Department Downtown"
   pos: [-1881.63, 1661.69]
+  notes: "Near Abajo Village."
 - id: native-stuntjump-f989b000-2419911836
   name: "Gellhorn Hilltop"
   pos: [-1363.0, 923.33]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f989b000-2833416578
   name: "Apollo Aggregates Quarry"
   pos: [-2206.74, 1522.08]
+  notes: "Near South Vice-Dale County."
 - id: native-stuntjump-f989b000-2946232616
   name: "Mastodon U.S.A"
   pos: [-1552.51, 1734.06]
+  notes: "Near Stockyard."
 - id: native-stuntjump-f98a0000-3646721896
   name: "Cargo Road Construction"
   pos: [-2041.6, 1550.58]
+  notes: "Near Southside."
 - id: native-stuntjump-f98a0000-4068840390
   name: "VCIA Gator Parking"
   pos: [-1919.69, 1488.44]
+  notes: "Near VCIA."
 - id: native-stuntjump-f98a0000-4082406947
   name: "VCIA Storage Facility"
   pos: [-1993.44, 1568.99]
+  notes: "Near Elwood Lewis Village."
 - id: native-stuntjump-f98a9000-856341588
   name: "Saputka River"
   pos: [-1158.65, 1081.53]
+  notes: "Near Manifest Reservoir."
 - id: native-stuntjump-f98ac000-710800015
   name: "Gellhorn Roadworks West"
   pos: [-1229.38, 918.51]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f98ac000-2542316247
   name: "Starlet Motel Construction"
   pos: [-1289.18, 1025.16]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f98ae000-3320196366
   name: "Lake Leonida Lock West"
   pos: [-1109.84, 1423.71]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f98ae000-3707201621
   name: "Lake Leonida Lock East"
   pos: [-1125.36, 1603.53]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f98b0000-3278896736
   name: "Mud Club Pond"
   pos: [-1117.6, 1233.1]
+  notes: "Near North Kelly County."
 - id: native-stuntjump-f98b5000-1010142683
   name: "Gellhorn Pylons"
   pos: [-1629.05, 901.41]
+  notes: "Near South Kelly County."
 - id: native-stuntjump-f98b8000-331793204
   name: "West Vice-Dale County Landfill"
   pos: [-1805.38, 1260.35]
+  notes: "Near West Vice-Dale County."
 - id: native-stuntjump-f98b9000-2121199781
   name: "Longneck Trail"
   pos: [-2532.49, 1332.04]
+  notes: "Near Shoeless Keys."
 - id: native-stuntjump-f98bf000-3727651661
   name: "Richard Barebone Overpass North"
   pos: [-960.52, 1740.25]
+  notes: "Near Little Hardin Island."
 - id: native-stuntjump-f98d3000-983817839
   name: "Prairie Court"
   pos: [-1252.25, 848.35]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f989b000-104688765
   name: "Saltrock Bridge East"
   pos: [-2871.46, 994.58]
+  notes: "Near Permit Keys."
 - id: native-stuntjump-f989b000-1555007374
   name: "Waste Transfer Services South"
   pos: [-1547.55, 1472.1]
+  notes: "Near South Leonard County."
 - id: native-stuntjump-f989b000-1728885107
   name: "Key Lento Bridge West"
   pos: [-2842.91, 1249.62]
+  notes: "Near Abismo Key."
 - id: native-stuntjump-f989b000-3045066238
   name: "Waste Transfer Services North"
   pos: [-1488.11, 1467.11]
+  notes: "Near South Leonard County."
 - id: native-stuntjump-f989b000-3353436586
   name: "Saltrock Bridge West"
   pos: [-2834.9, 915.51]
+  notes: "Near Permit Keys."
 - id: native-stuntjump-f98b3000-469754693
   name: "Waste Transfer Services Pond"
   pos: [-1453.56, 1465.38]
+  notes: "Near South Leonard County."
 - id: native-stuntjump-f98b3000-544949539
   name: "Waste Transfer Services Lake"
   pos: [-1446.09, 1515.16]
+  notes: "Near South Leonard County."
 - id: native-stuntjump-f98c2000-3583917927
   name: "Millport Harbor"
   pos: [-805.31, 1679.48]
+  notes: "Near East Lummox County."
 - id: native-stuntjump-f98c7000-2460937925
   name: "Vice Beach Police Headquarters"
   pos: [-1754.61, 2020.02]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f98c7000-3770599325
   name: "Sixth & Harper Parking"
   pos: [-1753.59, 2043.84]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f98c9000-769506153
   name: "Ocean Beach Plus Parking"
   pos: [-1760.4, 2054.2]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f98c9000-3553553197
   name: "Ocean Beach Marina"
   pos: [-1850.49, 2031.03]
+  notes: "Near Ocean Beach."
 - id: native-stuntjump-f98cd000-4141707236
   name: "Mile Zero Air Station South"
   pos: [-2859.02, 743.77]
+  notes: "Near Mile Zero Air Station."
 - id: native-stuntjump-f98d5000-863394140
   name: "Lake Leonida Lock Southwest"
   pos: [-1207.63, 1453.84]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f98d5000-2830570999
   name: "Lake Leonida Lock South"
   pos: [-1221.65, 1490.21]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f989b000-188563153
   name: "Valdemar on the River Parking South"
   pos: [-1848.18, 1648.76]
+  notes: "Near Abajo Village."
 - id: native-stuntjump-f989b000-1024333219
   name: "Lake Bonner Construction West"
   pos: [-1306.31, 1785.0]
+  notes: "Near Leaf Links."
 - id: native-stuntjump-f989b000-1634775600
   name: "North Kelly County Railroad"
   pos: [-1102.53, 1128.14]
+  notes: "Near Manifest Reservoir."
 - id: native-stuntjump-f989b000-2053800942
   name: "Kalaga Roadside"
   pos: [-883.06, 1518.81]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f989b000-2103251529
   name: "Gellhorn Roadworks East"
   pos: [-1266.95, 1006.31]
+  notes: "Near Wild Hog Point."
 - id: native-stuntjump-f989b000-2747842149
   name: "County Route 62 Roadworks"
   pos: [-1341.27, 1277.98]
+  notes: "Near South Leonard County."
 - id: native-stuntjump-f989b000-4244629563
   name: "Dalton Island Sculpture Park"
   pos: [-1993.9, 2078.26]
+  notes: "Near Dalton Island."
 - id: native-stuntjump-f98bc000-2033174605
   name: "Goliath Global Quarry Storage"
   pos: [-1970.38, 1215.99]
+  notes: "Near North Mariana County."
 - id: native-stuntjump-f98cd000-2801807607
   name: "Mile Zero Air Station Southeast"
   pos: [-2833.75, 826.35]
+  notes: "Near Mile Zero Air Station."
 - id: native-stuntjump-f98d1000-1305364538
   name: "Southpoint Airfield"
   pos: [-2497.18, 1397.98]
+  notes: "Near Shoeless Keys."
 - id: native-stuntjump-f989b000-4197974512
   name: "Mount Kalaga Lookout Point"
   pos: [-911.79, 1430.97]
+  notes: "Near North Leonard County."
 - id: native-stuntjump-f98a0000-3562692417
   name: "VCIA North Central Gate"
   pos: [-1812.3, 1393.31]
+  notes: "Near VCIA."
 - id: native-stuntjump-catalog-96ceebce
   name: "The Hog House"
   pos: [-1641.01, 1005.96]
+  notes: "Near South Kelly County."
