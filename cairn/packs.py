@@ -64,8 +64,9 @@ class MapDef:
     max_zoom: float
     attribution: str = ""
     tile_bounds: list[list[float]] | None = None  # tiles only: area that has tiles
-    # tiles only: other looks for the same map, picked in the UI ({id, name, url, attribution, background})
-    styles: list[dict[str, str]] = field(default_factory=list)
+    # other looks for the same map, picked in the UI ({id, name, url, attribution, background,
+    # max_zoom, default}); on an image map, a style is a tile pyramid over the image's pixels
+    styles: list[dict[str, Any]] = field(default_factory=list)
     metres_per_unit: float | None = None  # the game world's size: how far one map unit is, when known
 
     def contains(self, lat: float, lng: float) -> bool:
@@ -345,8 +346,10 @@ def _load_theme(raw: Any, problems: list[str]) -> dict[str, str]:
 STYLE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 
 
-def _load_style(raw: Any, where: str) -> tuple[dict[str, str] | None, str | None]:
-    """One map style: ({id, name, url, attribution, background}, None) or (None, problem)."""
+def _load_style(raw: Any, where: str) -> tuple[dict[str, Any] | None, str | None]:
+    """One map style: ({id, name, url, attribution, background, max_zoom, default}, None) or
+    (None, problem). max_zoom is the deepest zoom that has tiles (Leaflet scales them up past
+    it); default makes the style the one shown until a browser picks another."""
     if not isinstance(raw, dict) or not isinstance(raw.get("id"), str) or not STYLE_ID_RE.match(raw["id"]):
         return None, f"{where}: a style needs an id (lower case letters, digits, - or _)"
     tiles = raw.get("tiles")
@@ -358,8 +361,12 @@ def _load_style(raw: Any, where: str) -> tuple[dict[str, str] | None, str | None
     background = str(raw.get("background") or "")
     if background and not re.fullmatch(r"#[0-9a-fA-F]{3,8}", background):
         return None, f"{where} style {raw['id']!r}: background must be a #hex colour"
+    native = tiles.get("max_zoom")
+    if native is not None and (not isinstance(native, int) or isinstance(native, bool) or native < 0):
+        return None, f"{where} style {raw['id']!r}: tiles.max_zoom must be a whole number, 0 or more"
     return {"id": raw["id"], "name": str(raw.get("name") or raw["id"]), "url": url,
-            "attribution": str(tiles.get("attribution") or ""), "background": background}, None
+            "attribution": str(tiles.get("attribution") or ""), "background": background,
+            "max_zoom": native, "default": raw.get("default") is True}, None
 
 
 LOCAL_STYLES_FILE = "map-styles.yaml"
@@ -382,8 +389,8 @@ def _add_local_styles(path: Path, maps: dict[str, "MapDef"]) -> None:
         return
     for map_id, styles in raw.items():
         m = maps.get(map_id)
-        if m is None or m.kind != "tiles" or not isinstance(styles, list):
-            log.warning("%s: %r is not a tiled map of this game (or has no style list); skipped", file, map_id)
+        if m is None or not isinstance(styles, list):
+            log.warning("%s: %r is not a map of this game (or has no style list); skipped", file, map_id)
             continue
         for s in styles:
             style, problem = _load_style(s, f"{file.name} map {map_id!r}")
@@ -392,6 +399,9 @@ def _add_local_styles(path: Path, maps: dict[str, "MapDef"]) -> None:
             elif style["id"] in {"default", *(x["id"] for x in m.styles)}:
                 log.warning("%s: map %r already has a style %r; skipped", file, map_id, style["id"])
             else:
+                if style["default"]:  # the server's own choice wins over the pack's
+                    for other in m.styles:
+                        other["default"] = False
                 m.styles.append(style)
 
 
@@ -433,6 +443,17 @@ def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
     if (tiles is None) == (image is None):
         problems.append(f"{where}: needs exactly one of 'tiles' or 'image'")
         return None
+    styles: list[dict[str, Any]] = []
+    for s in raw.get("styles") or []:
+        style, problem = _load_style(s, where)
+        if problem:
+            problems.append(problem)
+        elif style["id"] == "default" or style["id"] in {x["id"] for x in styles}:
+            problems.append(f"{where}: duplicate style id {style['id']!r}")
+        elif style["default"] and any(x["default"] for x in styles):
+            problems.append(f"{where}: only one style can be the default")
+        else:
+            styles.append(style)
 
     if tiles is not None:
         if not isinstance(tiles, dict) or not isinstance(tiles.get("url"), str):
@@ -449,15 +470,6 @@ def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
         if tile_bounds is not None and not _is_bounds(tile_bounds):
             problems.append(f"{where}: tiles.bounds must be [[lat, lng], [lat, lng]]")
             return None
-        styles = []
-        for s in raw.get("styles") or []:
-            style, problem = _load_style(s, where)
-            if problem:
-                problems.append(problem)
-            elif style["id"] == "default" or style["id"] in {x["id"] for x in styles}:
-                problems.append(f"{where}: duplicate style id {style['id']!r}")
-            else:
-                styles.append(style)
         return MapDef(
             id=mid,
             name=name,
@@ -498,6 +510,7 @@ def _load_map(raw: Any, where: str, problems: list[str]) -> MapDef | None:
         zoom=raw.get("zoom", 0),
         min_zoom=raw.get("min_zoom", -3),
         max_zoom=raw.get("max_zoom", 3),
+        styles=styles,
         metres_per_unit=scale,
     )
 

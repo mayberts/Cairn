@@ -51,13 +51,15 @@ maps:                          # optional; a game with no maps is checklist-only
     max_zoom: 7
     metres_per_unit: 64.43     # optional: how far one map unit is in the game world; "What's left
                                # near here" then gives distances in metres, not just directions
-    styles:                    # optional, tile maps only: other looks for the same pyramid,
-      - id: sepia              # picked under the map controls ("Default" is the tiles above)
+    styles:                    # optional: other looks for the same map, picked under the map
+      - id: sepia              # controls ("Default" is the tiles above)
         name: Sepia
         background: "#2b2419"  # optional: shown where there are no tiles
+        default: true          # optional: shown until the browser picks another (one style at most)
         tiles:
           url: https://.../sepia/{z}/{x}/{y}.png   # or a path inside assets/
           attribution: ...
+          max_zoom: 6          # optional: the deepest zoom with tiles; closer, they're scaled up
 
   - id: farm
     name: Farm
@@ -66,6 +68,9 @@ maps:                          # optional; a game with no maps is checklist-only
       width: 1280
       height: 1040
     # bounds and center come from the image size; zoom defaults to 0, min -3, max 3
+    # styles: an image map can have styles too: each is a tile pyramid over the image's pixels
+    # (zoom 0 is the image's own size; tile x, y at zoom z covers pixels 256x/2^z to 256(x+1)/2^z).
+    # It's drawn over the image from zoom 0 in, and the picker's first choice, "Image", hides it.
 ```
 
 A game with a Steam app id (`platforms.steam.app_id`) also shows its Steam logo under the game
@@ -80,7 +85,7 @@ Positions use Leaflet's `CRS.Simple` and are written `[lat, lng]` in the map's o
 
 ### map-styles.yaml (local only)
 
-A game folder in a server's data volume can also hold `map-styles.yaml`: more styles for its tile maps, for tiles that are fine to use at home but not to publish. Pack upgrades never ship or replace it, and a mistake in it is logged and skipped rather than stopping the game from loading. It maps a map id to a list of styles in the format above:
+A game folder in a server's data volume can also hold `map-styles.yaml`: more styles for its maps, for tiles that are fine to use at home but not to publish. Pack upgrades never ship or replace it, and a mistake in it is logged and skipped rather than stopping the game from loading. It maps a map id to a list of styles in the format above:
 
 ```yaml
 world:
@@ -90,7 +95,7 @@ world:
     tiles: {url: "rdomap/darkmode/{z}/{x}_{y}.webp", attribution: "..."}
 ```
 
-`tools/add_rdomap_styles.py` writes one for RDR2. Never commit these files (`.gitignore` covers `packs/*/map-styles.yaml` and `packs/*/assets/rdomap/`).
+A local style marked `default: true` takes over from a pack's default. `tools/add_rdomap_styles.py` writes one for RDR2, and `tools/add_gtadb_map.py` one for GTA VI. Never commit these files (`.gitignore` covers `packs/*/map-styles.yaml`, `packs/*/assets/rdomap/` and `packs/*/assets/gtadb/`).
 
 Image files for commercial games are usually copyrighted. Leave them out of the repo: add them to `assets/` in your own data volume, or point at a URL you are allowed to use.
 

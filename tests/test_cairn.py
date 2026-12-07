@@ -2075,7 +2075,7 @@ def test_map_styles_from_the_pack_and_the_local_file(tmp_path, caplog):
     assert tile.headers["cache-control"].startswith("private, max-age=")
     assert c.get("/api/games/rdr2/assets/rdomap/black/3/9_9.webp").headers["cache-control"] == "no-store"
     assert c.get("/api/games/rdr2/modes/story/progress").headers["cache-control"] == "no-store"
-    assert "'nowhere' is not a tiled map" in caplog.text  # a bad local entry is skipped, not fatal
+    assert "'nowhere' is not a map" in caplog.text  # a bad local entry is skipped, not fatal
     # Packs can ship styles too; bad ones are pack errors.
     game = yaml.safe_load((packs / "rdr2" / "game.yaml").read_text())
     game["maps"][0]["styles"] = [{"id": "sepia", "tiles": {"url": "https://example.com/{z}/{x}/{y}.png"}},
@@ -2083,6 +2083,53 @@ def test_map_styles_from_the_pack_and_the_local_file(tmp_path, caplog):
     (packs / "rdr2" / "game.yaml").write_text(yaml.safe_dump(game))
     with pytest.raises(PackError, match="style needs an id"):
         load_game(packs / "rdr2")
+
+
+def test_gtadb_map_tiles_style_the_gta6_image_map(tmp_path):
+    """tools/add_gtadb_map.py: the tile pyramid's layout, and the style it adds to Leonida."""
+    import importlib.util
+    import shutil
+
+    spec = importlib.util.spec_from_file_location("add_gtadb_map", Path(__file__).parent.parent / "tools" / "add_gtadb_map.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+
+    # Zoom 0 is the overview image's own pixels; each zoom doubles them.
+    assert tool.tile_counts(0) == (10, 13) and tool.tile_counts(tool.MAX_ZOOM) == (80, 104)
+    assert tool.units_per_pixel(3) == pytest.approx(1.7)
+    # The overview image covers the wiki map exactly, 13.6 units to a pixel.
+    assert tool.MAP_UNITS == (tool.IMAGE_SIZE[0] * 13.6, pytest.approx(tool.IMAGE_SIZE[1] * 13.6, abs=13.6))
+    assert tool.source_name("GTA6_map_z6_16_21.webp") == (16, 21)
+    assert tool.source_name("GTA6_map_z4_1_2.webp") is None and tool.source_name("GTA6_map_z6_1_2.png") is None
+    assert list(tool.spans(0, 2048, 2048)) == [0] and list(tool.spans(2000, 2100, 2048)) == [0, 1]
+
+    packs = tmp_path / "packs"
+    shutil.copytree(REPO_PACKS / "gta6", packs / "gta6")
+    styles = packs / "gta6" / "map-styles.yaml"
+    styles.write_text("leonida:\n  - {id: night, default: true, tiles: {url: 'night/{z}/{x}_{y}.png'}}\n")
+    styles.write_text(tool.styles_yaml(styles.read_text()))  # keeps the server's other styles
+    tile = packs / "gta6" / "assets" / "gtadb" / "3" / "40_52.webp"
+    tile.parent.mkdir(parents=True)
+    tile.write_bytes(b"RIFF....WEBP")
+    c = TestClient(create_app(packs, tmp_path / "db.sqlite"))
+    leonida = c.get("/api/games/gta6/modes/story").json()["maps"][0]
+    assert leonida["kind"] == "image"
+    detailed, night = leonida["styles"]
+    assert detailed["id"] == "detailed" and detailed["default"] and detailed["max_zoom"] == tool.MAX_ZOOM
+    assert detailed["url"] == "/api/games/gta6/assets/gtadb/{z}/{x}_{y}.webp"
+    assert night["id"] == "night" and not night["default"]  # the tool's style is the one shown
+    assert c.get("/api/games/gta6/assets/gtadb/3/40_52.webp").status_code == 200
+    # In a pack, at most one style is the default, and max_zoom is a whole number.
+    game = yaml.safe_load((packs / "gta6" / "game.yaml").read_text())
+    game["maps"][0]["styles"] = [{"id": "a", "default": True, "tiles": {"url": "a/{z}/{x}_{y}.png"}},
+                                 {"id": "b", "default": True, "tiles": {"url": "b/{z}/{x}_{y}.png"}}]
+    (packs / "gta6" / "game.yaml").write_text(yaml.safe_dump(game))
+    with pytest.raises(PackError, match="only one style can be the default"):
+        load_game(packs / "gta6")
+    game["maps"][0]["styles"] = [{"id": "a", "tiles": {"url": "a/{z}/{x}_{y}.png", "max_zoom": 2.5}}]
+    (packs / "gta6" / "game.yaml").write_text(yaml.safe_dump(game))
+    with pytest.raises(PackError, match="max_zoom must be a whole number"):
+        load_game(packs / "gta6")
 
 
 

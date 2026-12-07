@@ -134,12 +134,13 @@ function setupMap() {
   }).setView(cfg.center, cfg.zoom);
   map.attributionControl.setPrefix(false);
 
-  if (cfg.kind === "tiles") {
-    applyStyle();
-  } else {
-    baseLayer = L.imageOverlay(cfg.url, cfg.bounds, { attribution: cfg.attribution });
-    baseLayer.addTo(map);
+  if (cfg.kind === "image") {
+    // The image stays underneath any style: it shows while tiles load and where there are none.
+    // Its own pane below the tile pane, so a style's tiles draw over it.
+    map.createPane("image").style.zIndex = 150;
+    L.imageOverlay(cfg.url, cfg.bounds, { attribution: cfg.attribution, pane: "image" }).addTo(map);
   }
+  applyStyle();
 
   markerLayer = L.layerGroup().addTo(map);
   map.on("click", onMapClick);
@@ -341,27 +342,46 @@ function applyGameLook(game) {
 
 // ---------- map styles ----------
 
-// A tiled map can offer other looks (packs, or the server's own map-styles.yaml).
+// A map can offer other looks (packs, or the server's own map-styles.yaml). On an image map a
+// style is a tile pyramid over the image's pixels, drawn on top of the image.
 // The choice is per game and map, so it holds across a game's modes.
 function styleKey(cfg) {
   return `cairn:style:${state.pack.game.id}:${cfg.id}`;
 }
 
 function currentStyle(cfg) {
-  let id = "default";
-  try { id = localStorage.getItem(styleKey(cfg)) || "default"; } catch (_) { /* storage unavailable */ }
-  return (cfg.styles || []).find((s) => s.id === id) || null;
+  const styles = cfg.styles || [];
+  let id = null;
+  try { id = localStorage.getItem(styleKey(cfg)); } catch (_) { /* storage unavailable */ }
+  if (!id) return styles.find((s) => s.default) || null;
+  return styles.find((s) => s.id === id) || null;
 }
 
 function applyStyle() {
   const cfg = currentMap();
-  if (!map || !cfg || cfg.kind !== "tiles") return;
+  if (!map || !cfg) return;
   const style = currentStyle(cfg);
   if (baseLayer) map.removeLayer(baseLayer);
+  baseLayer = null;
+  if (cfg.kind === "image") {
+    if (!style) return;
+    baseLayer = L.tileLayer(style.url, {
+      noWrap: true,
+      keepBuffer: 4,
+      bounds: cfg.bounds,
+      minZoom: 0,  // zoomed further out, the image alone is as sharp
+      minNativeZoom: 0,
+      maxNativeZoom: style.max_zoom ?? undefined,
+      attribution: style.attribution,
+    });
+    baseLayer.addTo(map);
+    return;
+  }
   baseLayer = L.tileLayer(style ? style.url : cfg.url, {
     noWrap: true,
     keepBuffer: 4,  // keep more tiles around the view, so short pans don't reload
     bounds: cfg.tile_bounds || undefined,
+    maxNativeZoom: (style && style.max_zoom) ?? undefined,
     attribution: style ? style.attribution : cfg.attribution,
   });
   baseLayer.addTo(map);
@@ -371,11 +391,12 @@ function applyStyle() {
 
 function renderStylePicker() {
   const cfg = currentMap();
-  const styles = cfg && cfg.kind === "tiles" ? cfg.styles || [] : [];
+  const styles = cfg ? cfg.styles || [] : [];
   $("#style-wrap").hidden = !styles.length || state.view !== "map";
   if (!styles.length) return;
   const sel = $("#style-select");
-  sel.replaceChildren(el("option", { value: "default" }, "Default"), ...styles.map((s) => el("option", { value: s.id }, s.name)));
+  // On an image map the first choice is the image alone.
+  sel.replaceChildren(el("option", { value: "default" }, cfg.kind === "image" ? "Image" : "Default"), ...styles.map((s) => el("option", { value: s.id }, s.name)));
   const style = currentStyle(cfg);
   sel.value = style ? style.id : "default";
 }
