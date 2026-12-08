@@ -31,19 +31,24 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
 
 - Maps: UESP's map tiles (`maps.uesp.net`) and the official map (`File:SR-map-Skyrim.jpg`,
   `{{esimage}}`) are game artwork with no reuse licence. The hold maps are `{{uespimage}}`.
-  `File:SR-map-Skyrim DE.svg` is CC BY-SA 2.5 but labelled in German.
+- `File:SR-map-Roadmap.png` (Petrushka, public domain) was used briefly; the owner preferred the
+  parchment map below.
+- Steam achievements (app 489830, 75 achievements): the display names need a Steam Web API key,
+  so the owner imports them with their own key using `tools/import_steam_achievements.py`.
 
 ## Map (used)
 
-- `File:SR-map-Roadmap.png` on UESP: a fan-drawn, top-down road map by Petrushka, tagged
-  `{{Public Domain}}` on its file page (checked through the API, 2026-12-08). Original 3150×2190.
-- `images.uesp.net` answers automated requests with a 403 challenge, so the owner downloaded it in
-  a browser; the committed copy, `packs/skyrim/assets/maps/skyrim-roadmap.webp`, is 2000×1390.
-  Credited in the map's attribution though the licence doesn't require it.
+- `File:SR-map-Skyrim DE.svg` on UESP: a parchment-style vector map of Skyrim by Bart, tagged
+  `{{Cc-by-sa-2.5}}` on its file page (checked through the API, 2026-12-08). 7413×5244 units,
+  German labels drawn as outlined lettering.
+- `images.uesp.net` answers scripts with a challenge, so the owner downloaded it in a browser.
+- `tools/skyrim_map/` replaces the 48 German labels with English text (Almendra and Fondamento,
+  both SIL OFL) in the same places, renders it with Chromium and cuts tiles. The committed image
+  (`packs/skyrim/assets/maps/skyrim.webp`, half size) and tiles (`maps/skyrim/{0,1}/`, native and
+  double size) are an adaptation, credited to Bart and UESP and shared under CC BY-SA 2.5.
+- The hold crests on the map are part of Bart's drawing.
 - No pins yet. Placing them needs control points from game coordinates (UESP's `{{Map Link}}`
-  x/y) to the image's pixels.
-- Steam achievements (app 489830, 75 achievements): the display names need a Steam Web API key,
-  so the owner imports them with their own key using `tools/import_steam_achievements.py`.
+  x/y) to the map's units.
 
 ## Save files (later)
 
