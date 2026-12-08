@@ -1,8 +1,9 @@
 // Render an SVG at `scale` pixels per SVG unit into CHUNK x CHUNK PNGs: out/<cx>_<cy>.png
+// Usage: node render.js SRC OUT SCALE [WIDTH HEIGHT]; the size defaults to Bart's Skyrim map's.
 const { chromium } = require('playwright'); const fs = require('fs');
 (async () => {
   const [src, outDir, scale] = [process.argv[2], process.argv[3], +process.argv[4]];
-  const CHUNK = 2048, VW = 7412.6, VH = 5244.095;
+  const CHUNK = 2048, VW = +(process.argv[5] || 7412.6), VH = +(process.argv[6] || 5244.095);
   const W = Math.ceil(VW * scale), H = Math.ceil(VH * scale);
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: CHUNK, height: CHUNK } });

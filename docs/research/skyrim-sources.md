@@ -57,7 +57,18 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
   a city on its crest (fanned out a little), dungeons where UESP's Place Summary `location` puts
   them ("Northeast of Whiterun / Southwest of Irkngthand"), judged against the map's cities and
   rivers. Good for "roughly here", like RDR2's treasure pins.
-- The 4 Dragonborn masks are on Solstheim, off this map, so they have no pins.
+- The 4 Dragonborn masks are on Solstheim, off Bart's map. They are pinned on the Solstheim map
+  below, at the barrow, sanctum, temple and mine each mask's page names.
+
+## Solstheim map (drawn for Cairn)
+
+- No free map of Solstheim was found. UESP's Solstheim maps (`User-Roger-Solstheim Map*.jpg`) are
+  tagged `{{uespimage}}`: built from Bethesda's game images, so not usable here. Bart drew no
+  Solstheim map, and Wikimedia Commons has none.
+- `tools/skyrim_map/solstheim.py` draws a schematic one in Bart's colours and lettering. Places are
+  set from the `location` field of UESP's Place Summaries ("Southeast of Raven Rock / Northwest of
+  Hrodulf's House"); the coastline, trees and peaks are invented and only suggest the snowy north
+  and the ash-covered south. The output takes CC BY-SA 2.5 like the UESP text it draws on.
 
 ## Save files (later)
 
