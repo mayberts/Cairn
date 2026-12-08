@@ -220,14 +220,15 @@ RDR2_DISCOVERED = 0x78807D00  # field "Discovered", an array of name hashes
 # World objects the game keeps where the player left them (a struct whose fields' names aren't
 # known): a position (three floats) and the object's model name hash. Opened chests stay here.
 RDR2_OBJECT_POS, RDR2_OBJECT_MODEL = 0x01166164, 0x5FBD29F0
-# The models wilderness chests use, strongboxes and footlockers (the game's own model names).
+# The models wilderness chests use (the game's own model names): strongboxes and footlockers, and
+# the one trunk seen holding a chest (chest 30). Other trunk models are furniture, not counted.
 RDR2_STRONGBOX_NAMES = (
     "p_dis_strongboxsm01x", "p_strongbox01x", "p_strongbox01x_open", "p_strongbox_muddy_01x",
     "p_strongbox_rusted_01x", "p_strongbox_snow_01x", "p_strongbox_waterlogged_01x", "p_strongboxsm01x001",
     "p_strongboxsm_muddy_01x", "p_strongboxsm_rusted_01x", "p_strongboxsm_waterlog_01x",
     "p_cs_footlocker01x", "p_footlocker01x", "p_footlocker07x", "p_footlocker07x_loot", "p_footlockeranim01x",
     "s_footlocker01x", "s_footlocker02x", "s_footlocker03x", "s_footlocker04x", "s_footlocker05x",
-    "s_footlocker06x", "s_footlockermud02x", "s_footlockersnow03x")
+    "s_footlocker06x", "s_footlockermud02x", "s_footlockersnow03x", "p_trunk03x")
 RDR2_STRONGBOXES = {joaat(n) for n in RDR2_STRONGBOX_NAMES}
 # "opened:" facts name a cell of this many metres; each object also names the eight cells around
 # its own, so a pack's spot matches an object at least this far away (and at most about 2.8 times it).
