@@ -14,10 +14,15 @@ sources:
     url: https://en.uesp.net/wiki/File:SR-map-Skyrim_DE.svg
     licence: CC BY-SA 2.5
 
+  - name: Map of Solstheim, a schematic drawn for Cairn (tools/skyrim_map/solstheim.py)
+    url: https://en.uesp.net/wiki/Skyrim:Solstheim
+    licence: CC BY-SA 2.5 (places from UESP's text)
+
 # A parchment map of Skyrim drawn as vector art by Bart for UESP, under CC BY-SA 2.5. Its German
 # labels were replaced with English ones and it was rendered into the image and tiles here, which are
-# shared under the same licence (docs/research/skyrim-sources.md). No pins yet: the checklists place
-# things in words.
+# shared under the same licence (docs/research/skyrim-sources.md). Bart's map stops at the mainland,
+# so Solstheim, the Dragonborn island, has a map of its own: a sketch drawn for Cairn in the same
+# colours, with places set from UESP's directions and an invented coastline.
 maps:
   - id: skyrim
     name: Skyrim
@@ -35,6 +40,24 @@ maps:
         tiles:
           url: maps/skyrim/{z}/{x}_{y}.webp
           max_zoom: 1               # rendered from the vector at twice its size
+          attribution: ""
+
+  - id: solstheim
+    name: Solstheim
+    image:
+      url: maps/solstheim.webp      # 1500 px; the tiles below sharpen it
+      width: 3000
+      height: 3000
+      attribution: 'Map: a sketch drawn for Cairn, places from <a href="https://en.uesp.net/wiki/Skyrim:Solstheim" target="_blank" rel="noopener">UESP</a> (<a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>); the coastline is invented'
+    zoom: -2
+    max_zoom: 1
+    styles:
+      - id: sharp
+        name: Sharp
+        default: true
+        tiles:
+          url: maps/solstheim/{z}/{x}_{y}.webp
+          max_zoom: 1
           attribution: ""
 
 # The game's look in Cairn: cold slate with a frost-blue accent. Contrast checked: text on bg >= 15:1,

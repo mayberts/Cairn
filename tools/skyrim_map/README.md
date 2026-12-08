@@ -29,3 +29,19 @@ python3 tools/skyrim_map/tile.py /tmp/sky2 packs/skyrim/assets/maps/skyrim 1 148
 ```
 
 The base image is the zoom 0 render at half size (3707×2623, WebP quality 82).
+
+## Solstheim
+
+Bart's map stops at the mainland, so `solstheim.py` draws Solstheim from scratch (see its
+docstring), with the same fonts:
+
+```bash
+python3 tools/skyrim_map/solstheim.py "$PWD/fonts" "$PWD/solstheim.svg"
+node tools/skyrim_map/render.js "$PWD/solstheim.svg" /tmp/sol1 1 3000 3000
+node tools/skyrim_map/render.js "$PWD/solstheim.svg" /tmp/sol2 2 3000 3000
+python3 tools/skyrim_map/tile.py /tmp/sol1 packs/skyrim/assets/maps/solstheim 0 3000 3000
+python3 tools/skyrim_map/tile.py /tmp/sol2 packs/skyrim/assets/maps/solstheim 1 6000 6000
+uv run python tools/skyrim_pins.py packs
+```
+
+The base image is the zoom 0 render at half size (1500×1500, WebP quality 82).

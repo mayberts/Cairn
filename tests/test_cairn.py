@@ -2838,16 +2838,20 @@ def test_skyrim_pack_has_the_collectibles():
     items = game.modes["main"].checklist_items()
     assert len(items) == 90 + 14 + 24
     assert game.platforms["steam"]["app_id"] == 489830
-    (only,) = game.maps.values()
+    assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
-    assert only.kind == "image" and (assets / only.url).is_file()
-    (sharp,) = only.styles
-    assert sharp["default"] and sharp["max_zoom"] == 1
-    for z in (0, 1):  # the tile in each zoom's top-left corner
-        assert (assets / sharp["url"].format(z=z, x=0, y=0)).is_file()
-    # Approximate pins: every mask but the 4 on Solstheim, and every stone, each its checklist entry.
+    for m in game.maps.values():
+        assert m.kind == "image" and (assets / m.url).is_file()
+        (sharp,) = m.styles
+        assert sharp["default"] and sharp["max_zoom"] == 1
+        for z in (0, 1):  # the tile in each zoom's top-left corner
+            assert (assets / sharp["url"].format(z=z, x=0, y=0)).is_file()
+    # Approximate pins: every mask (the 4 Dragonborn ones on Solstheim) and every stone, each its
+    # checklist entry.
     mode = game.modes["main"]
-    for checklist, category, pinned in [("dragon-priest-masks", "dragon_priest_masks", 10),
+    on_solstheim = {m.id for m in mode.markers.values() if m.map == "solstheim"}
+    assert on_solstheim == {"ahzidal", "dukaan", "miraak", "zahkriisos"}
+    for checklist, category, pinned in [("dragon-priest-masks", "dragon_priest_masks", 14),
                                         ("stones-of-barenziah", "stones_of_barenziah", 24)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
