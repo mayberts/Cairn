@@ -1611,9 +1611,11 @@ def test_rdr2_objects_near_tool_finds_objects_around_a_pin():
     box = saves.joaat("p_strongbox_rusted_01x")
     hits = mod.near([(box, x + 3, y + 4, 0.0), (1, x + 30, y, 0.0)], x, y, 25)
     assert [(round(d, 1), m) for d, m, *_ in hits] == [(5.0, box)]
-    # Chest 30 is kept as a trunk (the owner's save, December 2026): its hash is p_trunk03x, and it
-    # counts; other trunk models don't.
+    # Chests 30 and 40 are kept as trunks (the owner's save, December 2026): p_trunk03x and
+    # p_trunkvar01x, and they count; other trunk models don't.
     assert saves.joaat("p_trunk03x") == 0x4E303874 and 0x4E303874 in saves.RDR2_STRONGBOXES
+    assert saves.joaat("p_trunkvar01x") in saves.RDR2_STRONGBOXES
+    assert saves.joaat("p_trunkvar01x_noloot") not in saves.RDR2_STRONGBOXES
     assert saves.joaat("p_trunk01x") not in saves.RDR2_STRONGBOXES
     c30 = mode.markers["marker:wilderness_chests/chest-30"]
     tx, ty = mod.pin_world(c30.lat, c30.lng)
