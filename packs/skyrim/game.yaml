@@ -4,6 +4,7 @@ name: "The Elder Scrolls V: Skyrim Special Edition"
 platforms:
   steam:
     app_id: 489830
+  save: {format: skyrim}       # .ess saves: skill books read, masks held, stones taken (cairn/saves.py)
 
 sources:
   - name: UESP (the Unofficial Elder Scrolls Pages)
