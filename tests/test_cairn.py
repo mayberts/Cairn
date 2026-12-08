@@ -1611,8 +1611,14 @@ def test_rdr2_objects_near_tool_finds_objects_around_a_pin():
     box = saves.joaat("p_strongbox_rusted_01x")
     hits = mod.near([(box, x + 3, y + 4, 0.0), (1, x + 30, y, 0.0)], x, y, 25)
     assert [(round(d, 1), m) for d, m, *_ in hits] == [(5.0, box)]
-    # Chest 30 is kept as a trunk (the owner's save, December 2026): its hash is p_trunk03x.
-    assert saves.joaat("p_trunk03x") == 0x4E303874
+    # Chest 30 is kept as a trunk (the owner's save, December 2026): its hash is p_trunk03x, and it
+    # counts; other trunk models don't.
+    assert saves.joaat("p_trunk03x") == 0x4E303874 and 0x4E303874 in saves.RDR2_STRONGBOXES
+    assert saves.joaat("p_trunk01x") not in saves.RDR2_STRONGBOXES
+    c30 = mode.markers["marker:wilderness_chests/chest-30"]
+    tx, ty = mod.pin_world(c30.lat, c30.lng)
+    assert c30.save == saves.rdr2_opened_cell(tx + 3.3, ty) or c30.save in {
+        f"opened:{round((tx + 3.3) / 5) + dx},{round(ty / 5) + dy}" for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
 
 
 def test_rdr2_objects_near_tool_scans_every_pin(tmp_path, monkeypatch, capsys):
@@ -1636,7 +1642,7 @@ def test_rdr2_objects_near_tool_scans_every_pin(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     # Only pins with chest-like objects near them, and only those objects (not model 12345).
     assert out.count("Wilderness chest") == 2 and "0x00003039" not in out
-    assert "p_trunk03x" in out and "not counted" in out and "counts as an opened chest" in out
+    assert "p_trunk03x" in out and "not counted" not in out and out.count("counts as an opened chest") == 2
 
 
 def test_marker_save_links_reach_edited_marker_files(tmp_path):
