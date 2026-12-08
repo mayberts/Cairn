@@ -1,0 +1,42 @@
+# Skyrim Special Edition data sources
+
+Checked 2026-12-08.
+
+## UESP (used)
+
+- https://en.uesp.net/, the Unofficial Elder Scrolls Pages.
+- Licence: the MediaWiki API (`action=query&meta=siteinfo&siprop=rightsinfo`) reports
+  "Attribution-ShareAlike 2.5 License" (CC BY-SA 2.5; see UESPWiki:Copyright and Ownership).
+  That covers the text. Images, screenshots and the map tiles on `maps.uesp.net` are the game's
+  own artwork (Bethesda) and are **not** under that licence: Cairn takes none of them.
+- So the generated checklists credit UESP, link every entry to the article it came from, and are
+  shared under CC BY-SA 2.5 (stated in each file's header).
+- Fetched with the parse API (`action=parse&prop=wikitext|revid&redirects=1`), one request a
+  second, by `tools/import_skyrim_uesp.py --fetch`. Revisions used for the first import:
+  Skyrim:Skill Books (3600130), Skyrim:Armor Artifacts (3503284), Skyrim:No Stone Unturned
+  (3566821), plus the 90 book and 14 mask pages.
+
+What was taken:
+
+| Checklist | Source | Notes |
+| --- | --- | --- |
+| Skill books | Skyrim:Skill Books lists the 90 books (`{{Book Normal|...}}`); each book page's `{{Game Book}}` gives `skill=` and `loc=` | One section per skill (18 × 5). Notes list every copy's place; `{{Map Link}}` coordinates are dropped. |
+| Dragon Priest masks | Skyrim:Armor Artifacts, "Dragon Priest Masks" | 10 base game (with Konahrik) and 4 Dragonborn. Notes are the first sentence of the mask's page, which says where it is. |
+| Stones of Barenziah | Skyrim:No Stone Unturned, the locations table | The 24 Unusual Gems: place, hold, how to reach it, the related quest and whether it counts as stolen. |
+
+Each page also carries the game's form IDs (book `id=`, mask `objectid=`, stone RefIDs), kept in
+UESP's pages for a later save-file link; the checklists don't store them yet.
+
+## Not used
+
+- Maps: UESP's map tiles (`maps.uesp.net`) are game artwork with no reuse licence, and the host
+  answers automated requests with a Cloudflare challenge. The pack has no map.
+- Steam achievements (app 489830, 75 achievements): the display names need a Steam Web API key,
+  so the owner imports them with their own key using `tools/import_steam_achievements.py`.
+
+## Save files (later)
+
+Skyrim SE saves (`.ess`) start with `TESV_SAVEGAME`, version 12, and compress the body with LZ4
+(block) when `compressionType` is 2. Books read are change forms of type BOOK with flag `0x40`
+(CHANGE_BOOK_READ); quest stages are QUST change forms with `0x80000000`. FallrimTools
+(Apache 2.0) documents the layout. Not implemented yet.

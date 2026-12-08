@@ -2783,3 +2783,62 @@ def test_onedrive_folder_accepts_a_pasted_web_address():
     for bad in ("https://example.com/whatever", "Documents/a?b", "../x", "https://contoso-my.sharepoint.com/my?id=%2Fpersonal%2Fp%2FDocuments%2F..%2Fx"):
         with pytest.raises(ValueError):
             clean_folder(bad)
+
+
+def _uesp_page(dest, title, text, revid=1):
+    import json as _json
+    import re as _re
+    name = _re.sub(r"[^A-Za-z0-9]+", "_", title).strip("_") + ".json"
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / name).write_text(_json.dumps({"parse": {"title": title, "revid": revid, "wikitext": {"*": text}}}))
+
+
+def test_skyrim_uesp_importer_builds_checklists(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("import_skyrim_uesp", REPO_PACKS.parent / "tools" / "import_skyrim_uesp.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+
+    src = tmp_path / "uesp"
+    _uesp_page(src, "Skyrim:Skill Books", "{|\n{{Book Normal|Sithis}}\n{{Book Normal|Warrior (book)}}\n|}", 7)
+    _uesp_page(src, "Skyrim:Armor Artifacts",
+               "==Dragon Priest Masks==\n===[[Skyrim:Krosis (item)|Krosis]]===\n{{Skyrim:Krosis (item)}}\n"
+               "===[[Skyrim:Dukaan (item)|Dukaan]]{{DB}}===\n{{Skyrim:Dukaan (item)}}\n==Other==\n===[[Skyrim:Ebony Mail|Ebony Mail]]===\n")
+    rows = "".join(f"|-\n| [[Skyrim:Riften|Riften]]<sup>†</sup> ([[:File:SR-a (before).jpg|image]]/<br>[[:File:b.jpg|image]])\n"
+                   f"| [[Skyrim:Place {i}|Place {i}]], on a table.\n| [[Skyrim:A Quest|A Quest]]\n| {{{{ID|0007f9{i:02x}}}}}\n"
+                   for i in range(24))
+    _uesp_page(src, "Skyrim:No Stone Unturned", "intro\n{| class=\"wikitable\"\n! Location\n! Notes\n! Quest\n! RefID\n" + rows + "|}\n")
+    book = "{{Game Book\n|id=0001AFEA\n|skill=Alteration\n|loc=* [[Skyrim:Hall|The Hall]] ([[Skyrim:Whiterun|Whiterun]]), on a shelf {{Map Link|x=1|y=2|zoom=17}}\n* [[Skyrim:Cave|Cave]]{{DB}}\n}}\n"
+    _uesp_page(src / "pages", "Skyrim:Sithis", book.replace("Alteration", "Alchemy"))
+    _uesp_page(src / "pages", "Skyrim:Warrior (book)", book)
+    mask = "{{Artifact Summary\n|objectid=00061cb9\n}}\n[[Skyrim:Krosis (item)|Krosis]] is a mask found upon [[Skyrim:Shearpoint|Shearpoint]]. More text.<includeonly>x</includeonly>"
+    _uesp_page(src / "pages", "Skyrim:Krosis (item)", mask)
+    _uesp_page(src / "pages", "Skyrim:Dukaan (item)", mask.replace("Krosis", "Dukaan"))
+
+    tool.main([str(src), str(tmp_path / "packs")])
+    out = tmp_path / "packs" / "skyrim" / "main" / "checklists"
+    books = yaml.safe_load((out / "skill-books.yaml").read_text())
+    assert [s["name"] for s in books["sections"]] == ["Alchemy", "Alteration"]
+    warrior = books["sections"][1]["items"][0]
+    assert warrior["id"] == "warrior" and warrior["name"] == "Warrior"
+    assert warrior["notes"] == "Copies: The Hall (Whiterun), on a shelf; Cave (Dragonborn)"
+    assert warrior["links"] == ["https://en.uesp.net/wiki/Skyrim:Warrior_(book)"]
+    masks = yaml.safe_load((out / "dragon-priest-masks.yaml").read_text())
+    assert [[i["id"] for i in s["items"]] for s in masks["sections"]] == [["krosis"], ["dukaan"]]
+    assert masks["sections"][0]["items"][0]["notes"] == "Krosis is a mask found upon Shearpoint."
+    stones = yaml.safe_load((out / "stones-of-barenziah.yaml").read_text())["sections"][0]["items"]
+    assert len(stones) == 24 and stones[0]["name"] == "Place 0"
+    assert stones[0]["notes"] == ("Riften: Place 0, on a table. Marked as stolen unless your faction rank "
+                                  "allows it. Related quest: A Quest.")
+    assert "CC BY-SA 2.5" in (out / "stones-of-barenziah.yaml").read_text()
+
+
+def test_skyrim_pack_has_the_collectibles():
+    game = load_game(REPO_PACKS / "skyrim")
+    items = game.modes["main"].checklist_items()
+    assert len(items) == 90 + 14 + 24
+    assert game.platforms["steam"]["app_id"] == 489830
+    assert not game.maps
+    for item in items.values():
+        assert item.links and item.links[0].startswith("https://en.uesp.net/wiki/Skyrim:")
+        assert "[[" not in (item.notes or "") and "{{" not in (item.notes or "")
