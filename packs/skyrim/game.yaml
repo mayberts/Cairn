@@ -1,0 +1,26 @@
+format: 1
+id: skyrim
+name: "The Elder Scrolls V: Skyrim Special Edition"
+platforms:
+  steam:
+    app_id: 489830
+
+sources:
+  - name: UESP (the Unofficial Elder Scrolls Pages)
+    url: https://en.uesp.net/
+    licence: CC BY-SA 2.5
+
+# No maps: UESP's map tiles are the game's own artwork and aren't under its text licence.
+# A map image you're allowed to use can be added under assets/ in your data volume.
+
+# The game's look in Cairn: cold slate with a frost-blue accent. Contrast checked: text on bg >= 15:1,
+# muted on panel >= 7:1, accent as text on panel >= 9:1, on_accent text on accent >= 9:1.
+theme:
+  bg: "#101418"
+  panel: "#171d23"
+  panel_2: "#212931"
+  border: "#33404b"
+  text: "#e6eaee"
+  muted: "#a2adb8"
+  accent: "#9fc3dc"
+  on_accent: "#0f1418"

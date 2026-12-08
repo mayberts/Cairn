@@ -16,6 +16,7 @@ Included:
 | Grand Theft Auto V | Online | 34 Steam achievements (synced): the "GTA Online:" ones plus the hidden heist ones (see [docs/research/gta5-sources.md](docs/research/gta5-sources.md)). Collectible checklists from the GTA Wiki (CC BY-SA), with where to find each: 100 action figures, 54 playing cards, 50 signal jammers, 10 movie props, 9 media sticks, 100 LD Organics product and 25 snowmen (no pins: the wiki gives places in words). **Map:** the same Rockstar San Andreas map as Story, with the 50 stunt jumps and 20 store hold-ups as pins that tick their checklists, and LS Tags' 30 spray cans and 30 poster spots as layers that start hidden (they're daily). |
 | Grand Theft Auto VI | Story | Collectible checklists from [GTAVIMap](https://jeanropke.github.io/GTAVIMap/)'s data (its author permits reuse), 1,477 entries, each a pin on a map of Leonida (gtadb.org's map, CC BY 4.0, loaded from the GTA Wiki; [`tools/add_gtadb_map.py`](#map-tiles) makes it sharp up close), ticked by hand (console only, so no Steam sync): cocaine flamingos, doubloons, luxury watches, 18 sets of collectible cards, magazines, WAiNK scans, Geographies of Trash, diving, odds and ends, stunt jumps, base jumps, Knife Flights and Under the Bridges. Each entry and pin notes the nearest area, and 749 of them (every collectible card) where exactly to look. See [docs/research/gta6-sources.md](docs/research/gta6-sources.md). |
 | Stardew Valley | Main | 49 Steam achievements (synced). Community Center bundles (29 bundles, 125 items), museum donations (95), fish (71, with season, time, place and weather), cooking (81) and crafting recipes (143), from the [Stardew Valley Wiki](https://stardewvalleywiki.com/) (CC BY-NC-SA 3.0, see below). No map. |
+| The Elder Scrolls V: Skyrim Special Edition | Main | Collectible checklists from [UESP](https://en.uesp.net/) (CC BY-SA 2.5, see below), each linked to its UESP article: the 90 skill books by skill, with where every copy is; the 14 Dragon Priest masks (10 base game, 4 Dragonborn); and the 24 Stones of Barenziah. Ticked by hand for now; Steam achievements once imported with your own key. No map. See [docs/research/skyrim-sources.md](docs/research/skyrim-sources.md). |
 
 ## Run locally
 
@@ -380,6 +381,26 @@ mkdir -p /tmp/sdv && for p in Bundles Artifacts Minerals Fish Cooking Crafting; 
 uv run python tools/import_stardew.py /tmp/sdv packs
 ```
 
+Import Skyrim Special Edition's 75 Steam achievements (app 489830; needs your own Steam API key):
+
+```bash
+curl -s 'https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2/?appid=489830&l=english&key=YOUR_KEY' > /tmp/skyrim-schema.json
+```
+
+```bash
+uv run python tools/import_steam_achievements.py /tmp/skyrim-schema.json packs/skyrim/main
+```
+
+Re-import the Skyrim Special Edition checklists from UESP's API (see [docs/research/skyrim-sources.md](docs/research/skyrim-sources.md)); `--fetch` downloads about 110 pages, one a second:
+
+```bash
+uv run python tools/import_skyrim_uesp.py --fetch /tmp/uesp
+```
+
+```bash
+uv run python tools/import_skyrim_uesp.py /tmp/uesp packs
+```
+
 ## Roadmap
 
 1. ~~Pack format, jeanropke import, map view with filters, found toggling and progress~~
@@ -387,10 +408,12 @@ uv run python tools/import_stardew.py /tmp/sdv packs
 3. ~~Checklists with spoiler hiding; RDR2 story missions~~
 4. ~~Steam achievement sync~~ (stat-based collectible counts pending: RDR2's stats are unnamed)
 5. Link achievements to the items they guarantee (`implies`), and map RDR2's unnamed Steam stats to per-category counts once there is play data
-6. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games (Stardew Valley added)
+6. More platforms (Xbox via OpenXBL, RetroAchievements; PSN unofficial) and more games (Stardew Valley and Skyrim Special Edition added)
 
 ## Licence and credits
 
 RDR2 story mission list: adapted from the [Red Dead Wiki](https://reddead.fandom.com/wiki/Missions_in_Redemption_2), CC BY-SA; `packs/rdr2/story/checklists/story.yaml` is shared under the same licence. Story collectible positions: [jeanropke/RDOMap](https://github.com/jeanropke/RDOMap) (Unlicense) and [Z-eus/RDR2-Cigarette-Card-Location](https://github.com/Z-eus/RDR2-Cigarette-Card-Location) (Apache-2.0; licence text in `packs/rdr2/story/licenses/`). Online marker data: [jeanropke/RDR2CollectorsMap](https://github.com/jeanropke/RDR2CollectorsMap) and its [contributors](https://github.com/jeanropke/RDR2CollectorsMap/blob/master/CONTRIBUTORS.md), Unlicense. [Leaflet](https://leafletjs.com) 1.9.4 is bundled under its BSD 2-Clause licence (`web/vendor/leaflet/LICENSE`). Red Dead Redemption 2 and its map imagery belong to Rockstar Games. Cairn is not affiliated with Rockstar.
 
 Stardew Valley checklists: adapted from the [Stardew Valley Wiki](https://stardewvalleywiki.com/), licensed [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/); `packs/stardew/main/checklists/` is shared under the same licence. That licence is **NonCommercial**: these files may not be used for commercial purposes, which the rest of Cairn has no such restriction on. Stardew Valley belongs to ConcernedApe. Cairn is not affiliated with ConcernedApe.
+
+Skyrim Special Edition checklists: adapted from [UESP](https://en.uesp.net/) (the Unofficial Elder Scrolls Pages), licensed [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/); `packs/skyrim/main/checklists/` is shared under the same licence, and each entry links to the UESP article it came from. No UESP images or maps are used. The Elder Scrolls V: Skyrim belongs to Bethesda Softworks. Cairn is not affiliated with Bethesda or UESP.
