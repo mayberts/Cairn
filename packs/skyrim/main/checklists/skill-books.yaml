@@ -3,7 +3,7 @@
 # (https://creativecommons.org/licenses/by-sa/2.5/), and shared under the same licence.
 # Each entry links to the UESP article it came from. Re-running the importer overwrites this file.
 name: Skill books
-group: Collectibles
+group: Books
 order: 10
 sections:
 - id: alchemy

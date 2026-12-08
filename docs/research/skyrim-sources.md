@@ -47,8 +47,17 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
   (`packs/skyrim/assets/maps/skyrim.webp`, half size) and tiles (`maps/skyrim/{0,1}/`, native and
   double size) are an adaptation, credited to Bart and UESP and shared under CC BY-SA 2.5.
 - The hold crests on the map are part of Bart's drawing.
-- No pins yet. Placing them needs control points from game coordinates (UESP's `{{Map Link}}`
-  x/y) to the map's units.
+
+## Pins (approximate)
+
+- No open source gives Skyrim's place coordinates: UESP keeps them in its map database
+  (`gamemap.uesp.net/db/gamemap.php`), which answers scripts with a Cloudflare challenge, and
+  neither UESP's place pages nor the Fandom wiki's carry them. Bart's map isn't to scale anyway.
+- So `tools/skyrim_pins.py` places the masks and stones by hand in the map's units: stones inside
+  a city on its crest (fanned out a little), dungeons where UESP's Place Summary `location` puts
+  them ("Northeast of Whiterun / Southwest of Irkngthand"), judged against the map's cities and
+  rivers. Good for "roughly here", like RDR2's treasure pins.
+- The 4 Dragonborn masks are on Solstheim, off this map, so they have no pins.
 
 ## Save files (later)
 

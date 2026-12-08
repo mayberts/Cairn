@@ -1,2 +1,8 @@
 id: main
 name: Main
+
+# Approximate pins for the masks and stones (tools/skyrim_pins.py). Each list's checklist owns its
+# category (markers: in the checklist file), which does the counting, so they're tracked: false.
+categories:
+  - {id: dragon_priest_masks, name: Dragon Priest masks, group: Collectibles, colour: "#c9a45c", tracked: false, icon: shield}
+  - {id: stones_of_barenziah, name: Stones of Barenziah, group: Collectibles, colour: "#9fc3dc", tracked: false, icon: gem}
