@@ -10,8 +10,23 @@ sources:
     url: https://en.uesp.net/
     licence: CC BY-SA 2.5
 
-# No maps: UESP's map tiles are the game's own artwork and aren't under its text licence.
-# A map image you're allowed to use can be added under assets/ in your data volume.
+  - name: Skyrim roadmap by Petrushka (UESP)
+    url: https://en.uesp.net/wiki/File:SR-map-Roadmap.png
+    licence: Public domain
+
+# A fan-drawn, top-down road map, released into the public domain by its author on UESP; the copy
+# here is 2000 px wide (the original is 3150). UESP's own map tiles are the game's artwork and
+# aren't used. No pins yet: the checklists place things in words.
+maps:
+  - id: skyrim
+    name: Skyrim
+    image:
+      url: maps/skyrim-roadmap.webp
+      width: 2000
+      height: 1390
+      attribution: 'Map: Skyrim roadmap by Petrushka, <a href="https://en.uesp.net/wiki/File:SR-map-Roadmap.png" target="_blank" rel="noopener">UESP</a> (public domain)'
+    zoom: -1
+    max_zoom: 2
 
 # The game's look in Cairn: cold slate with a frost-blue accent. Contrast checked: text on bg >= 15:1,
 # muted on panel >= 7:1, accent as text on panel >= 9:1, on_accent text on accent >= 9:1.

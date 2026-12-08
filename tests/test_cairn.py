@@ -2838,7 +2838,8 @@ def test_skyrim_pack_has_the_collectibles():
     items = game.modes["main"].checklist_items()
     assert len(items) == 90 + 14 + 24
     assert game.platforms["steam"]["app_id"] == 489830
-    assert not game.maps
+    (only,) = game.maps.values()
+    assert only.kind == "image" and (REPO_PACKS / "skyrim" / "assets" / only.url).is_file()
     for item in items.values():
         assert item.links and item.links[0].startswith("https://en.uesp.net/wiki/Skyrim:")
         assert "[[" not in (item.notes or "") and "{{" not in (item.notes or "")
