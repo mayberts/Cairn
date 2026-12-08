@@ -11,6 +11,11 @@ Writes packs/skyrim/main/checklists/{skill-books,dragon-priest-masks,stones-of-b
     mask's page, which says where it is;
   - Stones of Barenziah: the 24 Unusual Gems in the table on Skyrim:No Stone Unturned.
 
+Each entry also gets its save link (the `skyrim` save format, cairn/saves.py), from the form ids
+UESP gives: a skill book is "read:<book>" (either copy where a book has two ids), a mask is
+"has:<armor>" (any of its versions: Miraak has six), and a stone is "taken:<reference>", the
+placed gem itself, since all 24 share one item.
+
 --fetch uses UESP's MediaWiki API (action=parse, wikitext only); it fetches no images or map
 tiles, which aren't under UESP's text licence.
 
@@ -143,6 +148,22 @@ def template_field(text: str, field: str) -> str | None:
     return m.group(1).strip() if m else None
 
 
+# UESP writes an add-on's form ids with "xx" for the load order slot; these are its usual slots.
+ADDON_SLOTS = {"Dawnguard": "02", "Hearthfire": "03", "Dragonborn": "04"}
+
+
+def form_id(text: str, raw: str) -> str | None:
+    """'0001afea' -> '0001AFEA'; 'xx0240fe' on a Dragonborn page -> '040240FE'."""
+    raw = raw.strip()
+    if raw.lower().startswith("xx"):
+        m = re.search(r"\{\{Mod Header\|(\w+)", text)
+        slot = ADDON_SLOTS.get(m.group(1)) if m else None
+        if slot is None:
+            return None
+        raw = slot + raw[2:]
+    return raw.upper() if re.fullmatch(r"[0-9A-Fa-f]{8}", raw) else None
+
+
 def book_name(title: str) -> str:
     return re.sub(r"\s*\(book\)$", "", title.split(":", 1)[-1])
 
@@ -162,6 +183,9 @@ def skill_books(data: Data) -> tuple[list[dict], list[str]]:
         if places:
             item["notes"] = ("Copies: " if len(places) > 1 else "") + "; ".join(places)
         item["links"] = [link(title)]
+        ids = [form_id(text, v) for v in re.findall(r"^\|id\d*=([^\n|]*)", text, flags=re.M)]
+        if ids := [i for i in ids if i]:
+            item["save"] = "read:" + "|".join(dict.fromkeys(ids))
         by_skill.setdefault(plain(skill), []).append(item)
         titles.append(title)
     sections = [{"id": slug(s), "name": s, "items": sorted(items, key=lambda i: i["name"].lower())}
@@ -182,7 +206,13 @@ def masks(data: Data) -> tuple[list[dict], list[str]]:
     titles = []
     for title, extra in data.mask_titles():
         name = re.sub(r"\s*\(item\)$", "", title.split(":", 1)[-1])
-        item = {"id": slug(name), "name": name, "notes": first_sentence(data.page(title)), "links": [link(title)]}
+        text = data.page(title)
+        item = {"id": slug(name), "name": name, "notes": first_sentence(text), "links": [link(title)]}
+        ids = [form_id(text, template_field(text, "objectid") or "")]
+        if not ids[0]:  # a leveled mask (Miraak): every version's id is in its table
+            ids = [form_id(text, v) for v in re.findall(r"\b(xx[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b", text)]
+        if ids := [i for i in ids if i]:
+            item["save"] = "has:" + "|".join(dict.fromkeys(ids))
         (addon if extra else base).append(item)
         titles.append(title)
     return [{"id": "base", "name": "Skyrim", "items": base},
@@ -215,7 +245,10 @@ def stones(data: Data) -> list[dict]:
             text += " Marked as stolen unless your faction rank allows it."
         if plain(quest):
             text += f" Related quest: {plain(quest)}."
-        items.append({"id": key, "name": name, "notes": text, "links": [link("Skyrim:No Stone Unturned")]})
+        item = {"id": key, "name": name, "notes": text, "links": [link("Skyrim:No Stone Unturned")]}
+        if ref := form_id("", plain(refid)):
+            item["save"] = f"taken:{ref}"
+        items.append(item)
     if len(items) != 24:
         raise SystemExit(f"expected 24 Stones of Barenziah, found {len(items)}")
     return items

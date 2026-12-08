@@ -70,9 +70,35 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
   Hrodulf's House"); the coastline, trees and peaks are invented and only suggest the snowy north
   and the ash-covered south. The output takes CC BY-SA 2.5 like the UESP text it draws on.
 
-## Save files (later)
+## Save files
 
-Skyrim SE saves (`.ess`) start with `TESV_SAVEGAME`, version 12, and compress the body with LZ4
-(block) when `compressionType` is 2. Books read are change forms of type BOOK with flag `0x40`
-(CHANGE_BOOK_READ); quest stages are QUST change forms with `0x80000000`. FallrimTools
-(Apache 2.0) documents the layout. Not implemented yet.
+Read by `cairn/saves.py` (format `skyrim`), from UESP's pages on the format (Skyrim Mod:Save File
+Format, ChangeFlags, REFR Changeform; CC BY-SA 2.5, checked December 2026):
+
+- A save (`.ess`) starts with `TESV_SAVEGAME` and a header (version 12 for Special Edition, 9 or
+  older for Legendary). SE saves compress the body after the screenshot with LZ4 (block format,
+  `compressionType` 2; read with the `lz4` package, BSD licence). A change form's own data may also
+  be zlib-compressed (when its second length is non-zero).
+- The body lists plugins (and light plugins from form version 78), then a table of offsets, global
+  data, the change forms and the form id array. The offsets count from a point before the body, so
+  the reader works out the gap from where the first global data table really is.
+- Forms appear as 3-byte RefIDs: type 1 is a Skyrim.esm form id, type 0 an index into the form id
+  array, whose top byte is a slot in the save's plugin list. Facts use the official masters' usual
+  slots (00 Skyrim, 01 Update, 02 Dawnguard, 03 HearthFires, 04 Dragonborn), as UESP writes ids, so
+  the pack doesn't depend on the player's load order. Mods' forms are left out.
+- **Skill books:** a BOOK change form with CHANGE_BOOK_READ (`0x40`) or CHANGE_BOOK_TEACHES (`0x20`,
+  set once a skill book has raised its skill) is `read:<book>`. Two books have a second copy with
+  its own id; either counts.
+- **Stones of Barenziah:** all 24 are one item (Unusual Gem, `0009DFBB`), so the count carried
+  can't say which. Each stone is its own placed reference (UESP's table on No Stone Unturned gives
+  the RefIDs), and a reference that's been picked up keeps a change form with CHANGE_FORM_FLAGS
+  (deleted or disabled) or CHANGE_REFR_CELL_CHANGED (moved into a container): `taken:<reference>`.
+  It stays after the stones go to Vex. Not yet checked against a real save; one risk is a stone
+  a quest or house upgrade moves (Proudspire Manor's) ticking early.
+- **Dragon Priest masks:** `has:<armor>` when any inventory change form (the player's, a
+  container's, a mannequin's) holds a positive count of the mask. UESP's notes on the data before
+  an inventory (extra data) are incomplete, so rather than walk it the reader looks for the mask's
+  RefID followed by a count from 1 to 1,000,000. A mask taken out of its first container shows
+  there as -1, which doesn't count. Miraak has six levelled versions; any counts. Not yet checked
+  against a real save.
+- `tools/skyrim_save_check.py` prints, for a real save, what it holds for each mask and stone.

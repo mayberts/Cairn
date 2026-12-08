@@ -1887,6 +1887,105 @@ def test_stardew_save_import_ticks_checklists(tmp_path):
     assert c.post(base + "/sync/save", content=big).status_code == 200
 
 
+def make_skyrim_save(changes, plugins=("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm",
+                                       "Dragonborn.esm"), forms=(), compress=True, light=()):
+    """A Skyrim SE save laid out as UESP documents it, holding only what the reader needs:
+    changes are (refID int, change flags, type, data bytes)."""
+    import struct
+    import lz4.block
+
+    def w(text):
+        b = text.encode()
+        return struct.pack("<H", len(b)) + b
+
+    width, height = 2, 1
+    header = (struct.pack("<II", 12, 7) + w("Dovahkiin") + struct.pack("<I", 20) + w("Whiterun") + w("4E 201")
+              + w("NordRace") + struct.pack("<H", 0) + struct.pack("<ff", 0, 1) + bytes(8)
+              + struct.pack("<II", width, height) + struct.pack("<H", 2 if compress else 0))
+    info = bytes([len(plugins)]) + b"".join(w(p) for p in plugins)
+    info += struct.pack("<H", len(light)) + b"".join(w(p) for p in light)
+    table1 = b"".join(struct.pack("<II", t, 0) for t in range(9))
+    table2 = b"".join(struct.pack("<II", t, 0) for t in range(100, 115))
+    cf = b""
+    for ref, flags, kind, data in changes:
+        cf += ref.to_bytes(3, "big") + struct.pack("<I", flags) + bytes([kind, 74, len(data), 0]) + data
+    table3 = b"".join(struct.pack("<II", t, 0) for t in range(1000, 1005))
+    form_ids = struct.pack("<I", len(forms)) + b"".join(struct.pack("<I", f) for f in forms)
+    tail = struct.pack("<I", 0) + struct.pack("<I", 4) + struct.pack("<I", 0)
+    before = 1 + 4 + len(info) + 100  # form version, info size, info, location table
+    base = 1234  # offsets count from the start of the file in real saves, not from the body
+    t1 = base + before
+    t2, at_cf = t1 + len(table1), t1 + len(table1) + len(table2)
+    t3 = at_cf + len(cf)
+    at_ids = t3 + len(table3)
+    table = struct.pack("<10I", at_ids, at_ids + len(form_ids) + 4, t1, t2, at_cf, t3, 9, 15, 5, len(changes)) + bytes(60)
+    body = bytes([78]) + struct.pack("<I", len(info)) + info + table + table1 + table2 + cf + table3 + form_ids + tail
+    packed = lz4.block.compress(body, store_size=False) if compress else body
+    return (b"TESV_SAVEGAME" + struct.pack("<I", len(header)) + header + bytes(4 * width * height)
+            + struct.pack("<II", len(body), len(packed)) + packed)
+
+
+def test_skyrim_save_reader():
+    from cairn import saves
+
+    player = bytes(5) + b"junk" + (0x40_0000 | 0x61CC9).to_bytes(3, "big") + (1).to_bytes(4, "little", signed=True) + b"\x00"
+    # Dragonborn's Ahzidal (04 0240FE) is held through the form id table (index 2), and a mod's form
+    # through index 3; Krosis (00 061CB9) was taken from its container (a negative count).
+    container = (2).to_bytes(3, "big") + (1).to_bytes(4, "little") + b"\x00"
+    chest = (0x40_0000 | 0x61CB9).to_bytes(3, "big") + (-1).to_bytes(4, "little", signed=True) + b"\x00"
+    changes = [
+        (0x40_0000 | 0x1AFEA, 0x40, 13, b""),                 # a book read: 2920, Frostfall
+        (0x40_0000 | 0x1AFF8, 0x20, 13, b""),                 # a skill book that taught its skill
+        (0x40_0000 | 0x1B007, 0x04, 13, b""),                 # a book changed some other way
+        (0x40_0000 | 0x7F956, 0x08, 0, bytes(34)),             # a stone moved off its spot (cell changed)
+        (0x40_0000 | 0x7F95D, 0x02, 0, bytes(27)),             # a stone only nudged
+        (0x40_0000 | 0x14, 0x20, 1, player),                   # the player, carrying Vokun
+        (0x40_0000 | 0x12345, 0x20, 0, container),             # a chest holding Ahzidal
+        (0x40_0000 | 0x23456, 0x20, 0, chest),
+        (3, 0x40, 13, b""),                                    # a mod's book
+    ]
+    forms = [0x05000001, 0x040240FE, 0x05000002]  # Dragonborn is the 5th plugin (slot 4); 05 a mod
+    plugins = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Mod.esp")
+    for compress in (True, False):
+        facts = saves.read_facts("skyrim", make_skyrim_save(changes, plugins, forms, compress), "Save 7.ess")
+        assert set(facts) == {"read:0001AFEA", "read:0001AFF8", "taken:0007F956"}
+        assert "has:00061CC9" in facts and "has:040240FE" in facts
+        assert "has:00061CB9" not in facts  # taken from a container, not held anywhere
+        assert "has:0001AFEA" not in facts
+        assert "has:04039D2B|00061CC9" in facts and "read:0001B007|0001AFEA" in facts
+    assert saves.skyrim_fact_key("has:04039d2b|00061cc9") == "has:04039D2B|00061CC9"
+    assert "2 books read" in saves.describe(facts, "Save 7.ess")
+    with pytest.raises(saves.SaveError, match="not a Skyrim save"):
+        saves.read_facts("skyrim", b"RSAV" + bytes(100))
+    good = make_skyrim_save(changes, plugins, forms)
+    with pytest.raises(saves.SaveError, match="damaged"):
+        saves.read_facts("skyrim", good[:-40])
+    assert saves.available("skyrim") and saves.max_bytes("skyrim") > 2 * 1024 * 1024
+
+
+def test_skyrim_save_import_ticks_checklists(tmp_path):
+    c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
+    base = "/api/games/skyrim/modes/main"
+    player = (0x40_0000 | 0x61CC9).to_bytes(3, "big") + (1).to_bytes(4, "little") + b"\x00"     # Vokun
+    miraak = (1).to_bytes(3, "big") + (1).to_bytes(4, "little") + b"\x00"                          # via the table
+    save = make_skyrim_save([
+        (0x40_0000 | 0x1AFEA, 0x40, 13, b""),        # 2920, Frostfall, v10 (Conjuration)
+        (0x40_0000 | 0x1B27A, 0x60, 13, b""),        # Vernaccus and Bourlor's second copy
+        (0x40_0000 | 0x7F956, 0x08, 0, bytes(34)),    # the stone in Whiterun's Hall of the Dead
+        (0x40_0000 | 0x14, 0x20, 1, player),
+        (0x40_0000 | 0x5555, 0x20, 0, miraak),
+    ], forms=[0x04039FA2])
+    r = c.post(base + "/sync/save?name=Save 3.ess", content=save)
+    assert r.status_code == 200, r.text
+    assert set(r.json()["added"]) == {
+        "check:skill-books/2920-frostfall-v10", "check:skill-books/vernaccus-and-bourlor",
+        "check:stones-of-barenziah/hall-of-the-dead", "check:dragon-priest-masks/vokun",
+        "check:dragon-priest-masks/miraak"}
+    # A save from another game is refused in words.
+    r = c.post(base + "/sync/save?name=x.ess", content=b"RSAV" + bytes(64))
+    assert r.status_code == 400 and "not a Skyrim save" in r.text
+
+
 def test_history_lists_done_entries_newest_first(tmp_path):
     db = tmp_path / "db.sqlite"
     c = TestClient(create_app(REPO_PACKS, db))
@@ -2859,6 +2958,8 @@ def test_skyrim_pack_has_the_collectibles():
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
         assert {m.id for m in pins} <= entries
+    assert game.platforms["save"] == {"format": "skyrim"}
     for item in items.values():
+        assert re.fullmatch(r"(read|has|taken):[0-9A-F]{8}(\|[0-9A-F]{8})*", item.save or ""), item.key
         assert item.links and item.links[0].startswith("https://en.uesp.net/wiki/Skyrim:")
         assert "[[" not in (item.notes or "") and "{{" not in (item.notes or "")

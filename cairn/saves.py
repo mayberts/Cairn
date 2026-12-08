@@ -38,6 +38,17 @@ rdr2  Red Dead Redemption 2 (PC) story saves, SRDR3<nnnn>. See
       (wilderness chests), by its position in RDR2_OPENED_CELL-metre cells.
       The save stores only hashes of the names, so packs write the names and
       FACT_KEYS hashes them for comparison.
+
+skyrim  The Elder Scrolls V: Skyrim saves (.ess; Special Edition, and the older
+      Legendary Edition). See docs/research/skyrim-sources.md. No key. Form ids
+      are written as the game's 8 hex digits with the official masters at their
+      usual load order (00 Skyrim, 01 Update, 02 Dawnguard, 03 HearthFires,
+      04 Dragonborn); forms from mods are left out. Facts: "read:<form>" for
+      each book the save marks read, "taken:<form>" for each placed reference
+      the save shows moved off its spot or removed (an item picked up), and
+      "has:<form>" when an inventory (the player's or a container's) holds a
+      positive count of that item. "has:" facts are looked up on demand rather
+      than listed. Any fact can name alternatives, "has:a|b": one is enough.
 """
 
 from __future__ import annotations
@@ -677,6 +688,242 @@ def stardew_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     return facts
 
 
+# ---- skyrim ----
+
+SKYRIM_MAGIC = b"TESV_SAVEGAME"
+SKYRIM_MAX_BYTES = 64 * 1024 * 1024        # late saves with many mods run to tens of megabytes
+SKYRIM_MAX_BODY = 512 * 1024 * 1024        # what a compressed body may claim to unpack to
+# The official masters keep these load order slots, so their forms have fixed ids.
+SKYRIM_MASTERS = {"skyrim.esm": 0x00, "update.esm": 0x01, "dawnguard.esm": 0x02,
+                  "hearthfires.esm": 0x03, "dragonborn.esm": 0x04}
+# Change form types (the low 6 bits of the type byte) and the flags read here.
+SKYRIM_REFR, SKYRIM_ACHR, SKYRIM_BOOK = 0, 1, 13
+SKYRIM_BOOK_READ = 0x40 | 0x20             # CHANGE_BOOK_READ, CHANGE_BOOK_TEACHES (a skill book used up)
+SKYRIM_FORM_FLAGS, SKYRIM_CELL_CHANGED = 0x01, 0x08   # deleted or disabled; moved into another cell or a container
+SKYRIM_INVENTORY = 0x20 | 0x08000000       # CHANGE_REFR_INVENTORY, CHANGE_REFR_LEVELED_INVENTORY
+
+
+class _Reader:
+    def __init__(self, data: bytes, pos: int = 0):
+        self.data, self.pos = data, pos
+
+    def take(self, n: int) -> bytes:
+        if n < 0 or self.pos + n > len(self.data):
+            raise SaveError("the save file is damaged or incomplete")
+        out = self.data[self.pos:self.pos + n]
+        self.pos += n
+        return out
+
+    def u8(self) -> int:
+        return self.take(1)[0]
+
+    def u16(self) -> int:
+        return struct.unpack("<H", self.take(2))[0]
+
+    def u32(self) -> int:
+        return struct.unpack("<I", self.take(4))[0]
+
+    def wstring(self) -> str:
+        return self.take(self.u16()).decode("utf-8", errors="replace")
+
+
+class SkyrimSave:
+    """The parts of a Skyrim save Cairn reads: plugins, the form id table and the change forms."""
+
+    def __init__(self, data: bytes):
+        if not data.startswith(SKYRIM_MAGIC):
+            raise SaveError("not a Skyrim save (.ess)")
+        r = _Reader(data, len(SKYRIM_MAGIC))
+        header_size = r.u32()
+        start = r.pos
+        self.version = r.u32()
+        r.u32()  # save number
+        self.player = r.wstring()
+        self.level = r.u32()
+        self.location = r.wstring()
+        r.wstring(); r.wstring(); r.u16(); r.take(8); r.take(8)  # game date, race, sex, xp, file time
+        width, height = r.u32(), r.u32()
+        compression = r.u16() if self.version >= 12 else 0
+        r.pos = start + header_size
+        r.take((4 if self.version >= 12 else 3) * width * height)  # the screenshot
+        if self.version >= 12:
+            size, packed = r.u32(), r.u32()
+            body = r.take(packed) if compression else data[r.pos:]
+            if compression == 2:
+                import lz4.block
+
+                if size > SKYRIM_MAX_BODY:
+                    raise SaveError("the save file is damaged (it claims an impossible size)")
+                try:
+                    body = lz4.block.decompress(body, uncompressed_size=size)
+                except Exception as e:  # lz4 raises LZ4BlockError
+                    raise SaveError("the save file is damaged or incomplete") from e
+            elif compression == 1:
+                try:
+                    body = zlib.decompress(body)
+                except zlib.error as e:
+                    raise SaveError("the save file is damaged or incomplete") from e
+            elif compression:
+                raise SaveError(f"this save uses compression {compression}, which Cairn can't read")
+        else:
+            body = data[r.pos:]
+        self._parse_body(body)
+
+    def _parse_body(self, body: bytes) -> None:
+        r = _Reader(body)
+        form_version = r.u8()
+        info_size = r.u32()
+        info_start = r.pos
+        self.plugins = [r.wstring() for _ in range(r.u8())]
+        after_plugins = r.pos
+        self.light_plugins: list[str] = []
+        candidates = [info_start + info_size]
+        if form_version >= 78:  # Special Edition saves list light (ESL) plugins too
+            self.light_plugins = [r.wstring() for _ in range(r.u16())]
+            candidates.append(r.pos)
+        candidates.append(after_plugins)
+        # The file location table: 6 offsets, 3 table counts, the change form count, 15 unused.
+        for at in candidates:
+            t = _Reader(body, at)
+            try:
+                offsets = [t.u32() for _ in range(6)]
+                counts = [t.u32() for _ in range(4)]
+                t.take(60)
+                first_type = _Reader(body, t.pos).u32()
+            except SaveError:
+                continue
+            if first_type == 0 and counts[0] < 64 and counts[1] < 64:
+                break
+        else:
+            raise SaveError("the save file is damaged or in a layout Cairn doesn't know")
+        table1 = t.pos
+        delta = offsets[2] - table1  # the offsets count from a point before the body
+        self.forms: list[int] = []
+        ids = _Reader(body, offsets[0] - delta)
+        try:
+            count = ids.u32()
+            self.forms = list(struct.unpack(f"<{count}I", ids.take(4 * count)))
+        except (SaveError, struct.error) as e:
+            raise SaveError("the save file is damaged or incomplete") from e
+        # Change forms: refID, flags, type, version, two lengths sized by the type's top bits, data.
+        self.changes: list[tuple[int, int, int, bytes]] = []  # (refID, flags, type, data)
+        c = _Reader(body, offsets[4] - delta)
+        for _ in range(counts[3]):
+            ref = int.from_bytes(c.take(3), "big")
+            flags = c.u32()
+            kind = c.u8()
+            c.u8()  # version
+            width = kind >> 6
+            if width == 0:
+                length, raw = c.u8(), c.u8()
+            elif width == 1:
+                length, raw = c.u16(), c.u16()
+            else:
+                length, raw = c.u32(), c.u32()
+            self.changes.append((ref, flags, kind & 0x3F, c.take(length) if raw == 0 else _inflate(c.take(length), raw)))
+
+    def form_id(self, ref: int) -> int | None:
+        """A save RefID as the game's form id (official masters at their usual slots), or None
+        for nothing, a form made during play, or a mod's form."""
+        kind, value = ref >> 22, ref & 0x3FFFFF
+        if kind == 1:
+            return value  # Skyrim.esm
+        if kind != 0 or value == 0 or value > len(self.forms):
+            return None
+        form = self.forms[value - 1]
+        slot = form >> 24
+        if slot >= len(self.plugins):
+            return None
+        master = SKYRIM_MASTERS.get(self.plugins[slot].lower())
+        return None if master is None else (master << 24) | (form & 0xFFFFFF)
+
+    def refs_for(self, form: int) -> set[bytes]:
+        """The ways a form id can appear as a RefID in this save."""
+        out = set()
+        if form >> 24 == 0 and form <= 0x3FFFFF:
+            out.add((0x400000 | form).to_bytes(3, "big"))
+        slot = next((i for i, p in enumerate(self.plugins)
+                     if SKYRIM_MASTERS.get(p.lower()) == form >> 24), None)
+        if slot is not None:
+            want = (slot << 24) | (form & 0xFFFFFF)
+            out.update((i + 1).to_bytes(3, "big") for i, f in enumerate(self.forms) if f == want and i + 1 <= 0x3FFFFF)
+        return out
+
+
+def _inflate(data: bytes, size: int) -> bytes:
+    """A change form's zlib data, unpacked to the size the form gives."""
+    try:
+        out = zlib.decompressobj().decompress(data, size)
+    except zlib.error as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    return out
+
+
+def skyrim_inventory_count(blob: bytes, ref: bytes) -> int:
+    """The largest positive count after this RefID in an inventory change form, or 0.
+
+    An inventory entry is the item's RefID, a signed 32-bit count and its extra data. The
+    data before the inventory (extra data) isn't fully documented, so rather than walk it,
+    this looks for the item's RefID followed by a plausible count."""
+    best, at = 0, blob.find(ref)
+    while at != -1:
+        if at + 7 <= len(blob):
+            n = struct.unpack_from("<i", blob, at + 3)[0]
+            if 0 < n <= 1_000_000:
+                best = max(best, n)
+        at = blob.find(ref, at + 1)
+    return best
+
+
+class SkyrimFacts(set):
+    """Facts from a Skyrim save. "has:<form>" is answered on demand from the inventories,
+    and any fact may list alternatives separated by "|"."""
+
+    def __init__(self, save: SkyrimSave, facts: set[str]):
+        super().__init__(facts)
+        self.save = save
+        self._inventories = [d for ref, flags, kind, d in save.changes
+                             if kind in (SKYRIM_REFR, SKYRIM_ACHR) and flags & SKYRIM_INVENTORY]
+
+    def has(self, form: int) -> bool:
+        refs = self.save.refs_for(form)
+        return any(skyrim_inventory_count(d, ref) for d in self._inventories for ref in refs)
+
+    def __contains__(self, fact: object) -> bool:
+        if not isinstance(fact, str):
+            return False
+        kind, _, forms = fact.partition(":")
+        for form in forms.split("|"):
+            one = f"{kind}:{form}"
+            if set.__contains__(self, one):
+                return True
+            if kind == "has" and re.fullmatch(r"[0-9A-Fa-f]{8}", form) and self.has(int(form, 16)):
+                return True
+        return False
+
+
+def skyrim_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
+    save = SkyrimSave(data)
+    facts: set[str] = set()
+    for ref, flags, kind, _ in save.changes:
+        if kind == SKYRIM_BOOK and flags & SKYRIM_BOOK_READ:
+            prefix = "read"
+        elif kind == SKYRIM_REFR and flags & (SKYRIM_FORM_FLAGS | SKYRIM_CELL_CHANGED):
+            prefix = "taken"
+        else:
+            continue
+        form = save.form_id(ref)
+        if form is not None:
+            facts.add(f"{prefix}:{form:08X}")
+    return SkyrimFacts(save, facts)
+
+
+def skyrim_fact_key(fact: str) -> str:
+    """Packs may write form ids in any case: compare in upper case."""
+    kind, _, forms = fact.partition(":")
+    return f"{kind}:{forms.upper()}" if forms else fact
+
+
 # ---- registry ----
 
 # format name -> (reads facts from a file, returns the key or None when it is not configured)
@@ -685,9 +932,10 @@ READERS: dict[str, tuple[Callable[[bytes, bytes, str], set[str]], Callable[[], b
     "rdr1": (rdr1_facts, rdr1_key),
     "rdr2": (rdr2_facts, rdr2_key),
     "stardew": (stardew_facts, lambda: b""),  # plain XML: no key needed
+    "skyrim": (skyrim_facts, lambda: b""),    # no key needed
 }
 # Largest upload each format accepts.
-MAX_BYTES = {"stardew": STARDEW_MAX_BYTES}
+MAX_BYTES = {"stardew": STARDEW_MAX_BYTES, "skyrim": SKYRIM_MAX_BYTES}
 
 
 def max_bytes(fmt: str | None) -> int:
@@ -695,7 +943,7 @@ def max_bytes(fmt: str | None) -> int:
 # Formats whose files say when they were saved: data -> naive local datetime or None.
 SAVED_AT: dict[str, Callable[[bytes], object]] = {"rdr2": rdr2_saved_at}
 # How a pack's save: value is turned into what the reader produces, where the two differ.
-FACT_KEYS: dict[str, Callable[[str], str]] = {"rdr2": rdr2_fact_key}
+FACT_KEYS: dict[str, Callable[[str], str]] = {"rdr2": rdr2_fact_key, "skyrim": skyrim_fact_key}
 
 
 def available(fmt: str | None) -> bool:
@@ -727,6 +975,10 @@ def problem(fmt: str | None) -> str | None:
     return None
 
 
+# fact kind -> how describe() counts them, (one, many)
+PHRASES = {"read": ("book read", "books read"), "taken": ("placed object moved or taken", "placed objects moved or taken")}
+
+
 def describe(facts: set[str], name: str) -> str:
     """'File RDR2SAVE0.SAV: read as a story save with missions 1-6 done.' for error messages."""
     kinds: dict[str, list[int]] = {}
@@ -754,6 +1006,9 @@ def describe(facts: set[str], name: str) -> str:
             continue
         if kind in STARDEW_KINDS:
             parts.append(f"{STARDEW_KINDS[kind]}: {n}")
+            continue
+        if kind in PHRASES:
+            parts.append(f"{n} {PHRASES[kind][n != 1]}")
             continue
         label = {"item": "carried item", "found": "collectable", "discovered": "discovered place",
                  "compendium": "compendium entry"}.get(kind, kind)
