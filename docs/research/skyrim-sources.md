@@ -29,8 +29,19 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
 
 ## Not used
 
-- Maps: UESP's map tiles (`maps.uesp.net`) are game artwork with no reuse licence, and the host
-  answers automated requests with a Cloudflare challenge. The pack has no map.
+- Maps: UESP's map tiles (`maps.uesp.net`) and the official map (`File:SR-map-Skyrim.jpg`,
+  `{{esimage}}`) are game artwork with no reuse licence. The hold maps are `{{uespimage}}`.
+  `File:SR-map-Skyrim DE.svg` is CC BY-SA 2.5 but labelled in German.
+
+## Map (used)
+
+- `File:SR-map-Roadmap.png` on UESP: a fan-drawn, top-down road map by Petrushka, tagged
+  `{{Public Domain}}` on its file page (checked through the API, 2026-12-08). Original 3150×2190.
+- `images.uesp.net` answers automated requests with a 403 challenge, so the owner downloaded it in
+  a browser; the committed copy, `packs/skyrim/assets/maps/skyrim-roadmap.webp`, is 2000×1390.
+  Credited in the map's attribution though the licence doesn't require it.
+- No pins yet. Placing them needs control points from game coordinates (UESP's `{{Map Link}}`
+  x/y) to the image's pixels.
 - Steam achievements (app 489830, 75 achievements): the display names need a Steam Web API key,
   so the owner imports them with their own key using `tools/import_steam_achievements.py`.
 
