@@ -5,6 +5,7 @@
 name: Stones of Barenziah
 group: Collectibles
 order: 30
+markers: stones_of_barenziah
 sections:
 - id: stones
   name: Unusual Gems

@@ -2845,6 +2845,14 @@ def test_skyrim_pack_has_the_collectibles():
     assert sharp["default"] and sharp["max_zoom"] == 1
     for z in (0, 1):  # the tile in each zoom's top-left corner
         assert (assets / sharp["url"].format(z=z, x=0, y=0)).is_file()
+    # Approximate pins: every mask but the 4 on Solstheim, and every stone, each its checklist entry.
+    mode = game.modes["main"]
+    for checklist, category, pinned in [("dragon-priest-masks", "dragon_priest_masks", 10),
+                                        ("stones-of-barenziah", "stones_of_barenziah", 24)]:
+        pins = [m for m in mode.markers.values() if m.category == category]
+        assert len(pins) == pinned and mode.checklists[checklist].markers == category
+        entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
+        assert {m.id for m in pins} <= entries
     for item in items.values():
         assert item.links and item.links[0].startswith("https://en.uesp.net/wiki/Skyrim:")
         assert "[[" not in (item.notes or "") and "{{" not in (item.notes or "")

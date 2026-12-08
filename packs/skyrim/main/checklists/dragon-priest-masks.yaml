@@ -5,6 +5,7 @@
 name: Dragon Priest masks
 group: Collectibles
 order: 20
+markers: dragon_priest_masks
 sections:
 - id: base
   name: Skyrim
