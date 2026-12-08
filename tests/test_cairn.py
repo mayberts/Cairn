@@ -2839,7 +2839,12 @@ def test_skyrim_pack_has_the_collectibles():
     assert len(items) == 90 + 14 + 24
     assert game.platforms["steam"]["app_id"] == 489830
     (only,) = game.maps.values()
-    assert only.kind == "image" and (REPO_PACKS / "skyrim" / "assets" / only.url).is_file()
+    assets = REPO_PACKS / "skyrim" / "assets"
+    assert only.kind == "image" and (assets / only.url).is_file()
+    (sharp,) = only.styles
+    assert sharp["default"] and sharp["max_zoom"] == 1
+    for z in (0, 1):  # the tile in each zoom's top-left corner
+        assert (assets / sharp["url"].format(z=z, x=0, y=0)).is_file()
     for item in items.values():
         assert item.links and item.links[0].startswith("https://en.uesp.net/wiki/Skyrim:")
         assert "[[" not in (item.notes or "") and "{{" not in (item.notes or "")
