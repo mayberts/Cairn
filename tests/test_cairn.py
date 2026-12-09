@@ -3025,6 +3025,12 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src / "pages", "Skyrim:Blackreach", "{{Place Summary\n|region=Blackreach\n|location=Beneath Alftand\n}}")
     _uesp_page(src / "pages", "Skyrim:Debate Hall", "{{Place Summary\n|region=Blackreach\n}}")
     _uesp_page(src / "pages", "Skyrim:Nchardak", "{{Place Summary\n|region=Solstheim\n}}")
+    # Crimson Nirnroot: a line per landmark, counts spelt out, a lead-in phrase, a long description.
+    _uesp_page(src, "Skyrim:Crimson Nirnroot", "intro\n==Plants==\n44 plants:\n"
+               "* [[Skyrim:Reeking Tower|Reeking Tower]]: 2 near the entrance, 1 outside top exit.\n"
+               "* River: 2 before the fall (left and right). From the lower end of the stairway, 1 to the west and "
+               "1 to the south (near camp)\n* Pumphouse: 1 between two falls to the west, accessible with "
+               "[[Skyrim:Whirlwind Sprint|Whirlwind Sprint]] from the top\n==Notes==\n* 9 not a plant\n")
     # Achievements: the base game's table (with a Group column and a Platinum row), then an add-on's.
     base = "".join(f"|-\n| [[File:a.png|46px]]\n| 10 || {{{{Sort|0}}}}|Bronze\n| General\n| [[Skyrim:Ach {n}|Ach {n}]]\n"
                    f"| Reach level {n}\n" for n in range(2, 74))
@@ -3080,6 +3086,14 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         ("Winterhold", ["alftand"]), ("Solstheim", ["nchardak"]), ("Other realms", ["blackreach"])]
     assert ruins["sections"][0]["items"][0]["notes"] == "Southwest of Winterhold."
     assert ruins["sections"][2]["items"][0]["notes"] == "Beneath Alftand. Within it: Debate Hall."
+    crimson = yaml.safe_load((out / "crimson-nirnroot.yaml").read_text())
+    assert [(s["name"], [i["name"] for i in s["items"]]) for s in crimson["sections"]] == [
+        ("Reeking Tower", ["Near the entrance (1 of 2)", "Near the entrance (2 of 2)", "Outside top exit"]),
+        ("River", ["Before the fall (left)", "Before the fall (right)", "From the lower end of the stairway: to the west",
+                   "From the lower end of the stairway: to the south (near camp)"]),
+        ("Pumphouse", ["Between two falls to the west"])]
+    assert crimson["sections"][2]["items"][0]["notes"] == "Accessible with Whirlwind Sprint from the top."
+    assert crimson["sections"][0]["items"][0]["id"] == "reeking-tower-1" and "markers" not in crimson
     standing = yaml.safe_load((out / "standing-stones.yaml").read_text())["sections"]
     assert [len(s["items"]) for s in standing] == [13, 1]
     assert standing[0]["items"][0] == {"id": "the-0-stone", "name": "The 0 Stone",
@@ -3130,7 +3144,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3170,7 +3184,8 @@ def test_skyrim_pack_has_the_collectibles():
     assert [i.steam for i in ach] == [f"NEW_ACHIEVEMENT_{n}_0" for n in range(1, 76)]
     assert ach[0].name == "Unbound" and ach[0].implies == ["check:quests-main-quest/unbound"]
     assert ach[74].name == "Solstheim Explorer" and sum(1 for i in ach if i.implies) == 21
-    places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins")]
+    places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins",
+                                                                     "crimson-nirnroot")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
