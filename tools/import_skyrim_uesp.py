@@ -76,7 +76,7 @@ QUESTLINES = [
 ]
 INDEXES += [page for _, _, page, _ in QUESTLINES]
 INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones", "Skyrim:Achievements",
-            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Crimson Nirnroot",
+            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Crimson Nirnroot",
             "Skyrim:Quest Items", "Skyrim:Shadowmarks (Thieves Guild)", "Skyrim:Black Book (book)",
             "Skyrim:Elder Scroll", "Skyrim:Lost to the Ages", "Skyrim:Houses", "Skyrim:Treasure Maps"]
 # Where a shout's page says a word is learned somewhere that isn't a word wall: the Greybeards
@@ -532,7 +532,8 @@ PLACE_LISTS = {"Skyrim:Dwarven Ruins": ("dwarven-ruins", "Dwarven ruins", 60, "d
                "Skyrim:Orc Strongholds": ("orc-strongholds", "Orc strongholds", 61, "orc_strongholds"),
                "Skyrim:Giant Camps": ("giant-camps", "Giant camps", 62, "giant_camps"),
                "Skyrim:Dragon Lairs": ("dragon-lairs", "Dragon lairs", 63, "dragon_lairs"),
-               "Skyrim:Nordic Ruins": ("nordic-ruins", "Nordic ruins", 59, "nordic_ruins")}
+               "Skyrim:Nordic Ruins": ("nordic-ruins", "Nordic ruins", 59, "nordic_ruins"),
+               "Skyrim:Military Forts": ("forts", "Forts", 64, "forts")}
 
 
 def dwarven_ruins(data: Data, index: str = "Skyrim:Dwarven Ruins") -> list[dict]:
