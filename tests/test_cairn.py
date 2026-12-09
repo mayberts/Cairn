@@ -1,5 +1,6 @@
 import io
 import json
+import math
 import re
 import secrets
 import shutil
@@ -3043,6 +3044,21 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                " |id=0008cdfa|weight=0.5|value=75\n |quest=Evil in Waiting\n |notes=* Located in "
                "[[Skyrim:Valthume Catacombs|Valthume Catacombs]] ([[Skyrim:The Reach|The Reach]])\n"
                "* Combination: '''Dragon&mdash;Hawk&mdash;Wolf'''}}\n|}\n==Other==\n{{Item Data\n |name=Not a claw\n}}\n")
+    # Shadowmarks: a city with UESP's map marks (one entry marked twice), one off its map, a
+    # Creation Club one left out; then the table of other places, an add-on's renamed.
+    _uesp_page(src, "Skyrim:Shadowmarks (Thieves Guild)",
+               "intro\n== Marks ==\n*{{Shadowmark|Guild}}: legend\n\n== Whiterun ==\n{{Perk Tree\n|perks=\n"
+               "{{Image Mark|100|200|1|mark_alt=A||position=on}}\n{{Image Mark|300|200|2|mark_alt=B}}\n"
+               "{{Image Mark|200|400|3|mark_alt=B}}\n}}\n*{{Shadowmark|Danger}}\n\n"
+               ":1. [[Skyrim:Amren's House|Amren's House]], on the left of the door.\n\n*{{Shadowmark|Guild}}\n"
+               ":2./3. [[SR:Riftweald Manor|Riftweald Manor]]&mdash;one by the door, another by the back.\n"
+               "===Not on map===\n*{{Shadowmark|Safe}}\n**At the left, gated end of the stream.\n"
+               "** [[Skyrim:Sanctum|Sanctum]]{{CC|Shadowfoot Sanctum}}, on a banner.\n"
+               "==Other Places==\n{| class=wikitable\n|-\n|rowspan=2|[[Skyrim:Raven Rock|{{Anchor|Raven Rock}}]]{{DB}}"
+               "||{{Shadowmark|Guild}}||\n* Left of [[Skyrim:Glover's House|Glover's House]].\n|-\n"
+               "|{{Shadowmark|Loot}}||\n* Barrel in the basement; a cache.\n|-\n"
+               "|[[Skyrim:Silverdrift Lair|{{Anchor|Silverdrift Lair}}]]||{{Shadowmark|Loot}}||\n* Two above it.{{CC|x}}\n"
+               "|}\n\n== Bugs ==\n{{Bug|x}}\n")
     # Achievements: the base game's table (with a Group column and a Platinum row), then an add-on's.
     base = "".join(f"|-\n| [[File:a.png|46px]]\n| 10 || {{{{Sort|0}}}}|Bronze\n| General\n| [[Skyrim:Ach {n}|Ach {n}]]\n"
                    f"| Reach level {n}\n" for n in range(2, 74))
@@ -3124,6 +3140,17 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         {"id": "skeleton-key", "name": "Skeleton Key",
          "notes": "y's reward for Two Ends, from level 1. Reward: Skeleton Key, then gold.",
          "links": ["https://en.uesp.net/wiki/Skyrim:Skeleton_Key"], "save": "has:0003A070|quest:TG08B:200"}]
+    marks = yaml.safe_load((out / "shadowmarks.yaml").read_text())
+    assert marks["markers"] == "shadowmarks" and marks["group"] == "Places"
+    assert [(s["name"], [(i["id"], i["name"]) for i in s["items"]]) for s in marks["sections"]] == [
+        ("Whiterun", [("danger-amrens-house", "Danger: Amren's House"), ("guild-riftweald-manor", "Guild: Riftweald Manor"),
+                      ("safe-at-the-left-gated-end-of-the-stream", "Safe: At the left, gated end of the stream")]),
+        ("Raven Rock (Dragonborn)", [("guild-left-of-glovers-house", "Guild: Left of Glover's House"),
+                                     ("loot-barrel-in-the-basement", "Loot: Barrel in the basement")])]
+    assert marks["sections"][0]["items"][1]["notes"] == "Riftweald Manor—one by the door, another by the back."
+    assert marks["sections"][1]["items"][0]["links"] == [
+        "https://en.uesp.net/wiki/Skyrim:Shadowmarks_(Thieves_Guild)#Raven_Rock"]
+    assert not any("save" in i for s in marks["sections"] for i in s["items"])
     crimson = yaml.safe_load((out / "crimson-nirnroot.yaml").read_text())
     assert [(s["name"], [i["name"] for i in s["items"]]) for s in crimson["sections"]] == [
         ("Reeking Tower", ["Near the entrance (1 of 2)", "Near the entrance (2 of 2)", "Outside top exit"]),
@@ -3169,6 +3196,18 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     assert [(p["id"], p["item"], p["notes"]) for p in pins] == [
         ("sithis-1", "sithis", "The Hall (Whiterun), on a shelf"), ("warrior-1", "warrior", "The Hall (Whiterun), on a shelf")]
     assert pins[0]["pos"] == [-round(pins_tool.game_to_map(1, 2)[1], 1), round(pins_tool.game_to_map(1, 2)[0], 1)]
+    # Shadowmarks keep their city-map layout around the crest; the rest fan out beyond it.
+    mark_pins = pins_tool.mark_pins(src, out / "shadowmarks.yaml")
+    wx, wy = pins_tool.CITY["Whiterun"]
+    scale = pins_tool.MARK_SCALE
+    assert [(p["id"], p.get("item"), p.get("map")) for p in mark_pins] == [
+        ("danger-amrens-house", None, None), ("guild-riftweald-manor", None, None),
+        ("guild-riftweald-manor-mark-2", "guild-riftweald-manor", None),
+        ("safe-at-the-left-gated-end-of-the-stream", None, None),
+        ("guild-left-of-glovers-house", None, "solstheim"), ("loot-barrel-in-the-basement", None, "solstheim")]
+    assert mark_pins[0]["pos"] == [-round(wy - 200 / 3 * scale, 1), round(wx - 100 * scale, 1)]  # mean (200, 266.7)
+    reach = max(math.hypot(p["pos"][1] - wx, -p["pos"][0] - wy) for p in mark_pins[:3])
+    assert math.hypot(mark_pins[3]["pos"][1] - wx, -mark_pins[3]["pos"][0] - wy) > reach
     masks = yaml.safe_load((out / "dragon-priest-masks.yaml").read_text())
     assert [[i["id"] for i in s["items"]] for s in masks["sections"]] == [["krosis"], ["dukaan"]]
     assert masks["sections"][0]["items"][0]["notes"] == "Krosis is a mask found upon Shearpoint."
@@ -3182,7 +3221,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3212,7 +3251,14 @@ def test_skyrim_pack_has_the_collectibles():
         assert {m.id for m in pins} <= entries
     # Skill books: a pin per copy that can be placed, each naming its book; any copy ticks the book.
     books = [m for m in mode.markers.values() if m.category == "skill_books"]
-    assert len(books) == 268 and mode.checklists["skill-books"].markers == "skill_books"
+    assert len(books) == 275 and mode.checklists["skill-books"].markers == "skill_books"
+    # Shadowmarks: a pin per mark around its city's crest; Riftweald Manor's two marks are one entry.
+    marks = [m for m in mode.markers.values() if m.category == "shadowmarks"]
+    assert len(marks) == 105 and mode.checklists["shadowmarks"].markers == "shadowmarks"
+    assert [m.id for m in marks if m.item] == ["guild-riftweald-manor-mark-2"]
+    assert {m.item or m.id for m in marks} == {i.id for i in items.values() if i.checklist == "shadowmarks"}
+    assert {m.id for m in marks if m.map == "solstheim"} == {
+        i.id for i in items.values() if i.checklist == "shadowmarks" and i.section == "raven-rock"}
     # Nirnroot regrows: UESP's 19 named clusters are a map layer, not counted.
     nirnroot = [m for m in mode.markers.values() if m.category == "nirnroot"]
     assert len(nirnroot) == 19 and not mode.categories["nirnroot"].tracked
@@ -3225,7 +3271,7 @@ def test_skyrim_pack_has_the_collectibles():
     assert ach[0].name == "Unbound" and ach[0].implies == ["check:quests-main-quest/unbound"]
     assert ach[74].name == "Solstheim Explorer" and sum(1 for i in ach if i.implies) == 21
     places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins",
-                                                                     "crimson-nirnroot")]
+                                                                     "crimson-nirnroot", "shadowmarks")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and

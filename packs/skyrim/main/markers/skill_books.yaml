@@ -112,13 +112,22 @@
 - id: mannimarco-king-of-worms-3
   name: Mannimarco, King of Worms
   pos:
+  - -837.2
+  - 4289.4
+  notes: Nightcaller Temple (The Pale), in the Alchemy Lab room
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Mannimarco,_King_of_Worms
+  item: mannimarco-king-of-worms
+- id: mannimarco-king-of-worms-4
+  name: Mannimarco, King of Worms
+  pos:
   - -1003.1
   - 5822.0
   notes: 750 ft ESE of Winterhold, next to the corpse of Rundi
   links:
   - https://en.uesp.net/wiki/Skyrim:Mannimarco,_King_of_Worms
   item: mannimarco-king-of-worms
-- id: mannimarco-king-of-worms-4
+- id: mannimarco-king-of-worms-5
   name: Mannimarco, King of Worms
   pos:
   - -942.1
@@ -436,6 +445,15 @@
 - id: battle-of-red-mountain-1
   name: Battle of Red Mountain
   pos:
+  - -917.2
+  - 1509.4
+  notes: Kilkreath Ruins (Haafingar), in a corner bookcase before activating the last beacon there
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Battle_of_Red_Mountain
+  item: battle-of-red-mountain
+- id: battle-of-red-mountain-2
+  name: Battle of Red Mountain
+  pos:
   - -3835.2
   - 6118.4
   notes: In an unmarked, destroyed shack WSW of Shor's Stone and SE of Rift Watchtower, on a table in the back near the fireplace (this unmarked location is known as Redwater Den in the Dawnguard add-on)
@@ -625,6 +643,15 @@
 - id: the-doors-of-oblivion-3
   name: The Doors of Oblivion
   pos:
+  - -2677.2
+  - 889.4
+  notes: Reachcliff Cave (The Reach)
+  links:
+  - https://en.uesp.net/wiki/Skyrim:The_Doors_of_Oblivion
+  item: the-doors-of-oblivion
+- id: the-doors-of-oblivion-4
+  name: The Doors of Oblivion
+  pos:
   - -1344.0
   - 5384.7
   notes: on a skeleton 120 ft SSW of Sightless Pit (Winterhold) (respawn infinitely)
@@ -748,6 +775,15 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Mystery_of_Talara,_v3
   item: mystery-of-talara-v3
+- id: mystery-of-talara-v3-2
+  name: Mystery of Talara, v3
+  pos:
+  - -2337.2
+  - 5639.4
+  notes: Morvunskar (Eastmarch), on a bookshelf in the northeast corridor
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Mystery_of_Talara,_v3
+  item: mystery-of-talara-v3
 - id: response-to-beros-speech-1
   name: Response to Bero's Speech
   pos:
@@ -826,6 +862,15 @@
   - -1484.5
   - 2930.8
   notes: Falion's House (Morthal), on a shelf
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Catalogue_of_Armor_Enchantments
+  item: catalogue-of-armor-enchantments
+- id: catalogue-of-armor-enchantments-2
+  name: Catalogue of Armor Enchantments
+  pos:
+  - -1327.2
+  - 3519.4
+  notes: Shrine of Mehrunes Dagon
   links:
   - https://en.uesp.net/wiki/Skyrim:Catalogue_of_Armor_Enchantments
   item: catalogue-of-armor-enchantments
@@ -997,6 +1042,15 @@
   - -2638.4
   - 665.1
   notes: Dwemer Museum (Markarth), in an adept-locked display case
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
+  item: chimarvamidium
+- id: chimarvamidium-7
+  name: Chimarvamidium
+  pos:
+  - -537.2
+  - 5479.4
+  notes: Septimus Signus's Outpost (Winterhold), on the bookshelf
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
@@ -1884,6 +1938,15 @@
   - https://en.uesp.net/wiki/Skyrim:Cherim's_Heart
   item: cherims-heart
 - id: cherims-heart-2
+  name: Cherim's Heart
+  pos:
+  - -2222.5
+  - 5686.8
+  notes: Morvunskar (Eastmarch), next to the forge at base level
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Cherim's_Heart
+  item: cherims-heart
+- id: cherims-heart-3
   name: Cherim's Heart
   pos:
   - -900.4
