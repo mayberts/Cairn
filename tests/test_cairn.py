@@ -3060,6 +3060,16 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src, "Skyrim:Other Places", "<onlyinclude>\n==[[File:d.png|bottom]] Docks==\n:{{Place Link|Town Mine}}\n"
                "==[[File:l.png|bottom]] Lighthouses==\n:{{Place Link|Rock Camp}}\n==Cellars==\n"
                ":{{Place Link|Test Cell}}\n</onlyinclude>")
+    # Unique weapons and armour: a section per kind; a Creation Club item is left out, and one
+    # another list already ticks from (the Krosis mask's form id) keeps no save.
+    _uesp_page(src, "Skyrim:Unique Weapons", "intro\n==Bows==\n===[[Skyrim:Test Bow|Test Bow]]===\n{{Skyrim:Test Bow}}\n"
+               "===[[Skyrim:Paid Bow|Paid Bow]] {{CC|Some Creation}}===\n{{Skyrim:Paid Bow}}\n")
+    _uesp_page(src, "Skyrim:Unique Armor", "intro\n==Armor==\n===[[Skyrim:Twin Mask|Twin Mask]]===\n{{Skyrim:Twin Mask}}\n"
+               "==Gallery==\n")
+    _uesp_page(src / "pages", "Skyrim:Test Bow", "<noinclude>{{Trail|Items}}</noinclude>{{Artifact Summary\n"
+               "|objectid=000abcde\n|enchant=''{{Nested|x}}''\n}}\n__NOTOC__[[Skyrim:Test Bow|Test Bow]] is a bow. "
+               "It lies in [[Skyrim:Rock Camp|Rock Camp]]. It is fast. It is old.<includeonly>See more.</includeonly>\n\n==Notes==\n")
+    _uesp_page(src / "pages", "Skyrim:Twin Mask", "{{Artifact Summary\n|objectid=00061cb9\n}}\nA mask.")
     _uesp_page(src, "Skyrim:Dragon Lairs", "intro\n<onlyinclude>\n:{{Place Link|Rock Camp}}\n</onlyinclude>")
     _uesp_page(src / "pages", "Skyrim:Rock Camp", "{{Place Summary\n|region=Whiterun Hold\n"
                "|location=West of [[Skyrim:Whiterun|Whiterun]]<br>North of a tower\n}}")
@@ -3219,6 +3229,14 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     assert docks["markers"] == "docks"
     assert [(s["name"], [i["id"] for i in s["items"]]) for s in docks["sections"]] == [
         ("Whiterun Hold", ["rock-camp"]), ("Eastmarch", ["town-mine"])]
+    unique = yaml.safe_load((out / "unique-weapons-and-armour.yaml").read_text())
+    assert unique["markers"] == "unique_items"
+    assert unique["sections"] == [
+        {"id": "bows", "name": "Bows", "items": [{
+            "id": "test-bow", "name": "Test Bow", "notes": "Test Bow is a bow. It lies in Rock Camp. It is fast.",
+            "links": ["https://en.uesp.net/wiki/Skyrim:Test_Bow"], "save": "has:000ABCDE"}]},
+        {"id": "armor", "name": "Armor", "items": [{
+            "id": "twin-mask", "name": "Twin Mask", "notes": "A mask.", "links": ["https://en.uesp.net/wiki/Skyrim:Twin_Mask"]}]}]
     claws = yaml.safe_load((out / "dragon-claws.yaml").read_text())
     assert claws["markers"] == "dragon_claws"
     assert claws["sections"][0]["items"] == [
@@ -3353,7 +3371,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3390,7 +3408,8 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("military-camps", "military_camps", 19),
                                         ("ships", "ships", 15),
                                         ("docks-and-lighthouses", "docks", 6),
-                                        ("treasure-maps", "treasure_maps", 13)]:
+                                        ("treasure-maps", "treasure_maps", 13),
+                                        ("unique-weapons-and-armour", "unique_items", 84)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
@@ -3448,6 +3467,8 @@ def test_skyrim_pack_has_the_collectibles():
         elif item in quests or item.checklist == "aetherium":  # Lost to the Ages's stages
             assert not item.save or re.fullmatch(
                 r"quest:[A-Z0-9_]+:\d+(\|[A-Z0-9_]+:\d+)*", item.save), item.key
+        elif item.checklist == "unique-weapons-and-armour" and not item.save:
+            continue  # its has: fact already ticks another list (a mask, a quest reward)
         else:
             # Alternatives may name their own kind: a book read, a quest done.
             assert re.fullmatch(r"(read|has|taken):[0-9A-F]{8}(\|((read|has|taken):)?[0-9A-F]{8})*"

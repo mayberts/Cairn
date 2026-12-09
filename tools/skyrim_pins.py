@@ -31,7 +31,8 @@ a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
 standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
-and quests_<quest line>.yaml (where each quest starts; see QUEST_STARTS). Each pin's id is its checklist entry's, so ticking one ticks the
+quests_<quest line>.yaml (where each quest starts; see QUEST_STARTS) and unique_items.yaml
+(unique weapons and armour; see UNIQUE). Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -684,6 +685,64 @@ QUEST_STARTS = {
     },
 }
 
+
+# Unique weapons and armour: where each lies or who has it, from its UESP page's description; places
+# named as for quest starts. A set's pieces fan out around their place. No pin for the arrows (made
+# in the Forgotten Vale), Karliah's Bow, General Tullius' Armor and Ulfric's Bracers (worn by their
+# owners), the Dragon Priest Dagger (in several places) and the Woodsman's Friend (by a dead
+# woodcutter the page doesn't place).
+UNIQUE_PLACE = {
+    "Angi's Camp": (3350, 4450),          # the mountains southeast of Falkreath
+    "Clearspring Cave": (6300, 3700),     # between Shor's Stone and Snapleg Cave
+    "Graywinter Watch": (4560, 2860),     # east of Whiterun, under the Ritual Stone
+    "White River Watch": (4400, 2900),    # east-southeast of Whiterun, southwest of the Ritual Stone
+    "Journeyman's Nook": ("game", 125603, 86720),
+    "Rundi's camp": (5800, 950),          # east-southeast of Winterhold
+    "Orphan Rock": (4100, 3900),          # northeast of Helgen
+    "Red Eagle Redoubt": (900, 2600),     # east of Markarth
+    "Movarth's Lair": (3050, 1350),       # north-northeast of Morthal
+    "Uttering Hills Cave": (5650, 2250),  # southwest of Windhelm, east of Raldbthar
+    "Liar's Retreat": (1350, 1850),       # northeast of Karthwasten
+    "Moss Mother Cavern": (2750, 3700),   # northwest of Half-Moon Mill
+    "Ramshackle Trading Post": ("solstheim", 1250, 1750),  # south of Kagrumez, which is south of Miraak's temple
+    "Brodir Grove": ("solstheim", 1050, 1850),  # northeast of Raven Rock, west of the trading post
+    "Fahlbtharz": ("solstheim", 1100, 2150),    # east of the Water Stone
+}
+UNIQUE = {
+    "drainblood-battleaxe": "Labyrinthian", "the-rueful-axe": "Haemar's Shame",
+    "steel-battleaxe-of-fiery-souls": "Ironbind Barrow",
+    "angis-bow": "Angi's Camp", "bow-of-the-hunt": "Clearspring Cave", "drainspell-bow": "Labyrinthian",
+    "firiniels-end": "Solitude", "frokis-bow": "Graywinter Watch", "glass-bow-of-the-stag-prince": "Ramshackle Trading Post",
+    "zephyr": "Arkngthamz",
+    "blade-of-sacrifice": "Sacellum of Boethiah", "blade-of-woe": "Dark Brotherhood Sanctuary", "bloodthorn": "Hag's End",
+    "borvirs-dagger": "Journeyman's Nook", "nettlebane": "Orphan Rock", "rundis-dagger": "Rundi's camp",
+    "shiv": "Cidhna Mine", "valdrs-lucky-dagger": "Moss Mother Cavern",
+    "stormfang": "Brodir Grove", "horksbane": "Horker Island", "hoarfrost": "Kolbjorn Barrow",
+    "notched-pickaxe": "Throat of the World",
+    "bloodscythe": "Gyldenhul Barrow", "bolars-oathblade": "Bloated Man's Grotto", "drainheart-sword": "Labyrinthian",
+    "eduj": "Volunruud", "ghostblade": "Ansilvund", "master-sword": "Throat of the World",
+    "red-eagles-bane": "Red Eagle Redoubt", "soulrender": "Gyldenhul Barrow", "windshear": "The Katariah",
+    "okin": "Volunruud", "poachers-axe": "Halted Stream Camp",
+    "aegisbane": "Windhelm", "champions-cudgel": "Fort Frostmoth", "the-longhammer": "Liar's Retreat",
+    "trollsbane": "Valthume",
+    **{f"ahzidals-{p}": "Kolbjorn Barrow" for p in
+       ["armor-of-retribution", "boots-of-waterwalking", "gauntlets-of-warding", "helm-of-vision"]},
+    "ancient-helmet-of-the-unburned": "Labyrinthian",
+    **{f"ancient-shrouded-{p}": "Hag's End" for p in ["armor", "boots", "cowl", "gloves"]},
+    **{f"blackguards-{p}": "Raven Rock" for p in ["armor", "boots", "gloves", "hood"]},
+    **{f"deathbrand-{p}": "Earth Stone" for p in ["armor", "boots", "gauntlets", "helm"]},
+    "diadem-of-the-savant": "Shalidor's Maze", "gilded-wristguards": "The Katariah", "gloves-of-the-pugilist": "Riften",
+    **{f"guild-masters-{p}": "Riften" for p in ["armor", "boots", "gloves", "hood"]},
+    "helm-of-yngol": "Yngol Barrow", "ironhand-gauntlets": "White River Watch",
+    **{f"linwes-{p}": "Uttering Hills Cave" for p in ["armor", "boots", "gloves", "hood"]},
+    "movarths-boots": "Movarth's Lair",
+    **{f"{p}-of-the-old-gods": "Cidhna Mine" for p in ["armor", "boots", "gauntlets", "helmet"]},
+    "predators-grace": "Hag's End",
+    **{f"shrouded-{p}": "Dark Brotherhood Sanctuary" for p in ["armor", "boots", "cowl", "gloves"]},
+    **{f"thieves-guild-{p}": "Riften" for p in ["armor", "boots", "gloves", "hood"]},
+    "torturers-hood": "Helgen", "tumblerbane-gloves": "Dawnstar Sanctuary", "visage-of-mzund": "Fahlbtharz",
+}
+
 SPREAD = [(0, 0), (90, 60), (-90, 60), (0, 110)]
 
 
@@ -738,46 +797,55 @@ def quest_ring(k: int) -> tuple[float, float]:
     return r * math.sin(angle), -r * math.cos(angle)
 
 
+def find_place(name: str, named: dict[str, tuple[str | None, float, float]]) -> tuple[str | None, float, float]:
+    """(map, x, y) for a place name: a city, a place above, one added for quests or unique items
+    (("game", x, y) for game coordinates, ("solstheim", x, y) on the Solstheim sketch), a place
+    the Solstheim sketch draws, or another pin's name."""
+    if name in CITY or name in PLACE:
+        return (None, *(CITY.get(name) or PLACE[name]))
+    spec = QUEST_PLACE.get(name) or UNIQUE_PLACE.get(name)
+    if spec:
+        if spec[0] == "game":
+            return (None, *game_to_map(*spec[1:]))
+        return ("solstheim", *spec[1:]) if spec[0] == "solstheim" else (None, *spec)
+    if name in solstheim.PLACES:
+        return ("solstheim", *solstheim.PLACES[name])
+    if name in named:
+        return named[name]
+    raise SystemExit(f"no place {name!r}")
+
+
+def ring_pins(checklist: Path, placed: dict[str, str], named: dict, used: dict, lead: str) -> list[dict]:
+    """A pin per entry at its named place, fanned out around places with several (quest_ring);
+    the notes start with lead and the place ("Starts at Riften.")."""
+    data = yaml.safe_load(checklist.read_text(encoding="utf-8"))
+    items = {i["id"]: i for s in data["sections"] for i in s["items"]}
+    if unknown := set(placed) - set(items):
+        raise SystemExit(f"{checklist.name}: no entries {sorted(unknown)}")
+    out = []
+    for item_id, name in placed.items():
+        map_id, x, y = find_place(name, named)
+        k = used.get((map_id, x, y), 0)
+        used[(map_id, x, y)] = k + 1
+        dx, dy = quest_ring(k)
+        item = items[item_id]
+        pin = {"id": item_id, "name": item["name"]}
+        if map_id:
+            pin["map"] = map_id
+        pin["pos"] = [-float(y + dy), float(x + dx)]
+        pin["notes"] = f"{lead} {name}." + (f" {item['notes']}" if item.get("notes") else "")
+        if item.get("links"):
+            pin["links"] = item["links"]
+        out.append(pin)
+    return out
+
+
 def quest_pins(mode: Path, named: dict[str, tuple[str | None, float, float]]) -> dict[str, list[dict]]:
     """Quest start pins by quest line. named holds the other pins' places by name, for the
     houses, camps and ships quests start at."""
-    def find(name: str) -> tuple[str | None, float, float]:
-        if name in CITY or name in PLACE:
-            return (None, *(CITY.get(name) or PLACE[name]))
-        if name in QUEST_PLACE:
-            spec = QUEST_PLACE[name]
-            return (None, *(game_to_map(*spec[1:]) if spec[0] == "game" else spec))
-        if name in solstheim.PLACES:
-            return ("solstheim", *solstheim.PLACES[name])
-        if name in named:
-            return named[name]
-        raise SystemExit(f"quest starts: no place {name!r}")
     used: dict[tuple, int] = {}
-    out = {}
-    for line, starts in QUEST_STARTS.items():
-        checklist = mode / "checklists" / f"quests-{line}.yaml"
-        data = yaml.safe_load(checklist.read_text(encoding="utf-8"))
-        items = {i["id"]: i for s in data["sections"] for i in s["items"]}
-        if unknown := set(starts) - set(items):
-            raise SystemExit(f"{checklist.name}: no entries {sorted(unknown)}")
-        pins_ = []
-        for item_id, name in starts.items():
-            map_id, x, y = find(name)
-            k = used.get((map_id, x, y), 0)
-            used[(map_id, x, y)] = k + 1
-            dx, dy = quest_ring(k)
-            item = items[item_id]
-            pin = {"id": item_id, "name": item["name"]}
-            if map_id:
-                pin["map"] = map_id
-            pin["pos"] = [-float(y + dy), float(x + dx)]
-            pin["notes"] = f"Starts at {name}." + (f" {item['notes']}" if item.get("notes") else "")
-            if item.get("links"):
-                pin["links"] = item["links"]
-            pins_.append(pin)
-        out[line] = pins_
-    return out
-
+    return {line: ring_pins(mode / "checklists" / f"quests-{line}.yaml", starts, named, used, "Starts at")
+            for line, starts in QUEST_STARTS.items()}
 
 def _solve(m: list[list[float]], v: list[float]) -> list[float]:
     """Solve m x = v (3 x 3) by Gaussian elimination."""
@@ -1070,6 +1138,10 @@ def main(argv: list[str]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
         print(f"wrote {len(out)} pins to {path}")
+    out = ring_pins(mode / "checklists" / "unique-weapons-and-armour.yaml", UNIQUE, named, {}, "At")
+    path = mode / "markers" / "unique_items.yaml"
+    path.write_text(HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
+    print(f"wrote {len(out)} unique weapon and armour pins to {path}")
     for line, out in quest_pins(mode, named).items():
         path = mode / "markers" / f"quests_{line.replace('-', '_')}.yaml"
         path.write_text(HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
