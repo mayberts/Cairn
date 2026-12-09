@@ -1888,9 +1888,9 @@ def test_stardew_save_import_ticks_checklists(tmp_path):
 
 
 def make_skyrim_save(changes, plugins=("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm",
-                                       "Dragonborn.esm"), forms=(), compress=True, light=()):
+                                       "Dragonborn.esm"), forms=(), compress=True, light=(), scripts=()):
     """A Skyrim SE save laid out as UESP documents it, holding only what the reader needs:
-    changes are (refID int, change flags, type, data bytes)."""
+    changes are (refID int, change flags, type, data bytes); scripts are names for the script data."""
     import struct
     import lz4.block
 
@@ -1909,7 +1909,9 @@ def make_skyrim_save(changes, plugins=("Skyrim.esm", "Update.esm", "Dawnguard.es
     cf = b""
     for ref, flags, kind, data in changes:
         cf += ref.to_bytes(3, "big") + struct.pack("<I", flags) + bytes([kind, 74, len(data), 0]) + data
-    table3 = b"".join(struct.pack("<II", t, 0) for t in range(1000, 1005))
+    papyrus = struct.pack("<H", 4) + struct.pack("<H", len(scripts)) + b"".join(w(n) for n in scripts)
+    table3 = b"".join(struct.pack("<II", t, len(papyrus) if t == 1001 else 0) + (papyrus if t == 1001 else b"")
+                      for t in range(1000, 1005))
     form_ids = struct.pack("<I", len(forms)) + b"".join(struct.pack("<I", f) for f in forms)
     tail = struct.pack("<I", 0) + struct.pack("<I", 4) + struct.pack("<I", 0)
     before = 1 + 4 + len(info) + 100  # form version, info size, info, location table
@@ -1963,6 +1965,33 @@ def test_skyrim_save_reader():
     assert saves.available("skyrim") and saves.max_bytes("skyrim") > 2 * 1024 * 1024
 
 
+def skyrim_quest_form(stages, flags=0x80000001):
+    """A QUST change form's data: form flags (when set), then the stages as (stage, done)."""
+    import struct
+    out = bytes(6) if flags & 1 else b""
+    n = len(stages)
+    out += bytes([n << 2]) if n < 64 else struct.pack("<H", (n << 2) | 1)
+    return out + b"".join(struct.pack("<hB", st, done) for st, done in stages)
+
+
+def test_skyrim_save_reads_quest_stages():
+    from cairn import saves
+
+    changes = [
+        (0x40_0000 | 0x1ED86, 0x80000001, 8, skyrim_quest_form([(10, 1), (20, 1), (30, 0)])),  # MQ101
+        (2, 0x80000000, 8, skyrim_quest_form([(100, 1)], 0x80000000)),  # Dragonborn's, via the form id table
+        (0x40_0000 | 0x22222, 0x80000000, 8, skyrim_quest_form([(5, 1)], 0x80000000)),  # no script names it
+        (0x40_0000 | 0x33333, 0x80000000, 8, b"\x08"),      # damaged: says 2 stages, holds none
+    ]
+    save = make_skyrim_save(changes, forms=[0x0001ED86, 0x04017F01], scripts=[
+        "QF_MQ101_0001ED86", "QF_DLC2MQ01_02017F01", "mq101questscript", "QF_SomeModQuest_05000001"])
+    facts = saves.read_facts("skyrim", save)
+    assert {f for f in facts if f.startswith("quest:")} == {"quest:MQ101:10", "quest:MQ101:20", "quest:DLC2MQ01:100"}
+    assert saves.skyrim_fact_key("quest:mq101:30|MQ101:20") in facts
+    assert "quest:MQ101:30" not in facts
+    assert "quest stages done" in saves.describe(facts, "x.ess")
+
+
 def test_skyrim_save_import_ticks_checklists(tmp_path):
     c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
     base = "/api/games/skyrim/modes/main"
@@ -1974,13 +2003,14 @@ def test_skyrim_save_import_ticks_checklists(tmp_path):
         (0x40_0000 | 0x7F956, 0x08, 0, bytes(34)),    # the stone in Whiterun's Hall of the Dead
         (0x40_0000 | 0x14, 0x20, 1, player),
         (0x40_0000 | 0x5555, 0x20, 0, miraak),
-    ], forms=[0x04039FA2])
+        (0x40_0000 | 0x1ED86, 0x80000001, 8, skyrim_quest_form([(150, 1), (900, 1)])),  # Unbound
+    ], forms=[0x04039FA2], scripts=["QF_MQ101_0001ED86"])
     r = c.post(base + "/sync/save?name=Save 3.ess", content=save)
     assert r.status_code == 200, r.text
     assert set(r.json()["added"]) == {
         "check:skill-books/2920-frostfall-v10", "check:skill-books/vernaccus-and-bourlor",
         "check:stones-of-barenziah/hall-of-the-dead", "check:dragon-priest-masks/vokun",
-        "check:dragon-priest-masks/miraak"}
+        "check:dragon-priest-masks/miraak", "check:quests-main-quest/unbound"}
     # A save from another game is refused in words.
     r = c.post(base + "/sync/save?name=x.ess", content=b"RSAV" + bytes(64))
     assert r.status_code == 400 and "not a Skyrim save" in r.text
@@ -2916,8 +2946,42 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src / "pages", "Skyrim:Krosis (item)", mask)
     _uesp_page(src / "pages", "Skyrim:Dukaan (item)", mask.replace("Krosis", "Dukaan"))
 
+    # Quest lines: an index page each (empty here unless the test needs it) and each quest's page.
+    for _, _, page, _ in tool.QUESTLINES:
+        _uesp_page(src, page, "")
+    _uesp_page(src, "Skyrim:Daedric Quests", "{|\n! Quest\n|-\n| [[Skyrim: Gift|Gift]] || x\n|-\n"
+               "| [[Skyrim:Two Ends|Two Ends]] (part of [[Skyrim:Main Quest|the main quest]]) || y\n|}")
+    _uesp_page(src, "Skyrim:Main Quest", "==Quests==\n* {{Quest Link|Unbound}}\n* {{Quest Link|Two Ends}}\n"
+               "==Radiant Quests==\n* {{Quest Link|Not Me}}\n")
+    _uesp_page(src, "Skyrim:Side Quests", "==Whiterun==\n{{Quest Link|Unbound}} {{Quest Link|Siege}}\n"
+               "==Other==\n{{Quest Link|Plain}}\n==Dungeons==\n{{Quest Link|Gift}}\n==Other==\n{{Quest Link|Siege Two}}\n")
+    header = "{{{{Quest Header\n|ID={}\n|description=Escape [[Skyrim:Helgen|Helgen]].\n}}}}\n"
+    _uesp_page(src / "pages", "Skyrim:Unbound", header.format("MQ101") +
+               "{{Journal Entries\n|150||text {{Quest Objective|30|Go}}\n|900|fin|Free.\n|missing=0\n}}")
+    _uesp_page(src / "pages", "Skyrim:Two Ends", header.format("MQ201<br>MQ201Misc") +
+               "{{Journal Entries\n|id=MQ201Misc\n|10|fin|x\n|!|Two Ends|MQ201\n|160:3|fin|a\n|^|fin|b\n"
+               "|170|fin|c\n}}")
+    _uesp_page(src / "pages", "Skyrim:Siege", header.format("CWSiege") + "{{Journal Entries\n|9000|fin|x\n}}")
+    _uesp_page(src / "pages", "Skyrim:Siege Two", header.format("CWSiege") + "{{Journal Entries\n|9000|fin|x\n}}")
+    _uesp_page(src / "pages", "Skyrim:Gift", header.format("DA01") + "{{Journal Entries\n|200|fin|x\n}}")
+    _uesp_page(src / "pages", "Skyrim:Plain", header.format("Plain") + "{{Journal Entries\n|10||x\n}}")
+
     tool.main([str(src), str(tmp_path / "packs")])
     out = tmp_path / "packs" / "skyrim" / "main" / "checklists"
+    main = yaml.safe_load((out / "quests-main-quest.yaml").read_text())
+    assert main["group"] == "Quests"
+    unbound, two_ends = main["sections"][0]["items"]
+    assert unbound == {"id": "unbound", "name": "Unbound", "notes": "Escape Helgen.",
+                       "links": ["https://en.uesp.net/wiki/Skyrim:Unbound"], "save": "quest:MQ101:900"}
+    assert two_ends["save"] == "quest:MQ201:160|MQ201:170"  # the header's first id, its own table
+    daedric = yaml.safe_load((out / "quests-daedric-quests.yaml").read_text())["sections"]
+    assert [i["id"] for i in daedric[0]["items"]] == ["gift"]  # a quest line's own quests are left there
+    side = yaml.safe_load((out / "quests-side-quests.yaml").read_text())["sections"]
+    # Unbound is the main quest's; the two sieges are one quest in the game, so neither is linked;
+    # a quest with no finishing stage isn't either. Sections keep unique ids.
+    assert [(s["id"], [i["id"] for i in s["items"]]) for s in side] == [
+        ("whiterun", ["siege"]), ("other", ["plain"]), ("other-2", ["siege-two"])]
+    assert not any("save" in i for s in side for i in s["items"])
     books = yaml.safe_load((out / "skill-books.yaml").read_text())
     assert [s["name"] for s in books["sections"]] == ["Alchemy", "Alteration"]
     warrior = books["sections"][1]["items"][0]
@@ -2937,7 +3001,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24
+    assert len(items) == 90 + 14 + 24 + 258
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -2959,7 +3023,16 @@ def test_skyrim_pack_has_the_collectibles():
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
         assert {m.id for m in pins} <= entries
     assert game.platforms["save"] == {"format": "skyrim"}
+    quests = [i for i in items.values() if i.checklist.startswith("quests-")]
+    assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
+    # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
+    # those the game runs as one quest (every fort siege), are left to tick by hand.
+    assert sum(1 for i in quests if not i.save) == 31
     for item in items.values():
-        assert re.fullmatch(r"(read|has|taken):[0-9A-F]{8}(\|[0-9A-F]{8})*", item.save or ""), item.key
+        if item in quests:
+            assert not item.save or re.fullmatch(
+                r"quest:[A-Z0-9_]+:\d+(\|[A-Z0-9_]+:\d+)*", item.save), item.key
+        else:
+            assert re.fullmatch(r"(read|has|taken):[0-9A-F]{8}(\|[0-9A-F]{8})*", item.save or ""), item.key
         assert item.links and item.links[0].startswith("https://en.uesp.net/wiki/Skyrim:")
         assert "[[" not in (item.notes or "") and "{{" not in (item.notes or "")

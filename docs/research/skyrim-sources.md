@@ -14,7 +14,8 @@ Checked 2026-12-08.
 - Fetched with the parse API (`action=parse&prop=wikitext|revid&redirects=1`), one request a
   second, by `tools/import_skyrim_uesp.py --fetch`. Revisions used for the first import:
   Skyrim:Skill Books (3600130), Skyrim:Armor Artifacts (3503284), Skyrim:No Stone Unturned
-  (3566821), plus the 90 book and 14 mask pages.
+  (3566821), plus the 90 book and 14 mask pages. The quest pages were added on 2026-12-09; each
+  quest file's header names its index page's revision.
 
 What was taken:
 
@@ -23,6 +24,7 @@ What was taken:
 | Skill books | Skyrim:Skill Books lists the 90 books (`{{Book Normal|...}}`); each book page's `{{Game Book}}` gives `skill=` and `loc=` | One section per skill (18 × 5). Notes list every copy's place; `{{Map Link}}` coordinates are dropped. |
 | Dragon Priest masks | Skyrim:Armor Artifacts, "Dragon Priest Masks" | 10 base game (with Konahrik) and 4 Dragonborn. Notes are the first sentence of the mask's page, which says where it is. |
 | Stones of Barenziah | Skyrim:No Stone Unturned, the locations table | The 24 Unusual Gems: place, hold, how to reach it, the related quest and whether it counts as stolen. |
+| Quests (11 checklists) | The quest line index pages (Skyrim:Main Quest, Companions, College of Winterhold, Thieves Guild, Dark Brotherhood, Imperial Legion, Stormcloaks, Daedric Quests, Side Quests, Dawnguard Quests, Dragonborn Quests); each quest page's `{{Quest Header}}` (`ID=`, `description=`) and `{{Journal Entries}}` | 258 quests, the index page's sections kept. Radiant and miscellaneous quests are left out; a quest listed under two lines stays in its own one (Delayed Burial under the Dark Brotherhood, the Dawnguard and Dragonborn side quests under their add-on). Notes are the one-line description. |
 
 Each page also carries the game's form IDs (book `id=`, mask `objectid=`, stone RefIDs), kept in
 UESP's pages for a later save-file link; the checklists don't store them yet.
@@ -101,4 +103,14 @@ Format, ChangeFlags, REFR Changeform; CC BY-SA 2.5, checked December 2026):
   RefID followed by a count from 1 to 1,000,000. A mask taken out of its first container shows
   there as -1, which doesn't count. Miraak has six levelled versions; any counts. Not yet checked
   against a real save.
-- `tools/skyrim_save_check.py` prints, for a real save, what it holds for each mask and stone.
+- **Quests:** a QUST change form (type 8) with CHANGE_QUEST_STAGES (`0x80000000`) lists the
+  quest's stages, each a stage number and a done flag, after the fields its other change flags add
+  (`0x1` 6 bytes, `0x2` 2, `0x4` 4; the count is a vsval). The form doesn't name the quest, and UESP
+  gives editor ids, not form ids. But a save keeps the Papyrus state of each quest's stage
+  fragment script, named by the Creation Kit `QF_<EditorID>_<FormID>`; the reader matches those
+  names to the change forms on the low 24 bits of the form id (an add-on's own scripts number its
+  file 02, whatever its slot). Each done stage is `quest:<EDITORID>:<stage>`, and a quest ticks on
+  any stage its UESP journal table marks `fin`. A quest with no stage script, or one the player
+  has never touched, has nothing to read. Not yet checked against a real save.
+- `tools/skyrim_save_check.py` prints, for a real save, what it holds for each mask, stone and
+  quest.
