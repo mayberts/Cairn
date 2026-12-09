@@ -1,10 +1,11 @@
 id: main
 name: Main
 
-# Approximate pins for the masks, stones, word walls and Standing Stones (tools/skyrim_pins.py). Each list's checklist owns its
+# Approximate pins for the masks, stones, word walls, Standing Stones and skill book copies (tools/skyrim_pins.py). Each list's checklist owns its
 # category (markers: in the checklist file), which does the counting, so they're tracked: false.
 categories:
   - {id: dragon_priest_masks, name: Dragon Priest masks, group: Collectibles, colour: "#c9a45c", tracked: false, icon: shield}
   - {id: stones_of_barenziah, name: Stones of Barenziah, group: Collectibles, colour: "#9fc3dc", tracked: false, icon: gem}
   - {id: word_walls, name: Word walls, group: Places, colour: "#d08a6a", tracked: false, icon: tablet}
   - {id: standing_stones, name: Standing Stones, group: Places, colour: "#8fbf8a", tracked: false, icon: monolith}
+  - {id: skill_books, name: Skill books, group: Books, colour: "#b39ddb", tracked: false, icon: paper}

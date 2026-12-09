@@ -108,6 +108,9 @@ class Marker:
     # Save-file fact that marks this marker done when a save is imported, as on checklist
     # entries. It comes with the pack; the app never edits it.
     save: str | None = None
+    # In a category a checklist owns, the entry this pin is, when that isn't its id: several
+    # pins can be one entry (a book with copies in several places). Comes with the pack.
+    item: str | None = None
 
     @property
     def key(self) -> str:
@@ -131,6 +134,8 @@ class Marker:
             out["variant"] = self.variant
         if self.save:
             out["save"] = self.save
+        if self.item:
+            out["item"] = self.item
         return out
 
     def to_api(self) -> dict[str, Any]:
@@ -809,6 +814,7 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
                 links=[str(u) for u in raw.get("links") or []],
                 variant=var,
                 save=str(raw["save"]) if raw.get("save") else None,
+                item=str(raw["item"]) if raw.get("item") else None,
             )
             if marker.key in mode.markers:
                 errors.append(f"{where}: duplicate id {mid!r}")
@@ -851,6 +857,17 @@ def _load_mode(game: Game, path: Path, problems: list[str]) -> Mode | None:
         elif cat.tracked:
             errors.append(f"checklists/{checklist.id}: markers: category {checklist.markers!r} must have "
                           "tracked: false (the checklist does the counting)")
+    owners = {c.markers: c for c in mode.checklists.values() if c.markers}
+    entries = mode.checklist_items()
+    for marker in mode.markers.values():
+        if marker.item is None:
+            continue
+        owner = owners.get(marker.category)
+        if owner is None:
+            errors.append(f"markers/{marker.category}: {marker.id} has item: but no checklist owns the category")
+        elif f"check:{owner.id}/{marker.item}" not in entries:
+            errors.append(f"markers/{marker.category}: {marker.id}: item {marker.item!r} is not an entry of "
+                          f"checklist {owner.id!r}")
     pin_seen: dict[str, str] = {}
     for marker in mode.markers.values():
         if marker.save:
@@ -993,8 +1010,8 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
       deleted in the app) is merged: the user's markers are kept as they are,
       and markers the bundle has added since the last install are appended. A
       bundled marker the user deleted is not brought back. Save links (save:)
-      on the user's copies of bundled markers follow the bundle, because they
-      belong to the pack and the app never edits them.
+      and entry links (item:) on the user's copies of bundled markers follow
+      the bundle, because they belong to the pack and the app never edits them.
 
     What was installed is recorded in <target>/.cairn-bundle.json. Volumes
     from before that record existed are treated as unchanged by the user,
@@ -1056,7 +1073,7 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
                     and (previously is None or m.get("id") not in previously)
                 ]
                 current = _read_yaml(dest) or []
-                relinked = _relink_saves(current, bundled)
+                relinked = _relink_bundle_fields(current, bundled)
                 if added or relinked:
                     dest.write_text(
                         MARKER_FILE_HEADER
@@ -1065,7 +1082,7 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
                         encoding="utf-8",
                     )
                     what = [f"+{len(added)} markers"] if added else []
-                    what += [f"{relinked} save links"] if relinked else []
+                    what += [f"{relinked} save or item links"] if relinked else []
                     report["updated"].append(f"{key} ({', '.join(what)})")
                 continue
 
@@ -1103,18 +1120,21 @@ def seed_packs(target: Path, seed: Path) -> dict[str, list[str]]:
     return report
 
 
-def _relink_saves(current: list, bundled: list) -> int:
-    """Give the user's copies of bundled markers the bundle's save: links. Returns how many changed."""
-    links = {m["id"]: m.get("save") for m in bundled if isinstance(m, dict) and "id" in m}
+def _relink_bundle_fields(current: list, bundled: list) -> int:
+    """Give the user's copies of bundled markers the bundle's save: and item: links. Returns how
+    many markers changed."""
+    bundle = {m["id"]: m for m in bundled if isinstance(m, dict) and "id" in m}
     changed = 0
     for m in current:
-        if not isinstance(m, dict) or m.get("id") not in links or m.get("save") == links[m["id"]]:
+        if not isinstance(m, dict) or m.get("id") not in bundle:
             continue
-        if links[m["id"]]:
-            m["save"] = links[m["id"]]
-        else:
-            m.pop("save", None)
-        changed += 1
+        before = dict(m)
+        for field_name in ("save", "item"):
+            if bundle[m["id"]].get(field_name):
+                m[field_name] = bundle[m["id"]][field_name]
+            else:
+                m.pop(field_name, None)
+        changed += m != before
     return changed
 
 
