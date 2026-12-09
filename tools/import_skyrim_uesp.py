@@ -42,6 +42,7 @@ under the same licence: see docs/research/skyrim-sources.md.
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -76,7 +77,7 @@ QUESTLINES = [
 INDEXES += [page for _, _, page, _ in QUESTLINES]
 INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones", "Skyrim:Achievements",
             "Skyrim:Dwarven Ruins", "Skyrim:Crimson Nirnroot",
-            "Skyrim:Quest Items"]
+            "Skyrim:Quest Items", "Skyrim:Shadowmarks (Thieves Guild)"]
 # Where a shout's page says a word is learned somewhere that isn't a word wall: the Greybeards
 # and Paarthurnax teach it, a dragon or a Daedric Prince does, or it comes with a quest scene.
 NOT_WALLS = {"Skyrim:High Hrothgar", "Skyrim:Sky Haven Temple", "Skyrim:Sovngarde (place)", "Skyrim:Soul Cairn",
@@ -668,6 +669,73 @@ def daedric_artifacts(data: Data) -> list[dict]:
     return [{"id": "artifacts", "name": "Daedric artifacts", "items": items}]
 
 
+def _mark_entry(mark: str, text: str, seen: set[str]) -> dict:
+    """One Shadowmark: named by its mark and the start of UESP's line (the building, mostly)."""
+    notes = html.unescape(plain(text)).rstrip()
+    head = re.split(r",\s|;\s|\.\s|\s*—\s*", notes, maxsplit=1)[0].rstrip(".")
+    words = head.split()
+    if len(words) <= 3 and words[0].lower() in ("at", "in", "on"):  # "At the left, gated end of the stream"
+        head = re.split(r"\.\s|;\s", notes, maxsplit=1)[0].rstrip(".")
+    base = f"{slug(mark)}-{slug(head)}"
+    item_id, n = base, 1
+    while item_id in seen:
+        n += 1
+        item_id = f"{base}-{n}"
+    seen.add(item_id)
+    return {"id": item_id, "name": f"{mark}: {head[:1].upper()}{head[1:]}", "notes": notes}
+
+
+def shadowmarks(data: Data) -> tuple[list[dict], dict[str, list[tuple[float, float]]]]:
+    """The Thieves Guild's Shadowmarks UESP lists, by city: Whiterun's and Riften's numbered marks
+    (with where each sits on UESP's city map, in that image's pixels) and those off the map, then
+    the table of other places. Creation Club ones are left out. Returns (sections, {entry id: the
+    city-map spots of its marks}). Nothing in a save records them, so they have no save: fact."""
+    title = "Skyrim:Shadowmarks (Thieves Guild)"
+    url = link(title)
+    text = data.text(title)
+    sections, spots, seen = [], {}, set()
+
+    def add(name: str, items: list[dict]) -> None:
+        if items:
+            sections.append({"id": slug(name), "name": name, "items": items})
+
+    for name, body in re.findall(r"^==\s*([^=\n]+?)\s*==\s*\n(.*?)(?=^==[^=]|\Z)", text, flags=re.M | re.S):
+        if name in ("Marks", "Bugs"):
+            continue
+        if name != "Other Places":  # a city with its own map
+            marks = {m.group(3): (float(m.group(1)), float(m.group(2)))
+                     for m in re.finditer(r"\{\{Image Mark\|(\d+)\|(\d+)\|(\d+)\|", body)}
+            items, mark = [], None
+            for line in body.split("\n"):
+                if m := re.match(r"^\*\s*\{\{Shadowmark\|(\w+)\}\}", line):
+                    mark = m.group(1)
+                elif mark and (m := re.match(r"^:(\d+)\.(?:/(\d+)\.)?\s*(.*)", line)):
+                    item = _mark_entry(mark, m.group(3), seen)
+                    spots[item["id"]] = [marks[n] for n in m.groups()[:2] if n and n in marks]
+                    items.append(item | {"links": [url]})
+                elif mark and (m := re.match(r"^\*\*\s*(.*)", line)) and "{{CC" not in line:
+                    items.append(_mark_entry(mark, m.group(1), seen) | {"links": [url]})
+            add(name, items)
+            continue
+        place, mark, items = None, None, []
+        for line in body.split("\n"):
+            if m := re.search(r"\{\{Anchor\|([^}]+)\}\}", line):
+                if place:
+                    add(place, items)
+                place, items = m.group(1), []
+                skip = "{{CC" in line
+            if m := re.search(r"\{\{Shadowmark\|(\w+)\}\}", line):
+                mark = m.group(1)
+            if place and not skip and (m := re.match(r"^\*\s*(.*)", line)) and "{{CC" not in line:
+                items.append(_mark_entry(mark, m.group(1), seen) | {"links": [url + "#" + place.replace(" ", "_")]})
+        if place:
+            add(place, items)
+    for s in sections:
+        if s["name"] == "Raven Rock":
+            s["name"] = "Raven Rock (Dragonborn)"
+    return sections, spots
+
+
 def standing_stones(data: Data) -> list[dict]:
     stones13 = []
     for row in table_rows(data.text("Skyrim:Standing Stones")):
@@ -791,6 +859,13 @@ def main(argv: list[str]) -> None:
           {"name": "Daedric artifacts", "group": "Collectibles", "order": 35, "markers": "daedric_artifacts",
            "sections": artifacts})
     print(f"wrote {len(artifacts[0]['items'])} Daedric artifacts")
+
+    marks, _ = shadowmarks(data)
+    write(out / "shadowmarks.yaml",
+          f"# Generated by tools/import_skyrim_uesp.py from UESP's "
+          f"{revs(data, ['Skyrim:Shadowmarks (Thieves Guild)'])}.\n",
+          {"name": "Shadowmarks", "group": "Places", "order": 65, "markers": "shadowmarks", "sections": marks})
+    print(f"wrote {sum(len(s['items']) for s in marks)} Shadowmarks in {len(marks)} places")
     crimson = crimson_nirnroot(data)
     write(out / "crimson-nirnroot.yaml",
           f"# Generated by tools/import_skyrim_uesp.py from UESP's {revs(data, ['Skyrim:Crimson Nirnroot'])}.\n"
