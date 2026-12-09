@@ -2838,7 +2838,10 @@ def test_onedrive_connects_and_imports_a_pinned_save_only_when_it_changes(tmp_pa
     # The refresh token is stored encrypted, in its own table, with the key outside the database.
     import sqlite3
     stored = sqlite3.connect(tmp_path / "db.sqlite").execute("SELECT token FROM onedrive_accounts").fetchone()[0]
-    assert "rt1" not in stored and (tmp_path / "cairn-secret.key").exists()
+    # (Not a substring check: a random ciphertext can contain "rt1" by chance.)
+    from cryptography.fernet import Fernet
+    key = (tmp_path / "cairn-secret.key").read_bytes().strip()
+    assert stored != "rt1" and Fernet(key).decrypt(stored.encode()) == b"rt1"
     assert "onedrive" not in json.dumps(c.get("/api/backup").json())
 
     assert c.put(base + "/onedrive", json={"folder": "../x", "file": "SRDR10015"}).status_code == 400
