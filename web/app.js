@@ -313,7 +313,7 @@ function goToNearby(marker) {
 
 // ---------- game picker ----------
 
-// The sidebar shows the current game's logo (a button that opens a grid of every game, with
+// The sidebar shows the current game's logo (a button that opens a list of every game, with
 // this profile's progress) and, for a game with several modes, a tab per mode. This browser
 // remembers the last mode used in each game and the last game, to come back to.
 const LAST_REF_KEY = "cairn:last";
@@ -349,45 +349,68 @@ function renderModeTabs() {
 }
 
 function setupGamePicker(refs) {
-  const dialog = $("#game-picker");
-  const open = async () => {
-    renderGameGrid(null);
-    dialog.showModal();
-    try { renderGameGrid(await api("GET", "/api/overview")); } catch (_) { /* tiles without progress */ }
+  const button = $("#game-switch");
+  const menu = $("#game-menu");
+  const close = (focus = false) => {
+    menu.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    if (focus) button.focus();
   };
-  $("#game-switch").addEventListener("click", open);
-  $("#game-picker-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });  // the backdrop
-  dialog.pick = (game) => {
-    dialog.close();
+  const open = async () => {
+    renderGameMenu(null);
+    menu.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    const first = menu.querySelector('[aria-current="true"]') || menu.querySelector("button");
+    if (first) first.focus();
+    try { if (!menu.hidden) renderGameMenu(await api("GET", "/api/overview"), true); } catch (_) { /* rows without progress */ }
+  };
+  button.addEventListener("click", () => (menu.hidden ? open() : close()));
+  // Click elsewhere or Escape closes it; arrow keys move between games.
+  document.addEventListener("click", (e) => { if (!menu.hidden && !e.target.closest(".game-switch-wrap")) close(); });
+  menu.addEventListener("keydown", (e) => {
+    const rows = [...menu.querySelectorAll("button")];
+    const i = rows.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); close(true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); rows[(i + 1) % rows.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); rows[(i - 1 + rows.length) % rows.length].focus(); }
+  });
+  menu.pick = (game) => {
+    close(true);
     const mode = remembered(lastModeKey(game.id));
     const ref = refs.includes(`${game.id}/${mode}`) ? `${game.id}/${mode}` : `${game.id}/${game.modes[0].id}`;
     if (ref !== modeRef()) loadPack(ref);
   };
 }
 
-// One tile per game: its Steam header art (else its name), and each mode's progress.
-function renderGameGrid(overview) {
-  const dialog = $("#game-picker");
+// A row per game: its Steam header art, small (else its initials), its name and this profile's
+// progress over all its modes.
+function renderGameMenu(overview, keepFocus = false) {
+  const menu = $("#game-menu");
+  const focused = keepFocus && menu.contains(document.activeElement) ? document.activeElement.dataset.game : null;
   const current = state.pack && state.pack.game.id;
-  $("#game-grid").replaceChildren(...state.games.map((g) => {
-    const art = g.steam_app_id ? el("img", {
-      class: "tile-art", alt: "", loading: "lazy", referrerpolicy: "no-referrer",
+  const initials = (name) => el("span", { class: "game-thumb game-initials" },
+    name.split(/\s+/).filter((w) => /^[A-Z0-9]/.test(w)).map((w) => w[0]).join("").slice(0, 3));
+  menu.replaceChildren(...state.games.map((g) => {
+    const thumb = g.steam_app_id ? el("img", {
+      class: "game-thumb", alt: "", loading: "lazy", referrerpolicy: "no-referrer",
       src: `${STEAM_ART}/${encodeURIComponent(g.steam_app_id)}/header.jpg`,
-      onerror: (e) => e.currentTarget.replaceWith(el("div", { class: "tile-art tile-name" }, g.name)),
-    }) : el("div", { class: "tile-art tile-name" }, g.name);
-    const progress = g.modes.map((m) => {
+      onerror: (e) => e.currentTarget.replaceWith(initials(g.name)),
+    }) : initials(g.name);
+    let done = 0, total = 0;
+    for (const m of g.modes) {
       const p = overview && overview[`${g.id}/${m.id}`];
-      return el("div", { class: "tile-mode" },
-        el("span", {}, g.modes.length > 1 ? m.name : "Progress"),
-        el("span", { class: "count" }, p ? `${p.percent}%` : ""),
-        el("div", { class: "bar" }, el("div", { style: `width:${p ? p.percent : 0}%` })));
-    });
+      if (p) { done += p.done; total += p.total; }
+    }
+    const pct = total ? Math.round((1000 * done) / total) / 10 : 0;
     return el("button", {
-      type: "button", class: "game-tile", "aria-current": String(g.id === current),
-      onclick: () => dialog.pick(g),
-    }, art, el("span", { class: "tile-title" }, g.name), ...progress);
+      type: "button", class: "game-row", "data-game": g.id, "aria-current": String(g.id === current),
+      onclick: () => menu.pick(g),
+    }, thumb,
+      el("span", { class: "game-row-name" }, g.name),
+      el("span", { class: "count" }, overview ? `${pct}%` : ""),
+      el("div", { class: "bar" }, el("div", { style: `width:${pct}%` })));
   }));
+  if (focused) { const row = menu.querySelector(`[data-game="${CSS.escape(focused)}"]`); if (row) row.focus(); }
 }
 
 // ---------- each game's look ----------
