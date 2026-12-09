@@ -5,6 +5,7 @@
 name: Dark Brotherhood
 group: Quests
 order: 104
+markers: quests_dark_brotherhood
 sections:
 - id: primary-quests
   name: Primary Quests

@@ -5,6 +5,7 @@
 name: Dawnguard
 group: Quests
 order: 109
+markers: quests_dawnguard
 sections:
 - id: main-quests
   name: Main Quests

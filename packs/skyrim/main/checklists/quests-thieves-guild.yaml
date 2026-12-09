@@ -5,6 +5,7 @@
 name: Thieves Guild
 group: Quests
 order: 103
+markers: quests_thieves_guild
 sections:
 - id: primary-quests
   name: Primary Quests

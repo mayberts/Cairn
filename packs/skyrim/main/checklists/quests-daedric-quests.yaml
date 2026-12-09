@@ -5,6 +5,7 @@
 name: Daedric quests
 group: Quests
 order: 107
+markers: quests_daedric_quests
 sections:
 - id: daedric-quests
   name: Daedric quests

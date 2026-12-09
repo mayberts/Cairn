@@ -5,6 +5,7 @@
 name: Dragonborn
 group: Quests
 order: 110
+markers: quests_dragonborn
 sections:
 - id: main-quest
   name: Main Quest

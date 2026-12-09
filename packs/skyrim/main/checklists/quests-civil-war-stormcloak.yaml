@@ -5,6 +5,7 @@
 name: Civil War (Stormcloaks)
 group: Quests
 order: 106
+markers: quests_civil_war_stormcloak
 sections:
 - id: quests
   name: Quests

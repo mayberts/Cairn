@@ -5,6 +5,7 @@
 name: Side quests
 group: Quests
 order: 108
+markers: quests_side_quests
 sections:
 - id: markarth
   name: Markarth
