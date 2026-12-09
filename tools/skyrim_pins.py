@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -165,7 +165,21 @@ PLACE = {
     # Elder Scrolls
     "Castle Volkihar": (1625, 190),      # Haafingar: an island far northwest of Solitude
     # Treasure map chests
-    "Heljarchen Hall": (4500, 2050),     # The Pale: north of Loreius Farm, west of Blizzard Rest (Hearthfire plot)
+    "Heljarchen Hall": (4250, 2050),     # The Pale: north of Loreius Farm, west of Blizzard Rest (Hearthfire plot)
+    "Dushnikh Yal": (800, 2750),         # The Reach: southeast of Markarth, northwest of Arkngthamz
+    "Narzulbur": (6450, 2450),           # Eastmarch: southeast of Windhelm, north of Mzulft
+    # Giant camps, from their pages' directions
+    "Bleakwind Basin": (3800, 2700),     # west of Whiterun, north of Western Watchtower
+    "Sleeping Tree Camp": (3400, 2800),  # west of Whiterun, east of Broken Fang Cave
+    "Secunda's Kiss": (3750, 3150),      # southwest of Whiterun, north of Bleak Falls Barrow
+    "Guldun Rock": (4550, 2850),         # east of Whiterun, south of Valtheim Towers
+    "Talking Stone Camp": (3150, 2350),  # northeast of Rorikstead, south of Orotheim
+    "Blizzard Rest": (4450, 1950),       # south of Dawnstar, north-northeast of Loreius Farm
+    "Red Road Pass": (4050, 1300),       # south-southwest of Dawnstar, north of Hall of the Vigilant
+    "Stonehill Bluff": (3720, 1740),     # south-southwest of Dawnstar, north-northeast of Volunruud
+    "Broken Limb Camp": (5650, 2850),    # north-northwest of Darkwater Crossing, south of Mixwater Mill
+    "Cradlecrush Rock": (5500, 2350),    # southwest of Windhelm, east-southeast of Darkshade
+    "Steamcrag Camp": (6150, 2650),      # south of Windhelm, east of Bonestrewn Crest
     "Lakeview Manor": (3470, 3880),      # Falkreath Hold: south of Lake Ilinalta, north of Pinewatch (Hearthfire plot)
     "Windstad Manor": (3420, 950),      # Hjaalmarch: north of Ustengrav, toward High Gate Ruins (Hearthfire plot)
     "Riverwood": (3975, 3500),           # the village Bart draws
@@ -323,6 +337,13 @@ HOUSES = {  # a city house by its city's pin; the Hearthfire plots are places of
 }
 SOLSTHEIM_HOUSES = {"severin-manor": ("Raven Rock", (40, 40))}
 
+STRONGHOLDS = {"dushnikh-yal": "Dushnikh Yal", "largashbur": "Largashbur", "mor-khazgur": ("Mor Khazgur", 1),
+               "narzulbur": "Narzulbur"}
+GIANT_CAMPS = {k.replace("'", "").replace(" ", "-").lower(): k for k in [
+    "Bleakwind Basin", "Blizzard Rest", "Broken Limb Camp", "Cradlecrush Rock", "Guldun Rock", "Red Road Pass",
+    "Secunda's Kiss", "Sleeping Tree Camp", "Steamcrag Camp", "Stonehill Bluff", "Talking Stone Camp"]}
+GIANT_CAMPS["tumble-arch-pass"] = ("game", 70163, 26768)  # UESP's Map Link on its page
+
 TREASURE = {  # where each map's chest is (the map itself is elsewhere: see the notes)
     "treasure-map-i": "Riverwood", "treasure-map-ii": "Valtheim Towers", "treasure-map-iii": "Solitude Lighthouse",
     "treasure-map-iv": "Pelagia Farm", "treasure-map-v": ("Lost Valley Redoubt", 1),
@@ -358,6 +379,8 @@ def where(spec, places: dict | None = None) -> tuple[float, float]:
             (x, y), (dx, dy) = places[spec[0]], spec[1]
             return x + dx, y + dy
         return places[spec]
+    if isinstance(spec, tuple) and spec[0] == "game":  # ("game", x, y): game coordinates
+        return game_to_map(spec[1], spec[2])
     if isinstance(spec, tuple):
         name, n = spec
         x, y = CITY.get(name) or PLACE[name]
@@ -659,6 +682,8 @@ def main(argv: list[str]) -> None:
             ("elder_scrolls", "elder-scrolls", ELDER_SCROLLS, {}),
             ("aetherium", "aetherium", AETHERIUM, {}),
             ("houses", "houses", HOUSES, SOLSTHEIM_HOUSES),
+            ("orc_strongholds", "orc-strongholds", STRONGHOLDS, {}),
+            ("giant_camps", "giant-camps", GIANT_CAMPS, {}),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:

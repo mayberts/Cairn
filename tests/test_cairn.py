@@ -3031,6 +3031,15 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src / "pages", "Skyrim:Blackreach", "{{Place Summary\n|region=Blackreach\n|location=Beneath Alftand\n}}")
     _uesp_page(src / "pages", "Skyrim:Debate Hall", "{{Place Summary\n|region=Blackreach\n}}")
     _uesp_page(src / "pages", "Skyrim:Nchardak", "{{Place Summary\n|region=Solstheim\n}}")
+    # Orc strongholds and giant camps: lists like it (the first entry after a </noinclude>); a
+    # stronghold's page gives no directions, so its description stands in.
+    _uesp_page(src, "Skyrim:Orc Strongholds", "<noinclude>intro\n</noinclude>:{{Place Link|Plainhold}}<noinclude>\n"
+               "==Blood-Kin==\nx</noinclude>")
+    _uesp_page(src / "pages", "Skyrim:Plainhold", "{{Place Summary\n|region=The Reach\n"
+               "|description=an Orc stronghold southeast of [[Skyrim:Markarth|Markarth]].\n}}")
+    _uesp_page(src, "Skyrim:Giant Camps", "intro\n:{{Place Link|Rock Camp}}\n")
+    _uesp_page(src / "pages", "Skyrim:Rock Camp", "{{Place Summary\n|region=Whiterun Hold\n"
+               "|location=West of [[Skyrim:Whiterun|Whiterun]]<br>North of a tower\n}}")
     # Crimson Nirnroot: a line per landmark, counts spelt out, a lead-in phrase, a long description.
     _uesp_page(src, "Skyrim:Crimson Nirnroot", "intro\n==Plants==\n44 plants:\n"
                "* [[Skyrim:Reeking Tower|Reeking Tower]]: 2 near the entrance, 1 outside top exit.\n"
@@ -3170,6 +3179,13 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         ("Winterhold", ["alftand"]), ("Solstheim", ["nchardak"]), ("Other realms", ["blackreach"])]
     assert ruins["sections"][0]["items"][0]["notes"] == "Southwest of Winterhold."
     assert ruins["sections"][2]["items"][0]["notes"] == "Beneath Alftand. Within it: Debate Hall."
+    for name, section, item, notes in [
+            ("orc-strongholds", "The Reach", "plainhold", "An Orc stronghold southeast of Markarth."),
+            ("giant-camps", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower.")]:
+        places = yaml.safe_load((out / f"{name}.yaml").read_text())
+        assert places["markers"] == name.replace("-", "_") and places["group"] == "Places"
+        assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in places["sections"]] == [
+            (section, [(item, notes)])]
     claws = yaml.safe_load((out / "dragon-claws.yaml").read_text())
     assert claws["markers"] == "dragon_claws"
     assert claws["sections"][0]["items"] == [
@@ -3303,7 +3319,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3331,6 +3347,8 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("elder-scrolls", "elder_scrolls", 3),
                                         ("aetherium", "aetherium", 5),
                                         ("houses", "houses", 9),
+                                        ("orc-strongholds", "orc_strongholds", 4),
+                                        ("giant-camps", "giant_camps", 12),
                                         ("treasure-maps", "treasure_maps", 13)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
@@ -3338,7 +3356,7 @@ def test_skyrim_pack_has_the_collectibles():
         assert {m.id for m in pins} <= entries
     # Skill books: a pin per copy that can be placed, each naming its book; any copy ticks the book.
     books = [m for m in mode.markers.values() if m.category == "skill_books"]
-    assert len(books) == 279 and mode.checklists["skill-books"].markers == "skill_books"
+    assert len(books) == 280 and mode.checklists["skill-books"].markers == "skill_books"
     # Shadowmarks: a pin per mark around its city's crest; Riftweald Manor's two marks are one entry.
     marks = [m for m in mode.markers.values() if m.category == "shadowmarks"]
     assert len(marks) == 105 and mode.checklists["shadowmarks"].markers == "shadowmarks"
@@ -3355,7 +3373,7 @@ def test_skyrim_pack_has_the_collectibles():
     assert len(stalhrim) == 7 and not mode.categories["stalhrim"].tracked
     assert {m.map for m in stalhrim} == {"solstheim"}
     assert sum(int(re.match(r"Stalhrim \((\d+)\)", m.name).group(1)) for m in stalhrim) == 19
-    assert len({m.item for m in books}) == 89 and all(m.id.startswith(m.item + "-") for m in books)
+    assert len({m.item for m in books}) == 90 and all(m.id.startswith(m.item + "-") for m in books)
     assert game.platforms["save"] == {"format": "skyrim"}
     # Steam achievements: Special Edition's API names, in the game's order; quest ones imply the quest.
     ach = [i for i in items.values() if i.checklist == "achievements"]
@@ -3363,7 +3381,8 @@ def test_skyrim_pack_has_the_collectibles():
     assert ach[0].name == "Unbound" and ach[0].implies == ["check:quests-main-quest/unbound"]
     assert ach[74].name == "Solstheim Explorer" and sum(1 for i in ach if i.implies) == 21
     places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins",
-                                                                     "crimson-nirnroot", "shadowmarks", "treasure-maps", "houses")]
+                                                                     "crimson-nirnroot", "shadowmarks", "treasure-maps", "houses",
+                                                                     "orc-strongholds", "giant-camps")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
