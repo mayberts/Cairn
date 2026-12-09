@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -165,6 +165,9 @@ PLACE = {
     # Elder Scrolls
     "Castle Volkihar": (1625, 190),      # Haafingar: an island far northwest of Solitude
     # Treasure map chests
+    "Heljarchen Hall": (4500, 2050),     # The Pale: north of Loreius Farm, west of Blizzard Rest (Hearthfire plot)
+    "Lakeview Manor": (3470, 3880),      # Falkreath Hold: south of Lake Ilinalta, north of Pinewatch (Hearthfire plot)
+    "Windstad Manor": (3420, 950),      # Hjaalmarch: north of Ustengrav, toward High Gate Ruins (Hearthfire plot)
     "Riverwood": (3975, 3500),           # the village Bart draws
     "Valtheim Towers": (4600, 2600),     # Whiterun Hold: east of Whiterun, on the White River
     "Solitude Lighthouse": (2600, 650),  # Haafingar: on the coast northeast of Solitude
@@ -312,6 +315,13 @@ AETHERIUM = {  # by the Dwarven ruin pins, fanned off them
     "raldbthar-shard": ("Raldbthar", 1), "dwarven-storeroom-shard": ("Mzulft", 1),  # a few feet south of Mzulft
     "aetherium-forge": ("Ruins of Bthalft", 1),
 }
+
+HOUSES = {  # a city house by its city's pin; the Hearthfire plots are places of their own
+    "breezehome": ("Whiterun", 3), "honeyside": ("Riften", 1), "vlindrel-hall": ("Markarth", 3),
+    "hjerim": ("Windhelm", 2), "proudspire-manor": ("Solitude", 2),
+    "heljarchen-hall": "Heljarchen Hall", "lakeview-manor": "Lakeview Manor", "windstad-manor": "Windstad Manor",
+}
+SOLSTHEIM_HOUSES = {"severin-manor": ("Raven Rock", (40, 40))}
 
 TREASURE = {  # where each map's chest is (the map itself is elsewhere: see the notes)
     "treasure-map-i": "Riverwood", "treasure-map-ii": "Valtheim Towers", "treasure-map-iii": "Solitude Lighthouse",
@@ -648,6 +658,7 @@ def main(argv: list[str]) -> None:
             ("black_books", "black-books", {}, BLACK_BOOKS),
             ("elder_scrolls", "elder-scrolls", ELDER_SCROLLS, {}),
             ("aetherium", "aetherium", AETHERIUM, {}),
+            ("houses", "houses", HOUSES, SOLSTHEIM_HOUSES),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:

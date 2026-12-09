@@ -3071,6 +3071,18 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                " |id=0002d513|weight=20\n}}\n|}\n\n==Elder Scroll (Sun)==\nThis scroll is added by the Dawnguard add-on. "
                "It is carried by [[Skyrim:Serana|Serana]] (see [[#Notes|notes]]).\n\n{|\n{{Item Data\n |name=Elder Scroll (Sun)\n"
                " |displayname=Elder Scroll (Sun) {{DG}}\n |id=xx011A13|weight=20\n}}\n|}\n\n==Notes==\n* x\n")
+    # Houses: a section per kind (Creation Club ones left out); a city house's price and housecarl
+    # come from the table, and a note keeps the sentences on how to get the house.
+    _uesp_page(src, "Skyrim:Houses",
+               "intro\n== City Houses ==\n{| class=\"wikitable\"\n!Location!!Name!!Housecarl!!Value\n|-\n"
+               "|style=\"text-align: left;\"|[[Skyrim:Whiterun|Whiterun]]||style=\"text-align: left;\"|"
+               "[[Skyrim:Breezehome|Breezehome]]||[[Skyrim:Lydia|Lydia]]||5,000||x\n|}\n\n===Breezehome===\n"
+               "{| class=\"vtop\"\n| [[File:a.jpg|right|thumb|In [[Skyrim:Whiterun|Whiterun]]]]Breezehome is in "
+               "Whiterun. It is small.\n|}\n==Hearthfire Houses{{HF}}==\nPlots.\n\n===Lakeview Manor===\n"
+               "{| class=\"vtop\"\n| {{{style1}}} | [[File:b.jpg|thumb|A [[Skyrim:Armory|armory]] wing]]\n"
+               "South of a lake lies the plot. It has a view. The land can be purchased from the steward.\n|-\n"
+               "| {{Skyrim:Lakeview Manor}}\n|}\n==Creation Club Houses{{CC}}==\n===Myrwatch===\nA tower.\n"
+               "== Notes ==\n* x\n")
     # Lost to the Ages: a shard's note is its section's first sentence when that says where, and the
     # first sentence naming the shard that doesn't lean on "it"; the forge lists what can be forged.
     _uesp_page(src, "Skyrim:Lost to the Ages",
@@ -3180,6 +3192,12 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         ("Skyrim", [("treasure-map-i", "Map: Unmarked camp south of the Guardian Stones. Chest: Dragon Bridge. "
                                        "Face the bridge. Dig by the stump.")]),
         ("Dragonborn", [("deathbrand-treasure-map", "Map: Haknir's Shoal. Chest: Solstheim.")])]
+    homes = yaml.safe_load((out / "houses.yaml").read_text())
+    assert homes["markers"] == "houses" and homes["group"] == "Places"
+    assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in homes["sections"]] == [
+        ("City houses", [("breezehome", "Breezehome is in Whiterun. Price: 5,000 gold. Housecarl: Lydia.")]),
+        ("Hearthfire", [("lakeview-manor", "South of a lake lies the plot. "
+                                           "The land can be purchased from the steward.")])]
     shards = yaml.safe_load((out / "aetherium.yaml").read_text())
     assert shards["markers"] == "aetherium"
     assert [(i["id"], i["notes"], i.get("save")) for i in shards["sections"][0]["items"]] == [
@@ -3285,7 +3303,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3312,6 +3330,7 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("black-books", "black_books", 7),
                                         ("elder-scrolls", "elder_scrolls", 3),
                                         ("aetherium", "aetherium", 5),
+                                        ("houses", "houses", 9),
                                         ("treasure-maps", "treasure_maps", 13)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
@@ -3344,7 +3363,7 @@ def test_skyrim_pack_has_the_collectibles():
     assert ach[0].name == "Unbound" and ach[0].implies == ["check:quests-main-quest/unbound"]
     assert ach[74].name == "Solstheim Explorer" and sum(1 for i in ach if i.implies) == 21
     places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins",
-                                                                     "crimson-nirnroot", "shadowmarks", "treasure-maps")]
+                                                                     "crimson-nirnroot", "shadowmarks", "treasure-maps", "houses")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
