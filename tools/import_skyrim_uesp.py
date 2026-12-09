@@ -77,6 +77,7 @@ QUESTLINES = [
 INDEXES += [page for _, _, page, _ in QUESTLINES]
 INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones", "Skyrim:Achievements",
             "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Military Camps", "Skyrim:Ships", "Skyrim:Other Places", "Skyrim:Crimson Nirnroot",
+            "Skyrim:Unique Weapons", "Skyrim:Unique Armor",
             "Skyrim:Quest Items", "Skyrim:Shadowmarks (Thieves Guild)", "Skyrim:Black Book (book)",
             "Skyrim:Elder Scroll", "Skyrim:Lost to the Ages", "Skyrim:Houses", "Skyrim:Treasure Maps"]
 # Where a shout's page says a word is learned somewhere that isn't a word wall: the Greybeards
@@ -146,6 +147,7 @@ def fetch(out: Path) -> None:
     titles += [t for index in PLACE_LISTS for t, _ in data.ruin_titles(index)]
     titles += data.artifact_titles()
     titles += [t for _, t in data.black_book_titles()]
+    titles += [t for _, t in data.unique_titles()]
     titles += [row["title"] for row in treasure_map_rows(data)]
     titles = [t for t in dict.fromkeys(titles) if not (out / "pages" / file_name(t)).exists()]
     for title in titles:
@@ -217,6 +219,20 @@ class Data:
         rewards a quest may give instead (an axe, a follower), which the importer then drops."""
         rows = table_rows(self.text("Skyrim:Daedric Quests"))
         return [t for row in rows for t, _ in LINK.findall(row[2]) if t.startswith("Skyrim:")]
+
+    def unique_titles(self) -> list[tuple[str, str]]:
+        """[(section, item page)] from Skyrim:Unique Weapons and Unique Armor, in their order:
+        each item is a level-3 heading under its kind (Bows, Daggers, Armor). Creation Club items
+        (marked {{CC}}) are left out, like its houses."""
+        out = []
+        for index in UNIQUE_LISTS:
+            section = None
+            for line in self.text(index).splitlines():
+                if m := re.match(r"^==([^=].*?)==\s*$", line):
+                    section = m.group(1).strip()
+                elif (m := re.match(r"^===\[\[(Skyrim:[^|\]]+)(?:\|[^\]]*)?\]\](.*?)===\s*$", line)) and "{{CC" not in m.group(2):
+                    out.append((section, m.group(1).strip()))
+        return out
 
     def black_book_titles(self) -> list[tuple[str, str]]:
         """[(name, page title)] for the Black Books, in the compilation's order."""
@@ -420,6 +436,43 @@ def first_sentence(text: str) -> str:
     para = plain(body[start:].strip().split("\n\n")[0])
     m = re.match(r"(.+?\.)(\s|$)", para)
     return m.group(1) if m else para
+
+
+# Unique weapons and armour: the item lists, each item's page an {{Artifact Summary}} and a paragraph
+# saying where it is.
+UNIQUE_LISTS = ["Skyrim:Unique Weapons", "Skyrim:Unique Armor"]
+
+
+def unique_notes(text: str) -> str:
+    """The paragraph after the summary (the page's own, not only what other pages include): where
+    the item is and how to get it, cut to its first three sentences."""
+    body = re.sub(r"<includeonly>.*?</includeonly>|</?noinclude>|__NOTOC__", "", text, flags=re.S)
+    start, depth = body.index("{{Artifact Summary"), 0
+    for i in range(start, len(body) - 1):  # to the summary's own closing braces
+        pair = body[i:i + 2]
+        depth += pair == "{{"
+        depth -= pair == "}}"
+        if pair == "}}" and depth == 0:
+            start = i + 2
+            break
+    para = plain(drop_files(body[start:].strip()).split("\n\n")[0])
+    sentences = re.findall(r".+?\.(?=\s+[A-Z(]|$)", para)
+    return " ".join(x.strip() for x in sentences[:3]) if sentences else para
+
+
+def unique_items(data: Data, taken: set[str]) -> list[dict]:
+    """A section per kind (Bows, Daggers, ..., Armor). One is done when an inventory holds it
+    (has:), unless another list already ticks from that item (a save fact ticks one entry)."""
+    sections: dict[str, list[dict]] = {}
+    for section, title in data.unique_titles():
+        text = data.page(title)
+        name = re.sub(r"\s*\((item|weapon|armor)\)$", "", title.split(":", 1)[1])
+        item = {"id": slug(name), "name": name, "notes": unique_notes(text), "links": [link(title)]}
+        fid = form_id(text, template_field(text, "objectid") or "")
+        if fid and f"has:{fid}" not in taken:
+            item["save"] = f"has:{fid}"
+        sections.setdefault(section, []).append(item)
+    return [{"id": slug(name), "name": name, "items": items} for name, items in sections.items()]
 
 
 def masks(data: Data) -> tuple[list[dict], list[str]]:
@@ -1159,6 +1212,17 @@ def main(argv: list[str]) -> None:
     print(f"wrote {sum(len(s['items']) for s in ach)} achievements "
           f"({sum(1 for s in ach for i in s['items'] if 'implies' in i)} imply a quest)")
     print(f"wrote {total} quests ({unlinked} not ticked from saves: no finishing stage, or shared)")
+
+    # Written last: an item another list already ticks from (a mask, an artifact) keeps no save here.
+    taken = {alt for f in out.glob("*.yaml") if f.name != "unique-weapons-and-armour.yaml"
+             for s in (yaml.safe_load(f.read_text(encoding="utf-8")).get("sections") or [])
+             for i in s["items"] for alt in (i.get("save") or "").split("|") if alt}
+    unique = unique_items(data, taken)
+    write(out / "unique-weapons-and-armour.yaml",
+          f"# Generated by tools/import_skyrim_uesp.py from UESP's {revs(data, UNIQUE_LISTS)} and each item's page.\n",
+          {"name": "Unique weapons and armour", "group": "Collectibles", "order": 38, "markers": "unique_items",
+           "sections": unique})
+    print(f"wrote {sum(len(s['items']) for s in unique)} unique weapons and armour")
     print(f"wrote {n} skill books, {sum(len(s['items']) for s in mask_sections)} masks "
           f"({len(mask_titles)} pages), {len(stone_items)} stones to {out}")
 
