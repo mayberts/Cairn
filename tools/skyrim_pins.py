@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -343,6 +343,12 @@ GIANT_CAMPS = {k.replace("'", "").replace(" ", "-").lower(): k for k in [
     "Bleakwind Basin", "Blizzard Rest", "Broken Limb Camp", "Cradlecrush Rock", "Guldun Rock", "Red Road Pass",
     "Secunda's Kiss", "Sleeping Tree Camp", "Steamcrag Camp", "Stonehill Bluff", "Talking Stone Camp"]}
 GIANT_CAMPS["tumble-arch-pass"] = ("game", 70163, 26768)  # UESP's Map Link on its page
+
+# Dragon lairs: each has a word wall, pinned at the place; the lair's pin sits beside it.
+DRAGON_LAIRS = {k.replace("'", "").replace(" ", "-").lower(): (k, 1) for k in [
+    "Ancient's Ascent", "Autumnwatch Tower", "Bonestrewn Crest", "Dragontooth Crater", "Eldersblood Peak",
+    "Lost Tongue Overlook", "Mount Anthor", "Northwind Summit", "Shearpoint", "Skyborn Altar"]}
+SOLSTHEIM_LAIRS = {"saerings-watch": ("White Ridge Barrow", (330, -210))}  # beside its word wall
 
 TREASURE = {  # where each map's chest is (the map itself is elsewhere: see the notes)
     "treasure-map-i": "Riverwood", "treasure-map-ii": "Valtheim Towers", "treasure-map-iii": "Solitude Lighthouse",
@@ -684,6 +690,7 @@ def main(argv: list[str]) -> None:
             ("houses", "houses", HOUSES, SOLSTHEIM_HOUSES),
             ("orc_strongholds", "orc-strongholds", STRONGHOLDS, {}),
             ("giant_camps", "giant-camps", GIANT_CAMPS, {}),
+            ("dragon_lairs", "dragon-lairs", DRAGON_LAIRS, SOLSTHEIM_LAIRS),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:

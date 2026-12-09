@@ -3038,6 +3038,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src / "pages", "Skyrim:Plainhold", "{{Place Summary\n|region=The Reach\n"
                "|description=an Orc stronghold southeast of [[Skyrim:Markarth|Markarth]].\n}}")
     _uesp_page(src, "Skyrim:Giant Camps", "intro\n:{{Place Link|Rock Camp}}\n")
+    _uesp_page(src, "Skyrim:Dragon Lairs", "intro\n<onlyinclude>\n:{{Place Link|Rock Camp}}\n</onlyinclude>")
     _uesp_page(src / "pages", "Skyrim:Rock Camp", "{{Place Summary\n|region=Whiterun Hold\n"
                "|location=West of [[Skyrim:Whiterun|Whiterun]]<br>North of a tower\n}}")
     # Crimson Nirnroot: a line per landmark, counts spelt out, a lead-in phrase, a long description.
@@ -3181,7 +3182,8 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     assert ruins["sections"][2]["items"][0]["notes"] == "Beneath Alftand. Within it: Debate Hall."
     for name, section, item, notes in [
             ("orc-strongholds", "The Reach", "plainhold", "An Orc stronghold southeast of Markarth."),
-            ("giant-camps", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower.")]:
+            ("giant-camps", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
+            ("dragon-lairs", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower.")]:
         places = yaml.safe_load((out / f"{name}.yaml").read_text())
         assert places["markers"] == name.replace("-", "_") and places["group"] == "Places"
         assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in places["sections"]] == [
@@ -3319,7 +3321,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3349,6 +3351,7 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("houses", "houses", 9),
                                         ("orc-strongholds", "orc_strongholds", 4),
                                         ("giant-camps", "giant_camps", 12),
+                                        ("dragon-lairs", "dragon_lairs", 11),
                                         ("treasure-maps", "treasure_maps", 13)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
@@ -3382,7 +3385,7 @@ def test_skyrim_pack_has_the_collectibles():
     assert ach[74].name == "Solstheim Explorer" and sum(1 for i in ach if i.implies) == 21
     places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins",
                                                                      "crimson-nirnroot", "shadowmarks", "treasure-maps", "houses",
-                                                                     "orc-strongholds", "giant-camps")]
+                                                                     "orc-strongholds", "giant-camps", "dragon-lairs")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
