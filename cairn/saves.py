@@ -48,7 +48,12 @@ skyrim  The Elder Scrolls V: Skyrim saves (.ess; Special Edition, and the older
       the save shows moved off its spot or removed (an item picked up), and
       "has:<form>" when an inventory (the player's or a container's) holds a
       positive count of that item. "has:" facts are looked up on demand rather
-      than listed. Any fact can name alternatives, "has:a|b": one is enough.
+      than listed. "quest:<EDITORID>:<stage>" for each stage of a quest the save
+      marks done, with the quest named by its editor id in upper case (as UESP
+      gives it): the save stores only form ids, so the reader names quests from
+      their stage scripts, which the Creation Kit names QF_<EditorID>_<FormID>
+      and the save's script data lists. Any fact may name alternatives,
+      "has:a|b": one is enough.
 """
 
 from __future__ import annotations
@@ -697,7 +702,10 @@ SKYRIM_MAX_BODY = 512 * 1024 * 1024        # what a compressed body may claim to
 SKYRIM_MASTERS = {"skyrim.esm": 0x00, "update.esm": 0x01, "dawnguard.esm": 0x02,
                   "hearthfires.esm": 0x03, "dragonborn.esm": 0x04}
 # Change form types (the low 6 bits of the type byte) and the flags read here.
-SKYRIM_REFR, SKYRIM_ACHR, SKYRIM_BOOK = 0, 1, 13
+SKYRIM_REFR, SKYRIM_ACHR, SKYRIM_QUEST, SKYRIM_BOOK = 0, 1, 8, 13
+SKYRIM_QUEST_STAGES = 0x80000000           # CHANGE_QUEST_STAGES
+# A quest's stage script, named by the Creation Kit: QF_<editor id>_<form id as authored>.
+SKYRIM_QUEST_SCRIPT = re.compile(rb"QF_([A-Za-z0-9_]+)_([0-9A-Fa-f]{8})(?![0-9A-Za-z_])")
 SKYRIM_BOOK_READ = 0x40 | 0x20             # CHANGE_BOOK_READ, CHANGE_BOOK_TEACHES (a skill book used up)
 SKYRIM_FORM_FLAGS, SKYRIM_CELL_CHANGED = 0x01, 0x08   # deleted or disabled; moved into another cell or a container
 SKYRIM_INVENTORY = 0x20 | 0x08000000       # CHANGE_REFR_INVENTORY, CHANGE_REFR_LEVELED_INVENTORY
@@ -770,6 +778,7 @@ class SkyrimSave:
         self._parse_body(body)
 
     def _parse_body(self, body: bytes) -> None:
+        self.body = body
         r = _Reader(body)
         form_version = r.u8()
         info_size = r.u32()
@@ -902,9 +911,63 @@ class SkyrimFacts(set):
         return False
 
 
+def _vsval(r: _Reader) -> int:
+    """Skyrim's variable-size count: the low 2 bits of the first byte say 1, 2 or 3 bytes."""
+    first = r.u8()
+    size = first & 3
+    if size == 0:
+        return first >> 2
+    if size == 1:
+        return (first | r.u8() << 8) >> 2
+    return (first | r.u8() << 8 | r.u8() << 16) >> 2
+
+
+def skyrim_quest_stages(data: bytes, flags: int) -> list[tuple[int, int]]:
+    """A QUST change form's stages: [(stage, status)], status non-zero when done."""
+    if not flags & SKYRIM_QUEST_STAGES:
+        return []
+    r = _Reader(data)
+    r.take((6 if flags & 0x01 else 0) + (2 if flags & 0x02 else 0) + (4 if flags & 0x04 else 0))
+    out = []
+    for _ in range(_vsval(r)):
+        stage = struct.unpack("<h", r.take(2))[0]
+        out.append((stage, r.u8()))
+    return out
+
+
+def skyrim_quest_names(save: SkyrimSave) -> dict[int, str]:
+    """{quest form id: editor id in upper case}, from the stage script names the save lists,
+    for the quests the save has change forms for."""
+    quests = set()
+    for ref, flags, kind, _ in save.changes:
+        if kind == SKYRIM_QUEST and (form := save.form_id(ref)) is not None:
+            quests.add(form)
+    by_low: dict[int, list[int]] = {}
+    for form in quests:
+        by_low.setdefault(form & 0xFFFFFF, []).append(form)
+    names: dict[int, str] = {}
+    for m in SKYRIM_QUEST_SCRIPT.finditer(save.body):
+        editor, authored = m.group(1).decode().upper(), int(m.group(2), 16)
+        forms = by_low.get(authored & 0xFFFFFF, [])
+        # The id is as its own file numbers it (Dragonborn's own quests say 02, not 04), so
+        # match on the low 24 bits; where two masters share them, take the exact one.
+        form = authored if authored in forms else forms[0] if len(forms) == 1 else None
+        if form is not None:
+            names.setdefault(form, editor)
+    return names
+
+
 def skyrim_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     save = SkyrimSave(data)
     facts: set[str] = set()
+    names = skyrim_quest_names(save)
+    for ref, flags, kind, blob in save.changes:
+        if kind == SKYRIM_QUEST and (editor := names.get(save.form_id(ref))):
+            try:
+                stages = skyrim_quest_stages(blob, flags)
+            except SaveError:
+                continue  # a form laid out in a way the notes don't cover: skip it, not the save
+            facts.update(f"quest:{editor}:{stage}" for stage, status in stages if status)
     for ref, flags, kind, _ in save.changes:
         if kind == SKYRIM_BOOK and flags & SKYRIM_BOOK_READ:
             prefix = "read"
@@ -919,7 +982,7 @@ def skyrim_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
 
 
 def skyrim_fact_key(fact: str) -> str:
-    """Packs may write form ids in any case: compare in upper case."""
+    """Packs may write form ids and editor ids in any case: compare in upper case."""
     kind, _, forms = fact.partition(":")
     return f"{kind}:{forms.upper()}" if forms else fact
 
@@ -976,7 +1039,8 @@ def problem(fmt: str | None) -> str | None:
 
 
 # fact kind -> how describe() counts them, (one, many)
-PHRASES = {"read": ("book read", "books read"), "taken": ("placed object moved or taken", "placed objects moved or taken")}
+PHRASES = {"read": ("book read", "books read"), "taken": ("placed object moved or taken", "placed objects moved or taken"),
+           "quest": ("quest stage done", "quest stages done")}
 
 
 def describe(facts: set[str], name: str) -> str:
@@ -985,7 +1049,7 @@ def describe(facts: set[str], name: str) -> str:
     hashed: dict[str, int] = {}
     for fact in facts:
         kind, _, number = fact.rpartition(":")
-        if fact.split(":", 1)[0] in STARDEW_KINDS:  # counted, not listed: ids mean nothing to a player
+        if fact.split(":", 1)[0] in STARDEW_KINDS or fact.split(":", 1)[0] in PHRASES:  # counted, not listed
             kind = fact.split(":", 1)[0]
             hashed[kind] = hashed.get(kind, 0) + 1
         elif number.isdigit():

@@ -8,9 +8,10 @@ In the Docker image, copy the save in and run it:
 
 For every Dragon Priest mask and Stone of Barenziah, prints whether it ticks and what the save
 holds for it: for a stone, the change form of the placed gem (its change flags); for a mask, each
-inventory holding it (the holder's form id and the count). Then how many skill books tick. With
-`all`, every skill book is listed too. The output holds form ids and counts, no names from the
-save, so it's safe to share.
+inventory holding it (the holder's form id and the count). Then how many skill books and quests
+tick, and how many quests the save could name (from their stage scripts). With `all`, every skill
+book and quest is listed too, a quest with the stages the save has done. The output holds form
+ids, counts and the game's own quest ids, no names from the save, so it's safe to share.
 """
 
 from __future__ import annotations
@@ -41,8 +42,9 @@ def main() -> None:
     mode = load_game(packs / "skyrim").modes["main"]
     items = [i for i in mode.checklist_items().values() if i.save]
     books = [i for i in items if i.save.startswith("read:")]
+    quests = [i for i in items if i.save.startswith("quest:")]
     for item in items:
-        if item in books:
+        if item in books or item in quests:
             continue
         kind, _, forms = saves.skyrim_fact_key(item.save).partition(":")
         ticks = f"{kind}:{forms}" in facts
@@ -65,6 +67,21 @@ def main() -> None:
     if len(args) == 2:
         for item in books:
             print(f"    {'read' if item in read else '    '}  {item.name} ({item.save})")
+    names = saves.skyrim_quest_names(save)
+    quest_forms = sum(1 for _, _, kind, _ in save.changes if kind == saves.SKYRIM_QUEST)
+    done = [i for i in quests if saves.skyrim_fact_key(i.save) in facts]
+    print(f"Quests: {len(done)} of {len(quests)} tick ({quest_forms} quest change forms, "
+          f"{len(names)} quest scripts named)")
+    if len(args) == 2:
+        stages: dict[str, list[str]] = {}
+        for fact in facts:
+            if fact.startswith("quest:"):
+                editor, _, stage = fact[6:].partition(":")
+                stages.setdefault(editor, []).append(stage)
+        for item in quests:
+            editor = saves.skyrim_fact_key(item.save)[6:].split(":")[0]
+            have = ", ".join(sorted(stages.get(editor, []), key=int)) or "none"
+            print(f"    {'done' if item in done else '    '}  {item.name} ({item.save}; stages done: {have})")
 
 
 if __name__ == "__main__":
