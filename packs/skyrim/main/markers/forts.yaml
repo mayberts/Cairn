@@ -108,8 +108,8 @@
 - id: fort-sungard
   name: Fort Sungard
   pos:
-  - -2700.0
-  - 1500.0
+  - -2950.0
+  - 2050.0
   notes: East-southeast of Markarth; South-southeast of Rorikstead.
   links:
   - https://en.uesp.net/wiki/Skyrim:Fort_Sungard

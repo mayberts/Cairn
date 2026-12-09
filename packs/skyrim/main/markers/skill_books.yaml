@@ -526,13 +526,22 @@
 - id: death-blow-of-abernanit-3
   name: Death Blow of Abernanit
   pos:
+  - -3487.2
+  - 6209.4
+  notes: Northwind Mine (The Rift)
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Death_Blow_of_Abernanit
+  item: death-blow-of-abernanit
+- id: death-blow-of-abernanit-4
+  name: Death Blow of Abernanit
+  pos:
   - -2535.6
   - 979.3
   notes: 180 ft WSW of Reachwater Rock, (The Reach), in an unmarked Forsworn camp
   links:
   - https://en.uesp.net/wiki/Skyrim:Death_Blow_of_Abernanit
   item: death-blow-of-abernanit
-- id: death-blow-of-abernanit-4
+- id: death-blow-of-abernanit-5
   name: Death Blow of Abernanit
   pos:
   - -2662.0
@@ -859,8 +868,8 @@
 - id: response-to-beros-speech-1
   name: Response to Bero's Speech
   pos:
-  - -922.6
-  - 4242.0
+  - -897.2
+  - 4219.4
   notes: Iron-Breaker Mine (Dawnstar)
   links:
   - https://en.uesp.net/wiki/Skyrim:Response_to_Bero's_Speech
@@ -904,8 +913,8 @@
 - id: the-art-of-war-magic-3
   name: The Art of War Magic
   pos:
-  - -827.8
-  - 4075.7
+  - -922.6
+  - 4242.0
   notes: The White Hall in Dawnstar (The Pale), up the stairs on the left on a small table
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Art_of_War_Magic
@@ -958,6 +967,15 @@
 - id: catalogue-of-armor-enchantments-3
   name: Catalogue of Armor Enchantments
   pos:
+  - -2117.2
+  - 5459.4
+  notes: Steamscorch Mine (Eastmarch), on a table just after entrance
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Catalogue_of_Armor_Enchantments
+  item: catalogue-of-armor-enchantments
+- id: catalogue-of-armor-enchantments-4
+  name: Catalogue of Armor Enchantments
+  pos:
   - -1327.2
   - 3519.4
   notes: Shrine of Mehrunes Dagon
@@ -985,8 +1003,8 @@
 - id: catalogue-of-weapon-enchantments-3
   name: Catalogue of Weapon Enchantments
   pos:
-  - -781.0
-  - 4287.8
+  - -827.8
+  - 4075.7
   notes: The White Hall (Dawnstar), in a room with the enchanter between two barrels
   links:
   - https://en.uesp.net/wiki/Skyrim:Catalogue_of_Weapon_Enchantments
@@ -1102,13 +1120,22 @@
 - id: chimarvamidium-2
   name: Chimarvamidium
   pos:
+  - -3067.2
+  - 5739.4
+  notes: Goldenrock Mine (Eastmarch), near a bedroll in a dead end tunnel
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
+  item: chimarvamidium
+- id: chimarvamidium-3
+  name: Chimarvamidium
+  pos:
   - -2717.2
   - 779.4
   notes: Reachwind Eyrie (The Reach), on a desk as you enter
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
-- id: chimarvamidium-3
+- id: chimarvamidium-4
   name: Chimarvamidium
   pos:
   - -964.5
@@ -1117,7 +1144,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
-- id: chimarvamidium-4
+- id: chimarvamidium-5
   name: Chimarvamidium
   pos:
   - -3468.9
@@ -1126,7 +1153,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
-- id: chimarvamidium-5
+- id: chimarvamidium-6
   name: Chimarvamidium
   pos:
   - -2455.9
@@ -1135,7 +1162,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
-- id: chimarvamidium-6
+- id: chimarvamidium-7
   name: Chimarvamidium
   pos:
   - -2638.4
@@ -1144,7 +1171,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
-- id: chimarvamidium-7
+- id: chimarvamidium-8
   name: Chimarvamidium
   pos:
   - -537.2
@@ -1205,6 +1232,15 @@
   - -2787.2
   - 759.4
   notes: Dushnikh Yal Cellar (The Reach)
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Orsinium_and_the_Orcs
+  item: orsinium-and-the-orcs
+- id: orsinium-and-the-orcs-2
+  name: Orsinium and the Orcs
+  pos:
+  - -1587.2
+  - 3559.4
+  notes: Rockwallow Mine (Hjaalmarch), atop the mine scaffolding
   links:
   - https://en.uesp.net/wiki/Skyrim:Orsinium_and_the_Orcs
   item: orsinium-and-the-orcs
@@ -1460,6 +1496,15 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Jornibret's_Last_Dance
   item: jornibrets-last-dance
+- id: jornibrets-last-dance-4
+  name: Jornibret's Last Dance
+  pos:
+  - -2537.2
+  - 1359.4
+  notes: Soljund's Sinkhole (The Reach)
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Jornibret's_Last_Dance
+  item: jornibrets-last-dance
 - id: rislav-the-righteous-1
   name: Rislav The Righteous
   pos:
@@ -1589,8 +1634,8 @@
 - id: proper-lock-design-1
   name: Proper Lock Design
   pos:
-  - -2489.5
-  - 354.2
+  - -2697.2
+  - 499.4
   notes: Cidhna Mine (Markarth), next to the Evidence Chest
   links:
   - https://en.uesp.net/wiki/Skyrim:Proper_Lock_Design
@@ -1679,8 +1724,8 @@
 - id: the-wolf-queen-v1-1
   name: The Wolf Queen, v1
   pos:
-  - -977.1
-  - 4149.0
+  - -781.0
+  - 4287.8
   notes: Dawnstar Jail (Dawnstar), inside the jail cell
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Wolf_Queen,_v1
@@ -1796,8 +1841,8 @@
 - id: the-importance-of-where-1
   name: The Importance of Where
   pos:
-  - -717.9
-  - 4116.9
+  - -977.1
+  - 4149.0
   notes: Brina's House (Dawnstar)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Importance_of_Where
@@ -1814,8 +1859,8 @@
 - id: the-importance-of-where-3
   name: The Importance of Where
   pos:
-  - -2542.4
-  - 712.7
+  - -2489.5
+  - 354.2
   notes: Guard Tower (Markarth), on a stone table in the north room
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Importance_of_Where
@@ -1994,8 +2039,8 @@
 - id: 2920-rains-hand-v4-3
   name: 2920, Rain's Hand, v4
   pos:
-  - -2753.4
-  - 400.7
+  - -2542.4
+  - 712.7
   notes: Hall of the Dead (Markarth), on the shelf next to the priest's bed
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Rain's_Hand,_v4
@@ -2147,8 +2192,8 @@
 - id: cherims-heart-3
   name: Cherim's Heart
   pos:
-  - -900.4
-  - 4330.1
+  - -897.2
+  - 4059.4
   notes: Quicksilver Mine (Dawnstar)
   links:
   - https://en.uesp.net/wiki/Skyrim:Cherim's_Heart
@@ -2159,6 +2204,15 @@
   - -2511.2
   - 6430.4
   notes: Gloombound Mine, just outside the mine entrance
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Heavy_Armor_Forging
+  item: heavy-armor-forging
+- id: heavy-armor-forging-2
+  name: Heavy Armor Forging
+  pos:
+  - -1187.2
+  - 5759.4
+  notes: Whistling Mine (Winterhold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Heavy_Armor_Forging
   item: heavy-armor-forging
@@ -2192,13 +2246,22 @@
 - id: light-armor-forging-2
   name: Light Armor Forging
   pos:
+  - -3657.2
+  - 3839.4
+  notes: Embershard Mine (Falkreath Hold), on a table in the forge area
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Light_Armor_Forging
+  item: light-armor-forging
+- id: light-armor-forging-3
+  name: Light Armor Forging
+  pos:
   - -4107.9
   - 2993.9
   notes: Lod's House (Falkreath), in the basement on a barrel
   links:
   - https://en.uesp.net/wiki/Skyrim:Light_Armor_Forging
   item: light-armor-forging
-- id: light-armor-forging-3
+- id: light-armor-forging-4
   name: Light Armor Forging
   pos:
   - -2354.5
@@ -2207,7 +2270,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Light_Armor_Forging
   item: light-armor-forging
-- id: light-armor-forging-4
+- id: light-armor-forging-5
   name: Light Armor Forging
   pos:
   - -2693.1
@@ -2219,13 +2282,22 @@
 - id: the-armorers-challenge-1
   name: The Armorer's Challenge
   pos:
+  - -3637.2
+  - 2559.4
+  notes: Bilegulch Mine (Falkreath Hold)
+  links:
+  - https://en.uesp.net/wiki/Skyrim:The_Armorer's_Challenge
+  item: the-armorers-challenge
+- id: the-armorers-challenge-2
+  name: The Armorer's Challenge
+  pos:
   - -1230.0
   - 1040.0
   notes: Mor Khazgur (Haafingar), near the forge
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Armorer's_Challenge
   item: the-armorers-challenge
-- id: the-armorers-challenge-2
+- id: the-armorers-challenge-3
   name: The Armorer's Challenge
   pos:
   - -4185.5
@@ -2234,7 +2306,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Armorer's_Challenge
   item: the-armorers-challenge
-- id: the-armorers-challenge-3
+- id: the-armorers-challenge-4
   name: The Armorer's Challenge
   pos:
   - -2728.0
@@ -2243,7 +2315,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Armorer's_Challenge
   item: the-armorers-challenge
-- id: the-armorers-challenge-4
+- id: the-armorers-challenge-5
   name: The Armorer's Challenge
   pos:
   - -1737.2
@@ -2471,8 +2543,8 @@
 - id: a-dance-in-fire-v7-2
   name: A Dance in Fire, v7
   pos:
-  - -2373.8
-  - 491.6
+  - -2753.4
+  - 400.7
   notes: Arnleif and Sons Trading Company (Markarth), on a crate on the west side of the sales desk
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v7

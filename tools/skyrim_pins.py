@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -186,7 +186,7 @@ PLACE = {
     "Fort Hraggstad": (1800, 680),        # Haafingar: west of Solitude, by the Steed Stone
     "Fort Kastav": (5550, 1500),          # Winterhold: south of Winterhold, east of Yorgrim Overlook
     "Fort Snowhawk": (2600, 1550),        # Hjaalmarch: west of Morthal, south of the Apprentice Stone
-    "Fort Sungard": (1500, 2700),         # The Reach: east-southeast of Markarth
+    "Fort Sungard": (2050, 2950),         # The Reach: east-southeast of Markarth, south-southeast of Rorikstead
     "Fort Dawnguard": (7000, 4150),       # The Rift: east of Riften, near Stendarr's Beacon
     "High Hrothgar": (4700, 3300),        # below the Throat of the World, on the steps from Ivarstead
     "Bloodlet Throne": (3650, 4450),      # Falkreath Hold: southwest of Helgen, south of Ancient's Ascent
@@ -202,6 +202,26 @@ PLACE = {
     "Northwatch Keep": (1000, 600),       # Haafingar: the northwest coast (as for its Nirnroot)
     "Treva's Watch": (5650, 3950),        # The Rift: southeast of Ivarstead, north of Angarvunde
     "Western Watchtower": (3850, 2900),   # Whiterun Hold: west of Whiterun, north of Secunda's Kiss
+    # Mines, from their pages' directions (a mine in a town by the town's own position on the map)
+    "Bilegulch Mine": (2600, 3600),       # Falkreath Hold: northwest of Falkreath, south-southwest of Fort Sungard
+    "Cidhna Mine": (540, 2660),           # southern Markarth
+    "Embershard Mine": (3880, 3620),      # Falkreath Hold: southwest of Riverwood, north of Helgen
+    "Fenn's Gulch Mine": (1170, 1950),    # northwestern Karthwasten
+    "Sanuarach Mine": (1240, 1930),       # northern Karthwasten
+    "Goldenrock Mine": (5780, 3030),      # southeastern Darkwater Crossing
+    "Halted Stream Camp": (4000, 2400),   # Whiterun Hold: north of Whiterun, east of Silent Moons Camp
+    "Iron-Breaker Mine": (4260, 860),     # eastern Dawnstar
+    "Quicksilver Mine": (4100, 860),      # western Dawnstar
+    "Knifepoint Ridge": (2850, 4000),     # Falkreath Hold: northwest of Falkreath, southeast of Glenmoril Coven
+    "Kolskeggr Mine": (880, 2350),        # The Reach: east-northeast of Markarth, south of the Lover Stone
+    "Left Hand Mine": (700, 2650),        # The Reach: southeast of Markarth, south of Salvius Farm
+    "Lost Prospect Mine": (6900, 4250),   # The Rift: east-northeast of Riften
+    "Northwind Mine": (6250, 3450),       # The Rift: northwest of Shor's Stone, north of Northwind Summit
+    "Redbelly Mine": (6400, 3780),        # western Shor's Stone
+    "Rockwallow Mine": (3600, 1550),      # eastern Stonehills
+    "Soljund's Sinkhole": (1400, 2500),   # The Reach: east of Markarth, north of Old Hroldan Inn
+    "Steamscorch Mine": (5500, 2080),     # northeastern Kynesgrove
+    "Whistling Mine": (5800, 1150),       # Winterhold: southeast of Winterhold
     # Giant camps, from their pages' directions
     "Bleakwind Basin": (3800, 2700),     # west of Whiterun, north of Western Watchtower
     "Sleeping Tree Camp": (3400, 2800),  # west of Whiterun, east of Broken Fang Cave
@@ -412,6 +432,17 @@ FORTS = {re.sub(r"[^a-z0-9]+", "-", k.lower().replace("'", "")).strip("-"): ((k,
 SOLSTHEIM_FORTS = {"fort-frostmoth": ("Fort Frostmoth", (40, 40)),
                    "highpoint-tower": ("Fort Frostmoth", (-150, -320)),   # east of Raven Rock, north of the fort
                    "ashfallow-citadel": ("Fort Frostmoth", (150, -470))}  # east of Highpoint Tower
+
+MINES = {re.sub(r"[^a-z0-9]+", "-", k.lower().replace("'", "")).strip("-"): k for k in [
+    "Bilegulch Mine", "Cidhna Mine", "Embershard Mine", "Fenn's Gulch Mine", "Sanuarach Mine", "Goldenrock Mine",
+    "Halted Stream Camp", "Iron-Breaker Mine", "Quicksilver Mine", "Knifepoint Ridge", "Kolskeggr Mine",
+    "Left Hand Mine", "Lost Prospect Mine", "Northwind Mine", "Redbelly Mine", "Rockwallow Mine", "Soljund's Sinkhole",
+    "Steamscorch Mine", "Whistling Mine"]}
+MINES.update({"dushnikh-mine": ("Dushnikh Yal", 1), "gloombound-mine": ("Narzulbur", 1),
+              "mor-khazgur-mine": ("Mor Khazgur", 2), "fort-fellhammer": ("Fort Fellhammer", 3)})
+SOLSTHEIM_MINES = {"broken-tusk-mine": ("Raven Rock", (60, -260)),   # north of Raven Rock
+                   "damphall-mine": ("Bloodskal Barrow", (20, -130)),  # north of the barrow
+                   "raven-rock-mine": ("Raven Rock", (60, 90))}
 
 TREASURE = {  # where each map's chest is (the map itself is elsewhere: see the notes)
     "treasure-map-i": "Riverwood", "treasure-map-ii": "Valtheim Towers", "treasure-map-iii": "Solitude Lighthouse",
@@ -756,6 +787,7 @@ def main(argv: list[str]) -> None:
             ("dragon_lairs", "dragon-lairs", DRAGON_LAIRS, SOLSTHEIM_LAIRS),
             ("nordic_ruins", "nordic-ruins", NORDIC_RUINS, SOLSTHEIM_RUINS_NORDIC),
             ("forts", "forts", FORTS, SOLSTHEIM_FORTS),
+            ("mines", "mines", MINES, SOLSTHEIM_MINES),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:

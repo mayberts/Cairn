@@ -76,7 +76,7 @@ QUESTLINES = [
 ]
 INDEXES += [page for _, _, page, _ in QUESTLINES]
 INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones", "Skyrim:Achievements",
-            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Crimson Nirnroot",
+            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Crimson Nirnroot",
             "Skyrim:Quest Items", "Skyrim:Shadowmarks (Thieves Guild)", "Skyrim:Black Book (book)",
             "Skyrim:Elder Scroll", "Skyrim:Lost to the Ages", "Skyrim:Houses", "Skyrim:Treasure Maps"]
 # Where a shout's page says a word is learned somewhere that isn't a word wall: the Greybeards
@@ -533,7 +533,8 @@ PLACE_LISTS = {"Skyrim:Dwarven Ruins": ("dwarven-ruins", "Dwarven ruins", 60, "d
                "Skyrim:Giant Camps": ("giant-camps", "Giant camps", 62, "giant_camps"),
                "Skyrim:Dragon Lairs": ("dragon-lairs", "Dragon lairs", 63, "dragon_lairs"),
                "Skyrim:Nordic Ruins": ("nordic-ruins", "Nordic ruins", 59, "nordic_ruins"),
-               "Skyrim:Military Forts": ("forts", "Forts", 64, "forts")}
+               "Skyrim:Military Forts": ("forts", "Forts", 64, "forts"),
+               "Skyrim:Mines": ("mines", "Mines", 65, "mines")}
 
 
 def dwarven_ruins(data: Data, index: str = "Skyrim:Dwarven Ruins") -> list[dict]:
@@ -553,6 +554,8 @@ def dwarven_ruins(data: Data, index: str = "Skyrim:Dwarven Ruins") -> list[dict]
         if region not in HOLDS:
             region = "Other realms"
         where = plain(re.sub(r"<br\s*/?>", "; ", template_field(summary, "location") or "")).replace(",;", ";")
+        if where and not re.search(r"\bof\b|;|\b(in|on|at|beneath|near)\b", where, flags=re.I):
+            where = "In " + where  # a mine's location is the settlement it's in: "Darkwater Crossing"
         if not where:
             where = plain(template_field(summary, "description") or "")
             where = where[:1].upper() + where[1:]
