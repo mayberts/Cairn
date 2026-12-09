@@ -13,13 +13,22 @@
 - id: a-game-at-dinner-2
   name: A Game at Dinner
   pos:
+  - -1657.2
+  - 1209.4
+  notes: Harmugstahl (The Reach), behind the locked door in the room with an alchemy lab, on a bookshelf
+  links:
+  - https://en.uesp.net/wiki/Skyrim:A_Game_at_Dinner
+  item: a-game-at-dinner
+- id: a-game-at-dinner-3
+  name: A Game at Dinner
+  pos:
   - -2765.2
   - 3974.4
   notes: Honningbrew Meadery (Whiterun), in the upstairs bedroom
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Game_at_Dinner
   item: a-game-at-dinner
-- id: a-game-at-dinner-3
+- id: a-game-at-dinner-4
   name: A Game at Dinner
   pos:
   - -2023.2
@@ -148,13 +157,22 @@
 - id: breathing-water-1
   name: Breathing Water
   pos:
+  - -3657.2
+  - 2909.4
+  notes: Ilinalta's Deep (Falkreath Hold), underwater room, next to a submerged chest
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Breathing_Water
+  item: breathing-water
+- id: breathing-water-2
+  name: Breathing Water
+  pos:
   - -796.5
   - 5557.8
   notes: Kraldar's House (Winterhold), in a basket on the bookshelf next to the fireplace
   links:
   - https://en.uesp.net/wiki/Skyrim:Breathing_Water
   item: breathing-water
-- id: breathing-water-2
+- id: breathing-water-3
   name: Breathing Water
   pos:
   - -2965.6
@@ -163,7 +181,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Breathing_Water
   item: breathing-water
-- id: breathing-water-3
+- id: breathing-water-4
   name: Breathing Water
   pos:
   - -574.2
@@ -364,6 +382,15 @@
 - id: the-gold-ribbon-of-merit-4
   name: The Gold Ribbon of Merit
   pos:
+  - -717.2
+  - 1759.4
+  notes: Fort Hraggstad (Haafingar), over the table in the west room
+  links:
+  - https://en.uesp.net/wiki/Skyrim:The_Gold_Ribbon_of_Merit
+  item: the-gold-ribbon-of-merit
+- id: the-gold-ribbon-of-merit-5
+  name: The Gold Ribbon of Merit
+  pos:
   - -1907.1
   - 2760.6
   notes: 290 ft N of North Cold Rock Pass, in an unmarked hunter encampment, under the tent
@@ -389,6 +416,15 @@
   - https://en.uesp.net/wiki/Skyrim:The_Marksmanship_Lesson
   item: the-marksmanship-lesson
 - id: the-marksmanship-lesson-3
+  name: The Marksmanship Lesson
+  pos:
+  - -4367.2
+  - 6209.4
+  notes: Faldar's Tooth (The Rift), kitchen area
+  links:
+  - https://en.uesp.net/wiki/Skyrim:The_Marksmanship_Lesson
+  item: the-marksmanship-lesson
+- id: the-marksmanship-lesson-4
   name: The Marksmanship Lesson
   pos:
   - -2708.8
@@ -418,13 +454,22 @@
 - id: a-dance-in-fire-v2-1
   name: A Dance in Fire, v2
   pos:
+  - -1587.2
+  - 2559.4
+  notes: Fort Snowhawk (Hjaalmarch), on a table in the room west of the back entrance in the main keep
+  links:
+  - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v2
+  item: a-dance-in-fire-v2
+- id: a-dance-in-fire-v2-2
+  name: A Dance in Fire, v2
+  pos:
   - -2330.7
   - 1277.3
   notes: Karthspire Camp, over a crate inside one of the lower tents
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v2
   item: a-dance-in-fire-v2
-- id: a-dance-in-fire-v2-2
+- id: a-dance-in-fire-v2-3
   name: A Dance in Fire, v2
   pos:
   - -4653.3
@@ -433,7 +478,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v2
   item: a-dance-in-fire-v2
-- id: a-dance-in-fire-v2-3
+- id: a-dance-in-fire-v2-4
   name: A Dance in Fire, v2
   pos:
   - -1937.1
@@ -499,6 +544,15 @@
 - id: the-mirror-1
   name: The Mirror
   pos:
+  - -2037.2
+  - 1409.4
+  notes: Broken Tower Redoubt (The Reach), on bookshelf in the sleeping area
+  links:
+  - https://en.uesp.net/wiki/Skyrim:The_Mirror
+  item: the-mirror
+- id: the-mirror-2
+  name: The Mirror
+  pos:
   - -1787.2
   - 5109.4
   notes: Forsaken Cave (The Pale), over a table in the first tomb's zone
@@ -508,13 +562,22 @@
 - id: warrior-1
   name: Warrior
   pos:
+  - -1137.2
+  - 4659.4
+  notes: Driftshade Refuge (Winterhold), near the fireplace in the boss's chamber
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Warrior_(book)
+  item: warrior
+- id: warrior-2
+  name: Warrior
+  pos:
   - -1227.0
   - 2039.4
   notes: 380 ft SSE of Haafingar Stormcloak Camp
   links:
   - https://en.uesp.net/wiki/Skyrim:Warrior_(book)
   item: warrior
-- id: warrior-2
+- id: warrior-3
   name: Warrior
   pos:
   - -3638.4
@@ -598,13 +661,22 @@
 - id: liminal-bridges-1
   name: Liminal Bridges
   pos:
+  - -1922.5
+  - 1456.8
+  notes: Broken Tower Redoubt (The Reach), the topmost tower (the Briarheart's room)
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Liminal_Bridges
+  item: liminal-bridges
+- id: liminal-bridges-2
+  name: Liminal Bridges
+  pos:
   - -3927.3
   - 3033.9
   notes: Falkreath Watchtower, at the top of the stairs at the entrance to the tent
   links:
   - https://en.uesp.net/wiki/Skyrim:Liminal_Bridges
   item: liminal-bridges
-- id: liminal-bridges-2
+- id: liminal-bridges-3
   name: Liminal Bridges
   pos:
   - -2077.2
@@ -613,7 +685,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Liminal_Bridges
   item: liminal-bridges
-- id: liminal-bridges-3
+- id: liminal-bridges-4
   name: Liminal Bridges
   pos:
   - -2935.8
@@ -850,6 +922,15 @@
 - id: a-tragedy-in-black-2
   name: A Tragedy in Black
   pos:
+  - -3542.5
+  - 2956.8
+  notes: Ilinalta's Deep (Falkreath Hold), in the room with the Arcane Enchanter and Alchemy Table
+  links:
+  - https://en.uesp.net/wiki/Skyrim:A_Tragedy_in_Black
+  item: a-tragedy-in-black
+- id: a-tragedy-in-black-3
+  name: A Tragedy in Black
+  pos:
   - -3887.6
   - 2443.9
   notes: 240 ft ENE of Twilight Sepulcher (Falkreath Hold) at a Shrine of Akatosh
@@ -866,6 +947,15 @@
   - https://en.uesp.net/wiki/Skyrim:Catalogue_of_Armor_Enchantments
   item: catalogue-of-armor-enchantments
 - id: catalogue-of-armor-enchantments-2
+  name: Catalogue of Armor Enchantments
+  pos:
+  - -2817.2
+  - 5459.4
+  notes: Fort Amol (Eastmarch), on the cupboard next to the Arcane Enchanter
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Catalogue_of_Armor_Enchantments
+  item: catalogue-of-armor-enchantments
+- id: catalogue-of-armor-enchantments-3
   name: Catalogue of Armor Enchantments
   pos:
   - -1327.2
@@ -970,6 +1060,15 @@
   - -2697.5
   - 2823.2
   notes: Shrine of Stendarr, south of Swindler's Den
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Twin_Secrets
+  item: twin-secrets
+- id: twin-secrets-4
+  name: Twin Secrets
+  pos:
+  - -3987.2
+  - 5609.4
+  notes: Treva's Watch (The Rift), bandit chief's room
   links:
   - https://en.uesp.net/wiki/Skyrim:Twin_Secrets
   item: twin-secrets
@@ -1130,13 +1229,22 @@
 - id: 2920-suns-dawn-v2-1
   name: 2920, Sun's Dawn, v2
   pos:
+  - -4637.2
+  - 6009.4
+  notes: Darklight Tower, near the entrance to Darklight Chambers, on a table
+  links:
+  - https://en.uesp.net/wiki/Skyrim:2920,_Sun's_Dawn,_v2
+  item: 2920-suns-dawn-v2
+- id: 2920-suns-dawn-v2-2
+  name: 2920, Sun's Dawn, v2
+  pos:
   - -2648.0
   - 366.5
   notes: Markarth, Temple of Dibella, Inner Sanctum, bookshelf to the left, in a long row of books
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Sun's_Dawn,_v2
   item: 2920-suns-dawn-v2
-- id: 2920-suns-dawn-v2-2
+- id: 2920-suns-dawn-v2-3
   name: 2920, Sun's Dawn, v2
   pos:
   - -2535.6
@@ -1184,13 +1292,22 @@
 - id: incident-at-necrom-1
   name: Incident at Necrom
   pos:
+  - -4487.2
+  - 3609.4
+  notes: Bloodlet Throne (Falkreath Hold), in the jail cell
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Incident_at_Necrom
+  item: incident-at-necrom
+- id: incident-at-necrom-2
+  name: Incident at Necrom
+  pos:
   - -3954.8
   - 6868.5
   notes: 270 ft NW of Fallowstone Cave (The Rift), under a tree north of the road
   links:
   - https://en.uesp.net/wiki/Skyrim:Incident_at_Necrom
   item: incident-at-necrom
-- id: incident-at-necrom-2
+- id: incident-at-necrom-3
   name: Incident at Necrom
   pos:
   - -1181.1
@@ -1199,7 +1316,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Incident_at_Necrom
   item: incident-at-necrom
-- id: incident-at-necrom-3
+- id: incident-at-necrom-4
   name: Incident at Necrom
   pos:
   - -1917.9
@@ -1362,6 +1479,15 @@
   - https://en.uesp.net/wiki/Skyrim:Rislav_The_Righteous
   item: rislav-the-righteous
 - id: rislav-the-righteous-3
+  name: Rislav The Righteous
+  pos:
+  - -2757.2
+  - 3509.4
+  notes: Fort Greymoor (Whiterun Hold), second-floor training room
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Rislav_The_Righteous
+  item: rislav-the-righteous
+- id: rislav-the-righteous-4
   name: Rislav The Righteous
   pos:
   - -2434.4
@@ -1571,13 +1697,31 @@
 - id: 2920-morning-star-v1-1
   name: 2920, Morning Star, v1
   pos:
+  - -1022.5
+  - 4706.8
+  notes: Driftshade Refuge, on a table in the final room with the barred door
+  links:
+  - https://en.uesp.net/wiki/Skyrim:2920,_Morning_Star,_v1
+  item: 2920-morning-star-v1
+- id: 2920-morning-star-v1-2
+  name: 2920, Morning Star, v1
+  pos:
   - -1496.0
   - 3027.8
   notes: Morthal, Jorgen and Lami's House, in a bucket on top of the barrel to the left of the bed
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Morning_Star,_v1
   item: 2920-morning-star-v1
-- id: 2920-morning-star-v1-2
+- id: 2920-morning-star-v1-3
+  name: 2920, Morning Star, v1
+  pos:
+  - -637.2
+  - 959.4
+  notes: Northwatch Keep, behind the bar counter in a small dining room
+  links:
+  - https://en.uesp.net/wiki/Skyrim:2920,_Morning_Star,_v1
+  item: 2920-morning-star-v1
+- id: 2920-morning-star-v1-4
   name: 2920, Morning Star, v1
   pos:
   - -1808.3
@@ -2532,6 +2676,15 @@
   - https://en.uesp.net/wiki/Skyrim:The_Legendary_Sancre_Tor
   item: the-legendary-sancre-tor
 - id: the-legendary-sancre-tor-4
+  name: The Legendary Sancre Tor
+  pos:
+  - -522.5
+  - 1006.8
+  notes: Northwatch Keep (Haafingar), lower level bedroom
+  links:
+  - https://en.uesp.net/wiki/Skyrim:The_Legendary_Sancre_Tor
+  item: the-legendary-sancre-tor
+- id: the-legendary-sancre-tor-5
   name: The Legendary Sancre Tor
   pos:
   - -797.2
