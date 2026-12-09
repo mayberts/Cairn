@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -444,6 +444,56 @@ SOLSTHEIM_MINES = {"broken-tusk-mine": ("Raven Rock", (60, -260)),   # north of 
                    "damphall-mine": ("Bloodskal Barrow", (20, -130)),  # north of the barrow
                    "raven-rock-mine": ("Raven Rock", (60, 90))}
 
+# Military camps, ships and docks: positions judged from each page's directions (and the places
+# those name), except where UESP or a Nirnroot cluster gives game coordinates.
+MILITARY_CAMPS = {
+    "eastmarch-imperial-camp": (6500, 2850),     # southeast of Mzulft, north of Stony Creek Cave
+    "falkreath-imperial-camp": (2950, 3850),     # east-northeast of Glenmoril Coven, north of Knifepoint Ridge
+    "hjaalmarch-imperial-camp": (3350, 1350),    # south of Ustengrav, northwest of Stonehills
+    "pale-imperial-camp": (3800, 950),           # west of Dawnstar, northwest of Mzinchaleft
+    "reach-imperial-camp": (720, 2200),          # south of Bthardamz, west of Karthwasten
+    "rift-imperial-camp": (5300, 4350),          # south of Ivarstead, west of the Ruins of Bthalft
+    "whiterun-imperial-camp": (2900, 2650),      # east of Rorikstead, west of Whiterun
+    "windhelm-military-camp": (5800, 2150),      # east of Brandy-Mug Farm, by Windhelm's stables
+    "winterhold-imperial-camp": (4650, 900),     # southeast of Dawnstar, northwest of Frostflow Lighthouse
+    "falkreath-stormcloak-camp": (4150, 4100),   # east of Helgen
+    "haafingar-stormcloak-camp": (1900, 1050),   # northeast of Dragon Bridge, south of the Statue to Meridia
+    "hjaalmarch-stormcloak-camp": (3550, 1200),  # east of Ustengrav, west of Mzinchaleft
+    "pale-stormcloak-camp": (5150, 2110),        # southeast of Bronze Water Cave, on Lake Yorgrim's south shore
+    "reach-stormcloak-camp": (1320, 1900),       # west of Liar's Retreat, northeast of Karthwasten
+    "rift-stormcloak-camp": (5450, 3580),        # northeast of Sarethi Farm, west of Rift Watchtower
+    "solitude-military-camp": (2200, 880),       # west of Katla's Farm
+    "whiterun-military-camp": (4000, 2920),      # east of Pelagia Farm, west of Honningbrew Meadery
+    "whiterun-stormcloak-camp": (4580, 2950),    # south of the Ritual Stone, east of White River Watch
+    "winterhold-stormcloak-camp": (6100, 1750),  # northeast of Windhelm, south of Snow Veil Sanctum
+}
+SHIPS = {
+    "dainty-sload": ("Dainty Sload", 1),
+    "dead-mans-dread": (1350, 330),              # Blackbone Isle, far west of Orphan's Tear (Creation Club)
+    "helas-folly": (4700, 650),                  # northeast of Dawnstar, northwest of the Tower Stone
+    "the-katariah": (2650, 900),                 # east of Solitude
+    "the-north-wind": (6050, 2000),              # Windhelm's docks
+    "northern-maiden": (6080, 2050),             # Windhelm's docks (it sails to Raven Rock)
+    "orphans-tear": (1900, 560),                 # west of Ravenscar Hollow
+    "pilgrims-trench": ("Pilgrim's Trench", 1),
+    "red-wave": (2420, 900),                     # Solitude's docks
+    "the-sea-squall": (4200, 780),               # Dawnstar's port
+    "wreck-of-the-brinehammer": ("game", -2982, 119860),  # as for its Nirnroot
+    "wreck-of-the-icerunner": ("game", -33500, 96500),    # as for its Nirnroot
+    "wreck-of-the-pride-of-tel-vos": (5800, 820),  # due east of Winterhold, southwest of the Serpent Stone
+    "wreck-of-the-winter-war": (6400, 1600),     # east-southeast of Snow Veil Sanctum, northeast of Yngol Barrow
+    # (its page's Map Link lands far out to sea: the fit is weakest at the map's eastern edge)
+}
+SOLSTHEIM_SHIPS = {"wreck-of-the-strident-squall": ("Raven Rock", (60, 200))}  # south-southeast of Raven Rock
+DOCKS = {
+    "east-empire-company-warehouse": (2480, 870),  # the docks outside Solitude
+    "icewater-jetty": (1350, 450),               # the coast below Castle Volkihar
+    "riften-docks": (6716, 4420),                # beneath Riften
+    "frostflow-lighthouse": (4900, 950),         # west-southwest of Winterhold, northeast of Driftshade Refuge
+    "solitude-lighthouse": ("Solitude Lighthouse", 1),
+}
+SOLSTHEIM_DOCKS = {"northshore-landing": ("Castle Karstaag", (-200, 0))}  # west of Castle Karstaag
+
 TREASURE = {  # where each map's chest is (the map itself is elsewhere: see the notes)
     "treasure-map-i": "Riverwood", "treasure-map-ii": "Valtheim Towers", "treasure-map-iii": "Solitude Lighthouse",
     "treasure-map-iv": "Pelagia Farm", "treasure-map-v": ("Lost Valley Redoubt", 1),
@@ -481,6 +531,8 @@ def where(spec, places: dict | None = None) -> tuple[float, float]:
         return places[spec]
     if isinstance(spec, tuple) and spec[0] == "game":  # ("game", x, y): game coordinates
         return game_to_map(spec[1], spec[2])
+    if isinstance(spec, tuple) and all(isinstance(v, (int, float)) for v in spec):  # (x, y): map units
+        return spec
     if isinstance(spec, tuple):
         name, n = spec
         x, y = CITY.get(name) or PLACE[name]
@@ -788,6 +840,9 @@ def main(argv: list[str]) -> None:
             ("nordic_ruins", "nordic-ruins", NORDIC_RUINS, SOLSTHEIM_RUINS_NORDIC),
             ("forts", "forts", FORTS, SOLSTHEIM_FORTS),
             ("mines", "mines", MINES, SOLSTHEIM_MINES),
+            ("military_camps", "military-camps", MILITARY_CAMPS, {}),
+            ("ships", "ships", SHIPS, SOLSTHEIM_SHIPS),
+            ("docks", "docks-and-lighthouses", DOCKS, SOLSTHEIM_DOCKS),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
