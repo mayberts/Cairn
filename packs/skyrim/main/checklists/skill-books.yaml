@@ -5,6 +5,7 @@
 name: Skill books
 group: Books
 order: 10
+markers: skill_books
 sections:
 - id: alchemy
   name: Alchemy
@@ -446,6 +447,7 @@ sections:
     save: read:0001B017
   - id: mystery-of-talara-v-2
     name: Mystery of Talara, v 2
+    notes: 'Copies: Crystaldrift Cave (The Rift), carried by dead Gadnor; Eldergleam Sanctuary (Eastmarch), leaning on the rock next to a backpack; Frostflow Lighthouse (Winterhold), on a dresser; Ragnvald Crypts (The Reach), over a table behind a chest; Ustengrav (Hjaalmarch), stone shelf near all the urns'
     links:
     - https://en.uesp.net/wiki/Skyrim:Mystery_of_Talara,_v_2
     save: read:0001B018

@@ -1664,7 +1664,7 @@ def test_marker_save_links_reach_edited_marker_files(tmp_path):
     report = seed_packs(live, seed)
     after = yaml.safe_load((live / rel).read_text())
     assert after[0]["notes"] == "my note" and after[0]["save"] == "item:dreamcatcher_test"
-    assert any("1 save links" in u for u in report["updated"])
+    assert any("1 save or item links" in u for u in report["updated"])
     # Editing the marker in the app keeps the link.
     store = PackStore(live)
     mode = store.games["rdr2"].modes["story"]
@@ -1790,6 +1790,54 @@ def test_checklist_can_own_a_marker_category(tmp_path):
     c.put("/api/games/rdr2/modes/story/progress", json={"item": "check:treasure/jack-hall-gang-map-2", "done": True})
     after = c.get("/api/games/rdr2/modes/story/progress").json()["summary"]
     assert after["total"] == before and after["checklists"]["treasure"]["done"] == 1
+
+
+def test_several_pins_can_be_one_entry(tmp_path):
+    """item: makes a pin an entry of the checklist owning its category: copies of one book."""
+    packs = tmp_path / "packs"
+    shutil.copytree(REPO_PACKS / "rdr2", packs / "rdr2")
+    rel = packs / "rdr2" / "story" / "markers" / "treasure.yaml"
+    pins = yaml.safe_load(rel.read_text())
+    copy = {**{k: v for k, v in pins[0].items() if k != "save"}, "id": "a-second-copy", "item": pins[0]["id"],
+            "pos": pins[1]["pos"]}
+    rel.write_text(yaml.safe_dump([*pins, copy]))
+    mode = load_game(packs / "rdr2").modes["story"]
+    assert mode.markers["marker:treasure/a-second-copy"].item == pins[0]["id"]
+    c = TestClient(create_app(packs, tmp_path / "db.sqlite"))
+    pack = c.get("/api/games/rdr2/modes/story").json()
+    assert next(m for m in pack["markers"] if m["id"] == "a-second-copy")["item"] == pins[0]["id"]
+    # It must name an entry of the owning checklist, and only an owned category can have it.
+    rel.write_text(yaml.safe_dump([*pins, {**copy, "item": "no-such-step"}]))
+    with pytest.raises(PackError, match="item 'no-such-step' is not an entry of checklist 'treasure'"):
+        load_game(packs / "rdr2")
+    rel.write_text(yaml.safe_dump(pins))
+    dc = packs / "rdr2" / "story" / "markers" / "dreamcatchers.yaml"
+    catchers = yaml.safe_load(dc.read_text())
+    catchers[0]["item"] = "anything"
+    dc.write_text(yaml.safe_dump(catchers))
+    with pytest.raises(PackError, match="has item: but no checklist owns the category"):
+        load_game(packs / "rdr2")
+
+
+def test_marker_item_links_reach_edited_marker_files(tmp_path):
+    """Like save: links, item: links on bundled markers follow the bundle into an edited file."""
+    seed, live = tmp_path / "seed", tmp_path / "live"
+    shutil.copytree(REPO_PACKS / "rdr2", seed / "rdr2")
+    rel = Path("rdr2/story/markers/treasure.yaml")
+    bundled = yaml.safe_load((seed / rel).read_text())
+    bundled.append({**{k: v for k, v in bundled[0].items() if k != "save"}, "id": "a-second-copy",
+                    "pos": bundled[1]["pos"]})
+    (seed / rel).write_text(yaml.safe_dump(bundled))
+    seed_packs(live, seed)
+    edited = yaml.safe_load((live / rel).read_text())
+    edited[0]["notes"] = "my note"
+    (live / rel).write_text(yaml.safe_dump(edited))
+    bundled[-1]["item"] = bundled[0]["id"]
+    (seed / rel).write_text(yaml.safe_dump(bundled))
+    report = seed_packs(live, seed)
+    after = {m["id"]: m for m in yaml.safe_load((live / rel).read_text())}
+    assert after[bundled[0]["id"]]["notes"] == "my note" and after["a-second-copy"]["item"] == bundled[0]["id"]
+    assert any("1 save or item links" in u for u in report["updated"])
 
 
 def test_owned_marker_category_must_not_be_counted(tmp_path):
@@ -2940,7 +2988,8 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                    for i in range(24))
     _uesp_page(src, "Skyrim:No Stone Unturned", "intro\n{| class=\"wikitable\"\n! Location\n! Notes\n! Quest\n! RefID\n" + rows + "|}\n")
     book = "{{Game Book\n|id=0001AFEA\n|skill=Alteration\n|loc=* [[Skyrim:Hall|The Hall]] ([[Skyrim:Whiterun|Whiterun]]), on a shelf {{Map Link|x=1|y=2|zoom=17}}\n* [[Skyrim:Cave|Cave]]{{DB}}\n}}\n"
-    _uesp_page(src / "pages", "Skyrim:Sithis", book.replace("Alteration", "Alchemy"))
+    # Sithis's template closes on the loc's own last line.
+    _uesp_page(src / "pages", "Skyrim:Sithis", book.replace("Alteration", "Alchemy").replace("{{DB}}\n}}", "{{DB}}}}"))
     _uesp_page(src / "pages", "Skyrim:Warrior (book)", book)
     mask = "{{Artifact Summary\n|objectid=00061cb9\n}}\n[[Skyrim:Krosis (item)|Krosis]] is a mask found upon [[Skyrim:Shearpoint|Shearpoint]]. More text.<includeonly>x</includeonly>"
     _uesp_page(src / "pages", "Skyrim:Krosis (item)", mask)
@@ -3043,6 +3092,17 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     assert warrior["id"] == "warrior" and warrior["name"] == "Warrior"
     assert warrior["notes"] == "Copies: The Hall (Whiterun), on a shelf; Cave (Dragonborn)"
     assert warrior["links"] == ["https://en.uesp.net/wiki/Skyrim:Warrior_(book)"]
+    assert books["markers"] == "skill_books"
+    assert books["sections"][0]["items"][0]["notes"] == warrior["notes"]
+    # The pins tool puts a pin on each copy it can place: here the one with game coordinates.
+    spec = importlib.util.spec_from_file_location("skyrim_pins", REPO_PACKS.parent / "tools" / "skyrim_pins.py")
+    pins_tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pins_tool)
+    pins, copies, pinned = pins_tool.book_pins(src)
+    assert (copies, pinned) == (4, 2)
+    assert [(p["id"], p["item"], p["notes"]) for p in pins] == [
+        ("sithis-1", "sithis", "The Hall (Whiterun), on a shelf"), ("warrior-1", "warrior", "The Hall (Whiterun), on a shelf")]
+    assert pins[0]["pos"] == [-round(pins_tool.game_to_map(1, 2)[1], 1), round(pins_tool.game_to_map(1, 2)[0], 1)]
     masks = yaml.safe_load((out / "dragon-priest-masks.yaml").read_text())
     assert [[i["id"] for i in s["items"]] for s in masks["sections"]] == [["krosis"], ["dukaan"]]
     assert masks["sections"][0]["items"][0]["notes"] == "Krosis is a mask found upon Shearpoint."
@@ -3081,6 +3141,10 @@ def test_skyrim_pack_has_the_collectibles():
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
         assert {m.id for m in pins} <= entries
+    # Skill books: a pin per copy that can be placed, each naming its book; any copy ticks the book.
+    books = [m for m in mode.markers.values() if m.category == "skill_books"]
+    assert len(books) == 263 and mode.checklists["skill-books"].markers == "skill_books"
+    assert len({m.item for m in books}) == 89 and all(m.id.startswith(m.item + "-") for m in books)
     assert game.platforms["save"] == {"format": "skyrim"}
     # Steam achievements: Special Edition's API names, in the game's order; quest ones imply the quest.
     ach = [i for i in items.values() if i.checklist == "achievements"]

@@ -142,6 +142,7 @@ Zoomed in (from two levels short of the map's closest zoom), markers are map pin
   links: [https://...]        # optional
   variant: "1"                # optional; one of the mode's variant values
   save: found:bone_02         # optional; save-file fact that marks this marker done (see below)
+  item: a-game-at-dinner      # optional; in a category a checklist owns, the entry this pin is
 ```
 
 Edits made in the app rewrite the whole category file, and comments in it are not kept.
@@ -187,7 +188,10 @@ entry with `needs`.
 **A checklist that owns a marker category** (`markers: <category id>`). Use it when the map pins
 only approximate a list of steps, such as RDR2's treasure hunts, where some steps have no position.
 A pin whose id equals an item id is that item: it shows as found when the item is done, and marking
-it found ticks the item. The sidebar shows one row, in the category's group, with the checklist's
+it found ticks the item. A pin with `item: <item id>` is that item instead, so several pins can be
+one entry, such as a Skyrim skill book with copies in several places: any copy's pin ticks the book.
+`item:` must name an entry of the owning checklist, and like `save:` it belongs to the pack, so an
+update brings it to a player's edited copies of the bundled markers. The sidebar shows one row, in the category's group, with the checklist's
 count and the category's colour; clicking the row shows or hides the pins. The category must be
 `tracked: false`, so nothing is counted twice.
 

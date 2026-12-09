@@ -77,8 +77,18 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
   a city on its crest (fanned out a little), dungeons where UESP's Place Summary `location` puts
   them ("Northeast of Whiterun / Southwest of Irkngthand"), judged against the map's cities and
   rivers. Good for "roughly here", like RDR2's treasure pins. Word walls and Standing Stones are
-  placed the same way (added 2026-12-09). Skill books' `{{Map Link|x=|y=}}` give game coordinates,
-  but too few named places have one to fit the map to them.
+  placed the same way (added 2026-12-09).
+- Skill book copies (added 2026-12-09). UESP's book pages give game coordinates
+  (`{{Map Link|x=|y=}}`) for 140 of the 476 copies, the ones out in the open. 15 places with a hand
+  position also have game coordinates, from copies at them or "N ft <direction> of" them (a foot is
+  about 21.33 units). A least-squares affine fit over those 15 misses them by 100-300 map units
+  (Bart's map is drawn, not surveyed), so `game_to_map` bends the fit towards each anchor by
+  inverse-distance weights: a copy at a place lands on that place's other pins. The fit also showed
+  the Autumnwatch Tower word wall placed west of Arcwind Point when it is east, so it moved. Copies
+  in a city go on its crest, and copies at a place with a hand position go on that place, fanned out
+  in a spiral. The rest (most dungeons, Blackreach, Apocrypha, a copy someone carries) get no pin:
+  263 pins cover 89 books, and Orsinium and the Orcs, all of whose copies are in unplaced dungeons,
+  has none. Each pin has `item:` naming its book, so any copy ticks the book.
 - Bart's map marks places with small red crosses, and several sit where UESP puts a Standing
   Stone (the Apprentice Stone in the marsh, the Lady Stone on its island, the Guardian Stones by
   Riverwood, the Lord, Ritual, Atronach, Shadow and Tower Stones), so those pins sit on them.

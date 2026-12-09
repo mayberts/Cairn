@@ -1,8 +1,9 @@
 """Write approximate map pins for the Skyrim checklists that are places: Dragon Priest masks,
-Stones of Barenziah, word walls and Standing Stones.
+Stones of Barenziah, word walls and Standing Stones, and, given the UESP pages the importer
+fetched, skill books.
 
 Usage:
-    uv run python tools/skyrim_pins.py packs
+    uv run python tools/skyrim_pins.py packs [UESP_DIR]
 
 No open source gives Skyrim's place coordinates: UESP keeps them in its map database, which isn't
 open to scripts, and the wiki pages carry none. And the map, Bart's drawing, isn't to scale. So
@@ -20,13 +21,23 @@ Stone on its island, the Guardian Stones by Riverwood, the Lord, Ritual, Atronac
 Tower Stones), so those sit on their crosses. Two word walls are in other realms (Apocrypha, and the
 Forgotten Vale, reached through a cave) and get no pin.
 
+Skill books have copies in several places, so each copy gets a pin whose item: is the book: any
+copy's pin ticks it. UESP gives game coordinates for copies out in the open ({{Map Link}}); those
+are fitted to the map through GAME_ANCHORS, places with both a hand position and game coordinates
+(see game_to_map). A copy inside a city goes on the city's crest and one at a place above on that
+place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Apocrypha, carried by
+a person) get no pin; the checklist entry's notes still list them.
+
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the other.
+standing_stones,skill_books}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+other, except skill books' (above).
 """
 
 from __future__ import annotations
 
 import importlib.util
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -101,7 +112,7 @@ PLACE = {
     "Lost Tongue Overlook": (6550, 4900),  # The Rift: south of Riften
     "Arcwind Point": (4900, 4150),       # The Rift: south of Ivarstead
     "Shroud Hearth Barrow": (5050, 3780),  # The Rift: east of Ivarstead
-    "Autumnwatch Tower": (4750, 4250),   # The Rift: south of Ivarstead
+    "Autumnwatch Tower": (5085, 4210),   # The Rift: south-southeast of Ivarstead, east of Arcwind Point
     # Standing Stones (the crosses on the map where there is one)
     "Apprentice Stone": (2570, 1310),    # cross: the marsh island north of Fort Snowhawk
     "Atronach Stone": (5966, 3272),      # cross: the south of Eastmarch's hot springs
@@ -117,6 +128,18 @@ PLACE = {
 }
 
 # Checklist entry -> where it is: a PLACE, or (city, nth pin in that city).
+# Game coordinates (UESP's {{Map Link|x=|y=}}) of places that also have a position above, taken from
+# skill book copies UESP gives coordinates for: at the place, or "N ft <direction> of" it with that
+# distance taken off (a foot is about 21.33 units). They fit game coordinates to the map's units.
+GAME_ANCHORS = {
+    "Whiterun": (29521, -2250),           # the Skyforge
+    "Windhelm": (135193, 29424), "Winterhold": (109337, 103168), "Dawnstar": (30755, 105421),
+    "Morthal": (-37373, 68278), "Ysgramor's Tomb": (95994, 120044), "Pinewatch": (-9843, -76387),
+    "Valthume": (-115248, -31064), "Tower Stone": (72114, 106060), "Autumnwatch Tower": (83587, -97659),
+    "Angarvunde": (113280, -96536), "Guardian Stones": (3159, -59120), "Folgunthur": (-47696, 91857),
+    "Arcwind Point": (70455, -93714), "Black-Briar Lodge": (198643, -97106),
+}
+
 MASKS = {
     "hevnoraak": "Valthume", "konahrik": "Bromjunaar Sanctuary", "krosis": "Shearpoint",
     "morokei": "Labyrinthian", "nahkriin": "Skuldafn", "otar": "Ragnvald", "rahgot": "Forelhost",
@@ -231,13 +254,133 @@ def pins(checklist: Path, placed: dict, map_id: str | None = None, places: dict 
     return out
 
 
+def _solve(m: list[list[float]], v: list[float]) -> list[float]:
+    """Solve m x = v (3 x 3) by Gaussian elimination."""
+    a = [row[:] + [b] for row, b in zip(m, v)]
+    for i in range(3):
+        p = max(range(i, 3), key=lambda r: abs(a[r][i]))
+        a[i], a[p] = a[p], a[i]
+        for r in range(i + 1, 3):
+            f = a[r][i] / a[i][i]
+            a[r] = [x - f * y for x, y in zip(a[r], a[i])]
+    x = [0.0] * 3
+    for i in (2, 1, 0):
+        x[i] = (a[i][3] - sum(a[i][j] * x[j] for j in range(i + 1, 3))) / a[i][i]
+    return x
+
+
+def _fit() -> tuple[list[float], list[float], dict[str, tuple[float, float]]]:
+    """The least-squares affine map from game coordinates to map units over GAME_ANCHORS, and what
+    it misses each anchor by."""
+    rows = [(gx, gy, 1.0) for gx, gy in GAME_ANCHORS.values()]
+    to = [CITY.get(n) or PLACE[n] for n in GAME_ANCHORS]
+    m = [[sum(r[i] * r[j] for r in rows) for j in range(3)] for i in range(3)]
+    fx = _solve(m, [sum(r[i] * t[0] for r, t in zip(rows, to)) for i in range(3)])
+    fy = _solve(m, [sum(r[i] * t[1] for r, t in zip(rows, to)) for i in range(3)])
+    miss = {n: (t[0] - (fx[0] * r[0] + fx[1] * r[1] + fx[2]), t[1] - (fy[0] * r[0] + fy[1] * r[1] + fy[2]))
+            for n, r, t in zip(GAME_ANCHORS, rows, to)}
+    return fx, fy, miss
+
+
+_FIT = _fit()
+FALLOFF = 40000.0  # game units over which an anchor's correction fades
+
+
+def game_to_map(gx: float, gy: float) -> tuple[float, float]:
+    """Map units for game coordinates: the affine fit, bent towards each anchor's own position
+    (inverse-distance weights) because the map is drawn, not surveyed. At an anchor it gives the
+    anchor's position, so a copy at a place lands where that place's other pins are."""
+    fx, fy, miss = _FIT
+    x, y = fx[0] * gx + fx[1] * gy + fx[2], fy[0] * gx + fy[1] * gy + fy[2]
+    wsum, cx, cy = 1 / FALLOFF ** 2, 0.0, 0.0
+    for n, (ax, ay) in GAME_ANCHORS.items():
+        w = 1 / ((gx - ax) ** 2 + (gy - ay) ** 2 + 1.0)
+        wsum += w
+        cx += w * miss[n][0]
+        cy += w * miss[n][1]
+    return x + cx / wsum, y + cy / wsum
+
+
+def fan(k: int) -> tuple[float, float]:
+    """The k-th offset (k >= 1) of a sunflower spiral, for pins sharing one place."""
+    r, a = 55 * math.sqrt(k), k * 2.39996
+    return r * math.cos(a), r * math.sin(a)
+
+
+def _importer():
+    spec = importlib.util.spec_from_file_location("import_skyrim_uesp", Path(__file__).parent / "import_skyrim_uesp.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# Places a copy names that sit at a position above under another name.
+ALIASES = {"College of Winterhold": "Winterhold", "The Midden": "Winterhold", "The Midden Dark": "Winterhold"}
+
+
+def copy_spot(t, part: str) -> tuple[str | None, object]:
+    """Where one copy of a book goes: (map id or None for the main map, (x, y)) or (None, None)."""
+    if m := re.search(r"\{\{Map Link\|([^}]*)\}\}", part):
+        kv = dict(x.split("=", 1) for x in m.group(1).split("|") if "=" in x)
+        if not kv.get("map") and "x" in kv and "y" in kv:
+            return None, ("game", game_to_map(float(kv["x"]), float(kv["y"])))
+    names = [m.group(1).split(":", 1)[-1].strip() for m in t.LINK.finditer(part)]
+    names = [ALIASES.get(n, n) for n in names]
+    if names and names[0] in PLACE:
+        return None, ("place", names[0])
+    if city := next((n for n in names if n in CITY), None):
+        return None, ("place", city)
+    if place := next((n for n in names if n in solstheim.PLACES), None):
+        return "solstheim", ("place", place)
+    return None, None
+
+
+def book_pins(uesp: Path) -> tuple[list[dict], int, int]:
+    """A pin per copy of each skill book that can be placed; returns (pins, copies, books pinned)."""
+    t = _importer()
+    data = t.Data(uesp)
+    out, copies, books, crowd = [], 0, set(), {}
+    for name in data.book_titles():
+        title = f"Skyrim:{name}"
+        loc = t.template_field(data.page(title), "loc") or ""
+        book = t.slug(t.book_name(name))
+        n = 0
+        for part in re.split(r"^\*", loc, flags=re.M):
+            if not t.plain(part):
+                continue
+            copies += 1
+            map_id, spot = copy_spot(t, part)
+            if spot is None:
+                continue
+            if spot[0] == "game":
+                x, y = spot[1]
+            else:
+                places = solstheim.PLACES if map_id else {**CITY, **PLACE}
+                k = crowd[(map_id, spot[1])] = crowd.get((map_id, spot[1]), 0) + 1
+                (x, y), (dx, dy) = places[spot[1]], fan(k)
+                x, y = x + dx, y + dy
+            n += 1
+            pin = {"id": f"{book}-{n}", "name": t.book_name(name)}
+            if map_id:
+                pin["map"] = map_id
+            pin |= {"pos": [-round(y, 1), round(x, 1)], "notes": t.plain(part), "links": [t.link(title)], "item": book}
+            out.append(pin)
+            books.add(book)
+    return out, copies, len(books)
+
+
 HEADER = ("# Generated by tools/skyrim_pins.py: approximate positions placed by hand on Bart's map and the\n"
           "# Solstheim sketch (see the tool); notes and links from the checklist, adapted from UESP\n"
           "# (CC BY-SA 2.5). Re-running the tool overwrites this file.\n")
 
 
+BOOK_HEADER = ("# Generated by tools/skyrim_pins.py from UESP's skill book pages: a pin per copy, at UESP's game\n"
+               "# coordinates fitted to Bart's map, or at the place or city the copy is in (see the tool). Notes and\n"
+               "# links adapted from UESP (CC BY-SA 2.5). Re-running the tool overwrites this file.\n")
+
+
 def main(argv: list[str]) -> None:
-    if len(argv) != 1:
+    if len(argv) not in (1, 2):
         raise SystemExit(__doc__)
     mode = Path(argv[0]) / "skyrim" / "main"
     for cat, checklist, placed, on_solstheim in [
@@ -252,6 +395,12 @@ def main(argv: list[str]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
         print(f"wrote {len(out)} pins to {path}")
+    if len(argv) == 2:
+        out, copies, books = book_pins(Path(argv[1]))
+        path = mode / "markers" / "skill_books.yaml"
+        path.write_text(BOOK_HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000),
+                        encoding="utf-8")
+        print(f"wrote {len(out)} pins for {copies} copies of {books} skill books to {path}")
 
 
 if __name__ == "__main__":

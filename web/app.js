@@ -406,14 +406,15 @@ function renderStylePicker() {
 }
 
 // A checklist can own a marker category: its pins are the checklist's items, so a pin is
-// found when its item is done, and marking the pin found ticks the item.
+// found when its item is done, and marking the pin found ticks the item. A pin is the entry of
+// its id, or the one its item names (several pins can be one entry: a book's copies).
 function ownerOf(categoryId) {
   return state.pack.checklists.find((l) => l.markers === categoryId) || null;
 }
 
 function doneKey(marker) {
   const owner = ownerOf(marker.category);
-  return owner ? `check:${owner.id}/${marker.id}` : marker.key;
+  return owner ? `check:${owner.id}/${marker.item || marker.id}` : marker.key;
 }
 
 function markerStyle(marker) {
