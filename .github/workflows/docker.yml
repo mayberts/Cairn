@@ -61,7 +61,9 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Pull requests reuse main's cache but don't save their own copy,
+          # which would fill the repository's 10 GB cache allowance.
+          cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,mode=max' || '' }}
       - name: Smoke test
         if: github.event_name == 'pull_request'
         run: |
