@@ -3065,6 +3065,12 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src / "pages", "Skyrim:Black Book: Waking Dreams (book)",
                "{{Mod Header|Dragonborn}}{{Game Book\n|id=xx016e22\n|quest=[[Skyrim:Untold (quest)|Untold (quest)]]\n"
                "|loc=*The [[Skyrim:Temple of Miraak|Temple of Miraak]]\n}}")
+    # Elder Scrolls: a section each, an add-on's id taking its slot, the quest it comes with.
+    _uesp_page(src, "Skyrim:Elder Scroll",
+               "intro\n==Elder Scroll (Dragon)==\nFound in a tower. It can be sold.\n\n{|\n{{Item Data\n |name=Elder Scroll\n"
+               " |id=0002d513|weight=20\n}}\n|}\n\n==Elder Scroll (Sun)==\nThis scroll is added by the Dawnguard add-on. "
+               "It is carried by [[Skyrim:Serana|Serana]] (see [[#Notes|notes]]).\n\n{|\n{{Item Data\n |name=Elder Scroll (Sun)\n"
+               " |displayname=Elder Scroll (Sun) {{DG}}\n |id=xx011A13|weight=20\n}}\n|}\n\n==Notes==\n* x\n")
     # Achievements: the base game's table (with a Group column and a Platinum row), then an add-on's.
     base = "".join(f"|-\n| [[File:a.png|46px]]\n| 10 || {{{{Sort|0}}}}|Bronze\n| General\n| [[Skyrim:Ach {n}|Ach {n}]]\n"
                    f"| Reach level {n}\n" for n in range(2, 74))
@@ -3146,6 +3152,11 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         {"id": "skeleton-key", "name": "Skeleton Key",
          "notes": "y's reward for Two Ends, from level 1. Reward: Skeleton Key, then gold.",
          "links": ["https://en.uesp.net/wiki/Skyrim:Skeleton_Key"], "save": "has:0003A070|quest:TG08B:200"}]
+    scrolls = yaml.safe_load((out / "elder-scrolls.yaml").read_text())
+    assert scrolls["markers"] == "elder_scrolls"
+    assert [(s["name"], [(i["id"], i["notes"], i["save"]) for i in s["items"]]) for s in scrolls["sections"]] == [
+        ("Skyrim", [("elder-scroll-dragon", "Found in a tower. It can be sold.", "has:0002D513|quest:DA04:100")]),
+        ("Dawnguard", [("elder-scroll-sun", "The scroll is carried by Serana.", "has:02011A13|quest:DLC1VQ01:200")])]
     black = yaml.safe_load((out / "black-books.yaml").read_text())
     assert black["markers"] == "black_books" and black["group"] == "Books"
     assert black["sections"][0]["items"] == [
@@ -3233,7 +3244,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3257,7 +3268,8 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("dwarven-ruins", "dwarven_ruins", 21),
                                         ("dragon-claws", "dragon_claws", 12),
                                         ("daedric-artifacts", "daedric_artifacts", 18),
-                                        ("black-books", "black_books", 7)]:
+                                        ("black-books", "black_books", 7),
+                                        ("elder-scrolls", "elder_scrolls", 3)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
@@ -3276,6 +3288,11 @@ def test_skyrim_pack_has_the_collectibles():
     nirnroot = [m for m in mode.markers.values() if m.category == "nirnroot"]
     assert len(nirnroot) == 19 and not mode.categories["nirnroot"].tracked
     assert not any(l.markers == "nirnroot" for l in mode.checklists.values())
+    # Stalhrim deposits regrow too: UESP's 7 places (19 deposits), all on Solstheim, not counted.
+    stalhrim = [m for m in mode.markers.values() if m.category == "stalhrim"]
+    assert len(stalhrim) == 7 and not mode.categories["stalhrim"].tracked
+    assert {m.map for m in stalhrim} == {"solstheim"}
+    assert sum(int(re.match(r"Stalhrim \((\d+)\)", m.name).group(1)) for m in stalhrim) == 19
     assert len({m.item for m in books}) == 89 and all(m.id.startswith(m.item + "-") for m in books)
     assert game.platforms["save"] == {"format": "skyrim"}
     # Steam achievements: Special Edition's API names, in the game's order; quest ones imply the quest.
