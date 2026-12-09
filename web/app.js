@@ -647,14 +647,36 @@ function sidebarGroup(nav, key, label = key) {
 function renderSidebar() {
   const nav = $("#categories");
   nav.replaceChildren();
+  // One heading per group name, whether its rows are pin categories or checklists without pins
+  // (Skyrim's Ingredients holds both); categories first, in pack order.
+  const lists = state.pack.checklists;
+  const plain = lists.filter((list) => !(list.markers && state.categories.has(list.markers)));
   const groups = new Map();
-  for (const cat of state.pack.categories) {
-    if (!groups.has(cat.group)) groups.set(cat.group, []);
-    groups.get(cat.group).push(cat);
+  for (const [group, row] of [...state.pack.categories.map((c) => [c.group, { cat: c }]),
+                              ...plain.map((l) => [l.group, { list: l }])]) {
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(row);
   }
-  for (const [group, cats] of groups) {
+  for (const [group, rows] of groups) {
     const body = sidebarGroup(nav, group);
-    for (const cat of cats) {
+    for (const { cat, list } of rows) {
+      if (list) {  // a checklist without pins: opens the list
+        body.append(el("div", {
+          class: "cat list",
+          "data-list": list.id,
+          role: "button",
+          tabindex: "0",
+          onclick: () => openChecklist(list.id),
+          onkeydown: (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); openChecklist(list.id); } },
+        },
+          el("span", { class: "dot list-dot" }),
+          el("span", {}, ""),
+          el("span", {}, list.name),
+          el("span", { class: "count" }, ""),
+          el("div", { class: "bar" }, el("div")),
+        ));
+        continue;
+      }
       const owner = ownerOf(cat.id);
       if (owner) {  // one row: the checklist's count, the category's pins
         body.append(el("div", {
@@ -692,33 +714,6 @@ function renderSidebar() {
         cat.tracked ? el("div", { class: "bar" }, el("div")) : null,
       );
       body.append(row);
-    }
-  }
-
-  const lists = state.pack.checklists;
-  const listGroups = new Map();
-  for (const list of lists) {
-    if (list.markers && state.categories.has(list.markers)) continue;  // shown with its category above
-    if (!listGroups.has(list.group)) listGroups.set(list.group, []);
-    listGroups.get(list.group).push(list);
-  }
-  for (const [group, ls] of listGroups) {
-    const body = sidebarGroup(nav, `list:${group}`, group);
-    for (const list of ls) {
-      body.append(el("div", {
-        class: "cat list",
-        "data-list": list.id,
-        role: "button",
-        tabindex: "0",
-        onclick: () => openChecklist(list.id),
-        onkeydown: (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); openChecklist(list.id); } },
-      },
-        el("span", { class: "dot list-dot" }),
-        el("span", {}, ""),
-        el("span", {}, list.name),
-        el("span", { class: "count" }, ""),
-        el("div", { class: "bar" }, el("div")),
-      ));
     }
   }
 
