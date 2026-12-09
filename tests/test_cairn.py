@@ -3031,6 +3031,13 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                "* River: 2 before the fall (left and right). From the lower end of the stairway, 1 to the west and "
                "1 to the south (near camp)\n* Pumphouse: 1 between two falls to the west, accessible with "
                "[[Skyrim:Whirlwind Sprint|Whirlwind Sprint]] from the top\n==Notes==\n* 9 not a plant\n")
+    # Dragon claws: the table on Quest Items, fields several to a line, an add-on claw.
+    _uesp_page(src, "Skyrim:Quest Items", "intro\n==Dragon Claws==\n{| class=wikitable\n|-\n{{Item Data\n"
+               " |name=Amethyst Claw, Left Half\n |displayname=Amethyst Claw, Left Half {{DB}}\n"
+               " |id=xx01cac0|weight=0.5|value=200\n |quest=Lost Legacy\n}}\n{{Item Data\n |name=Iron Claw\n"
+               " |id=0008cdfa|weight=0.5|value=75\n |quest=Evil in Waiting\n |notes=* Located in "
+               "[[Skyrim:Valthume Catacombs|Valthume Catacombs]] ([[Skyrim:The Reach|The Reach]])\n"
+               "* Combination: '''Dragon&mdash;Hawk&mdash;Wolf'''}}\n|}\n==Other==\n{{Item Data\n |name=Not a claw\n}}\n")
     # Achievements: the base game's table (with a Group column and a Platinum row), then an add-on's.
     base = "".join(f"|-\n| [[File:a.png|46px]]\n| 10 || {{{{Sort|0}}}}|Bronze\n| General\n| [[Skyrim:Ach {n}|Ach {n}]]\n"
                    f"| Reach level {n}\n" for n in range(2, 74))
@@ -3086,6 +3093,14 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         ("Winterhold", ["alftand"]), ("Solstheim", ["nchardak"]), ("Other realms", ["blackreach"])]
     assert ruins["sections"][0]["items"][0]["notes"] == "Southwest of Winterhold."
     assert ruins["sections"][2]["items"][0]["notes"] == "Beneath Alftand. Within it: Debate Hall."
+    claws = yaml.safe_load((out / "dragon-claws.yaml").read_text())
+    assert claws["markers"] == "dragon_claws"
+    assert claws["sections"][0]["items"] == [
+        {"id": "amethyst-claw-left-half", "name": "Amethyst Claw, Left Half", "notes": "Quest: Lost Legacy.",
+         "links": ["https://en.uesp.net/wiki/Skyrim:Quest_Items#Dragon_Claws"], "save": "has:0401CAC0"},
+        {"id": "iron-claw", "name": "Iron Claw",
+         "notes": "Located in Valthume Catacombs (The Reach). Door combination: Dragon, Hawk, Wolf. Quest: Evil in Waiting.",
+         "links": ["https://en.uesp.net/wiki/Skyrim:Quest_Items#Dragon_Claws"], "save": "has:0008CDFA"}]
     crimson = yaml.safe_load((out / "crimson-nirnroot.yaml").read_text())
     assert [(s["name"], [i["name"] for i in s["items"]]) for s in crimson["sections"]] == [
         ("Reeking Tower", ["Near the entrance (1 of 2)", "Near the entrance (2 of 2)", "Outside top exit"]),
@@ -3144,7 +3159,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3165,14 +3180,15 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("stones-of-barenziah", "stones_of_barenziah", 24),
                                         ("word-walls", "word_walls", 52),
                                         ("standing-stones", "standing_stones", 19),
-                                        ("dwarven-ruins", "dwarven_ruins", 21)]:
+                                        ("dwarven-ruins", "dwarven_ruins", 21),
+                                        ("dragon-claws", "dragon_claws", 12)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
         assert {m.id for m in pins} <= entries
     # Skill books: a pin per copy that can be placed, each naming its book; any copy ticks the book.
     books = [m for m in mode.markers.values() if m.category == "skill_books"]
-    assert len(books) == 267 and mode.checklists["skill-books"].markers == "skill_books"
+    assert len(books) == 268 and mode.checklists["skill-books"].markers == "skill_books"
     # Nirnroot regrows: UESP's 19 named clusters are a map layer, not counted.
     nirnroot = [m for m in mode.markers.values() if m.category == "nirnroot"]
     assert len(nirnroot) == 19 and not mode.categories["nirnroot"].tracked

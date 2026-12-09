@@ -1,5 +1,5 @@
 """Write approximate map pins for the Skyrim checklists that are places: Dragon Priest masks,
-Stones of Barenziah, word walls, Standing Stones and Dwarven ruins; Nirnroot clusters, as a layer
+Stones of Barenziah, dragon claws, word walls, Standing Stones and Dwarven ruins; Nirnroot clusters, as a layer
 that isn't counted; and, given the UESP pages the importer fetched, skill books.
 
 Usage:
@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,nirnroot,skill_books}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,nirnroot,skill_books}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -143,6 +143,10 @@ PLACE = {
     "Mzulft": (6380, 2750),              # Eastmarch: south-southeast of Windhelm, north of Stony Creek Cave
     "Avanchnzel": (6200, 4250),          # The Rift: west of Riften, southeast of Angarvunde
     "Ruins of Bthalft": (5824, 4663),    # cross: southeast of Ivarstead
+    # Dragon claws
+    "Yngol Barrow": (6212, 1754),        # from game coordinates: east of a copy south of Snow Veil Sanctum
+    "Reachwater Rock": (1038, 2508),     # from game coordinates: 180 ft east-northeast of a copy
+    "Ivarstead": (4950, 3790),           # the village Bart draws (Wilhelm keeps its inn)
     "Mor Khazgur": (1040, 1230),         # west of Dragon Bridge, by the High Rock border
     "Ruins of Rkund": (6380, 4700),      # The Rift: southwest of Riften, southeast of Darklight Tower
 }
@@ -248,6 +252,18 @@ SOLSTHEIM_RUINS = {
     "fahlbtharz": ("Raven Rock", (330, -210)),     # east of the Water Stone
     "kagrumez": ("Temple of Miraak", (20, 310)),   # south of the Temple of Miraak
     "nchardak": ("Tel Mithryn", (100, -400)),      # north-northeast of Tel Mithryn
+}
+
+CLAWS = {
+    "coral-dragon-claw": "Yngol Barrow", "diamond-claw": ("Skuldafn", 2), "ebony-claw": ("Korvanjund", 1),
+    "emerald-dragon-claw": "Reachwater Rock", "glass-claw": ("Forelhost", 2),
+    "golden-claw": ("Bleak Falls Sanctum", 1),  # Arvel the Swift has it in Bleak Falls Barrow
+    "iron-claw": ("Valthume", 2), "ivory-dragon-claw": ("Folgunthur", 1), "ruby-dragon-claw": ("Dead Men's Respite", 1),
+    "sapphire-dragon-claw": "Ivarstead",
+}
+SOLSTHEIM_CLAWS = {  # both halves are in Vahlok's Tomb (Lost Legacy)
+    "amethyst-claw-left-half": ("Thirsk Mead Hall", (30, 400)),
+    "amethyst-claw-right-half": ("Thirsk Mead Hall", (210, 400)),
 }
 
 SPREAD = [(0, 0), (90, 60), (-90, 60), (0, 110)]
@@ -468,7 +484,8 @@ def main(argv: list[str]) -> None:
             ("stones_of_barenziah", "stones-of-barenziah", STONES, {}),
             ("word_walls", "word-walls", WALLS, SOLSTHEIM_WALLS),
             ("standing_stones", "standing-stones", STANDING_STONES, ALL_MAKER_STONES),
-            ("dwarven_ruins", "dwarven-ruins", RUINS, SOLSTHEIM_RUINS)]:
+            ("dwarven_ruins", "dwarven-ruins", RUINS, SOLSTHEIM_RUINS),
+            ("dragon_claws", "dragon-claws", CLAWS, SOLSTHEIM_CLAWS)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
             out += pins(mode / "checklists" / f"{checklist}.yaml", on_solstheim, "solstheim", solstheim.PLACES)

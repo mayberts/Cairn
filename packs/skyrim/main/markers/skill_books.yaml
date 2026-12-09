@@ -2342,6 +2342,15 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Song_Of_Hrormir
   item: song-of-hrormir
+- id: song-of-hrormir-3
+  name: Song Of Hrormir
+  pos:
+  - -1791.2
+  - 6171.4
+  notes: Yngol Barrow (Winterhold) in boss chest
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Song_Of_Hrormir
+  item: song-of-hrormir
 - id: the-legendary-sancre-tor-1
   name: The Legendary Sancre Tor
   pos:
