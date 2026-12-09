@@ -3045,6 +3045,14 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src, "Skyrim:Mines", "intro\n:{{Place Link|Town Mine}}\n")
     _uesp_page(src / "pages", "Skyrim:Town Mine", "{{Place Summary\n|region=Eastmarch\n"
                "|location=[[Skyrim:Darkwater Crossing|Darkwater Crossing]]\n}}")
+    # Military camps: only what other pages include (<onlyinclude>); Other Places: only its Docks
+    # and Lighthouses sections.
+    _uesp_page(src, "Skyrim:Military Camps", "intro\n<onlyinclude>\n===Camps===\n:{{Place Link|Rock Camp}}"
+               "</onlyinclude>\n===Unused Camps===\n:{{Place Link|Test Cell}}\n")
+    _uesp_page(src, "Skyrim:Ships", "intro\n:{{Place Link|Rock Barrow (place)}}\n")
+    _uesp_page(src, "Skyrim:Other Places", "<onlyinclude>\n==[[File:d.png|bottom]] Docks==\n:{{Place Link|Town Mine}}\n"
+               "==[[File:l.png|bottom]] Lighthouses==\n:{{Place Link|Rock Camp}}\n==Cellars==\n"
+               ":{{Place Link|Test Cell}}\n</onlyinclude>")
     _uesp_page(src, "Skyrim:Dragon Lairs", "intro\n<onlyinclude>\n:{{Place Link|Rock Camp}}\n</onlyinclude>")
     _uesp_page(src / "pages", "Skyrim:Rock Camp", "{{Place Summary\n|region=Whiterun Hold\n"
                "|location=West of [[Skyrim:Whiterun|Whiterun]]<br>North of a tower\n}}")
@@ -3193,11 +3201,17 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
             ("dragon-lairs", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
             ("nordic-ruins", "Whiterun Hold", "rock-barrow", "West of Whiterun; North of a tower."),
             ("forts", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
-            ("mines", "Eastmarch", "town-mine", "In Darkwater Crossing.")]:
+            ("mines", "Eastmarch", "town-mine", "In Darkwater Crossing."),
+            ("military-camps", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
+            ("ships", "Whiterun Hold", "rock-barrow", "West of Whiterun; North of a tower.")]:
         places = yaml.safe_load((out / f"{name}.yaml").read_text())
         assert places["markers"] == name.replace("-", "_") and places["group"] == "Places"
         assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in places["sections"]] == [
             (section, [(item, notes)])]
+    docks = yaml.safe_load((out / "docks-and-lighthouses.yaml").read_text())
+    assert docks["markers"] == "docks"
+    assert [(s["name"], [i["id"] for i in s["items"]]) for s in docks["sections"]] == [
+        ("Whiterun Hold", ["rock-camp"]), ("Eastmarch", ["town-mine"])]
     claws = yaml.safe_load((out / "dragon-claws.yaml").read_text())
     assert claws["markers"] == "dragon_claws"
     assert claws["sections"][0]["items"] == [
@@ -3331,7 +3345,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3365,6 +3379,9 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("nordic-ruins", "nordic_ruins", 46),
                                         ("forts", "forts", 32),
                                         ("mines", "mines", 26),
+                                        ("military-camps", "military_camps", 19),
+                                        ("ships", "ships", 15),
+                                        ("docks-and-lighthouses", "docks", 6),
                                         ("treasure-maps", "treasure_maps", 13)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
@@ -3399,7 +3416,8 @@ def test_skyrim_pack_has_the_collectibles():
     places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins",
                                                                      "crimson-nirnroot", "shadowmarks", "treasure-maps", "houses",
                                                                      "orc-strongholds", "giant-camps", "dragon-lairs",
-                                                                     "nordic-ruins", "forts", "mines")]
+                                                                     "nordic-ruins", "forts", "mines",
+                                                                     "military-camps", "ships", "docks-and-lighthouses")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and

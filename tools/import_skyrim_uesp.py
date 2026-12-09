@@ -76,7 +76,7 @@ QUESTLINES = [
 ]
 INDEXES += [page for _, _, page, _ in QUESTLINES]
 INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones", "Skyrim:Achievements",
-            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Crimson Nirnroot",
+            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Military Camps", "Skyrim:Ships", "Skyrim:Other Places", "Skyrim:Crimson Nirnroot",
             "Skyrim:Quest Items", "Skyrim:Shadowmarks (Thieves Guild)", "Skyrim:Black Book (book)",
             "Skyrim:Elder Scroll", "Skyrim:Lost to the Ages", "Skyrim:Houses", "Skyrim:Treasure Maps"]
 # Where a shout's page says a word is learned somewhere that isn't a word wall: the Greybeards
@@ -195,10 +195,17 @@ class Data:
     def ruin_titles(self, index: str = "Skyrim:Dwarven Ruins") -> list[tuple[str, str | None]]:
         """[(place page, the place it is part of or None)] in a list page's order (Skyrim:Dwarven
         Ruins, Orc Strongholds, Giant Camps); a place listed one level in (::) is part of the one
-        above it (Blackreach's halls)."""
+        above it (Blackreach's halls). Only the part of the page other pages include (<onlyinclude>)
+        is read, and of a page in PLACE_SECTIONS only those sections."""
+        text = self.text(index)
+        if m := re.search(r"<onlyinclude>(.*?)(?:</onlyinclude>|\Z)", text, flags=re.S):
+            text = m.group(1)  # Military Camps lists unused camps after it
+        if index in PLACE_SECTIONS:
+            text = "".join(body for heading, body in re.findall(r"^==([^=\n].*?)==\s*$(.*?)(?=^==[^=]|\Z)", text,
+                                                                  flags=re.M | re.S)
+                           if any(want in heading for want in PLACE_SECTIONS[index]))
         out, top = [], None
-        for depth, name in re.findall(r"^(?:</noinclude>)?(:+)\{\{Place Link\|([^}|]+)", self.text(index),
-                                 flags=re.M):
+        for depth, name in re.findall(r"^(?:</noinclude>)?(:+)\{\{Place Link\|([^}|]+)", text, flags=re.M):
             title = f"Skyrim:{name.strip()}"
             if len(depth) == 1:
                 top = title
@@ -534,7 +541,12 @@ PLACE_LISTS = {"Skyrim:Dwarven Ruins": ("dwarven-ruins", "Dwarven ruins", 60, "d
                "Skyrim:Dragon Lairs": ("dragon-lairs", "Dragon lairs", 63, "dragon_lairs"),
                "Skyrim:Nordic Ruins": ("nordic-ruins", "Nordic ruins", 59, "nordic_ruins"),
                "Skyrim:Military Forts": ("forts", "Forts", 64, "forts"),
-               "Skyrim:Mines": ("mines", "Mines", 65, "mines")}
+               "Skyrim:Mines": ("mines", "Mines", 65, "mines"),
+               "Skyrim:Military Camps": ("military-camps", "Military camps", 66, "military_camps"),
+               "Skyrim:Ships": ("ships", "Ships and shipwrecks", 67, "ships"),
+               "Skyrim:Other Places": ("docks-and-lighthouses", "Docks and lighthouses", 68, "docks")}
+# Lists of which only some sections are wanted (Other Places also has cellars and a library).
+PLACE_SECTIONS = {"Skyrim:Other Places": ["Docks", "Lighthouses"]}
 
 
 def dwarven_ruins(data: Data, index: str = "Skyrim:Dwarven Ruins") -> list[dict]:
@@ -554,7 +566,7 @@ def dwarven_ruins(data: Data, index: str = "Skyrim:Dwarven Ruins") -> list[dict]
         if region not in HOLDS:
             region = "Other realms"
         where = plain(re.sub(r"<br\s*/?>", "; ", template_field(summary, "location") or "")).replace(",;", ";")
-        if where and not re.search(r"\bof\b|;|\b(in|on|at|beneath|near)\b", where, flags=re.I):
+        if where and not re.search(r"\bof\b|;|\b(in|on|at|beneath|near|outside)\b", where, flags=re.I):
             where = "In " + where  # a mine's location is the settlement it's in: "Darkwater Crossing"
         if not where:
             where = plain(template_field(summary, "description") or "")
