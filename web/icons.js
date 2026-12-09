@@ -27,6 +27,7 @@ const ICONS = {
   horseshoe: '<path d="M6 20c-3-5-2-14 6-14s9 9 6 14"/><path d="M6 20h3M15 20h3M7 11h.01M8 8h.01M17 11h.01M16 8h.01"/>',
   house: '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
   map: '<path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M11 9l4 4M15 9l-4 4"/>',
+  monolith: '<path d="M9 21l1-16 3-2 2 3 1 15"/><path d="M11 9l2 2-2 2M4 21h16"/>',
   paper: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7 7h10M7 11h4M7 15h4M14 11h3v4h-3z"/>',
   paw: '<ellipse cx="12" cy="16" rx="4.5" ry="3.5"/><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/>',
   pelt: '<path d="M6 4c-2 4 0 6 2 7-2 3-2 6 0 9h8c2-3 2-6 0-9 2-1 4-3 2-7-3 2-5 2-6 2s-3 0-6-2z"/>',
@@ -39,6 +40,7 @@ const ICONS = {
   signpost: '<path d="M12 3v18M8 21h8"/><path d="M12 5h7l2 2.5-2 2.5h-7M12 12H5l-2 2.5L5 17h7"/>',
   star: '<path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/>',
   tent: '<path d="M3 20L12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/>',
+  tablet: '<path d="M4 21V9l8-5 8 5v12z"/><path d="M8 11h2M12 11h4M8 14h5M15 14h1M8 17h1M11 17h5"/><path d="M2 21h20"/>',
   train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="13.5" r=".8"/><circle cx="15" cy="13.5" r=".8"/>',
 };
 const ICON_DOT = '<circle cx="12" cy="12" r="3.5" fill="#fff"/>';
