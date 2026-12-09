@@ -2949,6 +2949,25 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     # Quest lines: an index page each (empty here unless the test needs it) and each quest's page.
     for _, _, page, _ in tool.QUESTLINES:
         _uesp_page(src, page, "")
+    # Word walls: the shouts' index, a shout naming its walls, and each wall's place.
+    _uesp_page(src, "Skyrim:Dragon Shouts", "{|\n{{Shout Entry|Storm Call}}\n{{Shout Entry|Call Dragon}}\n|}")
+    _uesp_page(src / "pages", "Skyrim:Storm Call",
+               "{{Shout Summary\n|word1=STRUN\n|location1=[[Skyrim:Forelhost|Forelhost]]\n|word2=Bah\n"
+               "|location2=[[Skyrim:High Gate Ruins|High Gate Ruins]] (quest locked)\n"
+               "|location3=Taught to you by [[Skyrim:Paarthurnax|Paarthurnax]]\n}}")
+    _uesp_page(src / "pages", "Skyrim:Call Dragon",
+               "{{Shout Summary\n|location1=[[Skyrim:High Hrothgar|High Hrothgar]] (all words learned together)\n}}")
+    _uesp_page(src / "pages", "Skyrim:Forelhost",
+               "{{Place Summary\n|region=[[Skyrim:The Rift|The Rift]]\n"
+               "|location=Southeast of [[Skyrim:Riften|Riften]]<br>West of a beacon\n}}")
+    _uesp_page(src / "pages", "Skyrim:High Gate Ruins", "{{Place Summary\n|region=The Pale\n}}")
+    bold = "'''"
+    stone_rows = "".join(f"|-\n| [[File:x.png]]\n| {bold}[[Skyrim:The {i} Stone|{{{{Anchor|The {i} Stone}}}}]]{bold}"
+                         f"<br>{{{{Small|ID}}}}\n| ''Effect''\n"
+                         f"| Near place {i}<br>Visible from afar. {{{{Map Link|The {i} Stone}}}}.\n" for i in range(13))
+    _uesp_page(src, "Skyrim:Standing Stones", "{|class=wikitable\n! Icon !! Name !! Effect !! Location\n" + stone_rows + "|}")
+    _uesp_page(src, "Skyrim:All-Maker Stones", "{|\n|-\n! Stone\n! Location\n|-\n![[Skyrim:Beast Stone|Beast Stone]]\n"
+               "|West of [[Skyrim:Thirsk Mead Hall|Thirsk Mead Hall]] {{Map Link|Beast Stone|map=DB}}\n|x\n|}")
     _uesp_page(src, "Skyrim:Daedric Quests", "{|\n! Quest\n|-\n| [[Skyrim: Gift|Gift]] || x\n|-\n"
                "| [[Skyrim:Two Ends|Two Ends]] (part of [[Skyrim:Main Quest|the main quest]]) || y\n|}")
     _uesp_page(src, "Skyrim:Main Quest", "==Quests==\n* {{Quest Link|Unbound}}\n* {{Quest Link|Two Ends}}\n"
@@ -2968,6 +2987,20 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 
     tool.main([str(src), str(tmp_path / "packs")])
     out = tmp_path / "packs" / "skyrim" / "main" / "checklists"
+    walls = yaml.safe_load((out / "word-walls.yaml").read_text())
+    assert walls["markers"] == "word_walls"
+    # Sections are holds in their order; a word the Greybeards, Paarthurnax or a quest scene teaches
+    # isn't a wall.
+    assert [(s["name"], [i["id"] for i in s["items"]]) for s in walls["sections"]] == [
+        ("The Pale", ["high-gate-ruins"]), ("The Rift", ["forelhost"])]
+    assert walls["sections"][1]["items"][0]["notes"] == "Storm Call, word 1 (STRUN). Southeast of Riften; West of a beacon."
+    assert walls["sections"][0]["items"][0]["notes"] == "Storm Call, word 2 (Bah). Opens with a quest."
+    standing = yaml.safe_load((out / "standing-stones.yaml").read_text())["sections"]
+    assert [len(s["items"]) for s in standing] == [13, 1]
+    assert standing[0]["items"][0] == {"id": "the-0-stone", "name": "The 0 Stone",
+                                       "notes": "Near place 0. Visible from afar.",
+                                       "links": ["https://en.uesp.net/wiki/Skyrim:The_0_Stone"]}
+    assert standing[1]["items"][0]["notes"] == "West of Thirsk Mead Hall"
     main = yaml.safe_load((out / "quests-main-quest.yaml").read_text())
     assert main["group"] == "Quests"
     unbound, two_ends = main["sections"][0]["items"]
@@ -3001,7 +3034,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3015,21 +3048,28 @@ def test_skyrim_pack_has_the_collectibles():
     # checklist entry.
     mode = game.modes["main"]
     on_solstheim = {m.id for m in mode.markers.values() if m.map == "solstheim"}
-    assert on_solstheim == {"ahzidal", "dukaan", "miraak", "zahkriisos"}
+    assert {"ahzidal", "dukaan", "miraak", "zahkriisos", "benkongerike", "wind-stone"} <= on_solstheim
+    # Every word wall but the two in other realms (Apocrypha, the Forgotten Vale), and every
+    # Standing Stone and All-Maker Stone.
     for checklist, category, pinned in [("dragon-priest-masks", "dragon_priest_masks", 14),
-                                        ("stones-of-barenziah", "stones_of_barenziah", 24)]:
+                                        ("stones-of-barenziah", "stones_of_barenziah", 24),
+                                        ("word-walls", "word_walls", 52),
+                                        ("standing-stones", "standing_stones", 19)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
         assert {m.id for m in pins} <= entries
     assert game.platforms["save"] == {"format": "skyrim"}
+    places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
     # those the game runs as one quest (every fort siege), are left to tick by hand.
     assert sum(1 for i in quests if not i.save) == 31
     for item in items.values():
-        if item in quests:
+        if item in places:
+            assert not item.save  # nothing in a save to read for these yet
+        elif item in quests:
             assert not item.save or re.fullmatch(
                 r"quest:[A-Z0-9_]+:\d+(\|[A-Z0-9_]+:\d+)*", item.save), item.key
         else:

@@ -24,6 +24,8 @@ What was taken:
 | Skill books | Skyrim:Skill Books lists the 90 books (`{{Book Normal|...}}`); each book page's `{{Game Book}}` gives `skill=` and `loc=` | One section per skill (18 × 5). Notes list every copy's place; `{{Map Link}}` coordinates are dropped. |
 | Dragon Priest masks | Skyrim:Armor Artifacts, "Dragon Priest Masks" | 10 base game (with Konahrik) and 4 Dragonborn. Notes are the first sentence of the mask's page, which says where it is. |
 | Stones of Barenziah | Skyrim:No Stone Unturned, the locations table | The 24 Unusual Gems: place, hold, how to reach it, the related quest and whether it counts as stolen. |
+| Word walls | Skyrim:Dragon Shouts lists the shouts (`{{Shout Entry}}`); each shout's `{{Shout Summary}}` gives `location1-3` and `word1-3`; each wall's place page, `{{Place Summary}}` `region=` and `location=` | 54 walls, one section per hold (Ironbind Barrow's page gives none: Winterhold). Words taught elsewhere (the Greybeards, Paarthurnax, Odahviing, Hermaeus Mora, Durnehviir, Dragonrend's Elder Scroll) are left out. Notes: the shout and word, the place's directions, and whether a quest opens it. |
+| Standing Stones | Skyrim:Standing Stones (the table) and Skyrim:All-Maker Stones | The 13 Standing Stones and the 6 All-Maker Stones (Dragonborn), with UESP's directions. |
 | Quests (11 checklists) | The quest line index pages (Skyrim:Main Quest, Companions, College of Winterhold, Thieves Guild, Dark Brotherhood, Imperial Legion, Stormcloaks, Daedric Quests, Side Quests, Dawnguard Quests, Dragonborn Quests); each quest page's `{{Quest Header}}` (`ID=`, `description=`) and `{{Journal Entries}}` | 258 quests, the index page's sections kept. Radiant and miscellaneous quests are left out; a quest listed under two lines stays in its own one (Delayed Burial under the Dark Brotherhood, the Dawnguard and Dragonborn side quests under their add-on). Notes are the one-line description. |
 
 Each page also carries the game's form IDs (book `id=`, mask `objectid=`, stone RefIDs), kept in
@@ -58,9 +60,16 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
 - So `tools/skyrim_pins.py` places the masks and stones by hand in the map's units: stones inside
   a city on its crest (fanned out a little), dungeons where UESP's Place Summary `location` puts
   them ("Northeast of Whiterun / Southwest of Irkngthand"), judged against the map's cities and
-  rivers. Good for "roughly here", like RDR2's treasure pins.
+  rivers. Good for "roughly here", like RDR2's treasure pins. Word walls and Standing Stones are
+  placed the same way (added 2026-12-09). Skill books' `{{Map Link|x=|y=}}` give game coordinates,
+  but too few named places have one to fit the map to them.
+- Bart's map marks places with small red crosses, and several sit where UESP puts a Standing
+  Stone (the Apprentice Stone in the marsh, the Lady Stone on its island, the Guardian Stones by
+  Riverwood, the Lord, Ritual, Atronach, Shadow and Tower Stones), so those pins sit on them.
 - The 4 Dragonborn masks are on Solstheim, off Bart's map. They are pinned on the Solstheim map
-  below, at the barrow, sanctum, temple and mine each mask's page names.
+  below, at the barrow, sanctum, temple and mine each mask's page names; Solstheim's word walls and
+  All-Maker Stones are placed from UESP's directions relative to the places that map draws. The
+  word walls in Apocrypha and the Forgotten Vale (other realms) have no pin.
 
 ## Solstheim map (drawn for Cairn)
 

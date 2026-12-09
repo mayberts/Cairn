@@ -1,7 +1,7 @@
 """Build the Skyrim Special Edition checklists from UESP (the Unofficial Elder Scrolls Pages).
 
 Usage:
-    uv run python tools/import_skyrim_uesp.py --fetch /tmp/uesp   # downloads about 390 pages, one a second
+    uv run python tools/import_skyrim_uesp.py --fetch /tmp/uesp   # downloads about 470 pages, one a second
     uv run python tools/import_skyrim_uesp.py /tmp/uesp packs
 
 Writes packs/skyrim/main/checklists/{skill-books,dragon-priest-masks,stones-of-barenziah}.yaml:
@@ -10,6 +10,11 @@ Writes packs/skyrim/main/checklists/{skill-books,dragon-priest-masks,stones-of-b
   - Dragon Priest masks: the masks on Skyrim:Armor Artifacts, with the first sentence of each
     mask's page, which says where it is;
   - Stones of Barenziah: the 24 Unusual Gems in the table on Skyrim:No Stone Unturned.
+
+and packs/skyrim/main/checklists/{word-walls,standing-stones}.yaml:
+  - word walls: every wall the shout pages (from Skyrim:Dragon Shouts) name, by hold, with the
+    shout and word it teaches and the place page's directions; words taught elsewhere left out;
+  - Standing Stones: the 13 on Skyrim:Standing Stones and the 6 All-Maker Stones of Solstheim;
 
 and packs/skyrim/main/checklists/quests-<line>.yaml, one per quest line in QUESTLINES (the main
 quest, the factions, both sides of the civil war, Daedric, side quests, Dawnguard, Dragonborn):
@@ -66,6 +71,11 @@ QUESTLINES = [
     ("dragonborn", "Dragonborn", "Skyrim:Dragonborn Quests", ["Main", "Side"]),
 ]
 INDEXES += [page for _, _, page, _ in QUESTLINES]
+INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones"]
+# Where a shout's page says a word is learned somewhere that isn't a word wall: the Greybeards
+# and Paarthurnax teach it, a dragon or a Daedric Prince does, or it comes with a quest scene.
+NOT_WALLS = {"Skyrim:High Hrothgar", "Skyrim:Sky Haven Temple", "Skyrim:Sovngarde (place)", "Skyrim:Soul Cairn",
+             "Skyrim:Durnehviir (dragon)", "Skyrim:Hermaeus Mora"}
 LICENCE = ("# Adapted from UESP (https://en.uesp.net/), licensed CC BY-SA 2.5\n"
            "# (https://creativecommons.org/licenses/by-sa/2.5/), and shared under the same licence.\n"
            "# Each entry links to the UESP article it came from. Re-running the importer overwrites this file.\n")
@@ -125,9 +135,16 @@ def fetch(out: Path) -> None:
     data = Data(out, pages=False)
     titles = [f"Skyrim:{b}" for b in data.book_titles()] + [t for t, _ in data.mask_titles()]
     titles += [t for line in QUESTLINES for _, quests in quest_sections(data, line) for t in quests]
+    titles += data.shout_titles()
     titles = [t for t in dict.fromkeys(titles) if not (out / "pages" / file_name(t)).exists()]
     for title in titles:
         fetch_page(title, out / "pages" / file_name(title))
+    # The word walls' places are named on the shout pages just fetched.
+    data = Data(out)
+    places = [t for t in word_wall_places(data) if not (out / "pages" / file_name(t)).exists()]
+    for title in places:
+        fetch_page(title, out / "pages" / file_name(title))
+    titles += places
     print(f"fetched {len(INDEXES)} index pages and {len(titles)} pages into {out}")
 
 
@@ -159,6 +176,10 @@ class Data:
 
     def book_titles(self) -> list[str]:
         return re.findall(r"\{\{Book Normal\|([^|}]+)", self.text("Skyrim:Skill Books"))
+
+    def shout_titles(self) -> list[str]:
+        return [f"Skyrim:{s.strip()}" for s in
+                re.findall(r"\{\{Shout Entry\|([^}|]+)", self.text("Skyrim:Dragon Shouts"))]
 
     def mask_titles(self) -> list[tuple[str, str | None]]:
         """[(page title, add-on or None)] for the masks under Dragon Priest Masks."""
@@ -396,6 +417,88 @@ def stones(data: Data) -> list[dict]:
     return items
 
 
+def word_wall_places(data: Data) -> dict[str, dict]:
+    """{place page: {"name", "words": [(shout, n, word)], "how": quest note}} for every word wall
+    the shout pages name, in the order of the shouts. n is 0 where one wall teaches all three."""
+    walls: dict[str, dict] = {}
+    for title in data.shout_titles():
+        text = data.page(title)
+        for n in (1, 2, 3):
+            loc = template_field(text, f"location{n}")
+            if not loc or "Alduin's Bane" in loc or loc.startswith("Taught"):
+                continue  # Dragonrend comes from an Elder Scroll; Bend Will's last words from a Prince
+            m = LINK.search(loc)
+            page = m and m.group(1).strip().replace("_", " ")
+            if not page or page.replace("Skyrim: ", "Skyrim:") in NOT_WALLS:
+                continue
+            wall = walls.setdefault(page, {"name": plain(m.group(0)), "words": [], "how": ""})
+            if re.search(r"all (three )?words", loc, flags=re.I):  # one wall teaches the whole shout
+                wall["words"].append((title.split(":", 1)[1], 0, ""))
+            else:
+                wall["words"].append((title.split(":", 1)[1], n, template_field(text, f"word{n}") or ""))
+            rest = plain(loc[m.end():])
+            if "quest locked" in rest:
+                wall["how"] = "Opens with a quest."
+            elif m2 := re.search(r"\(during (.+?)\)", rest):
+                wall["how"] = f"Reached during {m2.group(1)}."
+    return walls
+
+
+# Holds in the order the sections list them, then Solstheim; a wall in another realm (Apocrypha) goes last.
+# Places whose page gives no hold.
+REGIONS = {"Skyrim:Ironbind Barrow": "Winterhold"}
+HOLDS = ["Haafingar", "Hjaalmarch", "The Pale", "Winterhold", "The Reach", "Whiterun Hold", "Eastmarch",
+         "Falkreath Hold", "The Rift", "Solstheim"]
+
+
+def word_walls(data: Data) -> list[dict]:
+    by_region: dict[str, list[dict]] = {}
+    for page, wall in word_wall_places(data).items():
+        text = data.page(page)
+        summary = (templates(text, "Place Summary") or [""])[0] + "\n|"
+        region = re.sub(r"\s*\((region|hold)\)$", "", plain(template_field(summary, "region") or ""))
+        region = REGIONS.get(page, region)
+        if region not in HOLDS:
+            region = "Other realms"
+        shouts = {shout for shout, _, _ in wall["words"]}
+        if len(wall["words"]) == 1:
+            shout, n, w = wall["words"][0]
+            words = f"{shout}, all three words" if n == 0 else f"{shout}, word {n}" + (f" ({w})" if w else "")
+        else:
+            words = "; ".join(sorted(shouts))
+        where = plain(re.sub(r"<br\s*/?>", "; ", template_field(summary, "location") or ""))
+        notes = " ".join(x for x in (words + ".", where + ("." if where and not where.endswith(".") else ""),
+                                     wall["how"]) if x)
+        name = re.sub(r"\s*\(place\)$", "", wall["name"])
+        by_region.setdefault(region, []).append(
+            {"id": slug(name), "name": name, "notes": notes, "links": [link(page)]})
+    order = HOLDS + ["Other realms"]
+    return [{"id": slug(r), "name": r, "items": by_region[r]} for r in sorted(by_region, key=order.index)]
+
+
+def standing_stones(data: Data) -> list[dict]:
+    stones13 = []
+    for row in table_rows(data.text("Skyrim:Standing Stones")):
+        title = LINK.search(row[1]).group(1).strip()
+        stones13.append({"id": slug(title.split(":", 1)[1]), "name": title.split(":", 1)[1],
+                         "notes": re.sub(r"\.+$", ".", plain(re.sub(r"\s*<br\s*/?>\s*", ". ", row[-1]))),
+                         "links": [link(title)]})
+    if len(stones13) != 13:
+        raise SystemExit(f"expected 13 Standing Stones, found {len(stones13)}")
+    allmaker = []
+    table = re.search(r"\{\|.*?\n\|\}", data.text("Skyrim:All-Maker Stones"), flags=re.S).group(0)
+    for chunk in re.split(r"\n\|-[^\n]*", table)[1:]:
+        lines = chunk.strip().split("\n")
+        if not lines[0].startswith("![["):
+            continue
+        m = LINK.search(lines[0])
+        name = plain(m.group(0))
+        allmaker.append({"id": slug(name), "name": name, "notes": plain(lines[1][1:]),
+                         "links": [link(m.group(1))]})
+    return [{"id": "standing-stones", "name": "Standing Stones", "items": stones13},
+            {"id": "all-maker-stones", "name": "All-Maker Stones (Dragonborn)", "items": allmaker}]
+
+
 def write(path: Path, header: str, checklist: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     body = yaml.safe_dump(checklist, sort_keys=False, allow_unicode=True, width=1000)
@@ -434,6 +537,19 @@ def main(argv: list[str]) -> None:
           f"# Generated by tools/import_skyrim_uesp.py from UESP's {revs(data, ['Skyrim:No Stone Unturned'])}.\n",
           {"name": "Stones of Barenziah", "group": "Collectibles", "order": 30, "markers": "stones_of_barenziah",
            "sections": [{"id": "stones", "name": "Unusual Gems", "items": stone_items}]})
+    wall_sections = word_walls(data)
+    write(out / "word-walls.yaml",
+          f"# Generated by tools/import_skyrim_uesp.py from UESP's {revs(data, ['Skyrim:Dragon Shouts'])}, "
+          f"each shout's page and each word wall's place.\n",
+          {"name": "Word walls", "group": "Places", "order": 40, "markers": "word_walls", "sections": wall_sections})
+    stone_sections = standing_stones(data)
+    write(out / "standing-stones.yaml",
+          f"# Generated by tools/import_skyrim_uesp.py from UESP's "
+          f"{revs(data, ['Skyrim:Standing Stones', 'Skyrim:All-Maker Stones'])}.\n",
+          {"name": "Standing Stones", "group": "Places", "order": 50, "markers": "standing_stones",
+           "sections": stone_sections})
+    print(f"wrote {sum(len(s['items']) for s in wall_sections)} word walls, "
+          f"{sum(len(s['items']) for s in stone_sections)} standing stones")
     others = {t for line in QUESTLINES if line[0] != "side-quests"
               for _, titles in quest_sections(data, line) for t in titles}
     built = [(line, quests(data, line, others if line[0] == "side-quests" else set())[0])

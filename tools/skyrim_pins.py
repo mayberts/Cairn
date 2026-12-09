@@ -1,4 +1,5 @@
-"""Write approximate map pins for the Skyrim Dragon Priest masks and Stones of Barenziah.
+"""Write approximate map pins for the Skyrim checklists that are places: Dragon Priest masks,
+Stones of Barenziah, word walls and Standing Stones.
 
 Usage:
     uv run python tools/skyrim_pins.py packs
@@ -14,8 +15,13 @@ good for "roughly here", not to the step.
 The Dragonborn masks are on Solstheim, which Bart's map doesn't show. They go on the pack's own
 Solstheim sketch (tools/skyrim_map/solstheim.py), at the places that tool draws.
 
-Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah}.yaml. Each pin's id is
-its checklist entry's, so ticking one ticks the other.
+The map's red crosses mark several Standing Stones (the Apprentice Stone in the marsh, the Lady
+Stone on its island, the Guardian Stones by Riverwood, the Lord, Ritual, Atronach, Shadow and
+Tower Stones), so those sit on their crosses. Two word walls are in other realms (Apocrypha, and the
+Forgotten Vale, reached through a cave) and get no pin.
+
+Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
+standing_stones}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the other.
 """
 
 from __future__ import annotations
@@ -61,6 +67,53 @@ PLACE = {
     "Dainty Sload": (2450, 650),         # Haafingar: off Solitude's docks
     "Pinewatch": (3450, 4150),           # Falkreath Hold: northeast of Falkreath
     "Dark Brotherhood Sanctuary": (2650, 4280),  # Falkreath Hold: west of Falkreath
+    # Word walls (and the places above that have one too)
+    "Statue to Meridia": (1850, 880),    # Haafingar: west of Solitude, the wall just uphill
+    "Ustengrav": (3300, 1150),           # Hjaalmarch: northeast of Morthal, south of High Gate Ruins
+    "Eldersblood Peak": (2800, 2050),    # Hjaalmarch: south of Morthal, north-northeast of Rannveig's Fast
+    "Shalidor's Maze": (3330, 2040),     # Hjaalmarch: east of Labyrinthian
+    "Folgunthur": (2700, 1100),          # Hjaalmarch: the marsh, southeast of Solitude
+    "Skyborn Altar": (3550, 1750),       # Hjaalmarch: east-southeast of Morthal, south of Stonehills
+    "Labyrinthian wall": (3150, 1990),   # beside the masks' pins there
+    "Dead Men's Respite": (2600, 1800),  # Hjaalmarch: southwest of Morthal
+    "Volunruud": (3750, 2050),           # The Pale: southeast of Morthal
+    "Silverdrift Lair": (4350, 1500),    # The Pale: south-southeast of Dawnstar
+    "Dimhollow Crypt": (3800, 1550),     # The Pale: east of Stonehills
+    "Frostmere Crypt": (3950, 1350),     # The Pale: south-southwest of Dawnstar
+    "Forsaken Cave": (5150, 1750),       # The Pale: west of Windhelm, by Lake Yorgrim
+    "Korvanjund": (4500, 2050),          # The Pale: northeast of Whiterun, south of Silverdrift Lair
+    "Ysgramor's Tomb": (5380, 760),      # Winterhold: northwest of Winterhold, on the coast
+    "Snow Veil Sanctum": (6050, 1500),   # Winterhold: north-northeast of Windhelm
+    "Mount Anthor": (5250, 1350),        # Winterhold: south-southwest of Winterhold
+    "Saarthal": (5450, 1000),            # Winterhold: southwest of the College
+    "Ironbind Barrow": (4750, 1150),     # Winterhold: southwest of Winterhold, north of Nightgate Inn
+    "Lost Valley Redoubt": (1250, 2250), # The Reach: south of Karthwasten
+    "Dragontooth Crater": (1100, 1700),  # The Reach: north-northwest of Karthwasten
+    "Dustman's Cairn": (3350, 2400),     # northwest of Whiterun
+    "Hag's End": (1350, 1500),           # The Reach: west of Dragon Bridge
+    "Throat of the World": (4590, 3110), # the summit, above High Hrothgar
+    "Bonestrewn Crest": (5950, 2650),    # Eastmarch: south of Windhelm
+    "Ancient's Ascent": (3650, 4300),    # Falkreath Hold: southwest of Helgen
+    "Shriekwind Bastion": (3150, 3950),  # Falkreath Hold: north of Falkreath
+    "Bleak Falls Sanctum": (3700, 3350), # Falkreath Hold: the mountain west of Riverwood
+    "Angarvunde": (5900, 4100),          # The Rift: west of Riften
+    "Northwind Summit": (6250, 3600),    # The Rift: northwest of Shor's Stone
+    "Lost Tongue Overlook": (6550, 4900),  # The Rift: south of Riften
+    "Arcwind Point": (4900, 4150),       # The Rift: south of Ivarstead
+    "Shroud Hearth Barrow": (5050, 3780),  # The Rift: east of Ivarstead
+    "Autumnwatch Tower": (4750, 4250),   # The Rift: south of Ivarstead
+    # Standing Stones (the crosses on the map where there is one)
+    "Apprentice Stone": (2570, 1310),    # cross: the marsh island north of Fort Snowhawk
+    "Atronach Stone": (5966, 3272),      # cross: the south of Eastmarch's hot springs
+    "Lady Stone": (2994, 3752),          # cross: the island in Lake Ilinalta
+    "Lord Stone": (3700, 1180),          # cross: east of Morthal, up the mountain past the Shrine of Mehrunes Dagon
+    "Lover Stone": (850, 2150),          # northeast of Markarth, north of Kolskeggr Mine
+    "Guardian Stones": (3956, 3666),     # cross: southwest of Riverwood, by the road
+    "Ritual Stone": (4566, 2792),        # cross: east of Whiterun, above Graywinter Watch
+    "Serpent Stone": (5850, 560),        # an island in the Sea of Ghosts east of the College
+    "Shadow Stone": (6686, 4712),        # cross: south of Riften, near Nightingale Hall
+    "Steed Stone": (1950, 600),          # northwest of Solitude, near Ironback Hideout
+    "Tower Stone": (4946, 804),          # cross: between Dawnstar and Winterhold, on a cliff
 }
 
 # Checklist entry -> where it is: a PLACE, or (city, nth pin in that city).
@@ -88,12 +141,65 @@ STONES = {
     "hobs-fall-cave": "Hob's Fall Cave", "reeking-cave": "Reeking Cave", "pinewatch-bandits-sanctuary": "Pinewatch",
     "dark-brotherhood-sanctuary": "Dark Brotherhood Sanctuary",
 }
+WALLS = {
+    "statue-to-meridia": "Statue to Meridia", "volskygge": ("Volskygge", 1),
+    "ustengrav": "Ustengrav", "eldersblood-peak": "Eldersblood Peak", "shalidors-maze": "Shalidor's Maze",
+    "folgunthur": "Folgunthur", "skyborn-altar": "Skyborn Altar", "labyrinthian": "Labyrinthian wall",
+    "dead-mens-respite": "Dead Men's Respite",
+    "volunruud": "Volunruud", "silverdrift-lair": "Silverdrift Lair", "dimhollow-crypt": "Dimhollow Crypt",
+    "frostmere-crypt": "Frostmere Crypt", "forsaken-cave": "Forsaken Cave", "korvanjund": "Korvanjund",
+    "high-gate-ruins": ("High Gate Ruins", 1), "shearpoint": ("Shearpoint", 1),
+    "ysgramors-tomb": "Ysgramor's Tomb", "snow-veil-sanctum": "Snow Veil Sanctum", "mount-anthor": "Mount Anthor",
+    "saarthal": "Saarthal", "ironbind-barrow": "Ironbind Barrow",
+    "valthume": ("Valthume", 1), "lost-valley-redoubt": "Lost Valley Redoubt", "dead-crone-rock": ("Dead Crone Rock", 1),
+    "dragontooth-crater": "Dragontooth Crater", "dustmans-cairn": "Dustman's Cairn", "ragnvald": ("Ragnvald", 1),
+    "hags-end": "Hag's End",
+    "throat-of-the-world": "Throat of the World", "rannveigs-fast": ("Rannveig's Fast", 1),
+    "bonestrewn-crest": "Bonestrewn Crest", "skuldafn-temple": ("Skuldafn", 1),
+    "ancients-ascent": "Ancient's Ascent", "shriekwind-bastion": "Shriekwind Bastion",
+    "sunderstone-gorge": ("Sunderstone Gorge", 1), "dark-brotherhood-sanctuary": ("Dark Brotherhood Sanctuary", 1),
+    "bleak-falls-sanctum": "Bleak Falls Sanctum",
+    "angarvunde": "Angarvunde", "northwind-summit": "Northwind Summit", "lost-tongue-overlook": "Lost Tongue Overlook",
+    "arcwind-point": "Arcwind Point", "shroud-hearth-barrow": "Shroud Hearth Barrow",
+    "autumnwatch-tower": "Autumnwatch Tower", "forelhost": ("Forelhost", 1),
+}
+# Solstheim's word walls: checklist entry -> (a place solstheim.py draws, offset in its units),
+# offset where a mask's pin is already on the place.
+SOLSTHEIM_WALLS = {
+    "vahloks-tomb": ("Thirsk Mead Hall", (120, 330)),     # south-southeast of Thirsk Mead Hall
+    "saerings-watch": ("White Ridge Barrow", (290, -180)),  # northeast of White Ridge Barrow
+    "benkongerike": ("White Ridge Barrow", (560, -20)),   # southeast of Saering's Watch
+    "kolbjorn-barrow": ("Kolbjorn Barrow", (90, 60)),
+    "white-ridge-sanctum": ("White Ridge Barrow", (90, 60)),
+    "raven-rock-mine": ("Raven Rock", (90, 60)),
+    "temple-of-miraak": ("Temple of Miraak", (90, 60)),
+}
+STANDING_STONES = {
+    "the-apprentice-stone": "Apprentice Stone", "the-atronach-stone": "Atronach Stone",
+    "the-lady-stone": "Lady Stone", "the-lord-stone": "Lord Stone", "the-lover-stone": "Lover Stone",
+    "the-mage-stone": ("Guardian Stones", 0), "the-thief-stone": ("Guardian Stones", 1),
+    "the-warrior-stone": ("Guardian Stones", 2), "the-ritual-stone": "Ritual Stone",
+    "the-serpent-stone": "Serpent Stone", "the-shadow-stone": "Shadow Stone", "the-steed-stone": "Steed Stone",
+    "the-tower-stone": "Tower Stone",
+}
+# The All-Maker Stones of Solstheim, placed as WALLS above: from UESP's directions.
+ALL_MAKER_STONES = {
+    "beast-stone": ("Thirsk Mead Hall", (-230, -80)),     # west of Thirsk Mead Hall
+    "earth-stone": ("Raven Rock", (-40, 110)),            # southwest of Raven Rock
+    "sun-stone": ("Tel Mithryn", (-90, -300)),            # north-northwest of Tel Mithryn
+    "tree-stone": ("Temple of Miraak", (-90, 60)),        # inside the Temple of Miraak
+    "water-stone": ("Raven Rock", (30, -180)),            # north of Raven Rock
+    "wind-stone": ("Skaal Village", (-270, -60)),         # west-northwest of Skaal Village
+}
 # Pins sharing a place fan out around it, so each can be clicked.
 SPREAD = [(0, 0), (90, 60), (-90, 60), (0, 110)]
 
 
 def where(spec, places: dict | None = None) -> tuple[float, float]:
     if places is not None:
+        if isinstance(spec, tuple):  # (place, (dx, dy))
+            (x, y), (dx, dy) = places[spec[0]], spec[1]
+            return x + dx, y + dy
         return places[spec]
     if isinstance(spec, tuple):
         name, n = spec
@@ -134,11 +240,14 @@ def main(argv: list[str]) -> None:
     if len(argv) != 1:
         raise SystemExit(__doc__)
     mode = Path(argv[0]) / "skyrim" / "main"
-    for cat, checklist, placed in [("dragon_priest_masks", "dragon-priest-masks", MASKS),
-                                   ("stones_of_barenziah", "stones-of-barenziah", STONES)]:
+    for cat, checklist, placed, on_solstheim in [
+            ("dragon_priest_masks", "dragon-priest-masks", MASKS, SOLSTHEIM_MASKS),
+            ("stones_of_barenziah", "stones-of-barenziah", STONES, {}),
+            ("word_walls", "word-walls", WALLS, SOLSTHEIM_WALLS),
+            ("standing_stones", "standing-stones", STANDING_STONES, ALL_MAKER_STONES)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
-        if cat == "dragon_priest_masks":
-            out += pins(mode / "checklists" / f"{checklist}.yaml", SOLSTHEIM_MASKS, "solstheim", solstheim.PLACES)
+        if on_solstheim:
+            out += pins(mode / "checklists" / f"{checklist}.yaml", on_solstheim, "solstheim", solstheim.PLACES)
         path = mode / "markers" / f"{cat}.yaml"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
