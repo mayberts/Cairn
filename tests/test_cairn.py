@@ -3071,6 +3071,16 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                " |id=0002d513|weight=20\n}}\n|}\n\n==Elder Scroll (Sun)==\nThis scroll is added by the Dawnguard add-on. "
                "It is carried by [[Skyrim:Serana|Serana]] (see [[#Notes|notes]]).\n\n{|\n{{Item Data\n |name=Elder Scroll (Sun)\n"
                " |displayname=Elder Scroll (Sun) {{DG}}\n |id=xx011A13|weight=20\n}}\n|}\n\n==Notes==\n* x\n")
+    # Lost to the Ages: a shard's note is its section's first sentence when that says where, and the
+    # first sentence naming the shard that doesn't lean on "it"; the forge lists what can be forged.
+    _uesp_page(src, "Skyrim:Lost to the Ages",
+               "{{Quest Header\n|Reward=[[Skyrim:Zephyr|Zephyr]] (optional), <br>[[Skyrim:Aetherial Crown|Aetherial Crown]], "
+               "or<br> [[Skyrim:Aetherial Staff|Aetherial Staff]]\n|ID=DLC1LD\n}}\n==Detailed Walkthrough==\n"
+               "===The Tonal Lock===\nSolve it. Behind the lock is the [[Skyrim:Aetherium Shard|Aetherium Shard]].\n"
+               "====The Aetherium Site====\n'''''A note.'''''\n\nThis is located north of a bridge. The Aetherium Shard "
+               "is on a podium.\n====The Aetherium Mine====\nThe shard here is in [[Skyrim:Raldbthar|Raldbthar]].\n"
+               "====The Aetherium Storage====\n[[File:x.jpg]]\nA building sits south of Mzulft. Pick it and take the "
+               "Aetherium Shard.\n===The Aetherium Forge===\nForge.\n")
     # Treasure maps: the table (a title on its own line, a chest with two Map Links, an add-on map
     # whose page gives no place), each map's page with where it is and UESP's directions.
     _uesp_page(src, "Skyrim:Treasure Maps",
@@ -3170,6 +3180,19 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         ("Skyrim", [("treasure-map-i", "Map: Unmarked camp south of the Guardian Stones. Chest: Dragon Bridge. "
                                        "Face the bridge. Dig by the stump.")]),
         ("Dragonborn", [("deathbrand-treasure-map", "Map: Haknir's Shoal. Chest: Solstheim.")])]
+    shards = yaml.safe_load((out / "aetherium.yaml").read_text())
+    assert shards["markers"] == "aetherium"
+    assert [(i["id"], i["notes"], i.get("save")) for i in shards["sections"][0]["items"]] == [
+        ("arkngthamz-shard", "Behind the lock is the Aetherium Shard. Part of Lost to the Ages.", "quest:DLC1LD:126"),
+        ("deep-folk-crossing-shard", "This is located north of a bridge. The Aetherium Shard is on a podium. "
+                                     "Part of Lost to the Ages.", None),
+        ("raldbthar-shard", "The shard here is in Raldbthar. Part of Lost to the Ages.", None),
+        ("dwarven-storeroom-shard", "A building sits south of Mzulft. Part of Lost to the Ages.", None),
+        ("aetherium-forge", "In the Ruins of Bthalft, opened by the four shards. Forge one of: Aetherial Crown, "
+                            "Aetherial Staff.", "quest:DLC1LD:225")]
+    assert shards["sections"][0]["items"][-1]["implies"] == [
+        "check:aetherium/arkngthamz-shard", "check:aetherium/deep-folk-crossing-shard",
+        "check:aetherium/raldbthar-shard", "check:aetherium/dwarven-storeroom-shard"]
     scrolls = yaml.safe_load((out / "elder-scrolls.yaml").read_text())
     assert scrolls["markers"] == "elder_scrolls"
     assert [(s["name"], [(i["id"], i["notes"], i["save"]) for i in s["items"]]) for s in scrolls["sections"]] == [
@@ -3262,7 +3285,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3288,6 +3311,7 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("daedric-artifacts", "daedric_artifacts", 18),
                                         ("black-books", "black_books", 7),
                                         ("elder-scrolls", "elder_scrolls", 3),
+                                        ("aetherium", "aetherium", 5),
                                         ("treasure-maps", "treasure_maps", 13)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
@@ -3331,7 +3355,7 @@ def test_skyrim_pack_has_the_collectibles():
             continue
         if item in places:
             assert not item.save  # nothing in a save to read for these yet
-        elif item in quests:
+        elif item in quests or item.checklist == "aetherium":  # Lost to the Ages's stages
             assert not item.save or re.fullmatch(
                 r"quest:[A-Z0-9_]+:\d+(\|[A-Z0-9_]+:\d+)*", item.save), item.key
         else:
