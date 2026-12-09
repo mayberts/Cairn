@@ -3159,6 +3159,10 @@ def test_skyrim_pack_has_the_collectibles():
     # Skill books: a pin per copy that can be placed, each naming its book; any copy ticks the book.
     books = [m for m in mode.markers.values() if m.category == "skill_books"]
     assert len(books) == 267 and mode.checklists["skill-books"].markers == "skill_books"
+    # Nirnroot regrows: UESP's 19 named clusters are a map layer, not counted.
+    nirnroot = [m for m in mode.markers.values() if m.category == "nirnroot"]
+    assert len(nirnroot) == 19 and not mode.categories["nirnroot"].tracked
+    assert not any(l.markers == "nirnroot" for l in mode.checklists.values())
     assert len({m.item for m in books}) == 89 and all(m.id.startswith(m.item + "-") for m in books)
     assert game.platforms["save"] == {"format": "skyrim"}
     # Steam achievements: Special Edition's API names, in the game's order; quest ones imply the quest.

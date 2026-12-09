@@ -98,6 +98,13 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
   comes from a skill book copy's game coordinates through `game_to_map`. Tower of Mzark is pinned
   at its lift up from Blackreach, and Nchuand-Zel on Markarth, under which it lies. Blackreach
   itself, a cavern under three ruins, has no pin. Solstheim's three ruins are on the Solstheim map.
+- Nirnroot (added 2026-12-09). UESP's Skyrim:Nirnroot names the 19 places with 3 or more plants
+  (78 of the 166 plants, in 19 of 85 places); its map of every plant
+  (`SR-Skyrim-Map-Nirnroot.png`) is built from the game's map, so not usable. The clusters are
+  pinned as a map layer that isn't counted (Nirnroot regrows), from skill book copies' game
+  coordinates where one is near, else from UESP's directions. In far-west Haafingar the fit put
+  pins off the coast, so Mor Khazgur became an anchor, and the Northwatch Keep, Rimerock and Mor
+  Khazgur clusters are placed by hand.
 - The 4 Dragonborn masks are on Solstheim, off Bart's map. They are pinned on the Solstheim map
   below, at the barrow, sanctum, temple and mine each mask's page names; Solstheim's word walls and
   All-Maker Stones are placed from UESP's directions relative to the places that map draws. The

@@ -31,8 +31,8 @@
 - id: de-rerum-dirennis-1
   name: De Rerum Dirennis
   pos:
-  - -3681.2
-  - 2726.3
+  - -3679.2
+  - 2744.9
   notes: 240 ft N of Evergreen Grove (Falkreath Hold)
   links:
   - https://en.uesp.net/wiki/Skyrim:De_Rerum_Dirennis
@@ -58,8 +58,8 @@
 - id: de-rerum-dirennis-4
   name: De Rerum Dirennis
   pos:
-  - -994.4
-  - 1628.2
+  - -987.9
+  - 1703.0
   notes: On the body of a dead alchemist at Clearpine Pond (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:De_Rerum_Dirennis
@@ -76,8 +76,8 @@
 - id: herbalists-guide-to-skyrim-2
   name: Herbalist's Guide to Skyrim
   pos:
-  - -1287.4
-  - 5972.1
+  - -1288.0
+  - 5963.3
   notes: Journeyman's Nook (Winterhold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Herbalist's_Guide_to_Skyrim
@@ -94,8 +94,8 @@
 - id: mannimarco-king-of-worms-1
   name: Mannimarco, King of Worms
   pos:
-  - -3766.1
-  - 2728.3
+  - -3764.1
+  - 2746.7
   notes: Evergreen Grove (Falkreath Hold), on an altar
   links:
   - https://en.uesp.net/wiki/Skyrim:Mannimarco,_King_of_Worms
@@ -103,8 +103,8 @@
 - id: mannimarco-king-of-worms-2
   name: Mannimarco, King of Worms
   pos:
-  - -1279.0
-  - 1947.4
+  - -1274.1
+  - 1995.0
   notes: 470 ft S of Haafingar Stormcloak Camp
   links:
   - https://en.uesp.net/wiki/Skyrim:Mannimarco,_King_of_Worms
@@ -112,8 +112,8 @@
 - id: mannimarco-king-of-worms-3
   name: Mannimarco, King of Worms
   pos:
-  - -1002.7
-  - 5827.8
+  - -1003.1
+  - 5822.0
   notes: 750 ft ESE of Winterhold, next to the corpse of Rundi
   links:
   - https://en.uesp.net/wiki/Skyrim:Mannimarco,_King_of_Worms
@@ -121,8 +121,8 @@
 - id: mannimarco-king-of-worms-4
   name: Mannimarco, King of Worms
   pos:
-  - -941.8
-  - 5788.3
+  - -942.1
+  - 5783.5
   notes: ESE of Winterhold, in an Apothecary's Satchel next to two skeletons (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Mannimarco,_King_of_Worms
@@ -130,8 +130,8 @@
 - id: song-of-the-alchemists-1
   name: Song of the Alchemists
   pos:
-  - -3567.5
-  - 3877.5
+  - -3567.3
+  - 3878.9
   notes: Anise's Cabin (Falkreath Hold), on a table at the foot of the bed
   links:
   - https://en.uesp.net/wiki/Skyrim:Song_of_the_Alchemists
@@ -148,8 +148,8 @@
 - id: breathing-water-2
   name: Breathing Water
   pos:
-  - -2964.6
-  - 6242.2
+  - -2965.6
+  - 6227.8
   notes: 600 ft SSE of Steamcrag Camp (Eastmarch), at the unmarked Shrine of Akatosh
   links:
   - https://en.uesp.net/wiki/Skyrim:Breathing_Water
@@ -158,7 +158,7 @@
   name: Breathing Water
   pos:
   - -574.2
-  - 5433.3
+  - 5432.7
   notes: 460 ft NNE of Ysgramor's Tomb (Winterhold), on a barrel near Ilas-Tei's corpse
   links:
   - https://en.uesp.net/wiki/Skyrim:Breathing_Water
@@ -166,8 +166,8 @@
 - id: daughter-of-the-niben-1
   name: Daughter of the Niben
   pos:
-  - -3932.9
-  - 4767.5
+  - -3932.8
+  - 4769.5
   notes: 390 ft E of Haemar's Shame (Falkreath Hold) by a Quicksilver vein
   links:
   - https://en.uesp.net/wiki/Skyrim:Daughter_of_the_Niben
@@ -175,8 +175,8 @@
 - id: daughter-of-the-niben-2
   name: Daughter of the Niben
   pos:
-  - -815.8
-  - 3732.2
+  - -815.2
+  - 3742.5
   notes: 530 ft NE of Pale Imperial Camp, under an overturned skiff
   links:
   - https://en.uesp.net/wiki/Skyrim:Daughter_of_the_Niben
@@ -202,8 +202,8 @@
 - id: reality-other-falsehoods-2
   name: Reality & Other Falsehoods
   pos:
-  - -2106.7
-  - 1328.0
+  - -2111.1
+  - 1392.1
   notes: 320 ft WSW of Sundered Towers
   links:
   - https://en.uesp.net/wiki/Skyrim:Reality_%26_Other_Falsehoods
@@ -211,8 +211,8 @@
 - id: sithis-1
   name: Sithis
   pos:
-  - -2878.2
-  - 1649.5
+  - -2880.7
+  - 1658.1
   notes: Cradle Stone Tower
   links:
   - https://en.uesp.net/wiki/Skyrim:Sithis
@@ -229,8 +229,8 @@
 - id: sithis-3
   name: Sithis
   pos:
-  - -468.7
-  - 3496.0
+  - -467.6
+  - 3512.9
   notes: NNW of the Wreck Of The Brinehammer, in a locked chest underwater (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Sithis
@@ -238,8 +238,8 @@
 - id: the-lunar-lorkhan-1
   name: The Lunar Lorkhan
   pos:
-  - -4088.1
-  - 6273.7
+  - -4088.9
+  - 6261.2
   notes: Faldar's Tooth (The Rift), on a shelf at the top of one of the outer towers
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Lunar_Lorkhan
@@ -247,8 +247,8 @@
 - id: the-lunar-lorkhan-2
   name: The Lunar Lorkhan
   pos:
-  - -4244.8
-  - 3538.1
+  - -4244.4
+  - 3538.7
   notes: 440 ft SSE of Pinewatch (Falkreath Hold), inside a tent
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Lunar_Lorkhan
@@ -265,8 +265,8 @@
 - id: father-of-the-niben-1
   name: Father Of The Niben
   pos:
-  - -3235.7
-  - 6917.6
+  - -3237.1
+  - 6895.4
   notes: 460 ft SW of Kagrenzel (Eastmarch)
   links:
   - https://en.uesp.net/wiki/Skyrim:Father_Of_The_Niben
@@ -274,8 +274,8 @@
 - id: father-of-the-niben-2
   name: Father Of The Niben
   pos:
-  - -3861.5
-  - 2365.5
+  - -3859.9
+  - 2389.0
   notes: 190 ft NNE of Twilight Sepulcher (Falkreath Hold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Father_Of_The_Niben
@@ -283,8 +283,8 @@
 - id: father-of-the-niben-3
   name: Father Of The Niben
   pos:
-  - -627.6
-  - 3545.5
+  - -626.7
+  - 3560.0
   notes: Wreck Of The Brinehammer (The Pale), lower cargo hold
   links:
   - https://en.uesp.net/wiki/Skyrim:Father_Of_The_Niben
@@ -292,8 +292,8 @@
 - id: father-of-the-niben-4
   name: Father Of The Niben
   pos:
-  - -3905.9
-  - 6366.5
+  - -3906.8
+  - 6352.9
   notes: Autumnshade Clearing, on the corpse of a hunter (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Father_Of_The_Niben
@@ -310,8 +310,8 @@
 - id: the-black-arrow-v2-2
   name: The Black Arrow, v2
   pos:
-  - -1838.6
-  - 2158.6
+  - -1835.6
+  - 2194.2
   notes: Robber's Gorge (Hjaalmarch), on the table in the cabin at the top of the hill
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Black_Arrow,_v2
@@ -320,7 +320,7 @@
   name: The Black Arrow, v2
   pos:
   - -2600.2
-  - 4916.4
+  - 4914.5
   notes: Valtheim Towers (Whiterun Hold), top of the north tower
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Black_Arrow,_v2
@@ -328,8 +328,8 @@
 - id: the-gold-ribbon-of-merit-1
   name: The Gold Ribbon of Merit
   pos:
-  - -4445.4
-  - 3192.8
+  - -4443.9
+  - 3203.9
   notes: Angi's Camp (Falkreath Hold), inside the shack, on the end table by the bed
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Gold_Ribbon_of_Merit
@@ -337,8 +337,8 @@
 - id: the-gold-ribbon-of-merit-2
   name: The Gold Ribbon of Merit
   pos:
-  - -3985.7
-  - 6450.5
+  - -3986.5
+  - 6436.9
   notes: 300 ft SE of Autumnshade Clearing, in an unmarked hunter encampment, under a tent
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Gold_Ribbon_of_Merit
@@ -355,8 +355,8 @@
 - id: the-gold-ribbon-of-merit-4
   name: The Gold Ribbon of Merit
   pos:
-  - -1909.1
-  - 2745.3
+  - -1907.1
+  - 2760.6
   notes: 290 ft N of North Cold Rock Pass, in an unmarked hunter encampment, under the tent
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Gold_Ribbon_of_Merit
@@ -364,8 +364,8 @@
 - id: the-marksmanship-lesson-1
   name: The Marksmanship Lesson
   pos:
-  - -1637.8
-  - 1633.1
+  - -1634.6
+  - 1701.8
   notes: Cliffside Retreat (The Reach), on a table
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Marksmanship_Lesson
@@ -391,8 +391,8 @@
 - id: vernaccus-and-bourlor-1
   name: Vernaccus and Bourlor
   pos:
-  - -3697.7
-  - 2351.2
+  - -3696.3
+  - 2374.3
   notes: Knifepoint Ridge, near the forge
   links:
   - https://en.uesp.net/wiki/Skyrim:Vernaccus_and_Bourlor
@@ -409,8 +409,8 @@
 - id: a-dance-in-fire-v2-1
   name: A Dance in Fire, v2
   pos:
-  - -2324.2
-  - 1224.2
+  - -2330.7
+  - 1277.3
   notes: Karthspire Camp, over a crate inside one of the lower tents
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v2
@@ -418,8 +418,8 @@
 - id: a-dance-in-fire-v2-2
   name: A Dance in Fire, v2
   pos:
-  - -4652.3
-  - 7150.7
+  - -4653.3
+  - 7134.3
   notes: 380 ft SE of Stendarr's Beacon (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v2
@@ -427,8 +427,8 @@
 - id: a-dance-in-fire-v2-3
   name: A Dance in Fire, v2
   pos:
-  - -1936.0
-  - 6468.1
+  - -1937.1
+  - 6454.7
   notes: Traitor's Post, on a cupboard
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v2
@@ -436,8 +436,8 @@
 - id: battle-of-red-mountain-1
   name: Battle of Red Mountain
   pos:
-  - -3834.4
-  - 6129.4
+  - -3835.2
+  - 6118.4
   notes: In an unmarked, destroyed shack WSW of Shor's Stone and SE of Rift Watchtower, on a table in the back near the fireplace (this unmarked location is known as Redwater Den in the Dawnguard add-on)
   links:
   - https://en.uesp.net/wiki/Skyrim:Battle_of_Red_Mountain
@@ -445,8 +445,8 @@
 - id: death-blow-of-abernanit-1
   name: Death Blow of Abernanit
   pos:
-  - -848.9
-  - 4014.4
+  - -848.7
+  - 4018.2
   notes: 430 ft W of Dawnstar
   links:
   - https://en.uesp.net/wiki/Skyrim:Death_Blow_of_Abernanit
@@ -463,8 +463,8 @@
 - id: death-blow-of-abernanit-3
   name: Death Blow of Abernanit
   pos:
-  - -2529.5
-  - 927.4
+  - -2535.6
+  - 979.3
   notes: 180 ft WSW of Reachwater Rock, (The Reach), in an unmarked Forsworn camp
   links:
   - https://en.uesp.net/wiki/Skyrim:Death_Blow_of_Abernanit
@@ -490,8 +490,8 @@
 - id: warrior-1
   name: Warrior
   pos:
-  - -1231.6
-  - 1995.3
+  - -1227.0
+  - 2039.4
   notes: 380 ft SSE of Haafingar Stormcloak Camp
   links:
   - https://en.uesp.net/wiki/Skyrim:Warrior_(book)
@@ -499,7 +499,7 @@
 - id: warrior-2
   name: Warrior
   pos:
-  - -3638.8
+  - -3638.4
   - 4214.1
   notes: 280 ft WNW of North Skybound Watch, by a bedroll in an unmarked bandit camp
   links:
@@ -517,8 +517,8 @@
 - id: 2920-frostfall-v10-2
   name: 2920, Frostfall, v10
   pos:
-  - -3917.7
-  - 2670.8
+  - -3915.7
+  - 2690.1
   notes: 450 ft SSW of Evergreen Grove (Falkreath Hold), on an unmarked necromancer's altar
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Frostfall,_v10
@@ -544,8 +544,8 @@
 - id: 2920-frostfall-v10-5
   name: 2920, Frostfall, v10
   pos:
-  - -3815.6
-  - 5287.8
+  - -3815.8
+  - 5285.4
   notes: On a summit south of Geirmund's Hall, carried by a necromancer
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Frostfall,_v10
@@ -553,8 +553,8 @@
 - id: 2920-hearth-fire-v9-1
   name: 2920, Hearth Fire, v9
   pos:
-  - -4588.0
-  - 3328.2
+  - -4586.6
+  - 3338.6
   notes: 640 ft SE of Angi's Camp (Falkreath Hold)
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Hearth_Fire,_v9
@@ -562,8 +562,8 @@
 - id: 2920-hearth-fire-v9-2
   name: 2920, Hearth Fire, v9
   pos:
-  - -3866.1
-  - 3538.8
+  - -3865.6
+  - 3541.7
   notes: 520 ft N of Pinewatch (Falkreath Hold)
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Hearth_Fire,_v9
@@ -580,8 +580,8 @@
 - id: liminal-bridges-1
   name: Liminal Bridges
   pos:
-  - -3929.1
-  - 3021.4
+  - -3927.3
+  - 3033.9
   notes: Falkreath Watchtower, at the top of the stairs at the entrance to the tent
   links:
   - https://en.uesp.net/wiki/Skyrim:Liminal_Bridges
@@ -598,8 +598,8 @@
 - id: liminal-bridges-3
   name: Liminal Bridges
   pos:
-  - -2937.6
-  - 3117.4
+  - -2935.8
+  - 3133.8
   notes: East of Sleeping Tree Camp, on the body of a dead conjurer upon an altar (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Liminal_Bridges
@@ -625,8 +625,8 @@
 - id: the-doors-of-oblivion-3
   name: The Doors of Oblivion
   pos:
-  - -1343.8
-  - 5387.3
+  - -1344.0
+  - 5384.7
   notes: on a skeleton 120 ft SSW of Sightless Pit (Winterhold) (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Doors_of_Oblivion
@@ -634,8 +634,8 @@
 - id: the-warriors-charge-1
   name: The Warrior's Charge
   pos:
-  - -3347.7
-  - 5139.6
+  - -3347.9
+  - 5136.4
   notes: 620 ft NE of Pinepeak Cavern (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Warrior's_Charge
@@ -643,8 +643,8 @@
 - id: the-warriors-charge-2
   name: The Warrior's Charge
   pos:
-  - -4290.0
-  - 4225.3
+  - -4289.5
+  - 4228.4
   notes: 310 ft N of Southfringe Sanctum (Falkreath Hold)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Warrior's_Charge
@@ -688,8 +688,8 @@
 - id: a-hypothetical-treachery-4
   name: A Hypothetical Treachery
   pos:
-  - -919.7
-  - 3813.1
+  - -919.2
+  - 3821.6
   notes: 580 ft NW of Windward Ruins (The Pale)
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Hypothetical_Treachery
@@ -697,8 +697,8 @@
 - id: a-hypothetical-treachery-5
   name: A Hypothetical Treachery
   pos:
-  - -3030.3
-  - 3065.2
+  - -3028.5
+  - 3081.9
   notes: between Sleeping Tree Camp and North Brittleshin Pass, in a chest down a grate opened by solving a puzzle (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Hypothetical_Treachery
@@ -706,8 +706,8 @@
 - id: horror-of-castle-xyr-1
   name: Horror of Castle Xyr
   pos:
-  - -4551.7
-  - 6276.7
+  - -4552.6
+  - 6261.9
   notes: 210 ft WSW of Darklight Tower (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:Horror_of_Castle_Xyr
@@ -715,8 +715,8 @@
 - id: horror-of-castle-xyr-2
   name: Horror of Castle Xyr
   pos:
-  - -1718.2
-  - 1210.4
+  - -1719.2
+  - 1312.6
   notes: 350 ft SE of Harmugstahl (The Reach)
   links:
   - https://en.uesp.net/wiki/Skyrim:Horror_of_Castle_Xyr
@@ -733,8 +733,8 @@
 - id: horror-of-castle-xyr-4
   name: Horror of Castle Xyr
   pos:
-  - -4678.5
-  - 6925.3
+  - -4679.4
+  - 6910.0
   notes: 480 ft SW of Stendarr's Beacon (The Rift), outside burning house under fallen tree
   links:
   - https://en.uesp.net/wiki/Skyrim:Horror_of_Castle_Xyr
@@ -769,8 +769,8 @@
 - id: response-to-beros-speech-3
   name: Response to Bero's Speech
   pos:
-  - -2634.4
-  - 6003.9
+  - -2635.2
+  - 5994.3
   notes: Witchmist Grove, under the bed in the cabin
   links:
   - https://en.uesp.net/wiki/Skyrim:Response_to_Bero's_Speech
@@ -778,8 +778,8 @@
 - id: the-art-of-war-magic-1
   name: The Art of War Magic
   pos:
-  - -1911.6
-  - 482.7
+  - -1913.3
+  - 584.9
   notes: 540 ft SW of Bthardamz (The Reach)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Art_of_War_Magic
@@ -787,8 +787,8 @@
 - id: the-art-of-war-magic-2
   name: The Art of War Magic
   pos:
-  - -3861.2
-  - 6976.7
+  - -3861.8
+  - 6965.7
   notes: 470 ft N of Fallowstone Cave (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Art_of_War_Magic
@@ -805,8 +805,8 @@
 - id: a-tragedy-in-black-1
   name: A Tragedy in Black
   pos:
-  - -2974.9
-  - 5833.2
+  - -2975.6
+  - 5823.4
   notes: East of Eldergleam Sanctuary, on a crate surrounded by soul gems
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Tragedy_in_Black
@@ -814,8 +814,8 @@
 - id: a-tragedy-in-black-2
   name: A Tragedy in Black
   pos:
-  - -3889.4
-  - 2421.1
+  - -3887.6
+  - 2443.9
   notes: 240 ft ENE of Twilight Sepulcher (Falkreath Hold) at a Shrine of Akatosh
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Tragedy_in_Black
@@ -841,8 +841,8 @@
 - id: catalogue-of-weapon-enchantments-2
   name: Catalogue of Weapon Enchantments
   pos:
-  - -3989.3
-  - 2870.1
+  - -3987.3
+  - 2885.7
   notes: Roadside Ruins (Falkreath Hold), near a chest in the center
   links:
   - https://en.uesp.net/wiki/Skyrim:Catalogue_of_Weapon_Enchantments
@@ -868,8 +868,8 @@
 - id: enchanters-primer-2
   name: Enchanter's Primer
   pos:
-  - -1561.7
-  - 5574.7
+  - -1562.1
+  - 5570.5
   notes: 410 ft NNW of Fort Kastav (Winterhold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Enchanter's_Primer
@@ -895,8 +895,8 @@
 - id: enchanters-primer-5
   name: Enchanter's Primer
   pos:
-  - -2633.5
-  - 1434.1
+  - -2635.8
+  - 1441.9
   notes: 530 ft NNE of Valthume
   links:
   - https://en.uesp.net/wiki/Skyrim:Enchanter's_Primer
@@ -922,8 +922,8 @@
 - id: twin-secrets-3
   name: Twin Secrets
   pos:
-  - -2699.2
-  - 2801.8
+  - -2697.5
+  - 2823.2
   notes: Shrine of Stendarr, south of Swindler's Den
   links:
   - https://en.uesp.net/wiki/Skyrim:Twin_Secrets
@@ -931,8 +931,8 @@
 - id: 2920-midyear-v6-1
   name: 2920, MidYear, v6
   pos:
-  - -2631.6
-  - 5358.0
+  - -2632.0
+  - 5353.5
   notes: 320 ft ENE of Cradlecrush Rock (Eastmarch) at a Shrine of Talos
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_MidYear,_v6
@@ -967,8 +967,8 @@
 - id: chimarvamidium-3
   name: Chimarvamidium
   pos:
-  - -963.8
-  - 6154.9
+  - -964.5
+  - 6143.8
   notes: Between the Wreck of The Pride of Tel Vos and Bleakcoast Cave, under a fallen tree
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
@@ -976,8 +976,8 @@
 - id: chimarvamidium-4
   name: Chimarvamidium
   pos:
-  - -3468.7
-  - 5136.3
+  - -3468.9
+  - 5133.5
   notes: 'On the corpse of a Stormcloak soldier in a troll den northeast of Ivarstead by the river (respawn infinitely) Ordinary books:'
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
@@ -1003,8 +1003,8 @@
 - id: hallgerds-tale-1
   name: Hallgerd's Tale
   pos:
-  - -3866.6
-  - 6862.6
+  - -3867.3
+  - 6851.8
   notes: 530 ft NNW of Fallowstone Cave (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:Hallgerd's_Tale
@@ -1021,8 +1021,8 @@
 - id: hallgerds-tale-3
   name: Hallgerd's Tale
   pos:
-  - -3665.0
-  - 5879.5
+  - -3665.6
+  - 5870.9
   notes: Rift Watchtower, top of the tower
   links:
   - https://en.uesp.net/wiki/Skyrim:Hallgerd's_Tale
@@ -1030,8 +1030,8 @@
 - id: hallgerds-tale-4
   name: Hallgerd's Tale
   pos:
-  - -3857.4
-  - 4442.0
+  - -3857.1
+  - 4444.1
   notes: 'As long as the Falkreath Stormcloak Camp is disabled: Between Orphan Rock and Haemar''s Shame on the body of a dead Nord (respawn infinitely)'
   links:
   - https://en.uesp.net/wiki/Skyrim:Hallgerd's_Tale
@@ -1059,7 +1059,7 @@
   name: The Knights of the Nine
   pos:
   - -734.3
-  - 4942.9
+  - 4943.4
   notes: 220 ft N of The Tower Stone, next to a skeleton and a flag
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Knights_of_the_Nine
@@ -1076,8 +1076,8 @@
 - id: 2920-suns-dawn-v2-2
   name: 2920, Sun's Dawn, v2
   pos:
-  - -2529.9
-  - 1274.2
+  - -2535.6
+  - 1302.1
   notes: On an island between Reachcliff Cave and Old Hroldan Inn, at the top of a waterfall cliff, in an apprentice-locked chest (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Sun's_Dawn,_v2
@@ -1112,8 +1112,8 @@
 - id: before-the-ages-of-man-4
   name: Before the Ages of Man
   pos:
-  - -630.6
-  - 5804.8
+  - -630.9
+  - 5799.4
   notes: Skytemple Ruins
   links:
   - https://en.uesp.net/wiki/Skyrim:Before_the_Ages_of_Man
@@ -1121,8 +1121,8 @@
 - id: incident-at-necrom-1
   name: Incident at Necrom
   pos:
-  - -3954.3
-  - 6876.0
+  - -3954.8
+  - 6868.5
   notes: 270 ft NW of Fallowstone Cave (The Rift), under a tree north of the road
   links:
   - https://en.uesp.net/wiki/Skyrim:Incident_at_Necrom
@@ -1130,8 +1130,8 @@
 - id: incident-at-necrom-2
   name: Incident at Necrom
   pos:
-  - -1181.3
-  - 4159.7
+  - -1181.1
+  - 4163.8
   notes: At the unmarked Shrine of Dibella south of Dawnstar
   links:
   - https://en.uesp.net/wiki/Skyrim:Incident_at_Necrom
@@ -1139,8 +1139,8 @@
 - id: incident-at-necrom-3
   name: Incident at Necrom
   pos:
-  - -1913.7
-  - 1002.4
+  - -1917.9
+  - 1096.9
   notes: Southeast of the Shrine to Peryite, in a chest next to a dead Wood Elf (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Incident_at_Necrom
@@ -1184,8 +1184,8 @@
 - id: the-black-arts-on-trial-2
   name: The Black Arts On Trial
   pos:
-  - -3027.9
-  - 5103.6
+  - -3028.1
+  - 5100.0
   notes: 370 ft SSE of Hillgrund's Tomb (Eastmarch)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Black_Arts_On_Trial
@@ -1193,8 +1193,8 @@
 - id: the-black-arts-on-trial-3
   name: The Black Arts On Trial
   pos:
-  - -1670.1
-  - 3058.2
+  - -1669.5
+  - 3060.0
   notes: 500 ft SE of Morthal
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Black_Arts_On_Trial
@@ -1220,8 +1220,8 @@
 - id: ice-and-chitin-2
   name: Ice and Chitin
   pos:
-  - -2247.1
-  - 6306.9
+  - -2248.0
+  - 6296.4
   notes: 410 ft NNW of Narzulbur
   links:
   - https://en.uesp.net/wiki/Skyrim:Ice_and_Chitin
@@ -1256,8 +1256,8 @@
 - id: jornibrets-last-dance-2
   name: Jornibret's Last Dance
   pos:
-  - -3903.6
-  - 5114.3
+  - -3903.7
+  - 5113.3
   notes: 190 ft SE of Honeystrand Cave (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:Jornibret's_Last_Dance
@@ -1265,8 +1265,8 @@
 - id: rislav-the-righteous-1
   name: Rislav The Righteous
   pos:
-  - -2866.3
-  - 5262.8
+  - -2866.6
+  - 5258.2
   notes: 160 ft W of Abandoned Prison (Eastmarch), in the debris surrounding a cabin crushed by a fallen tree
   links:
   - https://en.uesp.net/wiki/Skyrim:Rislav_The_Righteous
@@ -1274,8 +1274,8 @@
 - id: rislav-the-righteous-2
   name: Rislav The Righteous
   pos:
-  - -1252.2
-  - 6235.2
+  - -1253.0
+  - 6222.9
   notes: 420 ft S of Bleakcoast Cave (Winterhold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Rislav_The_Righteous
@@ -1283,8 +1283,8 @@
 - id: rislav-the-righteous-3
   name: Rislav The Righteous
   pos:
-  - -2433.8
-  - 5740.0
+  - -2434.4
+  - 5735.2
   notes: Riverside Shack
   links:
   - https://en.uesp.net/wiki/Skyrim:Rislav_The_Righteous
@@ -1301,8 +1301,8 @@
 - id: the-rear-guard-2
   name: The Rear Guard
   pos:
-  - -4434.7
-  - 6075.1
+  - -4435.4
+  - 6064.6
   notes: 240 ft WSW of Largashbur (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Rear_Guard
@@ -1310,8 +1310,8 @@
 - id: the-rear-guard-3
   name: The Rear Guard
   pos:
-  - -660.8
-  - 2364.8
+  - -658.1
+  - 2394.3
   notes: 480 ft SE of Shadowgreen Cavern
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Rear_Guard
@@ -1319,8 +1319,8 @@
 - id: the-refugees-1
   name: The Refugees
   pos:
-  - -4084.1
-  - 3777.3
+  - -4083.7
+  - 3777.1
   notes: West of Helgen and south of The Guardian Stones, at an unmarked bandit camp
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Refugees
@@ -1337,8 +1337,8 @@
 - id: the-refugees-3
   name: The Refugees
   pos:
-  - -2168.8
-  - 2899.9
+  - -2166.9
+  - 2918.1
   notes: Between South Cold Rock Pass and Drelas' Cottage, on the body of a dead hunter (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Refugees
@@ -1346,8 +1346,8 @@
 - id: advances-in-lockpicking-1
   name: Advances in Lockpicking
   pos:
-  - -4064.8
-  - 6001.1
+  - -4065.1
+  - 5997.8
   notes: 390 ft ENE of Angarvunde (The Rift), next to a dead Redguard
   links:
   - https://en.uesp.net/wiki/Skyrim:Advances_in_Lockpicking
@@ -1355,8 +1355,8 @@
 - id: advances-in-lockpicking-2
   name: Advances in Lockpicking
   pos:
-  - -3643.3
-  - 2587.6
+  - -3641.4
+  - 2608.0
   notes: Bannermist Tower, on a table just below the top
   links:
   - https://en.uesp.net/wiki/Skyrim:Advances_in_Lockpicking
@@ -1391,8 +1391,8 @@
 - id: proper-lock-design-2
   name: Proper Lock Design
   pos:
-  - -4089.3
-  - 6280.2
+  - -4090.2
+  - 6267.6
   notes: Faldar's Tooth on a table at the top of one of the outer towers
   links:
   - https://en.uesp.net/wiki/Skyrim:Proper_Lock_Design
@@ -1400,8 +1400,8 @@
 - id: proper-lock-design-3
   name: Proper Lock Design
   pos:
-  - -4573.9
-  - 6182.2
+  - -4574.8
+  - 6168.4
   notes: West of the gate at the top of Darklight Tower (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:Proper_Lock_Design
@@ -1409,8 +1409,8 @@
 - id: proper-lock-design-4
   name: Proper Lock Design
   pos:
-  - -739.4
-  - 1320.7
+  - -732.5
+  - 1415.7
   notes: In a destroyed tower, southeast of Steepfall Burrow, carried by a dead Stormcloak Soldier next to two dead deers (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Proper_Lock_Design
@@ -1436,8 +1436,8 @@
 - id: surfeit-of-thieves-3
   name: Surfeit of Thieves
   pos:
-  - -1518.4
-  - 6639.6
+  - -1519.7
+  - 6621.8
   notes: Wreck of the Winter War, second level
   links:
   - https://en.uesp.net/wiki/Skyrim:Surfeit_of_Thieves
@@ -1445,8 +1445,8 @@
 - id: the-locked-room-1
   name: The Locked Room
   pos:
-  - -1383.5
-  - 2716.4
+  - -1382.6
+  - 2722.6
   notes: Southeast of The Apprentice Stone, near a chest in half-flooded building
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Locked_Room
@@ -1472,8 +1472,8 @@
 - id: the-wolf-queen-v1-2
   name: The Wolf Queen, v1
   pos:
-  - -1744.6
-  - 6145.4
+  - -1745.3
+  - 6138.2
   notes: South of Snow Veil Sanctum, west of Yngol Barrow
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Wolf_Queen,_v1
@@ -1490,8 +1490,8 @@
 - id: 2920-morning-star-v1-2
   name: 2920, Morning Star, v1
   pos:
-  - -1811.1
-  - 1910.9
+  - -1808.3
+  - 1958.1
   notes: Sabre Cat den between Broken Tower Redoubt and Robber's Gorge, carried by a dead hunter (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Morning_Star,_v1
@@ -1508,8 +1508,8 @@
 - id: fire-and-darkness-2
   name: Fire and Darkness
   pos:
-  - -3406.7
-  - 2797.3
+  - -3404.8
+  - 2815.7
   notes: 480 ft ENE of Moss Mother Cavern (Falkreath Hold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Fire_and_Darkness
@@ -1526,8 +1526,8 @@
 - id: fire-and-darkness-4
   name: Fire and Darkness
   pos:
-  - -923.7
-  - 5987.4
+  - -924.2
+  - 5979.0
   notes: 320 ft SW of Wreck of The Pride of Tel Vos (Winterhold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Fire_and_Darkness
@@ -1544,7 +1544,7 @@
 - id: night-falls-on-sentinel-1
   name: Night Falls on Sentinel
   pos:
-  - -3794.8
+  - -3794.7
   - 3905.0
   notes: 310 ft S of The Guardian Stones (Falkreath Hold), in a tent in a bandit camp
   links:
@@ -1580,8 +1580,8 @@
 - id: the-importance-of-where-3
   name: The Importance of Where
   pos:
-  - -843.8
-  - 5247.8
+  - -843.7
+  - 5248.1
   notes: At a Shrine of Talos, on the island directly west of Winterhold
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Importance_of_Where
@@ -1589,8 +1589,8 @@
 - id: aevar-stone-singer-1
   name: Aevar Stone-Singer
   pos:
-  - -3389.8
-  - 5414.1
+  - -3390.2
+  - 5408.7
   notes: 530 ft N of Nilheim (The Rift), surrounded by three barrels
   links:
   - https://en.uesp.net/wiki/Skyrim:Aevar_Stone-Singer
@@ -1607,8 +1607,8 @@
 - id: aevar-stone-singer-3
   name: Aevar Stone-Singer
   pos:
-  - -2623.0
-  - 3901.6
+  - -2622.6
+  - 3904.9
   notes: 620 ft SW of Whitewatch Tower (Whiterun Hold), in a bandit camp
   links:
   - https://en.uesp.net/wiki/Skyrim:Aevar_Stone-Singer
@@ -1625,8 +1625,8 @@
 - id: beggar-2
   name: Beggar
   pos:
-  - -743.3
-  - 1925.0
+  - -738.6
+  - 1975.6
   notes: Ironback Hideout, on a table in the ruined house
   links:
   - https://en.uesp.net/wiki/Skyrim:Beggar_(book)
@@ -1643,8 +1643,8 @@
 - id: beggar-4
   name: Beggar
   pos:
-  - -1240.2
-  - 6971.7
+  - -1241.6
+  - 6948.8
   notes: 1170 ft NE of Wreck of the Winter War, next to a skeleton
   links:
   - https://en.uesp.net/wiki/Skyrim:Beggar_(book)
@@ -1652,8 +1652,8 @@
 - id: beggar-5
   name: Beggar
   pos:
-  - -2634.3
-  - 2642.0
+  - -2632.8
+  - 2665.6
   notes: between Swindler's Den and Gjukar's Monument, on the body of a dead bandit next to a Nirnroot plant (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Beggar_(book)
@@ -1670,8 +1670,8 @@
 - id: guide-to-better-thieving-2
   name: Guide to Better Thieving
   pos:
-  - -632.7
-  - 2309.0
+  - -629.7
+  - 2341.7
   notes: Snowy Sabre Cat den northeast of the Thalmor Embassy gate, carried by a dead Argonian (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Guide_to_Better_Thieving
@@ -1679,7 +1679,7 @@
 - id: purloined-shadows-1
   name: Purloined Shadows
   pos:
-  - -4190.4
+  - -4190.0
   - 3671.1
   notes: NW of Bonechill Passage (Falkreath Hold), in a hut under the bed
   links:
@@ -1688,8 +1688,8 @@
 - id: purloined-shadows-2
   name: Purloined Shadows
   pos:
-  - -1062.3
-  - 2603.2
+  - -1062.0
+  - 2606.8
   notes: 280 ft WNW of Folgunthur (Hjaalmarch), at small campsite under an overhang
   links:
   - https://en.uesp.net/wiki/Skyrim:Purloined_Shadows
@@ -1715,8 +1715,8 @@
 - id: thief-2
   name: Thief
   pos:
-  - -3787.4
-  - 4802.0
+  - -3787.3
+  - 4803.2
   notes: 630 ft WSW of Ivarstead
   links:
   - https://en.uesp.net/wiki/Skyrim:Thief_(book)
@@ -1751,8 +1751,8 @@
 - id: 2920-rains-hand-v4-3
   name: 2920, Rain's Hand, v4
   pos:
-  - -1163.4
-  - 6023.5
+  - -1164.1
+  - 6014.0
   notes: 370 ft NNE of Journeyman's Nook (Winterhold), at the end of a crevasse
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Rain's_Hand,_v4
@@ -1760,8 +1760,8 @@
 - id: 2920-rains-hand-v4-4
   name: 2920, Rain's Hand, v4
   pos:
-  - -562.4
-  - 1702.6
+  - -557.3
+  - 1765.4
   notes: Next to the boss chest in Widow's Watch Ruins (Haafingar) (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Rain's_Hand,_v4
@@ -1778,8 +1778,8 @@
 - id: racial-phylogeny-1
   name: Racial Phylogeny
   pos:
-  - -3783.6
-  - 6386.7
+  - -3784.5
+  - 6372.5
   notes: On an altar in the middle of Boulderfall Cave, Autumnshade Clearing, and Shor's Stone (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:Racial_Phylogeny
@@ -1823,8 +1823,8 @@
 - id: the-exodus-3
   name: The Exodus
   pos:
-  - -4564.4
-  - 7018.2
+  - -4565.0
+  - 7007.4
   notes: Stendarr's Beacon, on a bedroll
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Exodus
@@ -1832,8 +1832,8 @@
 - id: the-exodus-4
   name: The Exodus
   pos:
-  - -1187.6
-  - 2509.7
+  - -1186.6
+  - 2519.2
   notes: In a small, unmarked campsite directly between Solitude's docks and The Apprentice Stone
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Exodus
@@ -1850,8 +1850,8 @@
 - id: withershins-2
   name: Withershins
   pos:
-  - -1560.2
-  - 1130.5
+  - -1559.5
+  - 1260.8
   notes: 240 ft N of Harmugstahl (The Reach)
   links:
   - https://en.uesp.net/wiki/Skyrim:Withershins
@@ -1877,8 +1877,8 @@
 - id: cherims-heart-1
   name: Cherim's Heart
   pos:
-  - -3008.2
-  - 5635.3
+  - -3008.8
+  - 5627.3
   notes: 360 ft WSW of Eldergleam Sanctuary (Eastmarch), on a table in a hunter's camp
   links:
   - https://en.uesp.net/wiki/Skyrim:Cherim's_Heart
@@ -1895,8 +1895,8 @@
 - id: heavy-armor-forging-1
   name: Heavy Armor Forging
   pos:
-  - -2510.0
-  - 6445.6
+  - -2511.2
+  - 6430.4
   notes: Gloombound Mine, just outside the mine entrance
   links:
   - https://en.uesp.net/wiki/Skyrim:Heavy_Armor_Forging
@@ -1904,8 +1904,8 @@
 - id: last-scabbard-of-akrash-1
   name: Last Scabbard of Akrash
   pos:
-  - -4356.7
-  - 7022.4
+  - -4356.9
+  - 7019.6
   notes: 330 ft SSE of Black-Briar Lodge
   links:
   - https://en.uesp.net/wiki/Skyrim:Last_Scabbard_of_Akrash
@@ -1913,8 +1913,8 @@
 - id: light-armor-forging-1
   name: Light Armor Forging
   pos:
-  - -4070.4
-  - 2623.8
+  - -4068.4
+  - 2644.0
   notes: Cracked Tusk Keep, near the forge
   links:
   - https://en.uesp.net/wiki/Skyrim:Light_Armor_Forging
@@ -1931,8 +1931,8 @@
 - id: light-armor-forging-3
   name: Light Armor Forging
   pos:
-  - -2355.6
-  - 3646.6
+  - -2354.5
+  - 3657.3
   notes: Silent Moons Camp (Whiterun Hold), near the Lunar Forge
   links:
   - https://en.uesp.net/wiki/Skyrim:Light_Armor_Forging
@@ -1940,8 +1940,8 @@
 - id: light-armor-forging-4
   name: Light Armor Forging
   pos:
-  - -2688.6
-  - 1082.9
+  - -2693.1
+  - 1108.1
   notes: In a chest inside a pit on unmarked location NE of Arkngthamz (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Light_Armor_Forging
@@ -1949,8 +1949,8 @@
 - id: the-armorers-challenge-1
   name: The Armorer's Challenge
   pos:
-  - -1235.0
-  - 844.3
+  - -1230.0
+  - 1040.0
   notes: Mor Khazgur (Haafingar), near the forge
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Armorer's_Challenge
@@ -1994,8 +1994,8 @@
 - id: 2920-last-seed-v8-2
   name: 2920, Last Seed, v8
   pos:
-  - -4565.5
-  - 7199.8
+  - -4566.4
+  - 7185.5
   notes: 480 ft E of Stendarr's Beacon (The Rift), next to a bedroll
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Last_Seed,_v8
@@ -2012,8 +2012,8 @@
 - id: legend-of-krately-house-2
   name: Legend of Krately House
   pos:
-  - -4172.9
-  - 2874.5
+  - -4170.9
+  - 2890.2
   notes: 300 ft N of Halldir's Cairn (Falkreath Hold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Legend_of_Krately_House
@@ -2039,8 +2039,8 @@
 - id: sacred-witness-2
   name: Sacred Witness
   pos:
-  - -1169.9
-  - 3006.0
+  - -1169.3
+  - 3010.3
   notes: Southeast of the Abandoned Shack, on the body of a dead Draugr (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:Sacred_Witness
@@ -2084,8 +2084,8 @@
 - id: three-thieves-1
   name: Three Thieves
   pos:
-  - -4494.0
-  - 3255.8
+  - -4492.5
+  - 3266.3
   notes: 280 ft SE of Angi's Camp (Falkreath Hold)
   links:
   - https://en.uesp.net/wiki/Skyrim:Three_Thieves
@@ -2102,8 +2102,8 @@
 - id: three-thieves-3
   name: Three Thieves
   pos:
-  - -3519.1
-  - 6627.3
+  - -3520.2
+  - 6610.1
   notes: 160 ft S of Shor's Watchtower in fallen tree trunk (The Rift)
   links:
   - https://en.uesp.net/wiki/Skyrim:Three_Thieves
@@ -2111,8 +2111,8 @@
 - id: 2920-second-seed-v5-1
   name: 2920, Second Seed, v5
   pos:
-  - -2722.7
-  - 2649.5
+  - -2721.2
+  - 2672.6
   notes: East of Gjukar's Monument at a Shrine of Zenithar
   links:
   - https://en.uesp.net/wiki/Skyrim:2920,_Second_Seed,_v5
@@ -2156,8 +2156,8 @@
 - id: a-dance-in-fire-v6-3
   name: A Dance in Fire, v6
   pos:
-  - -1424.3
-  - 3620.3
+  - -1423.4
+  - 3629.0
   notes: 380 ft SW of Great Lift at Mzinchaleft, west of Frostmere Crypt on a cart
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v6
@@ -2165,8 +2165,8 @@
 - id: a-dance-in-fire-v6-4
   name: A Dance in Fire, v6
   pos:
-  - -1352.4
-  - 2285.1
+  - -1349.4
+  - 2310.5
   notes: Meeko's Shack (Hjaalmarch), on a barrel
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v6
@@ -2175,7 +2175,7 @@
   name: A Dance in Fire, v7
   pos:
   - -4123.9
-  - 5917.5
+  - 5917.0
   notes: Outside Angarvunde, on a table
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v7
@@ -2210,8 +2210,8 @@
 - id: a-dance-in-fire-v7-5
   name: A Dance in Fire, v7
   pos:
-  - -3104.5
-  - 2538.3
+  - -3103.3
+  - 2560.3
   notes: North of Sunderstone Gorge, carried by a dead Khajiit next to a side-turning over cart (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v7
@@ -2255,8 +2255,8 @@
 - id: the-buying-game-3
   name: The Buying Game
   pos:
-  - -3957.0
-  - 4333.6
+  - -3956.7
+  - 4335.7
   notes: 'As long as the Falkreath Stormcloak Camp is disabled: road east of Helgen on a cart'
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Buying_Game
@@ -2264,8 +2264,8 @@
 - id: the-buying-game-4
   name: The Buying Game
   pos:
-  - -1876.7
-  - 960.8
+  - -1880.7
+  - 1061.1
   notes: Shrine to Peryite, on a table next to the Alchemy station
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Buying_Game
@@ -2291,8 +2291,8 @@
 - id: king-1
   name: King
   pos:
-  - -2266.6
-  - 1661.7
+  - -2269.7
+  - 1706.0
   notes: Bleakwind Bluff, next to the cairn
   links:
   - https://en.uesp.net/wiki/Skyrim:King
@@ -2300,8 +2300,8 @@
 - id: king-2
   name: King
   pos:
-  - -4344.5
-  - 5314.9
+  - -4344.7
+  - 5312.0
   notes: 270 ft SSW of Froki's Shack (The Rift) at a Shrine of Talos
   links:
   - https://en.uesp.net/wiki/Skyrim:King
@@ -2309,8 +2309,8 @@
 - id: king-3
   name: King
   pos:
-  - -811.4
-  - 2704.2
+  - -810.3
+  - 2716.1
   notes: The Katariah, at the stern of the ship
   links:
   - https://en.uesp.net/wiki/Skyrim:King
@@ -2319,7 +2319,7 @@
   name: King
   pos:
   - -4282.3
-  - 6817.1
+  - 6816.0
   notes: Small, unmarked ruin north of Forelhost, southwest of Black-Briar Lodge, carried by a bandit (respawn infinitely)
   links:
   - https://en.uesp.net/wiki/Skyrim:King
@@ -2345,8 +2345,8 @@
 - id: the-legendary-sancre-tor-1
   name: The Legendary Sancre Tor
   pos:
-  - -1849.0
-  - 1839.4
+  - -1846.8
+  - 1889.7
   notes: 580 ft ENE of Broken Tower Redoubt (The Reach)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Legendary_Sancre_Tor
@@ -2354,8 +2354,8 @@
 - id: the-legendary-sancre-tor-2
   name: The Legendary Sancre Tor
   pos:
-  - -2719.7
-  - 6299.3
+  - -2720.7
+  - 6285.0
   notes: 350 ft SW of Cragwallow Slope (Eastmarch)
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Legendary_Sancre_Tor
@@ -2390,8 +2390,8 @@
 - id: words-and-philosophy-2
   name: Words and Philosophy
   pos:
-  - -990.1
-  - 5081.2
+  - -990.2
+  - 5080.5
   notes: Shrine of Talos west of Saarthal, on the altar
   links:
   - https://en.uesp.net/wiki/Skyrim:Words_and_Philosophy
