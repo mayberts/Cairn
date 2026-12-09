@@ -21,6 +21,7 @@ categories:
   - {id: giant_camps, name: Giant camps, group: Places, colour: "#b08a6a", tracked: false, icon: bone}
   - {id: dragon_lairs, name: Dragon lairs, group: Places, colour: "#c0504d", tracked: false, icon: bone}
   - {id: forts, name: Forts, group: Places, colour: "#8a8f99", tracked: false, icon: shield}
+  - {id: mines, name: Mines, group: Places, colour: "#a07850", tracked: false, icon: gem}
   # Nirnroot regrows, so its clusters are a map layer, not counted.
   - {id: nirnroot, name: Nirnroot, group: Ingredients, colour: "#7fd8b0", tracked: false, icon: flower,
      description: "UESP's largest clusters: 78 of the 166 plants. Few and Far Between needs 20."}

@@ -3042,6 +3042,9 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src / "pages", "Skyrim:Rock Barrow (place)", "{{Place Summary\n|region=Whiterun Hold\n"
                "|location=West of [[Skyrim:Whiterun|Whiterun]]<br>North of a tower\n}}")
     _uesp_page(src, "Skyrim:Military Forts", "intro\n:{{Place Link|Rock Camp}}\n")
+    _uesp_page(src, "Skyrim:Mines", "intro\n:{{Place Link|Town Mine}}\n")
+    _uesp_page(src / "pages", "Skyrim:Town Mine", "{{Place Summary\n|region=Eastmarch\n"
+               "|location=[[Skyrim:Darkwater Crossing|Darkwater Crossing]]\n}}")
     _uesp_page(src, "Skyrim:Dragon Lairs", "intro\n<onlyinclude>\n:{{Place Link|Rock Camp}}\n</onlyinclude>")
     _uesp_page(src / "pages", "Skyrim:Rock Camp", "{{Place Summary\n|region=Whiterun Hold\n"
                "|location=West of [[Skyrim:Whiterun|Whiterun]]<br>North of a tower\n}}")
@@ -3189,7 +3192,8 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
             ("giant-camps", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
             ("dragon-lairs", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
             ("nordic-ruins", "Whiterun Hold", "rock-barrow", "West of Whiterun; North of a tower."),
-            ("forts", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower.")]:
+            ("forts", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
+            ("mines", "Eastmarch", "town-mine", "In Darkwater Crossing.")]:
         places = yaml.safe_load((out / f"{name}.yaml").read_text())
         assert places["markers"] == name.replace("-", "_") and places["group"] == "Places"
         assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in places["sections"]] == [
@@ -3327,7 +3331,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3360,6 +3364,7 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("dragon-lairs", "dragon_lairs", 11),
                                         ("nordic-ruins", "nordic_ruins", 46),
                                         ("forts", "forts", 32),
+                                        ("mines", "mines", 26),
                                         ("treasure-maps", "treasure_maps", 13)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
@@ -3367,7 +3372,7 @@ def test_skyrim_pack_has_the_collectibles():
         assert {m.id for m in pins} <= entries
     # Skill books: a pin per copy that can be placed, each naming its book; any copy ticks the book.
     books = [m for m in mode.markers.values() if m.category == "skill_books"]
-    assert len(books) == 303 and mode.checklists["skill-books"].markers == "skill_books"
+    assert len(books) == 311 and mode.checklists["skill-books"].markers == "skill_books"
     # Shadowmarks: a pin per mark around its city's crest; Riftweald Manor's two marks are one entry.
     marks = [m for m in mode.markers.values() if m.category == "shadowmarks"]
     assert len(marks) == 105 and mode.checklists["shadowmarks"].markers == "shadowmarks"
@@ -3394,7 +3399,7 @@ def test_skyrim_pack_has_the_collectibles():
     places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins",
                                                                      "crimson-nirnroot", "shadowmarks", "treasure-maps", "houses",
                                                                      "orc-strongholds", "giant-camps", "dragon-lairs",
-                                                                     "nordic-ruins", "forts")]
+                                                                     "nordic-ruins", "forts", "mines")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
