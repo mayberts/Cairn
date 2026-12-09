@@ -2968,6 +2968,18 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src, "Skyrim:Standing Stones", "{|class=wikitable\n! Icon !! Name !! Effect !! Location\n" + stone_rows + "|}")
     _uesp_page(src, "Skyrim:All-Maker Stones", "{|\n|-\n! Stone\n! Location\n|-\n![[Skyrim:Beast Stone|Beast Stone]]\n"
                "|West of [[Skyrim:Thirsk Mead Hall|Thirsk Mead Hall]] {{Map Link|Beast Stone|map=DB}}\n|x\n|}")
+    # Achievements: the base game's table (with a Group column and a Platinum row), then an add-on's.
+    base = "".join(f"|-\n| [[File:a.png|46px]]\n| 10 || {{{{Sort|0}}}}|Bronze\n| General\n| [[Skyrim:Ach {n}|Ach {n}]]\n"
+                   f"| Reach level {n}\n" for n in range(2, 74))
+    _uesp_page(src, "Skyrim:Achievements",
+               "intro\n{|class=wikitable\n!Points\n!Group\n!Name\n!Description\n"
+               "|-\n| [[File:a.png|46px]]\n| 10\n| [[Skyrim:Main Quest|Main Quest]]\n"
+               "| [[Skyrim:Unbound (achievement)|Unbound]]\n| Complete [[Skyrim:Unbound|Unbound]]\n"
+               + base + "|-\n| [[File:p.png]]\n| N/A\n| General\n| {{Anchor|Platinum Trophy}}\n| All trophies\n|}\n\n"
+               "== [[Skyrim:Dragonborn|Dragonborn]] ==\n\n{|class=wikitable\n!Name\n!Description\n"
+               "|-\n| [[File:o.png]]\n| 20\n| [[Skyrim:Outlander|Outlander]]\n| Arrive on Solstheim\n"
+               "|-\n| [[File:t.png]]\n| 20\n| [[Skyrim:Two Ends (achievement)|Two Ends]]\n"
+               "| Complete [[Skyrim:Two Ends|Two Ends]] and more\n|}\n")
     _uesp_page(src, "Skyrim:Daedric Quests", "{|\n! Quest\n|-\n| [[Skyrim: Gift|Gift]] || x\n|-\n"
                "| [[Skyrim:Two Ends|Two Ends]] (part of [[Skyrim:Main Quest|the main quest]]) || y\n|}")
     _uesp_page(src, "Skyrim:Main Quest", "==Quests==\n* {{Quest Link|Unbound}}\n* {{Quest Link|Two Ends}}\n"
@@ -2987,6 +2999,16 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 
     tool.main([str(src), str(tmp_path / "packs")])
     out = tmp_path / "packs" / "skyrim" / "main" / "checklists"
+    ach = yaml.safe_load((out / "achievements.yaml").read_text())["sections"]
+    # The n-th row is Steam's NEW_ACHIEVEMENT_<n>_0; ids are the API names slugged, as the Steam
+    # importer makes them. Completing a quest implies its entry; anything more doesn't.
+    assert [(s["name"], len(s["items"])) for s in ach] == [("Main Quest", 1), ("General", 72), ("Dragonborn", 2)]
+    assert ach[0]["items"][0] == {"id": "new-achievement-1-0", "name": "Unbound", "steam": "NEW_ACHIEVEMENT_1_0",
+                                  "notes": "Complete Unbound", "implies": ["check:quests-main-quest/unbound"]}
+    assert ach[2]["items"] == [
+        {"id": "new-achievement-74-0", "name": "Outlander", "steam": "NEW_ACHIEVEMENT_74_0", "notes": "Arrive on Solstheim"},
+        {"id": "new-achievement-75-0", "name": "Two Ends", "steam": "NEW_ACHIEVEMENT_75_0",
+         "notes": "Complete Two Ends and more"}]
     walls = yaml.safe_load((out / "word-walls.yaml").read_text())
     assert walls["markers"] == "word_walls"
     # Sections are holds in their order; a word the Greybeards, Paarthurnax or a quest scene teaches
@@ -3034,7 +3056,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3060,6 +3082,11 @@ def test_skyrim_pack_has_the_collectibles():
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
         assert {m.id for m in pins} <= entries
     assert game.platforms["save"] == {"format": "skyrim"}
+    # Steam achievements: Special Edition's API names, in the game's order; quest ones imply the quest.
+    ach = [i for i in items.values() if i.checklist == "achievements"]
+    assert [i.steam for i in ach] == [f"NEW_ACHIEVEMENT_{n}_0" for n in range(1, 76)]
+    assert ach[0].name == "Unbound" and ach[0].implies == ["check:quests-main-quest/unbound"]
+    assert ach[74].name == "Solstheim Explorer" and sum(1 for i in ach if i.implies) == 21
     places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
@@ -3067,6 +3094,8 @@ def test_skyrim_pack_has_the_collectibles():
     # those the game runs as one quest (every fort siege), are left to tick by hand.
     assert sum(1 for i in quests if not i.save) == 31
     for item in items.values():
+        if item in ach:
+            continue
         if item in places:
             assert not item.save  # nothing in a save to read for these yet
         elif item in quests:
