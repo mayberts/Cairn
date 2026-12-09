@@ -1100,6 +1100,15 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Hallgerd's_Tale
   item: hallgerds-tale
+- id: orsinium-and-the-orcs-1
+  name: Orsinium and the Orcs
+  pos:
+  - -2787.2
+  - 759.4
+  notes: Dushnikh Yal Cellar (The Reach)
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Orsinium_and_the_Orcs
+  item: orsinium-and-the-orcs
 - id: the-knights-of-the-nine-1
   name: The Knights of the Nine
   pos:
