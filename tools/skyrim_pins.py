@@ -1,5 +1,5 @@
 """Write approximate map pins for the Skyrim checklists that are places: Dragon Priest masks,
-Stones of Barenziah, dragon claws, word walls, Standing Stones and Dwarven ruins; Nirnroot clusters, as a layer
+Stones of Barenziah, dragon claws, Daedric artifacts (where each quest hands its reward over), word walls, Standing Stones and Dwarven ruins; Nirnroot clusters, as a layer
 that isn't counted; and, given the UESP pages the importer fetched, skill books.
 
 Usage:
@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,nirnroot,skill_books}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,nirnroot,skill_books}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -149,6 +149,19 @@ PLACE = {
     "Ivarstead": (4950, 3790),           # the village Bart draws (Wilhelm keeps its inn)
     "Mor Khazgur": (1040, 1230),         # west of Dragon Bridge, by the High Rock border
     "Ruins of Rkund": (6380, 4700),      # The Rift: southwest of Riften, southeast of Darklight Tower
+    # Daedric artifacts: where each quest hands its reward over
+    "Shrine of Azura": (5560, 1340),     # Winterhold: south of Winterhold, east of the Sightless Pit
+    "Sacellum of Boethiah": (6500, 2250),  # Eastmarch: east-southeast of Windhelm
+    "Haemar's Shame": (4400, 4000),      # The Rift: east of Helgen, southwest of Ivarstead
+    "Septimus Signus's Outpost": (5520, 500),  # an ice floe north of the College of Winterhold
+    "Bloated Man's Grotto": (2650, 3450),  # Falkreath Hold: north of Falkreath, north-northwest of Ilinalta's Deep
+    "Largashbur": (5800, 4480),          # The Rift: west-southwest of Riften, off the west shore of Lake Honrich
+    "Shrine of Mehrunes Dagon": (3560, 1290),  # The Pale: southwest of the Lord Stone
+    "Kilkreath Ruins": (1550, 880),      # Haafingar: west of Solitude
+    "Reachcliff Cave": (930, 2640),      # The Reach: east-southeast of Markarth, northeast of Dushnikh Yal
+    "Shrine to Peryite": (974, 1963),    # from game coordinates (its place page): west of Karthwasten
+    "Morvunskar": (5680, 2300),          # Eastmarch: southwest of Windhelm (the portal to Misty Grove)
+    "Nightcaller Temple": (4330, 800),   # The Pale: on the clifftop over Dawnstar
 }
 
 # Checklist entry -> where it is: a PLACE, or (city, nth pin in that city).
@@ -264,6 +277,21 @@ CLAWS = {
 SOLSTHEIM_CLAWS = {  # both halves are in Vahlok's Tomb (Lost Legacy)
     "amethyst-claw-left-half": ("Thirsk Mead Hall", (30, 400)),
     "amethyst-claw-right-half": ("Thirsk Mead Hall", (210, 400)),
+}
+
+ARTIFACTS = {
+    "azuras-star": "Shrine of Azura", "the-black-star": ("Winterhold", 1),  # Nelacar, at the Frozen Hearth
+    "ebony-mail": "Sacellum of Boethiah", "masque-of-clavicus-vile": "Haemar's Shame",
+    "oghma-infinium": "Septimus Signus's Outpost", "saviors-hide": "Bloated Man's Grotto",
+    "ring-of-hircine": ("Falkreath", 1),  # Sinding hands it over in Falkreath Jail
+    "volendrung": "Largashbur", "mehrunes-razor": "Shrine of Mehrunes Dagon",
+    "ebony-blade": ("Whiterun", 1),  # Dragonsreach
+    "dawnbreaker": "Kilkreath Ruins", "mace-of-molag-bal": ("Markarth", 1),  # the Abandoned House
+    "ring-of-namira": "Reachcliff Cave",
+    "skeleton-key": "Irkngthand",  # taken from Mercer Frey at the end of Blindsighted
+    "spellbreaker": "Shrine to Peryite", "sanguine-rose": "Morvunskar",
+    "wabbajack": ("Solitude", 1),  # the Pelagius Wing of the Blue Palace
+    "skull-of-corruption": "Nightcaller Temple",
 }
 
 SPREAD = [(0, 0), (90, 60), (-90, 60), (0, 110)]
@@ -485,7 +513,8 @@ def main(argv: list[str]) -> None:
             ("word_walls", "word-walls", WALLS, SOLSTHEIM_WALLS),
             ("standing_stones", "standing-stones", STANDING_STONES, ALL_MAKER_STONES),
             ("dwarven_ruins", "dwarven-ruins", RUINS, SOLSTHEIM_RUINS),
-            ("dragon_claws", "dragon-claws", CLAWS, SOLSTHEIM_CLAWS)]:
+            ("dragon_claws", "dragon-claws", CLAWS, SOLSTHEIM_CLAWS),
+            ("daedric_artifacts", "daedric-artifacts", ARTIFACTS, {})]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
             out += pins(mode / "checklists" / f"{checklist}.yaml", on_solstheim, "solstheim", solstheim.PLACES)
