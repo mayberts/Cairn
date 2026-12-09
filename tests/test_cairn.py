@@ -3071,6 +3071,18 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                " |id=0002d513|weight=20\n}}\n|}\n\n==Elder Scroll (Sun)==\nThis scroll is added by the Dawnguard add-on. "
                "It is carried by [[Skyrim:Serana|Serana]] (see [[#Notes|notes]]).\n\n{|\n{{Item Data\n |name=Elder Scroll (Sun)\n"
                " |displayname=Elder Scroll (Sun) {{DG}}\n |id=xx011A13|weight=20\n}}\n|}\n\n==Notes==\n* x\n")
+    # Treasure maps: the table (a title on its own line, a chest with two Map Links, an add-on map
+    # whose page gives no place), each map's page with where it is and UESP's directions.
+    _uesp_page(src, "Skyrim:Treasure Maps",
+               "intro\n{| class=\"wikitable\"\n! ID !! Title !! Map !! Chest\n|-\n|{{ID|000EF07A}}\n|\n"
+               "[[Skyrim:Treasure Map I|Treasure Map I]]\n|\n{{Show Named Value|Skyrim:Treasure Map I|loc}}\n"
+               "|[[Skyrim:Dragon Bridge|Dragon Bridge]] (map: {{Map Link|C|chest}}, {{Map Link|K|key}})\n|-\n"
+               "|{{ID|xx02BAAE}}\n|[[Skyrim:Deathbrand Treasure Map|Deathbrand Treasure Map]] {{DB}}\n"
+               "|[[Skyrim:Haknir's Shoal|Haknir's Shoal]] {{DB}} {{Map Link|H}}\n|[[Skyrim:Solstheim|Solstheim]] {{DB}}\n|}\n")
+    _uesp_page(src / "pages", "Skyrim:Treasure Map I",
+               "{{Game Book\n|id=000EF07A\n|loc=*Unmarked camp south of the [[Skyrim:Guardian Stones|Guardian Stones]]\n"
+               "}}\n==Explicit Instructions==\n*Face the bridge.\n**A side note.\n*Dig by the stump\n==Bugs==\n*x\n")
+    _uesp_page(src / "pages", "Skyrim:Deathbrand Treasure Map", "Quest items are objects.")
     # Achievements: the base game's table (with a Group column and a Platinum row), then an add-on's.
     base = "".join(f"|-\n| [[File:a.png|46px]]\n| 10 || {{{{Sort|0}}}}|Bronze\n| General\n| [[Skyrim:Ach {n}|Ach {n}]]\n"
                    f"| Reach level {n}\n" for n in range(2, 74))
@@ -3152,6 +3164,12 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         {"id": "skeleton-key", "name": "Skeleton Key",
          "notes": "y's reward for Two Ends, from level 1. Reward: Skeleton Key, then gold.",
          "links": ["https://en.uesp.net/wiki/Skyrim:Skeleton_Key"], "save": "has:0003A070|quest:TG08B:200"}]
+    maps = yaml.safe_load((out / "treasure-maps.yaml").read_text())
+    assert maps["markers"] == "treasure_maps" and "save" not in maps["sections"][0]["items"][0]
+    assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in maps["sections"]] == [
+        ("Skyrim", [("treasure-map-i", "Map: Unmarked camp south of the Guardian Stones. Chest: Dragon Bridge. "
+                                       "Face the bridge. Dig by the stump.")]),
+        ("Dragonborn", [("deathbrand-treasure-map", "Map: Haknir's Shoal. Chest: Solstheim.")])]
     scrolls = yaml.safe_load((out / "elder-scrolls.yaml").read_text())
     assert scrolls["markers"] == "elder_scrolls"
     assert [(s["name"], [(i["id"], i["notes"], i["save"]) for i in s["items"]]) for s in scrolls["sections"]] == [
@@ -3244,7 +3262,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3269,14 +3287,15 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("dragon-claws", "dragon_claws", 12),
                                         ("daedric-artifacts", "daedric_artifacts", 18),
                                         ("black-books", "black_books", 7),
-                                        ("elder-scrolls", "elder_scrolls", 3)]:
+                                        ("elder-scrolls", "elder_scrolls", 3),
+                                        ("treasure-maps", "treasure_maps", 13)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
         assert {m.id for m in pins} <= entries
     # Skill books: a pin per copy that can be placed, each naming its book; any copy ticks the book.
     books = [m for m in mode.markers.values() if m.category == "skill_books"]
-    assert len(books) == 275 and mode.checklists["skill-books"].markers == "skill_books"
+    assert len(books) == 279 and mode.checklists["skill-books"].markers == "skill_books"
     # Shadowmarks: a pin per mark around its city's crest; Riftweald Manor's two marks are one entry.
     marks = [m for m in mode.markers.values() if m.category == "shadowmarks"]
     assert len(marks) == 105 and mode.checklists["shadowmarks"].markers == "shadowmarks"
@@ -3301,7 +3320,7 @@ def test_skyrim_pack_has_the_collectibles():
     assert ach[0].name == "Unbound" and ach[0].implies == ["check:quests-main-quest/unbound"]
     assert ach[74].name == "Solstheim Explorer" and sum(1 for i in ach if i.implies) == 21
     places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins",
-                                                                     "crimson-nirnroot", "shadowmarks")]
+                                                                     "crimson-nirnroot", "shadowmarks", "treasure-maps")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and

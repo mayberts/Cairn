@@ -1,5 +1,5 @@
 """Write approximate map pins for the Skyrim checklists that are places: Dragon Priest masks,
-Stones of Barenziah, dragon claws, Daedric artifacts (where each quest hands its reward over), Black Books, Elder Scrolls, word walls, Standing Stones and Dwarven ruins; Nirnroot clusters and stalhrim deposits, as layers
+Stones of Barenziah, dragon claws, Daedric artifacts (where each quest hands its reward over), Black Books, Elder Scrolls, treasure map chests, word walls, Standing Stones and Dwarven ruins; Nirnroot clusters and stalhrim deposits, as layers
 that aren't counted; and, given the UESP pages the importer fetched, skill books and Shadowmarks.
 
 Usage:
@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -164,6 +164,16 @@ PLACE = {
     "Nightcaller Temple": (4330, 800),   # The Pale: on the clifftop over Dawnstar
     # Elder Scrolls
     "Castle Volkihar": (1625, 190),      # Haafingar: an island far northwest of Solitude
+    # Treasure map chests
+    "Riverwood": (3975, 3500),           # the village Bart draws
+    "Valtheim Towers": (4600, 2600),     # Whiterun Hold: east of Whiterun, on the White River
+    "Solitude Lighthouse": (2600, 650),  # Haafingar: on the coast northeast of Solitude
+    "Pelagia Farm": (3900, 2950),        # Whiterun Hold: south of the stables (the chest is up the hill)
+    "Gallows Rock": (5400, 2500),        # Eastmarch: southwest of Windhelm
+    "Dragon Bridge": (1747, 1231),       # the village Bart draws
+    "Broken Helm Hollow": (6950, 4600),  # The Rift: southeast of Riften
+    "Fort Neugrad": (4050, 4350),        # Falkreath Hold: east of Falkreath, southeast of Helgen
+    "Pilgrim's Trench": (5200, 620),     # Winterhold: underwater off the coast northwest of Winterhold
 }
 
 # Checklist entry -> where it is: a PLACE, or (city, nth pin in that city).
@@ -295,6 +305,17 @@ ELDER_SCROLLS = {
     "elder-scroll-dragon": ("Tower of Mzark", 1),   # the tower in Blackreach, by its lift to the surface
     "elder-scroll-sun": ("Dimhollow Crypt", 1),     # Serana carries it
     "elder-scroll-blood": "Castle Volkihar",        # Valerica, in the Soul Cairn: its portal is in the courtyard
+}
+
+TREASURE = {  # where each map's chest is (the map itself is elsewhere: see the notes)
+    "treasure-map-i": "Riverwood", "treasure-map-ii": "Valtheim Towers", "treasure-map-iii": "Solitude Lighthouse",
+    "treasure-map-iv": "Pelagia Farm", "treasure-map-v": ("Lost Valley Redoubt", 1),
+    "treasure-map-vi": ("Korvanjund", 1), "treasure-map-vii": "Gallows Rock", "treasure-map-viii": "Dragon Bridge",
+    "treasure-map-ix": "Broken Helm Hollow", "treasure-map-x": ("Lady Stone", 1),
+    "fort-neugrad-treasure-map": "Fort Neugrad", "velehk-sains-treasure-map": "Pilgrim's Trench",
+}
+SOLSTHEIM_TREASURE = {  # the map is at Haknir's Shoal, north-northwest of Skaal Village; its chests across the island
+    "deathbrand-treasure-map": ("Skaal Village", (-220, -290)),
 }
 
 ARTIFACTS = {
@@ -619,7 +640,8 @@ def main(argv: list[str]) -> None:
             ("dragon_claws", "dragon-claws", CLAWS, SOLSTHEIM_CLAWS),
             ("daedric_artifacts", "daedric-artifacts", ARTIFACTS, {}),
             ("black_books", "black-books", {}, BLACK_BOOKS),
-            ("elder_scrolls", "elder-scrolls", ELDER_SCROLLS, {})]:
+            ("elder_scrolls", "elder-scrolls", ELDER_SCROLLS, {}),
+            ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
             out += pins(mode / "checklists" / f"{checklist}.yaml", on_solstheim, "solstheim", solstheim.PLACES)
