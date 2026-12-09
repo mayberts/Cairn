@@ -311,6 +311,85 @@ function goToNearby(marker) {
   openMarker(marker);
 }
 
+// ---------- game picker ----------
+
+// The sidebar shows the current game's logo (a button that opens a grid of every game, with
+// this profile's progress) and, for a game with several modes, a tab per mode. This browser
+// remembers the last mode used in each game and the last game, to come back to.
+const LAST_REF_KEY = "cairn:last";
+const lastModeKey = (gameId) => `cairn:last-mode:${gameId}`;
+
+function remembered(key) {
+  try { return localStorage.getItem(key); } catch (_) { return null; }
+}
+
+function remember(key, value) {
+  try { localStorage.setItem(key, value); } catch (_) { /* storage unavailable */ }
+}
+
+function currentGame() {
+  return (state.games || []).find((g) => g.id === state.pack.game.id);
+}
+
+function modeTitle() {
+  const game = currentGame();
+  return game && game.modes.length > 1 ? `${state.pack.game.name} – ${state.pack.name}` : state.pack.game.name;
+}
+
+function renderModeTabs() {
+  const game = currentGame();
+  const tabs = $("#mode-tabs");
+  tabs.hidden = !game || game.modes.length < 2;
+  if (tabs.hidden) { tabs.replaceChildren(); return; }
+  tabs.replaceChildren(...game.modes.map((m) => el("button", {
+    type: "button",
+    "aria-pressed": String(m.id === state.pack.id),
+    onclick: () => { if (m.id !== state.pack.id) loadPack(`${game.id}/${m.id}`); },
+  }, m.name)));
+}
+
+function setupGamePicker(refs) {
+  const dialog = $("#game-picker");
+  const open = async () => {
+    renderGameGrid(null);
+    dialog.showModal();
+    try { renderGameGrid(await api("GET", "/api/overview")); } catch (_) { /* tiles without progress */ }
+  };
+  $("#game-switch").addEventListener("click", open);
+  $("#game-picker-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });  // the backdrop
+  dialog.pick = (game) => {
+    dialog.close();
+    const mode = remembered(lastModeKey(game.id));
+    const ref = refs.includes(`${game.id}/${mode}`) ? `${game.id}/${mode}` : `${game.id}/${game.modes[0].id}`;
+    if (ref !== modeRef()) loadPack(ref);
+  };
+}
+
+// One tile per game: its Steam header art (else its name), and each mode's progress.
+function renderGameGrid(overview) {
+  const dialog = $("#game-picker");
+  const current = state.pack && state.pack.game.id;
+  $("#game-grid").replaceChildren(...state.games.map((g) => {
+    const art = g.steam_app_id ? el("img", {
+      class: "tile-art", alt: "", loading: "lazy", referrerpolicy: "no-referrer",
+      src: `${STEAM_ART}/${encodeURIComponent(g.steam_app_id)}/header.jpg`,
+      onerror: (e) => e.currentTarget.replaceWith(el("div", { class: "tile-art tile-name" }, g.name)),
+    }) : el("div", { class: "tile-art tile-name" }, g.name);
+    const progress = g.modes.map((m) => {
+      const p = overview && overview[`${g.id}/${m.id}`];
+      return el("div", { class: "tile-mode" },
+        el("span", {}, g.modes.length > 1 ? m.name : "Progress"),
+        el("span", { class: "count" }, p ? `${p.percent}%` : ""),
+        el("div", { class: "bar" }, el("div", { style: `width:${p ? p.percent : 0}%` })));
+    });
+    return el("button", {
+      type: "button", class: "game-tile", "aria-current": String(g.id === current),
+      onclick: () => dialog.pick(g),
+    }, art, el("span", { class: "tile-title" }, g.name), ...progress);
+  }));
+}
+
 // ---------- each game's look ----------
 
 const THEME_VARS = ["bg", "panel", "panel_2", "border", "text", "muted", "accent", "on_accent"];
@@ -330,10 +409,13 @@ function applyGameLook(game) {
 
   const app = game.platforms && game.platforms.steam && game.platforms.steam.app_id;
   const logo = $("#game-logo");
+  const name = $("#game-name");
+  name.textContent = game.name;
+  name.hidden = false;
   logo.hidden = true;
   if (app) {
-    logo.onload = () => { logo.hidden = false; };
-    logo.onerror = () => { logo.hidden = true; };
+    logo.onload = () => { logo.hidden = false; name.hidden = true; };
+    logo.onerror = () => { logo.hidden = true; name.hidden = false; };
     logo.alt = game.name;
     logo.src = `${STEAM_ART}/${encodeURIComponent(app)}/logo.png`;
   } else {
@@ -1772,6 +1854,9 @@ async function loadPack(ref) {
   renderSteam();
   renderSave();
   if (location.hash !== `#${ref}`) history.replaceState(null, "", `#${ref}`);
+  remember(LAST_REF_KEY, ref);
+  remember(lastModeKey(gameId), modeId);
+  renderModeTabs();
 }
 
 // The server only ever sends a code; the text shown is fixed here.
@@ -1834,20 +1919,18 @@ async function init() {
     state.steamId = null;
   }
   const games = await api("GET", "/api/games");
+  state.games = games;
   const refs = games.flatMap((g) => g.modes.map((m) => `${g.id}/${m.id}`));
-  const sel = $("#pack-select");
-  // One option per mode, grouped by game. A game with one mode shows just its name.
-  sel.replaceChildren(...games.map((g) => g.modes.length === 1
-    ? el("option", { value: `${g.id}/${g.modes[0].id}` }, g.name)
-    : el("optgroup", { label: g.name }, g.modes.map((m) => el("option", { value: `${g.id}/${m.id}` }, `${g.name} – ${m.name}`)))));
   if (!refs.length) {
     $("#overall-text").textContent = "No games installed";
+    $("#game-switch").hidden = true;
     return;
   }
+  // Start where the link says, else where this browser was last, else the first game.
   const fromHash = decodeURIComponent(location.hash.slice(1));
-  const start = refs.includes(fromHash) ? fromHash : refs[0];
-  sel.value = start;
-  sel.addEventListener("change", () => loadPack(sel.value));
+  const last = remembered(LAST_REF_KEY);
+  const start = refs.includes(fromHash) ? fromHash : refs.includes(last) ? last : refs[0];
+  setupGamePicker(refs);
 
   $("#map-select").addEventListener("change", (e) => {
     state.mapId = e.target.value;
@@ -1871,7 +1954,7 @@ async function init() {
   setupSearch();
   setupInstall();
   $("#reset").addEventListener("click", async () => {
-    if (!confirm(`Reset all progress for ${sel.selectedOptions[0].textContent}?`)) return;
+    if (!confirm(`Reset all progress for ${modeTitle()}?`)) return;
     state.summary = await api("DELETE", `${modeUrl()}/progress`);
     state.reveal = state.summary.reveal;
     state.found = new Set();
@@ -1908,7 +1991,7 @@ async function init() {
   });
   window.addEventListener("hashchange", () => {
     const ref = decodeURIComponent(location.hash.slice(1));
-    if (ref && ref !== modeRef() && refs.includes(ref)) { sel.value = ref; loadPack(ref); }
+    if (ref && ref !== modeRef() && refs.includes(ref)) loadPack(ref);
   });
 
   await loadPack(start);

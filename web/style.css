@@ -405,8 +405,49 @@ button.link:hover { color: var(--accent); }
 .group-toggle .chevron { display: inline-block; width: 10px; transition: transform .15s; }
 .group-toggle[aria-expanded="false"] .chevron { transform: rotate(-90deg); }
 
-/* The selected game's logo under the game picker */
-#game-logo { display: block; max-width: 100%; max-height: 64px; margin: 10px auto 0; object-fit: contain; }
+/* The current game: its logo (or name) is the button that opens the game picker. */
+#game-switch {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%;
+  background: none; border: 1px solid transparent; padding: 6px 4px;
+}
+#game-switch:hover, #game-switch:focus-visible { border-color: var(--border); background: var(--panel-2); }
+#game-logo { display: block; max-width: 100%; max-height: 64px; object-fit: contain; }
+#game-name { font-size: 18px; font-weight: 600; text-align: center; }
+#game-switch .switch-hint { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+#game-switch:hover .switch-hint { color: var(--text); }
+.mode-tabs { margin-top: 6px; }
+
+/* The game picker: a tile per game, with each mode's progress */
+#game-picker {
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0;
+  color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+}
+#game-picker::backdrop { background: rgba(0, 0, 0, .6); }
+.picker-head {
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 1; padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.picker-head h2 { margin: 0; font-size: 16px; }
+.picker-head button { font-size: 18px; line-height: 1; padding: 2px 10px; }
+#game-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 16px;
+}
+.game-tile {
+  display: flex; flex-direction: column; gap: 6px; padding: 0 0 10px; overflow: hidden;
+  text-align: left; background: var(--panel-2); border-radius: 6px;
+}
+.game-tile[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tile-art { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: cover; background: var(--bg); }
+.tile-name {
+  display: flex; align-items: center; justify-content: center; padding: 8px;
+  font-size: 18px; font-weight: 600; text-align: center;
+}
+.tile-title { padding: 0 10px; font-weight: 600; }
+.tile-mode {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 0 10px; font-size: 12px; color: var(--muted);
+}
+.tile-mode .count { font-variant-numeric: tabular-nums; }
+.tile-mode .bar { grid-column: 1 / -1; height: 3px; }
 
 /* A save dragged over the page: dropping it anywhere imports it. */
 body.dropping::after {

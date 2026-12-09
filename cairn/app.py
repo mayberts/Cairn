@@ -553,6 +553,16 @@ def create_app(
     def list_games() -> list[dict]:
         return [g.summary() for g in store.games.values()]
 
+    @app.get("/api/overview")
+    def overview(user: User = Depends(current_user)) -> dict:
+        """Each mode's overall progress for this profile, for the game picker: {"game/mode": {...}}."""
+        out = {}
+        for game in store.games.values():
+            for mode in game.modes.values():
+                s = summarise(mode, progress.done(user.profile, mode))
+                out[f"{game.id}/{mode.id}"] = {"done": s["done"], "total": s["total"], "percent": s["percent"]}
+        return out
+
     @app.get("/api/games/{game_id}/assets/{path:path}")
     def asset(game_id: str, path: str) -> FileResponse:
         game = store.games.get(game_id)

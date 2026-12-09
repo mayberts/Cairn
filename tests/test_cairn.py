@@ -521,9 +521,13 @@ def test_serves_ui(client):
     assert "<title>Cairn</title>" in client.get("/").text
     assert client.get("/app.js").status_code == 200
     assert client.get("/api/games").json() == [
-        {"id": "jrpg", "name": "Quest Game", "modes": [{"id": "main", "name": "Main"}]},
-        {"id": "valley", "name": "Valley Game", "modes": [{"id": "main", "name": "Main"}]},
+        {"id": "jrpg", "name": "Quest Game", "modes": [{"id": "main", "name": "Main"}], "steam_app_id": None},
+        {"id": "valley", "name": "Valley Game", "modes": [{"id": "main", "name": "Main"}], "steam_app_id": 1},
     ]
+    # The game picker shows each mode's progress for this profile.
+    overview = client.get("/api/overview").json()
+    assert set(overview) == {"jrpg/main", "valley/main"}
+    assert overview["valley/main"]["done"] == 0 and overview["valley/main"]["total"] > 0
 
 
 def test_a_save_fact_ticks_one_entry_and_one_pin_at_most(tmp_path):

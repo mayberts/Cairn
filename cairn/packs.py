@@ -315,6 +315,8 @@ class Game:
             "id": self.id,
             "name": self.name,
             "modes": [m.summary() for m in self.modes.values()],
+            # For the game picker's tile art, which the browser loads from Steam's CDN.
+            "steam_app_id": (self.platforms.get("steam") or {}).get("app_id"),
         }
 
 
