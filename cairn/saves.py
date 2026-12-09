@@ -53,7 +53,8 @@ skyrim  The Elder Scrolls V: Skyrim saves (.ess; Special Edition, and the older
       gives it): the save stores only form ids, so the reader names quests from
       their stage scripts, which the Creation Kit names QF_<EditorID>_<FormID>
       and the save's script data lists. Any fact may name alternatives,
-      "has:a|b": one is enough.
+      "has:a|b": one is enough. An alternative may be a fact of another kind,
+      "has:a|read:a" (a book that vanishes once read).
 """
 
 from __future__ import annotations
@@ -901,11 +902,10 @@ class SkyrimFacts(set):
     def __contains__(self, fact: object) -> bool:
         if not isinstance(fact, str):
             return False
-        kind, _, forms = fact.partition(":")
-        for form in forms.split("|"):
-            one = f"{kind}:{form}"
+        for one in skyrim_alternatives(fact):
             if set.__contains__(self, one):
                 return True
+            kind, _, form = one.partition(":")
             if kind == "has" and re.fullmatch(r"[0-9A-Fa-f]{8}", form) and self.has(int(form, 16)):
                 return True
         return False
@@ -981,10 +981,32 @@ def skyrim_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     return SkyrimFacts(save, facts)
 
 
+SKYRIM_FACT_KINDS = ("read", "taken", "has", "quest")
+
+
+def skyrim_alternatives(fact: str) -> list[str]:
+    """"has:a|b|read:c" -> ["has:a", "has:b", "read:c"]: an alternative is a fact of the kind
+    before it unless it names its own (a quest's "MQ101:20" names a quest, not a kind)."""
+    kind, _, rest = fact.partition(":")
+    out = []
+    for alt in rest.split("|"):
+        own, sep, value = alt.partition(":")
+        if sep and own.lower() in SKYRIM_FACT_KINDS:
+            kind, alt = own.lower(), value
+        out.append(f"{kind}:{alt}")
+    return out
+
+
 def skyrim_fact_key(fact: str) -> str:
     """Packs may write form ids and editor ids in any case: compare in upper case."""
-    kind, _, forms = fact.partition(":")
-    return f"{kind}:{forms.upper()}" if forms else fact
+    if not fact.partition(":")[2]:
+        return fact
+    out, last = [], None
+    for one in skyrim_alternatives(fact):
+        kind, _, value = one.partition(":")
+        out.append(value.upper() if kind == last else f"{kind}:{value.upper()}")
+        last = kind
+    return "|".join(out)
 
 
 # ---- registry ----

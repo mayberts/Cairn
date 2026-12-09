@@ -2003,7 +2003,12 @@ def test_skyrim_save_reader():
         assert "has:00061CB9" not in facts  # taken from a container, not held anywhere
         assert "has:0001AFEA" not in facts
         assert "has:04039D2B|00061CC9" in facts and "read:0001B007|0001AFEA" in facts
+        # An alternative may be another kind of fact: a book that vanishes once read.
+        assert "has:0001AFEA|read:0001AFEA" in facts and "has:04039D2B|taken:0007F956" in facts
+        assert "has:0001AFEA|read:0001B007" not in facts
     assert saves.skyrim_fact_key("has:04039d2b|00061cc9") == "has:04039D2B|00061CC9"
+    assert saves.skyrim_fact_key("has:0001a332|read:0001a332|0001b007") == "has:0001A332|read:0001A332|0001B007"
+    assert saves.skyrim_fact_key("has:0003a070|quest:tg08b:200") == "has:0003A070|quest:TG08B:200"
     assert "2 books read" in saves.describe(facts, "Save 7.ess")
     with pytest.raises(saves.SaveError, match="not a Skyrim save"):
         saves.read_facts("skyrim", b"RSAV" + bytes(100))
@@ -3050,8 +3055,18 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                "|-\n| [[File:o.png]]\n| 20\n| [[Skyrim:Outlander|Outlander]]\n| Arrive on Solstheim\n"
                "|-\n| [[File:t.png]]\n| 20\n| [[Skyrim:Two Ends (achievement)|Two Ends]]\n"
                "| Complete [[Skyrim:Two Ends|Two Ends]] and more\n|}\n")
-    _uesp_page(src, "Skyrim:Daedric Quests", "{|\n! Quest\n|-\n| [[Skyrim: Gift|Gift]] || x\n|-\n"
-               "| [[Skyrim:Two Ends|Two Ends]] (part of [[Skyrim:Main Quest|the main quest]]) || y\n|}")
+    # Daedric quests: the reward column names artifacts and other rewards; an artifact that is a
+    # book also counts once read, and one that is handed back counts once its quest is done.
+    _uesp_page(src, "Skyrim:Daedric Quests", "{|\n! Quest !! Prince !! Level !! colspan=2| Reward\n! Where\n"
+               "|-\n| [[Skyrim: Gift|Gift]] || [[lore:Azura|Azura]] || 5\n|{{AL|C}}| [[File:a.png|48px]]\n"
+               "| [[Skyrim:Star Book|Star Book]] or [[Skyrim:Plain Axe|Plain Axe]]\n| A shrine\n|-\n"
+               "| [[Skyrim:Two Ends|Two Ends]] (part of [[Skyrim:Main Quest|the main quest]]) || y || 1\n|{{AL|C}}|\n"
+               "| [[Skyrim:Skeleton Key|Skeleton Key]], then [[Skyrim:Gold|gold]]\n|\n|}")
+    artifact = "{{Artifact Summary\n|artifacttype=Daedric Artifact\n|objectid=0001a332\n}}\n"
+    _uesp_page(src / "pages", "Skyrim:Star Book", artifact + "{{Game Book\n|id=0001A332\n}}")
+    _uesp_page(src / "pages", "Skyrim:Skeleton Key", artifact.replace("0001a332", "0003a070 \t"))
+    _uesp_page(src / "pages", "Skyrim:Plain Axe", "{{Weapon Summary\n|objectid=00012345\n}}")
+    _uesp_page(src / "pages", "Skyrim:Gold", "Coins.")
     _uesp_page(src, "Skyrim:Main Quest", "==Quests==\n* {{Quest Link|Unbound}}\n* {{Quest Link|Two Ends}}\n"
                "==Radiant Quests==\n* {{Quest Link|Not Me}}\n")
     _uesp_page(src, "Skyrim:Side Quests", "==Whiterun==\n{{Quest Link|Unbound}} {{Quest Link|Siege}}\n"
@@ -3101,6 +3116,14 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         {"id": "iron-claw", "name": "Iron Claw",
          "notes": "Located in Valthume Catacombs (The Reach). Door combination: Dragon, Hawk, Wolf. Quest: Evil in Waiting.",
          "links": ["https://en.uesp.net/wiki/Skyrim:Quest_Items#Dragon_Claws"], "save": "has:0008CDFA"}]
+    artifacts = yaml.safe_load((out / "daedric-artifacts.yaml").read_text())
+    assert artifacts["markers"] == "daedric_artifacts" and artifacts["group"] == "Collectibles"
+    assert artifacts["sections"][0]["items"] == [
+        {"id": "star-book", "name": "Star Book", "notes": "Azura's reward for Gift, from level 5. Reward: Star Book or Plain Axe.",
+         "links": ["https://en.uesp.net/wiki/Skyrim:Star_Book"], "save": "has:0001A332|read:0001A332"},
+        {"id": "skeleton-key", "name": "Skeleton Key",
+         "notes": "y's reward for Two Ends, from level 1. Reward: Skeleton Key, then gold.",
+         "links": ["https://en.uesp.net/wiki/Skyrim:Skeleton_Key"], "save": "has:0003A070|quest:TG08B:200"}]
     crimson = yaml.safe_load((out / "crimson-nirnroot.yaml").read_text())
     assert [(s["name"], [i["name"] for i in s["items"]]) for s in crimson["sections"]] == [
         ("Reeking Tower", ["Near the entrance (1 of 2)", "Near the entrance (2 of 2)", "Outside top exit"]),
@@ -3159,7 +3182,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3181,7 +3204,8 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("word-walls", "word_walls", 52),
                                         ("standing-stones", "standing_stones", 19),
                                         ("dwarven-ruins", "dwarven_ruins", 21),
-                                        ("dragon-claws", "dragon_claws", 12)]:
+                                        ("dragon-claws", "dragon_claws", 12),
+                                        ("daedric-artifacts", "daedric_artifacts", 18)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
@@ -3216,6 +3240,8 @@ def test_skyrim_pack_has_the_collectibles():
             assert not item.save or re.fullmatch(
                 r"quest:[A-Z0-9_]+:\d+(\|[A-Z0-9_]+:\d+)*", item.save), item.key
         else:
-            assert re.fullmatch(r"(read|has|taken):[0-9A-F]{8}(\|[0-9A-F]{8})*", item.save or ""), item.key
+            # Alternatives may name their own kind: a book read, a quest done.
+            assert re.fullmatch(r"(read|has|taken):[0-9A-F]{8}(\|((read|has|taken):)?[0-9A-F]{8})*"
+                                r"(\|quest:[A-Z0-9_]+:\d+)?", item.save or ""), item.key
         assert item.links and item.links[0].startswith("https://en.uesp.net/wiki/Skyrim:")
         assert "[[" not in (item.notes or "") and "{{" not in (item.notes or "")
