@@ -5,6 +5,7 @@
 name: Companions
 group: Quests
 order: 101
+markers: quests_companions
 sections:
 - id: primary-quests
   name: Primary Quests

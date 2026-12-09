@@ -30,7 +30,8 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
+and quests_<quest line>.yaml (where each quest starts; see QUEST_STARTS). Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -520,6 +521,169 @@ ARTIFACTS = {
     "skull-of-corruption": "Nightcaller Temple",
 }
 
+
+# Quest starts: where each quest is picked up (its giver, or where it begins when it follows on
+# from another), judged from UESP's quest pages (their Giver and Loc). Names are places drawn
+# above, cities, the Solstheim sketch's places, or other pins' names (a house, a camp, a ship).
+# Quests that start anywhere or outside the map (Sovngarde, the Soul Cairn, Apocrypha, any
+# tavern, the first Unusual Gem) get no pin. Pins at one place fan out around it (quest_ring).
+QUEST_PLACE = {
+    "College of Winterhold": (5560, 790),  # the college's island north of Winterhold
+    "Helgen": (3880, 4060),              # the town Bart draws, south of Riverwood
+    "Kynesgrove": (5950, 2400),          # south of Windhelm, west of Narzulbur
+    "Sky Haven Temple": (1400, 2450),    # east of Markarth, through Karthspire
+    "Karthwasten": (1220, 2000),         # the town Bart draws, northeast of Markarth
+    "Dawnstar Sanctuary": (4120, 760),   # north of Dawnstar, on the shore
+    "Loreius Farm": (4300, 2150),        # north of Whitewatch Tower, south of Blizzard Rest
+    "Half-Moon Mill": (2850, 3800),      # southwest shore of Lake Ilinalta, west of the Lady Stone
+    "Ancestor Glade": (2750, 3700),      # through Moss Mother Cavern, northwest of Half-Moon Mill
+    "Froki's Shack": (5250, 4150),       # southeast of Ivarstead, east of Autumnwatch Tower
+    "Darkfall Cave": (1050, 1450),       # south of Mor Khazgur
+    "Anga's Mill": ("game", 102440, 30783),
+}
+QUEST_STARTS = {
+    "civil-war-imperial": {
+        "imperial-introductions": "Solitude", "joining-the-legion": "Solitude", "get-outfitted": "Solitude",
+        "the-jagged-crown-imperial": "Solitude", "message-to-whiterun-imperial": "Solitude",
+        "battle-for-whiterun-imperial": "Whiterun", "report-to-the-jarl-of-whiterun": "Whiterun",
+        "a-false-front-imperial": "Pale Imperial Camp",
+        "the-battle-for-fort-dunstad-imperial": "Pale Imperial Camp",
+        "compelling-tribute-imperial": "Rift Imperial Camp",
+        "the-battle-for-fort-greenwall-imperial": "Rift Imperial Camp",
+        "rescue-from-fort-kastav": "Winterhold Imperial Camp",
+        "the-battle-for-fort-snowhawk-imperial": "Hjaalmarch Imperial Camp",
+        "the-battle-for-fort-neugrad": "Falkreath Imperial Camp",
+        "the-battle-for-fort-sungard-imperial": "Reach Imperial Camp",
+        "the-battle-for-fort-amol": "Eastmarch Imperial Camp", "battle-for-windhelm": "Eastmarch Imperial Camp",
+    },
+    "civil-war-stormcloak": {
+        "joining-the-stormcloaks": "Windhelm", "the-jagged-crown-stormcloaks": "Windhelm",
+        "message-to-whiterun-stormcloaks": "Windhelm", "battle-for-whiterun-stormcloaks": "Windhelm",
+        "rescue-from-fort-neugrad": "Falkreath Stormcloak Camp",
+        "compelling-tribute-stormcloaks": "Reach Stormcloak Camp",
+        "the-battle-for-fort-sungard-stormcloaks": "Reach Stormcloak Camp", "a-false-front-stormcloaks": "Morthal",
+        "the-battle-for-fort-snowhawk-stormcloaks": "Hjaalmarch Stormcloak Camp",
+        "the-battle-for-fort-dunstad-stormcloaks": "Pale Stormcloak Camp",
+        "the-battle-for-fort-kastav": "Winterhold Stormcloak Camp",
+        "the-battle-for-fort-greenwall-stormcloaks": "Rift Stormcloak Camp",
+        "the-battle-for-fort-hraggstad": "Haafingar Stormcloak Camp",
+        "battle-for-solitude": "Haafingar Stormcloak Camp",
+    },
+    "college-of-winterhold": {
+        "college-objective-quest": "College of Winterhold", "first-lessons": "College of Winterhold",
+        "under-saarthal": "College of Winterhold", "hitting-the-books": "College of Winterhold",
+        "good-intentions": "College of Winterhold", "revealing-the-unseen": "College of Winterhold",
+        "containment": "Winterhold", "the-staff-of-magnus": "College of Winterhold",
+        "the-eye-of-magnus": "College of Winterhold", "arniels-endeavor": "College of Winterhold",
+        "brelynas-practice": "College of Winterhold", "jzargos-experiment": "College of Winterhold",
+        "onmunds-request": "College of Winterhold", "out-of-balance": "College of Winterhold",
+        "enchanting-pick-up": "College of Winterhold", "restocking-soul-gems": "College of Winterhold",
+        "aftershock": "College of Winterhold", "rejoining-the-college": "College of Winterhold",
+        "tolfdir-the-absent-minded": "College of Winterhold", "fetch-me-that-book": "College of Winterhold",
+        "shalidors-insights": "College of Winterhold", "alteration-ritual-spell": "College of Winterhold",
+        "conjuration-ritual-spell": "College of Winterhold", "destruction-ritual-spell": "College of Winterhold",
+        "illusion-ritual-spell": "College of Winterhold", "restoration-ritual-spell": "College of Winterhold",
+    },
+    "companions": {
+        "take-up-arms": "Jorrvaskr", "proving-honor": "Jorrvaskr", "the-silver-hand": "Jorrvaskr",
+        "bloods-honor": "Jorrvaskr", "purity-of-revenge": "Jorrvaskr", "glory-of-the-dead": "Jorrvaskr",
+    },
+    "daedric-quests": {
+        "the-black-star": "Shrine of Azura", "boethiahs-calling": "Sacellum of Boethiah",
+        "a-daedras-best-friend": "Falkreath", "discerning-the-transmundane": "Septimus Signus's Outpost",
+        "ill-met-by-moonlight": "Falkreath", "the-cursed-tribe": "Largashbur", "pieces-of-the-past": "Dawnstar",
+        "the-whispering-door": "Whiterun", "the-break-of-dawn": "Statue to Meridia",
+        "the-house-of-horrors": "Markarth", "the-taste-of-death": "Markarth", "the-only-cure": "Shrine to Peryite",
+        "the-mind-of-madness": "Solitude", "waking-nightmare": "Dawnstar",
+    },
+    "dark-brotherhood": {
+        "delayed-burial": "Loreius Farm", "innocence-lost": "Windhelm",
+        "with-friends-like-these": "Dark Brotherhood Sanctuary", "sanctuary": "Dark Brotherhood Sanctuary",
+        "mourning-never-comes": "Dark Brotherhood Sanctuary", "whispers-in-the-dark": "Dark Brotherhood Sanctuary",
+        "the-silence-has-been-broken": "Volunruud", "bound-until-death": "Solitude",
+        "breaching-security": "Dragon Bridge", "the-cure-for-madness": "Dawnstar Sanctuary",
+        "recipe-for-disaster": "Markarth", "to-kill-an-empire": "Dark Brotherhood Sanctuary",
+        "death-incarnate": "Dark Brotherhood Sanctuary", "hail-sithis": "Dawnstar Sanctuary",
+        "kill-narfi": "Ivarstead", "kill-beitild": "Dawnstar", "kill-ennodius-papius": "Anga's Mill",
+        "kill-hern": "Half-Moon Mill", "kill-lurbuk": "Morthal", "kill-deekus": "Hela's Folly",
+        "kill-marandru-jo": "Dark Brotherhood Sanctuary", "kill-anoriath": "Whiterun",
+        "kill-agnis": "Fort Greymoor", "kill-maluril": "Mzinchaleft", "kill-helvard": "Falkreath",
+        "kill-safia": "East Empire Company Warehouse", "destroy-the-dark-brotherhood": "Dragon Bridge",
+        "where-you-hang-your-enemys-head": "Dawnstar Sanctuary",
+    },
+    "dawnguard": {
+        "dawnguard": "Fort Dawnguard", "awakening": "Dimhollow Crypt", "bloodline": "Dimhollow Crypt",
+        "a-new-order": "Fort Dawnguard", "prophet-dawnguard": "Fort Dawnguard",
+        "the-bloodstone-chalice": "Castle Volkihar", "prophet-vampire": "Castle Volkihar",
+        "seeking-disclosure": "Fort Dawnguard", "scroll-scouting": "Septimus Signus's Outpost",
+        "chasing-echoes": "Castle Volkihar", "unseen-visions": "Ancestor Glade",
+        "touching-the-sky": "Darkfall Cave", "kindred-judgment": "Fort Dawnguard",
+        "ancient-technology": "Fort Dawnguard", "bolstering-the-ranks": "Fort Dawnguard",
+        "cleansing-light": "Fort Dawnguard", "hide-and-seek": "Fort Dawnguard",
+        "hunting-the-monster": "Fort Dawnguard", "a-jarls-justice": "Fort Dawnguard",
+        "lost-relic": "Fort Dawnguard", "preemptive-strike": "Fort Dawnguard", "rescue": "Fort Dawnguard",
+        "amulets-of-night-power": "Castle Volkihar", "ancient-power": "Castle Volkihar",
+        "culling-the-beast": "Castle Volkihar", "deceiving-the-herd": "Castle Volkihar",
+        "destroying-the-dawnguard": "Castle Volkihar", "the-gift": "Castle Volkihar", "the-hunt": "Castle Volkihar",
+        "new-allegiances": "Castle Volkihar", "protecting-the-bloodline": "Castle Volkihar",
+        "rings-of-blood-magic": "Castle Volkihar", "lost-to-the-ages": "Arkngthamz",
+    },
+    "dragonborn": {
+        "dragonborn": "Northern Maiden", "the-temple-of-miraak": "Temple of Miraak",
+        "the-fate-of-the-skaal": "Skaal Village", "cleansing-the-stones": "Skaal Village",
+        "the-path-of-knowledge": "Skaal Village", "the-gardener-of-men": "Skaal Village",
+        "black-book-the-winds-of-change": "Raven Rock Mine",
+        "the-final-descent": "Raven Rock Mine", "march-of-the-dead": "Raven Rock", "a-new-debt": "Raven Rock",
+        "served-cold": "Raven Rock", "filial-bonds": "Raven Rock", "lost-legacy": "Skaal Village",
+        "a-new-source-of-stalhrim": "Skaal Village", "azras-staffs": "Tel Mithryn",
+        "black-book-the-hidden-twilight": "Tel Mithryn", "briarheart-necropsy": "Tel Mithryn",
+        "experimental-subject-a": "Tel Mithryn", "from-the-ashes": "Tel Mithryn", "healing-a-house": "Tel Mithryn",
+        "heart-stones": "Tel Mithryn", "lost-knowledge": "Tel Mithryn", "old-friends": "Tel Mithryn",
+        "reluctant-steward": "Tel Mithryn", "telvanni-research": "Tel Mithryn", "wind-and-sand": "Tel Mithryn",
+        "the-chief-of-thirsk-hall": "Thirsk Mead Hall", "retaking-thirsk": "Thirsk Mead Hall",
+        "black-book-filament-and-filigree": "Kolbjorn Barrow", "black-book-the-sallow-regent": "White Ridge Barrow",
+        "deathbrand": "Gyldenhul Barrow",
+        "unearthed": "Kolbjorn Barrow",
+    },
+    "main-quest": {
+        "unbound": "Helgen", "before-the-storm": "Riverwood", "bleak-falls-barrow": "Whiterun",
+        "dragon-rising": "Whiterun", "the-way-of-the-voice": "Whiterun",
+        "the-horn-of-jurgen-windcaller": "High Hrothgar", "a-blade-in-the-dark": "Riverwood",
+        "diplomatic-immunity": "Riverwood", "a-cornered-rat": "Riften", "alduins-wall": "Riften",
+        "the-throat-of-the-world": "High Hrothgar", "elder-knowledge": "Throat of the World",
+        "alduins-bane": "Throat of the World", "the-fallen": "Throat of the World", "season-unending": "Whiterun",
+        "paarthurnax": "Sky Haven Temple", "the-world-eaters-eyrie": "Whiterun",
+       
+    },
+    "side-quests": {
+        "no-one-escapes-cidhna-mine": "Cidhna Mine", "the-forsworn-conspiracy": "Markarth",
+        "the-heart-of-dibella": "Karthwasten", "the-lost-expedition": "Nchuand-Zel", "laid-to-rest": "Morthal",
+        "rising-at-dawn": "Morthal", "promises-to-keep": "Riften", "the-book-of-love": "Riften",
+        "unfathomable-depths": "Riften", "lights-out": "Solitude", "tending-the-flames": "Solitude",
+        "the-man-who-cried-wolf": "Solitude", "the-wolf-queen-awakened": "Solitude",
+        "in-my-time-of-need": "Whiterun", "missing-in-action": "Whiterun", "the-blessings-of-nature": "Whiterun",
+        "blood-on-the-ice": "Windhelm", "repairing-the-phial": "Windhelm", "rise-in-the-east": "Windhelm",
+        "the-white-phial": "Windhelm", "the-golden-claw": "Riverwood", "kynes-sacred-trials": "Froki's Shack",
+        "a-scroll-for-anska": "High Gate Ruins", "ancestral-worship": "Hillgrund's Tomb",
+        "evil-in-waiting": "Valthume", "infiltration": "Treva's Watch", "repentance": "Darklight Tower",
+        "siege-on-the-dragon-cult": "Forelhost", "silenced-tongues": "Volunruud",
+        "the-pale-lady": "Frostmere Crypt", "forbidden-legend": "Folgunthur",
+    },
+    "thieves-guild": {
+        "a-chance-arrangement": "Riften", "taking-care-of-business": "Riften", "loud-and-clear": "Riften",
+        "dampened-spirits": "Riften", "scoundrels-folly": "Riften", "speaking-with-silence": "Snow Veil Sanctum",
+        "hard-answers": "Understone Keep", "the-pursuit": "Riften", "trinity-restored": "Riften",
+        "blindsighted": "Irkngthand", "darkness-returns": "Twilight Sepulcher", "under-new-management": "Riften",
+        "the-numbers-job": "Riften", "the-fishing-job": "Riften", "the-bedlam-job": "Riften",
+        "the-burglary-job": "Riften", "the-shill-job": "Riften", "the-sweep-job": "Riften",
+        "the-heist-job": "Riften", "silver-lining": "Riften", "the-dainty-sload": "Riften",
+        "imitation-amnesty": "Riften", "summerset-shadows": "Riften", "meet-the-family": "Riften",
+        "reparations": "Riften", "the-litany-of-larceny": "Riften",
+        "toying-with-the-dead": "Riften", "thieves-guild-caravan-fence-quest": "Riften", "valds-debt": "Riften",
+        "paid-in-full": "Raven Rock",
+    },
+}
+
 SPREAD = [(0, 0), (90, 60), (-90, 60), (0, 110)]
 
 
@@ -560,6 +724,58 @@ def pins(checklist: Path, placed: dict, map_id: str | None = None, places: dict 
         if item.get("links"):
             pin["links"] = item["links"]
         out.append(pin)
+    return out
+
+
+def quest_ring(k: int) -> tuple[float, float]:
+    """The k-th quest pin's offset from its place: rings of 8, 16, 24... pins, each wider."""
+    ring = 0
+    while k >= 8 * (ring + 1):
+        k -= 8 * (ring + 1)
+        ring += 1
+    angle = 2 * math.pi * k / (8 * (ring + 1))
+    r = 45 + 35 * ring
+    return r * math.sin(angle), -r * math.cos(angle)
+
+
+def quest_pins(mode: Path, named: dict[str, tuple[str | None, float, float]]) -> dict[str, list[dict]]:
+    """Quest start pins by quest line. named holds the other pins' places by name, for the
+    houses, camps and ships quests start at."""
+    def find(name: str) -> tuple[str | None, float, float]:
+        if name in CITY or name in PLACE:
+            return (None, *(CITY.get(name) or PLACE[name]))
+        if name in QUEST_PLACE:
+            spec = QUEST_PLACE[name]
+            return (None, *(game_to_map(*spec[1:]) if spec[0] == "game" else spec))
+        if name in solstheim.PLACES:
+            return ("solstheim", *solstheim.PLACES[name])
+        if name in named:
+            return named[name]
+        raise SystemExit(f"quest starts: no place {name!r}")
+    used: dict[tuple, int] = {}
+    out = {}
+    for line, starts in QUEST_STARTS.items():
+        checklist = mode / "checklists" / f"quests-{line}.yaml"
+        data = yaml.safe_load(checklist.read_text(encoding="utf-8"))
+        items = {i["id"]: i for s in data["sections"] for i in s["items"]}
+        if unknown := set(starts) - set(items):
+            raise SystemExit(f"{checklist.name}: no entries {sorted(unknown)}")
+        pins_ = []
+        for item_id, name in starts.items():
+            map_id, x, y = find(name)
+            k = used.get((map_id, x, y), 0)
+            used[(map_id, x, y)] = k + 1
+            dx, dy = quest_ring(k)
+            item = items[item_id]
+            pin = {"id": item_id, "name": item["name"]}
+            if map_id:
+                pin["map"] = map_id
+            pin["pos"] = [-float(y + dy), float(x + dx)]
+            pin["notes"] = f"Starts at {name}." + (f" {item['notes']}" if item.get("notes") else "")
+            if item.get("links"):
+                pin["links"] = item["links"]
+            pins_.append(pin)
+        out[line] = pins_
     return out
 
 
@@ -822,6 +1038,7 @@ def main(argv: list[str]) -> None:
     if len(argv) not in (1, 2):
         raise SystemExit(__doc__)
     mode = Path(argv[0]) / "skyrim" / "main"
+    named: dict[str, tuple[str | None, float, float]] = {}
     for cat, checklist, placed, on_solstheim in [
             ("dragon_priest_masks", "dragon-priest-masks", MASKS, SOLSTHEIM_MASKS),
             ("stones_of_barenziah", "stones-of-barenziah", STONES, {}),
@@ -847,10 +1064,16 @@ def main(argv: list[str]) -> None:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
             out += pins(mode / "checklists" / f"{checklist}.yaml", on_solstheim, "solstheim", solstheim.PLACES)
+        for pin in out:
+            named.setdefault(pin["name"], (pin.get("map"), pin["pos"][1], -pin["pos"][0]))
         path = mode / "markers" / f"{cat}.yaml"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
         print(f"wrote {len(out)} pins to {path}")
+    for line, out in quest_pins(mode, named).items():
+        path = mode / "markers" / f"quests_{line.replace('-', '_')}.yaml"
+        path.write_text(HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
+        print(f"wrote {len(out)} quest start pins to {path}")
     path = mode / "markers" / "nirnroot.yaml"
     out = nirnroot_pins()
     path.write_text(NIRNROOT_HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000),

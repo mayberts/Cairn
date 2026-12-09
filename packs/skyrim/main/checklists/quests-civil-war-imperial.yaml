@@ -5,6 +5,7 @@
 name: Civil War (Imperial Legion)
 group: Quests
 order: 105
+markers: quests_civil_war_imperial
 sections:
 - id: quests
   name: Quests

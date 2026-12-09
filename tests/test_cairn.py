@@ -3291,6 +3291,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     assert standing[1]["items"][0]["notes"] == "West of Thirsk Mead Hall"
     main = yaml.safe_load((out / "quests-main-quest.yaml").read_text())
     assert main["group"] == "Quests"
+    assert main["markers"] == "quests_main_quest"
     unbound, two_ends = main["sections"][0]["items"]
     assert unbound == {"id": "unbound", "name": "Unbound", "notes": "Escape Helgen.",
                        "links": ["https://en.uesp.net/wiki/Skyrim:Unbound"], "save": "quest:MQ101:900"}
@@ -3397,6 +3398,15 @@ def test_skyrim_pack_has_the_collectibles():
     assert {m.item or m.id for m in marks} == {i.id for i in items.values() if i.checklist == "shadowmarks"}
     assert {m.id for m in marks if m.map == "solstheim"} == {
         i.id for i in items.values() if i.checklist == "shadowmarks" and i.section == "raven-rock"}
+    # Quest starts: each quest line's checklist owns a category of pins where its quests are picked
+    # up. The ten that start anywhere or off the map (Sovngarde, the Soul Cairn, Apocrypha) have none.
+    starts = [m for m in mode.markers.values() if m.category.startswith("quests_")]
+    assert len(starts) == 248
+    for m in starts:
+        checklist = mode.checklists[m.category.replace("_", "-")]
+        assert checklist.markers == m.category and not mode.categories[m.category].tracked
+        assert f"check:{checklist.id}/{m.id}" in items and m.notes.startswith("Starts at ")
+    assert {m.id for m in starts if m.map == "solstheim"} >= {"a-new-debt", "azras-staffs"}
     # Nirnroot regrows: UESP's 19 named clusters are a map layer, not counted.
     nirnroot = [m for m in mode.markers.values() if m.category == "nirnroot"]
     assert len(nirnroot) == 19 and not mode.categories["nirnroot"].tracked

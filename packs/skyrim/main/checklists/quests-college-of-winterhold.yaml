@@ -5,6 +5,7 @@
 name: College of Winterhold
 group: Quests
 order: 102
+markers: quests_college_of_winterhold
 sections:
 - id: primary-quests
   name: Primary Quests

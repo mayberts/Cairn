@@ -25,6 +25,19 @@ categories:
   - {id: military_camps, name: Military camps, group: Places, colour: "#b85c5c", tracked: false, icon: tent}
   - {id: ships, name: Ships and shipwrecks, group: Places, colour: "#5a7fa8", tracked: false, icon: hook}
   - {id: docks, name: Docks and lighthouses, group: Places, colour: "#6fa0b8", tracked: false, icon: signpost}
+  # Quest start pins: where each quest is picked up (tools/skyrim_pins.py). Each quest line's checklist
+  # owns its category.
+  - {id: quests_main_quest, name: "Main quest", group: Quests, colour: "#e8c547", tracked: false, icon: star}
+  - {id: quests_companions, name: "Companions", group: Quests, colour: "#a8743c", tracked: false, icon: shield}
+  - {id: quests_college_of_winterhold, name: "College of Winterhold", group: Quests, colour: "#6f8fd8", tracked: false, icon: star}
+  - {id: quests_thieves_guild, name: "Thieves Guild", group: Quests, colour: "#6b6f78", tracked: false, icon: coin}
+  - {id: quests_dark_brotherhood, name: "Dark Brotherhood", group: Quests, colour: "#a03040", tracked: false, icon: cross}
+  - {id: quests_civil_war_imperial, name: "Civil War (Imperial Legion)", group: Quests, colour: "#c0392b", tracked: false, icon: flag}
+  - {id: quests_civil_war_stormcloak, name: "Civil War (Stormcloaks)", group: Quests, colour: "#3b6fb6", tracked: false, icon: flag}
+  - {id: quests_daedric_quests, name: "Daedric quests", group: Quests, colour: "#8e44ad", tracked: false, icon: star}
+  - {id: quests_side_quests, name: "Side quests", group: Quests, colour: "#d9a441", tracked: false, icon: question}
+  - {id: quests_dawnguard, name: "Dawnguard", group: Quests, colour: "#b04a6a", tracked: false, icon: cross}
+  - {id: quests_dragonborn, name: "Dragonborn", group: Quests, colour: "#4fa3a5", tracked: false, icon: star}
   # Nirnroot regrows, so its clusters are a map layer, not counted.
   - {id: nirnroot, name: Nirnroot, group: Ingredients, colour: "#7fd8b0", tracked: false, icon: flower,
      description: "UESP's largest clusters: 78 of the 166 plants. Few and Far Between needs 20."}

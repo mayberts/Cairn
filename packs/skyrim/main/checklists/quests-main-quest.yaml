@@ -5,6 +5,7 @@
 name: Main quest
 group: Quests
 order: 100
+markers: quests_main_quest
 sections:
 - id: main-quest
   name: Main quest
