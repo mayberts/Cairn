@@ -31,14 +31,30 @@ What was taken:
 Each page also carries the game's form IDs (book `id=`, mask `objectid=`, stone RefIDs), kept in
 UESP's pages for a later save-file link; the checklists don't store them yet.
 
+## Steam achievements (used)
+
+- Special Edition (app 489830) has 75 achievements. Steam's schema, which pairs API names with
+  display names, needs a Web API key, and its public stats page redirects away. The keyless
+  `ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=489830` gives the API names
+  with each one's share of players: `NEW_ACHIEVEMENT_1_0` to `NEW_ACHIEVEMENT_75_0`.
+- Names and descriptions come from UESP's Skyrim:Achievements (CC BY-SA 2.5), whose tables list
+  them in the game's order: the base game's 50 (its PlayStation-only Platinum row left out), then
+  Dawnguard, Hearthfire and Dragonborn. The n-th row is taken as `NEW_ACHIEVEMENT_<n>_0`.
+- Checked 2026-12-09 against the global percentages: along every chain a later step is rarer
+  (the main quest 72.2, 49.6, 37.1, 21.9, 18.2, 15.4, 13.0, 12.5%; levels 5/10/25/50 at 52.2,
+  42.8, 28.4, 12.6%; Blessed 62.1% before Standing Stones 9.1%; Daedric Influence 29.8% before
+  Oblivion Walker 3.4%; Landowner 17.1% before Land Baron 4.9%; each add-on's quest line falling
+  the same way). An order off by even one place would break those chains.
+- Item ids are the API names slugged, as `tools/import_steam_achievements.py` makes them, so an
+  import from Steam's schema later would keep the same item keys. An achievement whose UESP
+  description is exactly "Complete <quest>" implies that quest's entry (21 of them).
+
 ## Not used
 
 - Maps: UESP's map tiles (`maps.uesp.net`) and the official map (`File:SR-map-Skyrim.jpg`,
   `{{esimage}}`) are game artwork with no reuse licence. The hold maps are `{{uespimage}}`.
 - `File:SR-map-Roadmap.png` (Petrushka, public domain) was used briefly; the owner preferred the
   parchment map below.
-- Steam achievements (app 489830, 75 achievements): the display names need a Steam Web API key,
-  so the owner imports them with their own key using `tools/import_steam_achievements.py`.
 
 ## Map (used)
 
