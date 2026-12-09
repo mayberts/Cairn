@@ -1,5 +1,5 @@
 """Write approximate map pins for the Skyrim checklists that are places: Dragon Priest masks,
-Stones of Barenziah, word walls and Standing Stones, and, given the UESP pages the importer
+Stones of Barenziah, word walls, Standing Stones and Dwarven ruins, and, given the UESP pages the importer
 fetched, skill books.
 
 Usage:
@@ -18,7 +18,8 @@ Solstheim sketch (tools/skyrim_map/solstheim.py), at the places that tool draws.
 
 The map's red crosses mark several Standing Stones (the Apprentice Stone in the marsh, the Lady
 Stone on its island, the Guardian Stones by Riverwood, the Lord, Ritual, Atronach, Shadow and
-Tower Stones), so those sit on their crosses. Two word walls are in other realms (Apocrypha, and the
+Tower Stones), so those sit on their crosses, and others mark Dwarven ruins (Irkngthand,
+Alftand, Bthardamz, Kagrenzel). Blackreach, a cavern under three ruins, gets no pin. Two word walls are in other realms (Apocrypha, and the
 Forgotten Vale, reached through a cave) and get no pin.
 
 Skill books have copies in several places, so each copy gets a pin whose item: is the book: any
@@ -29,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,skill_books}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,skill_books}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -125,6 +126,24 @@ PLACE = {
     "Shadow Stone": (6686, 4712),        # cross: south of Riften, near Nightingale Hall
     "Steed Stone": (1950, 600),          # northwest of Solitude, near Ironback Hideout
     "Tower Stone": (4946, 804),          # cross: between Dawnstar and Winterhold, on a cliff
+    # Dwarven ruins
+    "Mzinchaleft": (3790, 1230),         # Hjaalmarch: southwest of Dawnstar, north of its lift
+    "Great Lift at Mzinchaleft": (3728, 1322),  # fitted from UESP's game coordinates (game_to_map)
+    "Tower of Mzark": (3790, 1700),      # its lift up from Blackreach: east of Stonehill Bluff
+    "Irkngthand": (5023, 2233),          # cross: south of Lake Yorgrim, west of Windhelm
+    "Great Lift at Raldbthar": (5240, 2300),  # east of Irkngthand
+    "Raldbthar": (5450, 2330),           # The Pale: west-southwest of Windhelm
+    "Alftand": (5070, 1395),             # cross: the glacier southwest of Winterhold
+    "Great Lift at Alftand": (4920, 1270),  # northeast of Nightgate Inn
+    "Bthardamz": (662, 2022),            # cross: west-northwest of Karthwasten
+    "Deep Folk Crossing": (600, 1800),   # The Reach: north-northwest of Bthardamz
+    "Reachwind Eyrie": (820, 2680),      # The Reach: east-southeast of Markarth
+    "Arkngthamz": (1040, 2790),          # west of Valthume, southeast of Dushnikh Yal
+    "Kagrenzel": (6890, 3331),           # cross: east-northeast of Ansilvund
+    "Mzulft": (6380, 2750),              # Eastmarch: south-southeast of Windhelm, north of Stony Creek Cave
+    "Avanchnzel": (6200, 4250),          # The Rift: west of Riften, southeast of Angarvunde
+    "Ruins of Bthalft": (5824, 4663),    # cross: southeast of Ivarstead
+    "Ruins of Rkund": (6380, 4700),      # The Rift: southwest of Riften, southeast of Darklight Tower
 }
 
 # Checklist entry -> where it is: a PLACE, or (city, nth pin in that city).
@@ -215,6 +234,20 @@ ALL_MAKER_STONES = {
     "wind-stone": ("Skaal Village", (-270, -60)),         # west-northwest of Skaal Village
 }
 # Pins sharing a place fan out around it, so each can be clicked.
+RUINS = {
+    "mzinchaleft": "Mzinchaleft", "great-lift-at-mzinchaleft": "Great Lift at Mzinchaleft",
+    "tower-of-mzark": "Tower of Mzark", "irkngthand": "Irkngthand", "great-lift-at-raldbthar": "Great Lift at Raldbthar",
+    "raldbthar": "Raldbthar", "alftand": "Alftand", "great-lift-at-alftand": "Great Lift at Alftand",
+    "bthardamz": "Bthardamz", "deep-folk-crossing": "Deep Folk Crossing", "nchuand-zel": ("Markarth", 2),
+    "reachwind-eyrie": "Reachwind Eyrie", "arkngthamz": "Arkngthamz", "kagrenzel": "Kagrenzel", "mzulft": "Mzulft",
+    "avanchnzel": "Avanchnzel", "ruins-of-bthalft": "Ruins of Bthalft", "ruins-of-rkund": "Ruins of Rkund",
+}
+SOLSTHEIM_RUINS = {
+    "fahlbtharz": ("Raven Rock", (330, -210)),     # east of the Water Stone
+    "kagrumez": ("Temple of Miraak", (20, 310)),   # south of the Temple of Miraak
+    "nchardak": ("Tel Mithryn", (100, -400)),      # north-northeast of Tel Mithryn
+}
+
 SPREAD = [(0, 0), (90, 60), (-90, 60), (0, 110)]
 
 
@@ -387,7 +420,8 @@ def main(argv: list[str]) -> None:
             ("dragon_priest_masks", "dragon-priest-masks", MASKS, SOLSTHEIM_MASKS),
             ("stones_of_barenziah", "stones-of-barenziah", STONES, {}),
             ("word_walls", "word-walls", WALLS, SOLSTHEIM_WALLS),
-            ("standing_stones", "standing-stones", STANDING_STONES, ALL_MAKER_STONES)]:
+            ("standing_stones", "standing-stones", STANDING_STONES, ALL_MAKER_STONES),
+            ("dwarven_ruins", "dwarven-ruins", RUINS, SOLSTHEIM_RUINS)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
             out += pins(mode / "checklists" / f"{checklist}.yaml", on_solstheim, "solstheim", solstheim.PLACES)

@@ -26,6 +26,7 @@ What was taken:
 | Stones of Barenziah | Skyrim:No Stone Unturned, the locations table | The 24 Unusual Gems: place, hold, how to reach it, the related quest and whether it counts as stolen. |
 | Word walls | Skyrim:Dragon Shouts lists the shouts (`{{Shout Entry}}`); each shout's `{{Shout Summary}}` gives `location1-3` and `word1-3`; each wall's place page, `{{Place Summary}}` `region=` and `location=` | 54 walls, one section per hold (Ironbind Barrow's page gives none: Winterhold). Words taught elsewhere (the Greybeards, Paarthurnax, Odahviing, Hermaeus Mora, Durnehviir, Dragonrend's Elder Scroll) are left out. Notes: the shout and word, the place's directions, and whether a quest opens it. |
 | Standing Stones | Skyrim:Standing Stones (the table) and Skyrim:All-Maker Stones | The 13 Standing Stones and the 6 All-Maker Stones (Dragonborn), with UESP's directions. |
+| Dwarven ruins | Skyrim:Dwarven Ruins (the list) and each ruin's Place Summary | The 22 ruins by hold, with UESP's directions; the places listed within one (Blackreach's halls) go in its notes. |
 | Quests (11 checklists) | The quest line index pages (Skyrim:Main Quest, Companions, College of Winterhold, Thieves Guild, Dark Brotherhood, Imperial Legion, Stormcloaks, Daedric Quests, Side Quests, Dawnguard Quests, Dragonborn Quests); each quest page's `{{Quest Header}}` (`ID=`, `description=`) and `{{Journal Entries}}` | 258 quests, the index page's sections kept. Radiant and miscellaneous quests are left out; a quest listed under two lines stays in its own one (Delayed Burial under the Dark Brotherhood, the Dawnguard and Dragonborn side quests under their add-on). Notes are the one-line description. |
 
 Each page also carries the game's form IDs (book `id=`, mask `objectid=`, stone RefIDs), kept in
@@ -87,11 +88,16 @@ UESP's pages for a later save-file link; the checklists don't store them yet.
   the Autumnwatch Tower word wall placed west of Arcwind Point when it is east, so it moved. Copies
   in a city go on its crest, and copies at a place with a hand position go on that place, fanned out
   in a spiral. The rest (most dungeons, Blackreach, Apocrypha, a copy someone carries) get no pin:
-  263 pins cover 89 books, and Orsinium and the Orcs, all of whose copies are in unplaced dungeons,
+  267 pins cover 89 books (263 before the Dwarven ruins gave more places a position), and Orsinium and the Orcs, all of whose copies are in unplaced dungeons,
   has none. Each pin has `item:` naming its book, so any copy ticks the book.
 - Bart's map marks places with small red crosses, and several sit where UESP puts a Standing
   Stone (the Apprentice Stone in the marsh, the Lady Stone on its island, the Guardian Stones by
   Riverwood, the Lord, Ritual, Atronach, Shadow and Tower Stones), so those pins sit on them.
+- Dwarven ruins (added 2026-12-09) are placed the same way. Four sit on red crosses that match
+  UESP's directions (Irkngthand, Alftand, Bthardamz, Kagrenzel), and the Great Lift at Mzinchaleft
+  comes from a skill book copy's game coordinates through `game_to_map`. Tower of Mzark is pinned
+  at its lift up from Blackreach, and Nchuand-Zel on Markarth, under which it lies. Blackreach
+  itself, a cavern under three ruins, has no pin. Solstheim's three ruins are on the Solstheim map.
 - The 4 Dragonborn masks are on Solstheim, off Bart's map. They are pinned on the Solstheim map
   below, at the barrow, sanctum, temple and mine each mask's page names; Solstheim's word walls and
   All-Maker Stones are placed from UESP's directions relative to the places that map draws. The

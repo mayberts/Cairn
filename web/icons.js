@@ -13,6 +13,7 @@ const ICONS = {
   chest: '<rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 9c0-4 18-4 18 0M3 13h18"/><rect x="10.5" y="12" width="3" height="3.5" rx=".5"/>',
   cleaver: '<path d="M4 15l10-10 5 5-6 6z"/><path d="M13 16l4 4-2 2-4-4M16.5 8.5h.01"/>',
   coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5"/>',
+  cog: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22M4.9 4.9l2.5 2.5M16.6 16.6l2.5 2.5M4.9 19.1l2.5-2.5M16.6 7.4l2.5-2.5"/>',
   cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
   dreamcatcher: '<circle cx="12" cy="9" r="6"/><path d="M12 3v12M6 9h12M8 5l8 8M16 5l-8 8M9 15l-1 6M15 15l1 6"/>',
   egg: '<path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/>',
