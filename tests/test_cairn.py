@@ -3288,6 +3288,11 @@ def test_skyrim_pack_has_the_collectibles():
     nirnroot = [m for m in mode.markers.values() if m.category == "nirnroot"]
     assert len(nirnroot) == 19 and not mode.categories["nirnroot"].tracked
     assert not any(l.markers == "nirnroot" for l in mode.checklists.values())
+    # Stalhrim deposits regrow too: UESP's 7 places (19 deposits), all on Solstheim, not counted.
+    stalhrim = [m for m in mode.markers.values() if m.category == "stalhrim"]
+    assert len(stalhrim) == 7 and not mode.categories["stalhrim"].tracked
+    assert {m.map for m in stalhrim} == {"solstheim"}
+    assert sum(int(re.match(r"Stalhrim \((\d+)\)", m.name).group(1)) for m in stalhrim) == 19
     assert len({m.item for m in books}) == 89 and all(m.id.startswith(m.item + "-") for m in books)
     assert game.platforms["save"] == {"format": "skyrim"}
     # Steam achievements: Special Edition's API names, in the game's order; quest ones imply the quest.
