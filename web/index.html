@@ -18,6 +18,13 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <dialog id="game-picker" aria-labelledby="game-picker-title">
+    <div class="picker-head">
+      <h2 id="game-picker-title">Games</h2>
+      <button type="button" id="game-picker-close" aria-label="Close">×</button>
+    </div>
+    <div id="game-grid"></div>
+  </dialog>
   <aside id="sidebar">
     <header>
       <div class="brand">
@@ -29,8 +36,12 @@
         <span id="me-name"></span>
         <button type="button" id="signout">Sign out</button>
       </div>
-      <select id="pack-select" aria-label="Game and mode"></select>
-      <img id="game-logo" alt="" hidden referrerpolicy="no-referrer">
+      <button type="button" id="game-switch" aria-haspopup="dialog" aria-controls="game-picker" title="Switch game">
+        <img id="game-logo" alt="" hidden referrerpolicy="no-referrer">
+        <span id="game-name"></span>
+        <span class="switch-hint" aria-hidden="true">Switch game ▾</span>
+      </button>
+      <div id="mode-tabs" class="tabs mode-tabs" role="group" aria-label="Mode" hidden></div>
       <div class="search">
         <input type="search" id="search" placeholder="Search missions, collectables, notes…  ( / )" aria-label="Search"
                autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results">
