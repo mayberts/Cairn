@@ -958,13 +958,22 @@
 - id: chimarvamidium-2
   name: Chimarvamidium
   pos:
+  - -2717.2
+  - 779.4
+  notes: Reachwind Eyrie (The Reach), on a desk as you enter
+  links:
+  - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
+  item: chimarvamidium
+- id: chimarvamidium-3
+  name: Chimarvamidium
+  pos:
   - -963.8
   - 6154.9
   notes: Between the Wreck of The Pride of Tel Vos and Bleakcoast Cave, under a fallen tree
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
-- id: chimarvamidium-3
+- id: chimarvamidium-4
   name: Chimarvamidium
   pos:
   - -3468.7
@@ -973,7 +982,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
-- id: chimarvamidium-4
+- id: chimarvamidium-5
   name: Chimarvamidium
   pos:
   - -2455.9
@@ -982,7 +991,7 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:Chimarvamidium
   item: chimarvamidium
-- id: chimarvamidium-5
+- id: chimarvamidium-6
   name: Chimarvamidium
   pos:
   - -2638.4
@@ -1964,7 +1973,25 @@
   links:
   - https://en.uesp.net/wiki/Skyrim:The_Armorer's_Challenge
   item: the-armorers-challenge
+- id: the-armorers-challenge-4
+  name: The Armorer's Challenge
+  pos:
+  - -1737.2
+  - 3749.4
+  notes: Tower of Mzark (Winterhold), in first room
+  links:
+  - https://en.uesp.net/wiki/Skyrim:The_Armorer's_Challenge
+  item: the-armorers-challenge
 - id: 2920-last-seed-v8-1
+  name: 2920, Last Seed, v8
+  pos:
+  - -2367.2
+  - 5409.4
+  notes: Raldbthar (The Pale), near Alain Dufont
+  links:
+  - https://en.uesp.net/wiki/Skyrim:2920,_Last_Seed,_v8
+  item: 2920-last-seed-v8
+- id: 2920-last-seed-v8-2
   name: 2920, Last Seed, v8
   pos:
   - -4565.5
@@ -2172,6 +2199,15 @@
   - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v7
   item: a-dance-in-fire-v7
 - id: a-dance-in-fire-v7-4
+  name: A Dance in Fire, v7
+  pos:
+  - -1267.2
+  - 3749.4
+  notes: Mzinchaleft, in Maluril's room (Hjaalmarch)
+  links:
+  - https://en.uesp.net/wiki/Skyrim:A_Dance_in_Fire,_v7
+  item: a-dance-in-fire-v7
+- id: a-dance-in-fire-v7-5
   name: A Dance in Fire, v7
   pos:
   - -3104.5

@@ -3017,6 +3017,14 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src, "Skyrim:Standing Stones", "{|class=wikitable\n! Icon !! Name !! Effect !! Location\n" + stone_rows + "|}")
     _uesp_page(src, "Skyrim:All-Maker Stones", "{|\n|-\n! Stone\n! Location\n|-\n![[Skyrim:Beast Stone|Beast Stone]]\n"
                "|West of [[Skyrim:Thirsk Mead Hall|Thirsk Mead Hall]] {{Map Link|Beast Stone|map=DB}}\n|x\n|}")
+    # Dwarven ruins: the list, a place within one (::), and each ruin's place page.
+    _uesp_page(src, "Skyrim:Dwarven Ruins", "intro\n:{{Place Link|Alftand}}\n:{{Place Link|Blackreach}}\n"
+               "::{{Place Link|Debate Hall}}\n:{{Place Link|Nchardak}}\n")
+    _uesp_page(src / "pages", "Skyrim:Alftand", "{{Place Summary\n|region=Winterhold (region)\n"
+               "|location=Southwest of [[Skyrim:Winterhold|Winterhold]]\n}}")
+    _uesp_page(src / "pages", "Skyrim:Blackreach", "{{Place Summary\n|region=Blackreach\n|location=Beneath Alftand\n}}")
+    _uesp_page(src / "pages", "Skyrim:Debate Hall", "{{Place Summary\n|region=Blackreach\n}}")
+    _uesp_page(src / "pages", "Skyrim:Nchardak", "{{Place Summary\n|region=Solstheim\n}}")
     # Achievements: the base game's table (with a Group column and a Platinum row), then an add-on's.
     base = "".join(f"|-\n| [[File:a.png|46px]]\n| 10 || {{{{Sort|0}}}}|Bronze\n| General\n| [[Skyrim:Ach {n}|Ach {n}]]\n"
                    f"| Reach level {n}\n" for n in range(2, 74))
@@ -3066,6 +3074,12 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         ("The Pale", ["high-gate-ruins"]), ("The Rift", ["forelhost"])]
     assert walls["sections"][1]["items"][0]["notes"] == "Storm Call, word 1 (STRUN). Southeast of Riften; West of a beacon."
     assert walls["sections"][0]["items"][0]["notes"] == "Storm Call, word 2 (Bah). Opens with a quest."
+    ruins = yaml.safe_load((out / "dwarven-ruins.yaml").read_text())
+    assert ruins["markers"] == "dwarven_ruins"
+    assert [(s["name"], [i["id"] for i in s["items"]]) for s in ruins["sections"]] == [
+        ("Winterhold", ["alftand"]), ("Solstheim", ["nchardak"]), ("Other realms", ["blackreach"])]
+    assert ruins["sections"][0]["items"][0]["notes"] == "Southwest of Winterhold."
+    assert ruins["sections"][2]["items"][0]["notes"] == "Beneath Alftand. Within it: Debate Hall."
     standing = yaml.safe_load((out / "standing-stones.yaml").read_text())["sections"]
     assert [len(s["items"]) for s in standing] == [13, 1]
     assert standing[0]["items"][0] == {"id": "the-0-stone", "name": "The 0 Stone",
@@ -3116,7 +3130,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3136,14 +3150,15 @@ def test_skyrim_pack_has_the_collectibles():
     for checklist, category, pinned in [("dragon-priest-masks", "dragon_priest_masks", 14),
                                         ("stones-of-barenziah", "stones_of_barenziah", 24),
                                         ("word-walls", "word_walls", 52),
-                                        ("standing-stones", "standing_stones", 19)]:
+                                        ("standing-stones", "standing_stones", 19),
+                                        ("dwarven-ruins", "dwarven_ruins", 21)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}
         assert {m.id for m in pins} <= entries
     # Skill books: a pin per copy that can be placed, each naming its book; any copy ticks the book.
     books = [m for m in mode.markers.values() if m.category == "skill_books"]
-    assert len(books) == 263 and mode.checklists["skill-books"].markers == "skill_books"
+    assert len(books) == 267 and mode.checklists["skill-books"].markers == "skill_books"
     assert len({m.item for m in books}) == 89 and all(m.id.startswith(m.item + "-") for m in books)
     assert game.platforms["save"] == {"format": "skyrim"}
     # Steam achievements: Special Edition's API names, in the game's order; quest ones imply the quest.
@@ -3151,7 +3166,7 @@ def test_skyrim_pack_has_the_collectibles():
     assert [i.steam for i in ach] == [f"NEW_ACHIEVEMENT_{n}_0" for n in range(1, 76)]
     assert ach[0].name == "Unbound" and ach[0].implies == ["check:quests-main-quest/unbound"]
     assert ach[74].name == "Solstheim Explorer" and sum(1 for i in ach if i.implies) == 21
-    places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones")]
+    places = [i for i in items.values() if i.checklist in ("word-walls", "standing-stones", "dwarven-ruins")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
