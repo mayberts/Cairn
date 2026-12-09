@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -168,6 +168,16 @@ PLACE = {
     "Heljarchen Hall": (4250, 2050),     # The Pale: north of Loreius Farm, west of Blizzard Rest (Hearthfire plot)
     "Dushnikh Yal": (800, 2750),         # The Reach: southeast of Markarth, northwest of Arkngthamz
     "Narzulbur": (6450, 2450),           # Eastmarch: southeast of Windhelm, north of Mzulft
+    # Nordic ruins, from their pages' directions
+    "Blind Cliff Bastion": (1050, 2200),  # The Reach: southwest of Karthwasten
+    "Champion's Rest": (6650, 3750),      # The Rift: east of Shor's Stone
+    "Deepwood Redoubt": (1400, 1250),     # The Reach: west of Dragon Bridge, east of Mor Khazgur
+    "Geirmund's Hall": (5200, 3800),      # The Rift: east of Ivarstead
+    "Hag Rock Redoubt": (600, 2950),      # The Reach: south of Markarth
+    "Hillgrund's Tomb": (4750, 2780),     # The Pale: south-southeast of Valtheim Towers
+    "Silent Moons Camp": (3750, 2450),    # Whiterun Hold: north of Bleakwind Basin
+    "Sivdur's Respite": (5900, 1700),     # Winterhold: north of Windhelm
+    "Twilight Sepulcher": (2750, 4250),   # Falkreath Hold: west of Falkreath
     # Giant camps, from their pages' directions
     "Bleakwind Basin": (3800, 2700),     # west of Whiterun, north of Western Watchtower
     "Sleeping Tree Camp": (3400, 2800),  # west of Whiterun, east of Broken Fang Cave
@@ -349,6 +359,23 @@ DRAGON_LAIRS = {k.replace("'", "").replace(" ", "-").lower(): (k, 1) for k in [
     "Ancient's Ascent", "Autumnwatch Tower", "Bonestrewn Crest", "Dragontooth Crater", "Eldersblood Peak",
     "Lost Tongue Overlook", "Mount Anthor", "Northwind Summit", "Shearpoint", "Skyborn Altar"]}
 SOLSTHEIM_LAIRS = {"saerings-watch": ("White Ridge Barrow", (330, -210))}  # beside its word wall
+
+# Nordic ruins: a place pinned already for something else gets a spot below it; a new place is its own.
+_NEW_RUINS = ["Blind Cliff Bastion", "Champion's Rest", "Deepwood Redoubt", "Geirmund's Hall", "Hag Rock Redoubt",
+              "Hillgrund's Tomb", "Silent Moons Camp", "Sivdur's Respite", "Twilight Sepulcher"]
+NORDIC_RUINS = {re.sub(r"[^a-z0-9]+", "-", k.lower().replace("'", "")).strip("-"): (k if k in _NEW_RUINS else (k, 3))
+                for k in _NEW_RUINS + [
+    "Angarvunde", "Ansilvund", "Arcwind Point", "Bromjunaar Sanctuary", "Dead Men's Respite", "Dustman's Cairn",
+    "Folgunthur", "Forelhost", "Frostmere Crypt", "Hag's End", "High Gate Ruins", "Ironbind Barrow",
+    "Kilkreath Ruins", "Korvanjund", "Labyrinthian", "Lost Valley Redoubt", "Ragnvald", "Rannveig's Fast",
+    "Saarthal", "Shalidor's Maze", "Shriekwind Bastion", "Shroud Hearth Barrow", "Silverdrift Lair", "Skuldafn",
+    "Snow Veil Sanctum", "Ustengrav", "Valthume", "Volskygge", "Volunruud", "Yngol Barrow", "Ysgramor's Tomb"]}
+NORDIC_RUINS["bleak-falls-barrow"] = ("Bleak Falls Sanctum", 3)  # the word wall's place
+SOLSTHEIM_RUINS_NORDIC = {
+    "bloodskal-barrow": ("Bloodskal Barrow", (40, 40)), "kolbjorn-barrow": ("Kolbjorn Barrow", (40, 40)),
+    "white-ridge-barrow": ("White Ridge Barrow", (40, 40)), "gyldenhul-barrow": ("Horker Island", (0, 0)),
+    "vahloks-tomb": ("Thirsk Mead Hall", (60, 200)),  # south-southeast of Thirsk Mead Hall
+}
 
 TREASURE = {  # where each map's chest is (the map itself is elsewhere: see the notes)
     "treasure-map-i": "Riverwood", "treasure-map-ii": "Valtheim Towers", "treasure-map-iii": "Solitude Lighthouse",
@@ -691,6 +718,7 @@ def main(argv: list[str]) -> None:
             ("orc_strongholds", "orc-strongholds", STRONGHOLDS, {}),
             ("giant_camps", "giant-camps", GIANT_CAMPS, {}),
             ("dragon_lairs", "dragon-lairs", DRAGON_LAIRS, SOLSTHEIM_LAIRS),
+            ("nordic_ruins", "nordic-ruins", NORDIC_RUINS, SOLSTHEIM_RUINS_NORDIC),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
