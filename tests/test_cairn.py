@@ -3059,6 +3059,12 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                "|{{Shadowmark|Loot}}||\n* Barrel in the basement; a cache.\n|-\n"
                "|[[Skyrim:Silverdrift Lair|{{Anchor|Silverdrift Lair}}]]||{{Shadowmark|Loot}}||\n* Two above it.{{CC|x}}\n"
                "|}\n\n== Bugs ==\n{{Bug|x}}\n")
+    # Black Books: the compilation names each book's page; an add-on's form ids take its slot.
+    _uesp_page(src, "Skyrim:Black Book (book)", "{{Mod Header|Dragonborn}}{{Game Book Compilation\n|mod=x\n"
+               "|lorename=Black Book\n|Waking Dreams|Black Book: Waking Dreams (book)|\n}}")
+    _uesp_page(src / "pages", "Skyrim:Black Book: Waking Dreams (book)",
+               "{{Mod Header|Dragonborn}}{{Game Book\n|id=xx016e22\n|quest=[[Skyrim:Untold (quest)|Untold (quest)]]\n"
+               "|loc=*The [[Skyrim:Temple of Miraak|Temple of Miraak]]\n}}")
     # Achievements: the base game's table (with a Group column and a Platinum row), then an add-on's.
     base = "".join(f"|-\n| [[File:a.png|46px]]\n| 10 || {{{{Sort|0}}}}|Bronze\n| General\n| [[Skyrim:Ach {n}|Ach {n}]]\n"
                    f"| Reach level {n}\n" for n in range(2, 74))
@@ -3140,6 +3146,12 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         {"id": "skeleton-key", "name": "Skeleton Key",
          "notes": "y's reward for Two Ends, from level 1. Reward: Skeleton Key, then gold.",
          "links": ["https://en.uesp.net/wiki/Skyrim:Skeleton_Key"], "save": "has:0003A070|quest:TG08B:200"}]
+    black = yaml.safe_load((out / "black-books.yaml").read_text())
+    assert black["markers"] == "black_books" and black["group"] == "Books"
+    assert black["sections"][0]["items"] == [
+        {"id": "waking-dreams", "name": "Black Book: Waking Dreams", "notes": "The Temple of Miraak. Quest: Untold.",
+         "links": ["https://en.uesp.net/wiki/Skyrim:Black_Book:_Waking_Dreams_(book)"],
+         "save": "has:04016E22|read:04016E22"}]
     marks = yaml.safe_load((out / "shadowmarks.yaml").read_text())
     assert marks["markers"] == "shadowmarks" and marks["group"] == "Places"
     assert [(s["name"], [(i["id"], i["name"]) for i in s["items"]]) for s in marks["sections"]] == [
@@ -3221,7 +3233,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3235,7 +3247,7 @@ def test_skyrim_pack_has_the_collectibles():
     # checklist entry.
     mode = game.modes["main"]
     on_solstheim = {m.id for m in mode.markers.values() if m.map == "solstheim"}
-    assert {"ahzidal", "dukaan", "miraak", "zahkriisos", "benkongerike", "wind-stone"} <= on_solstheim
+    assert {"ahzidal", "dukaan", "miraak", "zahkriisos", "benkongerike", "wind-stone", "waking-dreams"} <= on_solstheim
     # Every word wall but the two in other realms (Apocrypha, the Forgotten Vale), and every
     # Standing Stone and All-Maker Stone.
     for checklist, category, pinned in [("dragon-priest-masks", "dragon_priest_masks", 14),
@@ -3244,7 +3256,8 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("standing-stones", "standing_stones", 19),
                                         ("dwarven-ruins", "dwarven_ruins", 21),
                                         ("dragon-claws", "dragon_claws", 12),
-                                        ("daedric-artifacts", "daedric_artifacts", 18)]:
+                                        ("daedric-artifacts", "daedric_artifacts", 18),
+                                        ("black-books", "black_books", 7)]:
         pins = [m for m in mode.markers.values() if m.category == category]
         assert len(pins) == pinned and mode.checklists[checklist].markers == category
         entries = {i.id for i in mode.checklist_items().values() if i.checklist == checklist}

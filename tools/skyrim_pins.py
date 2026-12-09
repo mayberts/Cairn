@@ -1,5 +1,5 @@
 """Write approximate map pins for the Skyrim checklists that are places: Dragon Priest masks,
-Stones of Barenziah, dragon claws, Daedric artifacts (where each quest hands its reward over), word walls, Standing Stones and Dwarven ruins; Nirnroot clusters, as a layer
+Stones of Barenziah, dragon claws, Daedric artifacts (where each quest hands its reward over), Black Books, word walls, Standing Stones and Dwarven ruins; Nirnroot clusters, as a layer
 that isn't counted; and, given the UESP pages the importer fetched, skill books and Shadowmarks.
 
 Usage:
@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,nirnroot,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,nirnroot,skill_books,shadowmarks}.yaml. Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
 """
 
@@ -277,6 +277,16 @@ CLAWS = {
 SOLSTHEIM_CLAWS = {  # both halves are in Vahlok's Tomb (Lost Legacy)
     "amethyst-claw-left-half": ("Thirsk Mead Hall", (30, 400)),
     "amethyst-claw-right-half": ("Thirsk Mead Hall", (210, 400)),
+}
+
+BLACK_BOOKS = {  # all on Solstheim, beside the mask, word wall or ruin pins at the same places
+    "waking-dreams": ("Temple of Miraak", (-90, 60)),
+    "epistolary-acumen": ("Tel Mithryn", (190, -340)),    # Nchardak
+    "untold-legends": ("White Ridge Barrow", (650, 40)),  # Benkongerike Great Hall
+    "the-winds-of-change": ("Raven Rock", (-90, 60)),     # Raven Rock Mine
+    "the-sallow-regent": ("White Ridge Barrow", (-90, 60)),
+    "filament-and-filigree": ("Kolbjorn Barrow", (-90, 60)),
+    "the-hidden-twilight": ("Tel Mithryn", (-90, 60)),    # the Staff Enchanter's room
 }
 
 ARTIFACTS = {
@@ -562,7 +572,8 @@ def main(argv: list[str]) -> None:
             ("standing_stones", "standing-stones", STANDING_STONES, ALL_MAKER_STONES),
             ("dwarven_ruins", "dwarven-ruins", RUINS, SOLSTHEIM_RUINS),
             ("dragon_claws", "dragon-claws", CLAWS, SOLSTHEIM_CLAWS),
-            ("daedric_artifacts", "daedric-artifacts", ARTIFACTS, {})]:
+            ("daedric_artifacts", "daedric-artifacts", ARTIFACTS, {}),
+            ("black_books", "black-books", {}, BLACK_BOOKS)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
             out += pins(mode / "checklists" / f"{checklist}.yaml", on_solstheim, "solstheim", solstheim.PLACES)
