@@ -3608,3 +3608,74 @@ def test_bg3_pack_has_the_wikis_54_achievements_and_no_steam_names_yet():
     assert len(items) == 54 and sum(1 for i in items if i.secret) == 29
     assert not any(i.steam for i in items)  # the wiki gives none: see tools/import_bg3_wiki.py --schema
     assert all(i.links and i.links[0].startswith("https://bg3.wiki/wiki/") for i in items)
+
+
+def _webp(kind: bytes, width: int, height: int) -> bytes:
+    """The start of a WebP file of the given kind and size, as far as its size is read."""
+    import struct
+    if kind == b"VP8X":
+        chunk = b"\0\0\0\0" + (width - 1).to_bytes(3, "little") + (height - 1).to_bytes(3, "little")
+    elif kind == b"VP8L":
+        chunk = b"\x2f" + struct.pack("<I", (width - 1) | ((height - 1) << 14)) + b"\0" * 5
+    else:
+        chunk = b"\0\0\0\x9d\x01\x2a" + struct.pack("<HH", width, height)  # frame tag, start code
+    return b"RIFF\0\0\0\0WEBP" + kind + b"\0\0\0\0" + chunk + b"\0" * 8
+
+
+def test_bg3_maps_tool_checks_robots_sizes_and_bot_checks(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("add_bg3_maps", REPO_PACKS.parent / "tools" / "add_bg3_maps.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+
+    for kind in (b"VP8X", b"VP8L", b"VP8 "):
+        assert tool.webp_size(_webp(kind, 1438, 1222)) == (1438, 1222), kind
+    assert tool.webp_size(b"<html>Just a moment...</html>" * 3) is None
+    assert tool.allowed(["/w/images/a.webp", "/w/api.php"], "User-agent: *\nDisallow: /w/api.php\n") == ["/w/api.php"]
+
+    served = {name: _webp(b"VP8X", w, h) for name, (_, w, h) in tool.MAPS.items()}
+    monkeypatch.setattr(tool, "DELAY", 0)
+
+    def fake_get(url):
+        if url.endswith("/robots.txt"):
+            return b"User-agent: *\nDisallow: /w/api.php\n"
+        return served[url.rsplit("/", 1)[-1]]
+    monkeypatch.setattr(tool, "get", fake_get)
+    tool.main([str(tmp_path)])
+    folder = tmp_path / "bg3" / "assets" / "bg3-wiki"
+    assert sorted(p.name for p in folder.iterdir()) == sorted(tool.MAPS)  # no .part files left
+    # The sizes are the ones the pack declares.
+    game = load_game(REPO_PACKS / "bg3")
+    assert {m.url.rsplit("/", 1)[-1]: (m.bounds[1][1], -m.bounds[0][0]) for m in game.maps.values()} == {
+        name: (w, h) for name, (_, w, h) in tool.MAPS.items()}
+
+    # robots.txt disallowing the images, a bot check, or a changed size each stop the run.
+    monkeypatch.setattr(tool, "get", lambda url: b"User-agent: *\nDisallow: /w/images/\n" if url.endswith("robots.txt") else b"")
+    with pytest.raises(SystemExit, match="robots.txt disallows"):
+        tool.main([str(tmp_path / "a")])
+    served[next(iter(tool.MAPS))] = b"<html>Checking your browser</html>" * 3
+    monkeypatch.setattr(tool, "get", fake_get)
+    with pytest.raises(SystemExit, match="not a WebP.*not working round it"):
+        tool.main([str(tmp_path / "b")])
+    served[next(iter(tool.MAPS))] = _webp(b"VP8X", 10, 10)
+    with pytest.raises(SystemExit, match="game.yaml declares"):
+        tool.main([str(tmp_path / "c")])
+
+
+def test_bg3_pack_has_four_image_maps_that_work_without_the_images(tmp_path):
+    """The maps are Larian's art, so the repo has none: the pack loads, serves a map once the tool has
+    put its image in the data volume, and the maps are in the mode."""
+    game = load_game(REPO_PACKS / "bg3")
+    assert list(game.maps) == ["wilderness", "underdark", "shadow-cursed-lands", "lower-city"]
+    assert all(m.kind == "image" for m in game.maps.values())
+    assert list(game.modes["main"].maps) == list(game.maps)
+    assert not list((REPO_PACKS / "bg3").rglob("*.webp"))
+    packs = tmp_path / "packs"
+    shutil.copytree(REPO_PACKS / "bg3", packs / "bg3")
+    image = packs / "bg3" / "assets" / "bg3-wiki" / "Map_Underdark_A_Terrain_Tex.webp"
+    image.parent.mkdir(parents=True)
+    image.write_bytes(_webp(b"VP8X", 896, 896))
+    c = TestClient(create_app(packs, tmp_path / "db.sqlite"))
+    underdark = c.get("/api/games/bg3/modes/main").json()["maps"][1]
+    assert underdark["id"] == "underdark" and underdark["url"] == "/api/games/bg3/assets/bg3-wiki/Map_Underdark_A_Terrain_Tex.webp"
+    assert c.get(underdark["url"]).content == image.read_bytes()
