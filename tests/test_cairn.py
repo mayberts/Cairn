@@ -3074,6 +3074,19 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src, "Skyrim:Settlements", "<onlyinclude>\n===[[File:t.png|bottom]] Towns===\n:{{Place Link|Town Mine}}\n"
                "===[[File:o.png|bottom]] Orc Strongholds===\n:{{Place Link|Plainhold}}\n"
                "===[[File:s.png|bottom]] Shacks===\n:{{Place Link|Rock Camp}}</onlyinclude>\n")
+    # Shrines: a ===place=== per shrine under each Divine (UESP's game coordinates, or Dragonborn's
+    # map's); Dragon Mounds: its Locations table.
+    shrines_text = ("{|\n!Shrine\n|}\nintro\n=={{Anchor|Shrine of Akatosh}}==\nA shrine grants:\n"
+                    "===Hilltop===\n[[File:x.jpg|thumb]]This shrine is atop a hill. It is old. It is grey.\n"
+                    "'''Offerings''':\n*Bread\n{{Map Link|x=-84223|y=15343}}\n{{NewLeft}}\n"
+                    "===Hilltop===\nIn [[Skyrim:Whiterun|Whiterun]].\n{{NewLine}}\n"
+                    "=={{Anchor|Shrine of Auriel}}{{DG}}==\n===Isle===\nOn [[Skyrim:Solstheim|Solstheim]].\n"
+                    "{{Map Link|map=Dragonborn|x=1|y=2}}\n==Notes==\nx\n")
+    _uesp_page(src, "Skyrim:Shrines", shrines_text)
+    _uesp_page(src, "Skyrim:Dragon Mounds", "intro\n==Locations==\n{|class=wikitable\n!Name\n|-\n"
+               "|{{AL|C}}|'''{{Anchor|Rock Hill}}''' {{Map Link|x=-79774|y=78754|zoom=17}}\n|Hjaalmarch\n"
+               "|{{Sort|3}}|Deserted\n|No\n|{{Sort|201}}|Opens during [[Skyrim:Diplomatic Immunity|Diplomatic Immunity]].\n"
+               "|[[File:y.jpg|250px|thumb]]\n|}\n")
     # Landmarks: a name may carry a stray left-to-right mark; "Halfway between..." gets no "In".
     _uesp_page(src, "Skyrim:Landmarks", "=== Landmarks ===\n:{{Place Link|Mid Summit\u200e}}\n")
     _uesp_page(src / "pages", "Skyrim:Mid Summit", "{{Place Summary\n|region=The Reach\n"
@@ -3248,6 +3261,18 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         assert places["markers"] == name.replace("-", "_") and places["group"] == "Places"
         assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in places["sections"]] == [
             (section, [(item, notes)])]
+    shrines = yaml.safe_load((out / "shrines.yaml").read_text())
+    assert shrines["markers"] == "divine_shrines"
+    assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in shrines["sections"]] == [
+        ("Akatosh", [("akatosh-hilltop", "This shrine is atop a hill. It is old."), ("akatosh-hilltop-2", "In Whiterun.")]),
+        ("Auriel", [("auriel-isle", "On Solstheim.")])]
+    assert [e.get("game") or e.get("solstheim") for e in tool.shrine_entries(shrines_text)] == [
+        (-84223, 15343), None, (1, 2)]
+    mounds = yaml.safe_load((out / "dragon-mounds.yaml").read_text())
+    assert mounds["markers"] == "dragon_mounds" and mounds["sections"] == [
+        {"id": "hjaalmarch", "name": "Hjaalmarch", "items": [{
+            "id": "rock-hill", "name": "Dragon mound (Rock Hill)", "notes": "Opens during Diplomatic Immunity.",
+            "links": ["https://en.uesp.net/wiki/Skyrim:Dragon_Mounds#Rock_Hill"]}]}]
     settlements = yaml.safe_load((out / "settlements.yaml").read_text())
     assert settlements["markers"] == "settlements"
     assert [(s["name"], [i["id"] for i in s["items"]]) for s in settlements["sections"]] == [
@@ -3398,7 +3423,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91 + 10 + 20 + 10 + 92 + 40 + 72
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91 + 10 + 20 + 10 + 92 + 40 + 72 + 61 + 24
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3441,6 +3466,8 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("caves", "caves", 91),
                                         ("landmarks", "landmarks", 40),
                                         ("settlements", "settlements", 71),
+                                        ("shrines", "divine_shrines", 60),
+                                        ("dragon-mounds", "dragon_mounds", 24),
                                         ("treasure-maps", "treasure_maps", 13),
                                         ("unique-weapons-and-armour", "unique_items", 84)]:
         pins = [m for m in mode.markers.values() if m.category == category]
@@ -3487,7 +3514,8 @@ def test_skyrim_pack_has_the_collectibles():
                                                                      "orc-strongholds", "giant-camps", "dragon-lairs",
                                                                      "nordic-ruins", "forts", "mines",
                                                                      "military-camps", "ships", "docks-and-lighthouses",
-                                                                     "daedric-shrines", "towers", "camps", "caves", "landmarks", "settlements")]
+                                                                     "daedric-shrines", "towers", "camps", "caves", "landmarks", "settlements",
+                                                                     "shrines", "dragon-mounds")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
