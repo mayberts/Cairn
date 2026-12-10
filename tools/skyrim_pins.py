@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,caves,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,caves,landmarks,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
 quests_<quest line>.yaml (where each quest starts; see QUEST_STARTS) and unique_items.yaml
 (unique weapons and armour; see UNIQUE). Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
@@ -635,6 +635,50 @@ SOLSTHEIM_CAVES = {  # Darkfall Passage is in the Forgotten Vale, which has no m
     "frostmoon-crag": ("Raven Rock", (480, -580)),      # south of Mount Moesring, north-northeast of Raven Rock
     "glacial-cave": ("Skaal Village", (-720, -60)),     # north of Benkongerike, east of Castle Karstaag Ruins
     "hrothmunds-barrow": ("Skaal Village", (-840, 320)),  # southwest of Benkongerike
+}
+LANDMARKS = {  # from their pages' directions; the mountain ranges at their labels on the map
+    "blackbone-isle": (1300, 300),               # far west of Orphan's Tear
+    "clearpine-pond": (1620, 740),               # northeast of Pinemoon Cave, west of the Statue to Meridia
+    "weynon-stones": (4200, 1050),               # south of Dawnstar
+    "shrouded-grove": (4850, 2000),              # west of Lake Yorgrim
+    "giants-tooth": (6350, 700),                 # far northeast of Winterhold
+    "wayward-pass": (4950, 1750),                # southwest of Winterhold, between Alftand and Nightgate Inn
+    "bards-leap-summit": (1800, 3250),           # halfway between Markarth and Falkreath
+    "deep-folk-crossing": (600, 1800),           # north-northwest of Bthardamz (as the quests)
+    "druadach-mountains": (745, 1815),           # their label: westernmost Skyrim
+    "reachwind-eyrie": (820, 2680),              # east-southeast of Markarth, west of Reachcliff Cave
+    "sky-haven-temple": (1400, 2450),            # through the Karthspire cave
+    "gjukars-monument": (2450, 2700),            # southeast of Rorikstead, west-northwest of Broken Fang Cave
+    "throat-of-the-world": (4590, 3110),         # southeast of Whiterun
+    "greenspring-hollow": (3300, 2800),          # west-northwest of Whiterun, southwest of Hamvir's Rest
+    "cold-rock-pass": (2750, 2100),              # south-southwest of Morthal (as the caves)
+    "velothi-mountains": (6707, 3272),           # their label: Skyrim's eastern border
+    "maras-eye-pond": (5600, 2350),              # east of Gallows Rock, by Mara's Eye Den
+    "witchmist-grove": (5950, 2600),             # north of Bonestrewn Crest, south of Kynesgrove
+    "dunmeth-pass": (6300, 2150),                # east of Windhelm, at its label
+    "jerall-mountains": (5054, 4471),            # their label: Skyrim's southern border
+    "orphan-rock": (4100, 3900),                 # northeast of Helgen
+    "ancestor-glade": (2750, 3700),              # reached through Moss Mother Cavern (as the quests)
+    "evergreen-grove": (2750, 4150),             # northwest of Falkreath
+    "brittleshin-pass": (3450, 3350),            # southwest of Whiterun (as the caves)
+    "skybound-watch-pass": (4000, 3880),         # northeast of Helgen, west of Orphan Rock
+    "ruins-of-bthalft": (5824, 4663),            # southeast of Ivarstead (as the quests)
+    "ruins-of-rkund": (6380, 4700),              # southwest of Riften
+    "autumnshade-clearing": (6200, 4050),        # north of Goldenglow Estate, southwest of Shor's Stone
+    "clearspring-tarn": (6100, 3780),            # west of Shor's Stone
+    "giants-grove": (6800, 4050),                # through Fallowstone Cave (as the Daedric shrines)
+}
+SOLSTHEIM_LANDMARKS = {
+    "altar-of-thrond": ("Temple of Miraak", (-130, 200)),     # west of the Temple of Miraak
+    "brodir-grove": ("Raven Rock", (230, -480)),              # northeast of Raven Rock (as the unique items)
+    "frykte-peak": ("White Ridge Barrow", (190, -180)),       # just west of Saering's Watch
+    "horker-island": "Horker Island",
+    "hvitkald-peak": ("Raven Rock", (40, -560)),              # north of Raven Rock, west of the Abandoned Lodge
+    "mortrag-peak": ("White Ridge Barrow", (40, -160)),       # north of White Ridge Barrow
+    "mount-moesring": ("Raven Rock", (480, -780)),            # north of Frostmoon Crag
+    "stalhrim-source": ("Castle Karstaag", (640, 120)),       # (as the stalhrim deposits)
+    "headwaters-of-harstrad": ("Skaal Village", (-570, 290)),  # southeast of Benkongerike
+    "moesring-pass": ("Temple of Miraak", (-80, -90)),        # northwest of the Temple of Miraak
 }
 SOLSTHEIM_CAMPS = {
     "bujolds-retreat": ("Thirsk Mead Hall", (420, -80)),  # east of Thirsk Mead Hall, south-southeast of Skaal Village
@@ -1277,6 +1321,7 @@ def main(argv: list[str]) -> None:
             ("towers", "towers", TOWERS, {}),
             ("camps", "camps", CAMPS, SOLSTHEIM_CAMPS),
             ("caves", "caves", CAVES, SOLSTHEIM_CAVES),
+            ("landmarks", "landmarks", LANDMARKS, SOLSTHEIM_LANDMARKS),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
