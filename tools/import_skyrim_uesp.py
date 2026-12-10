@@ -76,7 +76,7 @@ QUESTLINES = [
 ]
 INDEXES += [page for _, _, page, _ in QUESTLINES]
 INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones", "Skyrim:Achievements",
-            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Military Camps", "Skyrim:Ships", "Skyrim:Other Places", "Skyrim:Daedric Shrines", "Skyrim:Towers", "Skyrim:Camps", "Skyrim:Crimson Nirnroot",
+            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Military Camps", "Skyrim:Ships", "Skyrim:Other Places", "Skyrim:Daedric Shrines", "Skyrim:Towers", "Skyrim:Camps", "Skyrim:Caves", "Skyrim:Crimson Nirnroot",
             "Skyrim:Unique Weapons", "Skyrim:Unique Armor",
             "Skyrim:Quest Items", "Skyrim:Shadowmarks (Thieves Guild)", "Skyrim:Black Book (book)",
             "Skyrim:Elder Scroll", "Skyrim:Lost to the Ages", "Skyrim:Houses", "Skyrim:Treasure Maps"]
@@ -600,10 +600,12 @@ PLACE_LISTS = {"Skyrim:Dwarven Ruins": ("dwarven-ruins", "Dwarven ruins", 60, "d
                "Skyrim:Other Places": ("docks-and-lighthouses", "Docks and lighthouses", 68, "docks"),
                "Skyrim:Daedric Shrines": ("daedric-shrines", "Daedric shrines", 69, "daedric_shrines"),
                "Skyrim:Towers": ("towers", "Towers", 70, "towers"),
-               "Skyrim:Camps": ("camps", "Bandit and Forsworn camps", 71, "camps")}
+               "Skyrim:Camps": ("camps", "Bandit and Forsworn camps", 71, "camps"),
+               "Skyrim:Caves": ("caves", "Caves", 72, "caves")}
 # Places whose Place Summary gives no hold (region=None, or none at all), by where UESP's text puts them.
 PLACE_REGION = {"Skyrim:Last Vigil": "The Rift",           # "Northeast of Riften"
-                "Skyrim:Shrine of Nocturnal": "The Rift"}  # the Ragged Flagon's cistern, beneath Riften
+                "Skyrim:Shrine of Nocturnal": "The Rift",  # the Ragged Flagon's cistern, beneath Riften
+                "Skyrim:Nightingale Hall": "The Rift"}     # "Directly south of Riften"
 # Lists of which only some sections are wanted (Other Places also has cellars and a library).
 PLACE_SECTIONS = {"Skyrim:Other Places": ["Docks", "Lighthouses"]}
 

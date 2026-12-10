@@ -3069,6 +3069,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
     _uesp_page(src / "pages", "Skyrim:Stone Tower", "{{Place Summary\n|region=The Reach\n"
                "|location=West of [[Skyrim:Markarth|Markarth]]</br>East of a hill\n}}")
     _uesp_page(src, "Skyrim:Camps", "intro\n<onlyinclude>\n:{{Place Link|Rock Camp}}</onlyinclude>\n")
+    _uesp_page(src, "Skyrim:Caves", "<noinclude>intro\n</noinclude>\n:{{Place Link|Town Mine}}\n")
     # Unique weapons and armour: a section per kind; a Creation Club item is left out, and one
     # another list already ticks from (the Krosis mask's form id) keeps no save.
     _uesp_page(src, "Skyrim:Unique Weapons", "intro\n==Bows==\n===[[Skyrim:Test Bow|Test Bow]]===\n{{Skyrim:Test Bow}}\n"
@@ -3232,7 +3233,8 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
             ("ships", "Whiterun Hold", "rock-barrow", "West of Whiterun; North of a tower."),
             ("daedric-shrines", "The Rift", "grove-shrine", "Only accessible through Test Cave."),
             ("towers", "The Reach", "stone-tower", "West of Markarth; East of a hill."),
-            ("camps", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower.")]:
+            ("camps", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
+            ("caves", "Eastmarch", "town-mine", "In Darkwater Crossing.")]:
         places = yaml.safe_load((out / f"{name}.yaml").read_text())
         assert places["markers"] == name.replace("-", "_") and places["group"] == "Places"
         assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in places["sections"]] == [
@@ -3383,7 +3385,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91 + 10 + 20 + 10
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91 + 10 + 20 + 10 + 92
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3423,6 +3425,7 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("daedric-shrines", "daedric_shrines", 10),
                                         ("towers", "towers", 20),
                                         ("camps", "camps", 10),
+                                        ("caves", "caves", 91),
                                         ("treasure-maps", "treasure_maps", 13),
                                         ("unique-weapons-and-armour", "unique_items", 84)]:
         pins = [m for m in mode.markers.values() if m.category == category]
@@ -3469,7 +3472,7 @@ def test_skyrim_pack_has_the_collectibles():
                                                                      "orc-strongholds", "giant-camps", "dragon-lairs",
                                                                      "nordic-ruins", "forts", "mines",
                                                                      "military-camps", "ships", "docks-and-lighthouses",
-                                                                     "daedric-shrines", "towers", "camps")]
+                                                                     "daedric-shrines", "towers", "camps", "caves")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and

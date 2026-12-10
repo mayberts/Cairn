@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,caves,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
 quests_<quest line>.yaml (where each quest starts; see QUEST_STARTS) and unique_items.yaml
 (unique weapons and armour; see UNIQUE). Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
@@ -540,6 +540,101 @@ CAMPS = {
     "serpents-bluff-redoubt": (1850, 2800),      # southwest of Rorikstead, east of Old Hroldan Inn
     "knifepoint-ridge": "Knifepoint Ridge",
     "last-vigil": (7000, 3950),                  # northeast of Riften, southeast of Ruunvald Excavation
+}
+CAVES = {  # from their pages' directions; where another list already pins a cave, the same place
+    "blackbone-isle-grotto": (1400, 360),        # on Blackbone Isle, by the Dead Man's Dread (Creation Club)
+    "brinewater-grotto": (2450, 560),            # north of Solitude, southeast of Broken Oar Grotto
+    "broken-oar-grotto": (2350, 480),            # north of Solitude, northwest of Brinewater Grotto
+    "forebears-holdout": (1900, 1380),           # southeast of Dragon Bridge
+    "pinemoon-cave": (1500, 820),                # northwest of Dragon Bridge, east of Volskygge
+    "ravenscar-hollow": (2050, 500),             # northwest of Solitude
+    "rimerock-burrow": (1150, 900),              # northwest of Dragon Bridge, south of Northwatch Keep
+    "shadowgreen-cavern": (2200, 520),           # northwest of Solitude, east of Ravenscar Hollow
+    "steepfall-burrow": (1250, 620),             # northwest of Dragon Bridge, east of Northwatch Keep
+    "wolfskull-cave": (2000, 760),               # west of Solitude, southeast of Fort Hraggstad
+    "brood-cavern": (2700, 1900),                # southwest of Morthal, southeast of Dead Men's Respite
+    "chillwind-depths": (1850, 1600),            # south of Dragon Bridge, northwest of Robber's Gorge
+    "movarths-lair": (3050, 1350),               # north-northeast of Morthal (as the unique items)
+    "orotheim": (2450, 2000),                    # northeast of Rorikstead, southeast of Robber's Gorge
+    "bronze-water-cave": (5200, 1950),           # west of Windhelm, east-southeast of Nightgate Inn
+    "dimhollow-crypt": "Dimhollow Crypt",
+    "duskglow-crevice": (4400, 1350),            # south of Dawnstar, east of Fort Dunstad
+    "forsaken-cave": "Forsaken Cave",
+    "bleakcoast-cave": (6000, 1000),             # east-southeast of Winterhold, northeast of Journeyman's Nook
+    "bloodchill-cavern": (5200, 1400),           # southwest of Winterhold, east-southeast of Snowpoint Beacon
+    "hobs-fall-cave": "Hob's Fall Cave",
+    "iron-tusk-cave": (6350, 700),               # in Giant's Tooth, far northeast of Winterhold
+    "septimus-signuss-outpost": "Septimus Signus's Outpost",
+    "sightless-pit": (5400, 1250),               # south-southwest of Winterhold, west of the Shrine of Azura
+    "stillborn-cave": (5750, 1300),              # south-southeast of Winterhold, north of Windhelm
+    "yngvild": "Yngvild",
+    "blind-cliff-cave": (1000, 2120),            # southwest of Karthwasten
+    "brucas-leap-redoubt": (1500, 1420),         # southwest of Dragon Bridge, northeast of Harmugstahl
+    "darkfall-cave": (1050, 1450),               # south of Mor Khazgur (as the quests)
+    "gloomreach": (1700, 2900),                  # southeast of Old Hroldan Inn
+    "liars-retreat": (1350, 1850),               # northeast of Karthwasten (as the unique items)
+    "purewater-run": (620, 2800),                # south-southeast of Markarth, west of Dushnikh Yal
+    "reachcliff-cave": "Reachcliff Cave",
+    "reachwater-rock": (1038, 2508),             # east-southeast of Markarth (as the word walls)
+    "rebels-cairn": (1550, 2420),                # northwest of Rorikstead, southeast of Sundered Towers
+    "red-eagle-redoubt": (900, 2600),            # east of Markarth (as the unique items)
+    "runoff-caverns": (1550, 2850),              # east-southeast of Valthume
+    "soljunds-sinkhole": "Soljund's Sinkhole",
+    "broken-fang-cave": (2700, 2750),            # southeast of Rorikstead, west-northwest of Sleeping Tree Camp
+    "cold-rock-pass": (2750, 2100),              # south-southwest of Morthal, north of Rannveig's Fast
+    "graywinter-watch": (4560, 2860),            # east of Whiterun (as the unique items)
+    "redorans-retreat": (3500, 2550),            # west-northwest of Whiterun, north of Fort Greymoor
+    "shimmermist-cave": (4450, 2380),            # northeast of Whiterun, east of Whitewatch Tower
+    "swindlers-den": (2650, 2550),               # east of Rorikstead, south of Rannveig's Fast
+    "white-river-watch": (4400, 2900),           # east-southeast of Whiterun (as the unique items)
+    "cragslane-cavern": (6480, 3400),            # north of Shor's Stone, west of Ansilvund
+    "cragwallow-slope": (6400, 2700),            # southeast of Windhelm, south of Narzulbur
+    "cronvangr-cave": (5850, 2500),              # southwest of Kynesgrove, east of Mixwater Mill
+    "eldergleam-sanctuary": (5750, 2750),        # south-southwest of Windhelm, east of Fort Amol
+    "frostroot-cave": (6880, 3150),              # north of Kagrenzel
+    "lost-knife-hideout": (5250, 3100),          # northeast of Ivarstead, southwest of Fort Amol
+    "maras-eye-den": (5700, 2150),               # southwest of Windhelm, north of Mixwater Mill
+    "snapleg-cave": (5400, 3600),                # northwest of Rift Watchtower, south-southeast of Darkwater Pass
+    "stony-creek-cave": "Stony Creek Cave",
+    "uttering-hills-cave": (5650, 2250),         # southwest of Windhelm (as the unique items)
+    "bloated-mans-grotto": "Bloated Man's Grotto",
+    "bonechill-passage": (3600, 4250),           # east of Falkreath, southwest of Helgen
+    "brittleshin-pass": (3450, 3350),            # southwest of Whiterun, west of Bleak Falls Barrow
+    "darkshade": (4800, 2600),                   # east of Whiterun, east of Valtheim Towers
+    "glenmoril-coven": (2550, 3780),             # northwest of Falkreath, south of Bilegulch Mine
+    "greywater-grotto": (3850, 4300),            # east of Falkreath, south of Helgen
+    "haemars-shame": "Haemar's Shame",
+    "halldirs-cairn": (2950, 4500),              # southwest of Falkreath, southeast of Cracked Tusk Keep
+    "lost-echo-cave": (1350, 720),               # west of Solitude, south of Steepfall Burrow
+    "moss-mother-cavern": (2750, 3700),          # northwest of Half-Moon Mill (as the unique items)
+    "southfringe-sanctum": (4100, 4500),         # southeast of Helgen, south of Fort Neugrad
+    "sunderstone-gorge": "Sunderstone Gorge",
+    "boulderfall-cave": (6250, 3950),            # northwest of Riften, southeast of Clearspring Tarn
+    "broken-helm-hollow": "Broken Helm Hollow",
+    "clearspring-cave": (6300, 3700),            # between Shor's Stone and Snapleg Cave (as the unique items)
+    "crystaldrift-cave": (6500, 4550),           # southwest of Riften, northeast of the Ruins of Rkund
+    "darkwater-pass": (5500, 3350),              # south-southwest of Darkwater Crossing, northeast of Nilheim
+    "fallowstone-cave": (6800, 4050),            # northeast of Riften: the way into Giant's Grove
+    "gromms-pass": (6950, 4720),                 # south of Forelhost
+    "honeystrand-cave": (5000, 3950),            # south of Ivarstead, northeast of the Alchemist's Shack
+    "pinepeak-cavern": (4950, 3600),             # north of Ivarstead
+    "red-scar-cavern": (6620, 3870),             # east of Shor's Stone (Creation Club)
+    "rielle": (4900, 4300),                      # south of Arcwind Point
+    "ruunvald-excavation": (6780, 3850),         # east of Shor's Stone, northeast of Fort Greenwall
+    "tolvalds-cave": (6800, 3680),               # northeast of Shor's Stone, south-southeast of Ansilvund
+    "nightingale-hall": (6750, 4650),            # directly south of Riften
+}
+SOLSTHEIM_CAVES = {  # Darkfall Passage is in the Forgotten Vale, which has no map here
+    "ashfalls-tear": ("Raven Rock", (160, -180)),       # north of Raven Rock, southeast of Bloodskal Barrow
+    "benkongerike": ("Skaal Village", (-700, 180)),     # southeast of Saering's Watch (as the word walls)
+    "bristleback-cave": ("Raven Rock", (-40, -330)),    # north of Raven Rock, northwest of Broken Tusk Mine
+    "castle-karstaag-caverns": ("Castle Karstaag", (70, 100)),  # northwest of Saering's Watch
+    "castle-karstaag-ruins": ("Castle Karstaag", (-20, 40)),    # northwest of the caverns
+    "coldcinder-cave": ("Raven Rock", (230, 90)),       # southeast of Raven Rock, north-northwest of Kolbjorn Barrow
+    "frossel": ("Skaal Village", (30, -210)),           # north of Skaal Village, east of Haknir's Shoal
+    "frostmoon-crag": ("Raven Rock", (480, -580)),      # south of Mount Moesring, north-northeast of Raven Rock
+    "glacial-cave": ("Skaal Village", (-720, -60)),     # north of Benkongerike, east of Castle Karstaag Ruins
+    "hrothmunds-barrow": ("Skaal Village", (-840, 320)),  # southwest of Benkongerike
 }
 SOLSTHEIM_CAMPS = {
     "bujolds-retreat": ("Thirsk Mead Hall", (420, -80)),  # east of Thirsk Mead Hall, south-southeast of Skaal Village
@@ -1181,6 +1276,7 @@ def main(argv: list[str]) -> None:
             ("daedric_shrines", "daedric-shrines", DAEDRIC_SHRINES, {}),
             ("towers", "towers", TOWERS, {}),
             ("camps", "camps", CAMPS, SOLSTHEIM_CAMPS),
+            ("caves", "caves", CAVES, SOLSTHEIM_CAVES),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
