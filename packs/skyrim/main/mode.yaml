@@ -26,6 +26,9 @@ categories:
   - {id: military_camps, name: Military camps, group: Places, colour: "#b85c5c", tracked: false, icon: tent}
   - {id: ships, name: Ships and shipwrecks, group: Places, colour: "#5a7fa8", tracked: false, icon: hook}
   - {id: docks, name: Docks and lighthouses, group: Places, colour: "#6fa0b8", tracked: false, icon: signpost}
+  - {id: daedric_shrines, name: Daedric shrines, group: Places, colour: "#9b5fc0", tracked: false, icon: monolith}
+  - {id: towers, name: Towers, group: Places, colour: "#9a8f7a", tracked: false, icon: flag}
+  - {id: camps, name: Bandit and Forsworn camps, group: Places, colour: "#a0603a", tracked: false, icon: tent}
   # Quest start pins: where each quest is picked up (tools/skyrim_pins.py). Each quest line's checklist
   # owns its category.
   - {id: quests_main_quest, name: "Main quest", group: Quests, colour: "#e8c547", tracked: false, icon: star}
