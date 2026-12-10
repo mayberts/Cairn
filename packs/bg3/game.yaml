@@ -17,6 +17,9 @@ sources:
 maps:
   - id: wilderness
     name: Wilderness (Act 1)
+    zoom: 0
+    min_zoom: -1
+    max_zoom: 2   # 4x the texture: past that there is nothing more to see
     image:
       url: bg3-wiki/Map_Wilderness_A_Terrain_Tex.webp
       width: 1438
@@ -24,6 +27,9 @@ maps:
       attribution: Map texture © Larian Studios, via bg3.wiki (your own copy)
   - id: underdark
     name: Underdark
+    zoom: 0
+    min_zoom: -1
+    max_zoom: 2   # 4x the texture: past that there is nothing more to see
     image:
       url: bg3-wiki/Map_Underdark_A_Terrain_Tex.webp
       width: 896
@@ -31,6 +37,9 @@ maps:
       attribution: Map texture © Larian Studios, via bg3.wiki (your own copy)
   - id: shadow-cursed-lands
     name: Shadow-Cursed Lands (Act 2)
+    zoom: 0
+    min_zoom: -1
+    max_zoom: 2   # 4x the texture: past that there is nothing more to see
     image:
       url: bg3-wiki/Map_Shadow-Cursed_Lands_A_Terrain_Tex.webp
       width: 1408
@@ -38,6 +47,9 @@ maps:
       attribution: Map texture © Larian Studios, via bg3.wiki (your own copy)
   - id: lower-city
     name: Lower City (Act 3)
+    zoom: 0
+    min_zoom: -1
+    max_zoom: 2   # 4x the texture: past that there is nothing more to see
     image:
       url: bg3-wiki/Map_Lower_City_A_Terrain_Tex.webp
       width: 1536

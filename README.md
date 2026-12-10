@@ -229,6 +229,25 @@ docker exec cairn python tools/add_bg3_maps.py /data/packs
 
 (Inside the container, `python tools/add_bg3_maps.py /data/packs`; it needs no extra packages. From a checkout instead, `uv run python tools/add_bg3_maps.py /path/to/cairn-data/packs`.) The tool is in images built after it was added, so pull the latest image first. Then restart Cairn.
 
+The textures are small (the Wilderness is 1438 px wide), so zoomed in they go blocky, and the maps stop at 4x. For a cleaner look add `--sharp` (needs Pillow, which lasts until the container is recreated; about 12 MB more, under a minute). It scales each texture up 2x and 4x with a Lanczos filter and a light sharpen and shows that as a "Sharp" map style, with the plain image still in the style picker. It adds no detail the texture lacks. `--sharp-only` builds it from the images you already have:
+
+```bash
+docker exec cairn pip install pillow
+docker exec cairn python tools/add_bg3_maps.py /data/packs --sharp
+```
+
+**Your own map tiles.** Any tile pyramid you place under `packs/bg3/assets/` can be listed as another style in `packs/bg3/map-styles.yaml`, a file that is yours alone (gitignored, never shipped, never replaced by an upgrade). The tiles must be cut to the map image's own pixel grid: zoom 0 is the image's size (1438 x 1222 for the Wilderness), and tile x,y at zoom z covers pixels 256x/2^z to 256(x+1)/2^z, so a pyramid from another source has to be re-cut to fit. For example:
+
+```yaml
+wilderness:
+  - id: detailed
+    name: Detailed
+    default: true
+    tiles: {url: my-tiles/wilderness/{z}/{x}_{y}.webp, max_zoom: 3}
+```
+
+Cairn does not fetch tiles from MapGenie: its robots.txt prohibits automated retrieval, so anything from there is something you add by hand.
+
 ## Development
 
 ```bash

@@ -3679,3 +3679,38 @@ def test_bg3_pack_has_four_image_maps_that_work_without_the_images(tmp_path):
     underdark = c.get("/api/games/bg3/modes/main").json()["maps"][1]
     assert underdark["id"] == "underdark" and underdark["url"] == "/api/games/bg3/assets/bg3-wiki/Map_Underdark_A_Terrain_Tex.webp"
     assert c.get(underdark["url"]).content == image.read_bytes()
+
+
+def test_bg3_sharp_tiles_cover_the_image_grid_and_styles_are_local_and_default(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("add_bg3_maps", REPO_PACKS.parent / "tools" / "add_bg3_maps.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    import yaml
+
+    assert tool.map_id("Map_Shadow-Cursed_Lands_A_Terrain_Tex.webp") == "shadow-cursed-lands"
+    assert tool.map_id("Map_Lower_City_A_Terrain_Tex.webp") == "lower-city"
+    # Zoom 0 is the image's own size: 1438 x 1222 needs 6 x 5 tiles, and 4x needs 23 x 20.
+    assert tool.tile_grid(1438, 1222, 0) == (6, 5) and tool.tile_grid(1438, 1222, 2) == (23, 20)
+    assert tool.tile_extent(1438, 1222, 0, 0, 0) == ((0, 0, 256, 256), (256, 256))
+    assert tool.tile_extent(1438, 1222, 0, 6, 0) is None
+    box, size = tool.tile_extent(1438, 1222, 2, 22, 19)  # the corner tile is clipped to the image
+    assert box[2] == 1438 and box[3] == 1222 and size[0] < 256 and size[1] < 256
+
+    # The styles file puts Sharp first and default, keeps a server's other style and drops its default.
+    old = yaml.safe_dump({"underdark": [{"id": "mine", "name": "Mine", "default": True, "tiles": {"url": "m/{z}/{x}_{y}.webp"}}]})
+    styles = yaml.safe_load(tool.styles_yaml(old))
+    assert [s["id"] for s in styles["underdark"]] == ["sharp", "mine"]
+    assert styles["underdark"][0]["default"] is True and "default" not in styles["underdark"][1]
+    assert set(styles) == {tool.map_id(n) for n in tool.MAPS}
+    # Flags: anything else prints the usage.
+    for bad in (["--nope", str(tmp_path)], ["--sharp", "--sharp-only", str(tmp_path)], []):
+        with pytest.raises(SystemExit):
+            tool.main(bad)
+    # --sharp-only without the downloaded images says so (or needs Pillow).
+    with pytest.raises(SystemExit):
+        tool.main(["--sharp-only", str(tmp_path)])
+
+    # The pack's zoom limits match the tool's pyramid depth.
+    game = load_game(REPO_PACKS / "bg3")
+    assert all(m.max_zoom == tool.MAX_ZOOM for m in game.maps.values())

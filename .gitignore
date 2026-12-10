@@ -11,6 +11,7 @@ packs/*/map-styles.yaml
 packs/*/assets/rdomap/
 packs/*/assets/gtadb/
 packs/*/assets/bg3-wiki/
+packs/*/assets/bg3-sharp/
 
 # Written by Cairn when it seeds a packs folder (e.g. a local run against the repo)
 packs/.cairn-bundle.json

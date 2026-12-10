@@ -64,6 +64,12 @@ The tool reads robots.txt first (`/w/images/` is allowed), waits 3 seconds betwe
 plain User-Agent and stops at anything that isn't a WebP of the declared size, and never works round
 a bot check. Act 3 has only the Lower City: the wiki has no texture for the other districts.
 
+The textures are the game's own resolution, so zoomed in they are soft. `--sharp` (Pillow) cuts a 2x and 4x
+Lanczos-scaled, lightly sharpened pyramid into `assets/bg3-sharp/` (gitignored; about 12 MB, 26 s) and writes
+a default "Sharp" style to the server's `map-styles.yaml`; the packs stop at zoom 2. It cannot add detail.
+Sharper maps (MapGenie's, say) are not fetched: see [mapgenie-personal-use.md](mapgenie-personal-use.md).
+A server owner can list any pyramid cut to the image's pixel grid as a further local style.
+
 The wiki's [Waypoints](https://bg3.wiki/wiki/Waypoints) page (rev 415090) gives game X/Y coordinates
 for 40 waypoints (19 in Act 1, 8 in Act 2, 13 in Act 3). They are the way to place pins once a map's
 scale and origin are worked out (a "Map Markers Shadow-Cursed Lands" texture has the in-game markers
