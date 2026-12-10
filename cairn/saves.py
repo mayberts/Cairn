@@ -247,7 +247,10 @@ RDR2_STRONGBOX_NAMES = (
     "p_cs_footlocker01x", "p_footlocker01x", "p_footlocker07x", "p_footlocker07x_loot", "p_footlockeranim01x",
     "s_footlocker01x", "s_footlocker02x", "s_footlocker03x", "s_footlocker04x", "s_footlocker05x",
     "s_footlocker06x", "s_footlockermud02x", "s_footlockersnow03x", "p_trunk03x", "p_trunkvar01x")
-RDR2_STRONGBOXES = {joaat(n) for n in RDR2_STRONGBOX_NAMES}
+# A model hash of 0 (no model name recorded) also counts: in the owner's save of December 2026, chests 35
+# and 52, both opened, kept only such an object, 1.6 m and 2.0 m from their pins, and no other pin had
+# one within 6 m but chest 83 (1.9 m, beside its strongbox), though 46 of the save's 152 objects have it.
+RDR2_STRONGBOXES = {joaat(n) for n in RDR2_STRONGBOX_NAMES} | {0}
 # "opened:" facts name a cell of this many metres; each object also names the eight cells around
 # its own, so a pack's spot matches an object at least this far away (and at most about 2.8 times it).
 RDR2_OPENED_CELL = 5

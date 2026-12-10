@@ -1622,6 +1622,12 @@ def test_rdr2_objects_near_tool_finds_objects_around_a_pin():
     assert saves.joaat("p_trunkvar01x") in saves.RDR2_STRONGBOXES
     assert saves.joaat("p_trunkvar01x_noloot") not in saves.RDR2_STRONGBOXES
     assert saves.joaat("p_trunk01x") not in saves.RDR2_STRONGBOXES
+    # An object with no model name (hash 0) counts too: chests 35 and 52 are kept as one (December 2026).
+    assert 0 in saves.RDR2_STRONGBOXES
+    for cid in ("chest-35", "chest-52"):
+        m = mode.markers[f"marker:wilderness_chests/{cid}"]
+        mx, my = mod.pin_world(m.lat, m.lng)
+        assert m.save in {f"opened:{round((mx + 2) / 5) + dx},{round(my / 5) + dy}" for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     c30 = mode.markers["marker:wilderness_chests/chest-30"]
     tx, ty = mod.pin_world(c30.lat, c30.lng)
     assert c30.save == saves.rdr2_opened_cell(tx + 3.3, ty) or c30.save in {
