@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,caves,landmarks,settlements,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,caves,landmarks,settlements,treasure_maps,divine_shrines,dragon_mounds,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
 quests_<quest line>.yaml (where each quest starts; see QUEST_STARTS) and unique_items.yaml
 (unique weapons and armour; see UNIQUE). Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
@@ -1158,6 +1158,73 @@ def game_to_map(gx: float, gy: float) -> tuple[float, float]:
     return x + cx / wsum, y + cy / wsum
 
 
+# Shrines of the Divines and dragon mounds: UESP gives game coordinates for most (fitted through
+# game_to_map). The rest are inside a temple, Hall of the Dead or dungeon, so they go at that
+# place (fanned out where several share it), or on the Solstheim sketch by hand.
+SHRINE_AT = {
+    "akatosh-fort-sungard-shrine": "Fort Sungard", "kynareth-fort-sungard": "Fort Sungard",
+    "talos-fort-sungard": "Fort Sungard",
+    "arkay-falkreath-hall-of-the-dead": "Falkreath", "arkay-markarth-hall-of-the-dead": "Markarth",
+    "arkay-riften-hall-of-the-dead": "Riften", "arkay-solitude-hall-of-the-dead": "Solitude",
+    "arkay-whiterun-hall-of-the-dead": "Whiterun", "arkay-windhelm-hall-of-the-dead": "Windhelm",
+    "arkay-druadach-redoubt": "Druadach Redoubt", "auriel-darkfall-cave": "Darkfall Cave",
+    "dibella-temple-of-dibella": "Markarth", "dibella-broken-tower-redoubt": "Broken Tower Redoubt",
+    "dibella-morvunskar": "Morvunskar", "dibella-haelgas-bunkhouse": "Riften",
+    "julianos-fellglow-keep": "Fellglow Keep", "talos-fellglow-keep": "Fellglow Keep",
+    "julianos-harmugstahl": "Harmugstahl", "kynareth-temple-of-kynareth": "Whiterun",
+    "kynareth-wreck-of-the-brinehammer": "Wreck Of The Brinehammer",
+    "kynareth-crystaldrift-cave": "Crystaldrift Cave", "mara-nightcaller-temple": "Nightcaller Temple",
+    "mara-temple-of-mara": "Riften", "stendarr-fort-greenwall": "Fort Greenwall",
+    "stendarr-stendarrs-beacon": "Stendarr's Beacon", "stendarr-hall-of-the-vigilant": "Hall of the Vigilant",
+    "talos-windhelm-temple-of-talos": "Windhelm", "talos-riften": "Riften", "talos-whiterun": "Whiterun",
+    "talos-markarth-shrine-of-talos": "Markarth",
+}
+SHRINE_SPOT = {  # (map, x, y) by hand
+    "zenithar-four-skull-lookout": (None, 750, 2200),  # northeast of Markarth, west of Four Skull Lookout
+    "kynareth-wilderness-shrine": ("solstheim", 760, 2390),  # north of the Earth Stone, behind Severin Manor
+    "zenithar-solstheim-shrine": ("solstheim", 1400, 1650),  # northeast of Frostmoon Crag
+}
+NO_SHRINE_PIN = {"auriel-inner-sanctum"}  # in the Forgotten Vale, which has no map here
+MOUND_SPOT = {
+    "frozen-shoals": ("solstheim", 2450, 600),     # the frozen shoals off the northeast coast, by Horker Island
+    "temple-foothills": ("solstheim", 1450, 1180),  # the foothills by the Temple of Miraak
+}
+
+
+def located_pins(checklist: Path, entries: list[dict], at: dict, spot: dict, skip: set, named: dict) -> list[dict]:
+    """A pin per checklist entry: at its game coordinates, else at a named place (fanned out),
+    else at a hand position. Every entry must be placed or in skip."""
+    data = yaml.safe_load(checklist.read_text(encoding="utf-8"))
+    items = {i["id"]: i for s in data["sections"] for i in s["items"]}
+    used: dict[tuple, int] = {}
+    out = []
+    for e in entries:
+        if e["id"] in skip:
+            continue
+        if "game" in e:
+            map_id, (x, y) = None, game_to_map(*e["game"])
+        elif e["id"] in spot:
+            map_id, x, y = spot[e["id"]]
+        elif e["id"] in at:
+            map_id, x, y = find_place(at[e["id"]], named)
+            k = used.get((map_id, x, y), 0)
+            used[(map_id, x, y)] = k + 1
+            dx, dy = quest_ring(k)
+            x, y = x + dx, y + dy
+        else:
+            raise SystemExit(f"{checklist.name}: no place for {e['id']}")
+        item = items[e["id"]]
+        pin = {"id": e["id"], "name": item["name"]}
+        if map_id:
+            pin["map"] = map_id
+        pin["pos"] = [-round(float(y), 1), round(float(x), 1)]
+        if item.get("notes"):
+            pin["notes"] = item["notes"]
+        pin["links"] = item["links"]
+        out.append(pin)
+    return out
+
+
 def fan(k: int) -> tuple[float, float]:
     """The k-th offset (k >= 1) of a sunflower spiral, for pins sharing one place."""
     r, a = 55 * math.sqrt(k), k * 2.39996
@@ -1361,6 +1428,9 @@ NIRNROOT_HEADER = ("# Generated by tools/skyrim_pins.py: the Nirnroot clusters U
                    "# overwrites this file.\n")
 
 
+LOCATED_HEADER = ("# Generated by tools/skyrim_pins.py from UESP's Skyrim:Shrines or Skyrim:Dragon Mounds: a pin\n"
+                  "# at UESP's game coordinates fitted to Bart's map, or at the place it is in (see the tool).\n"
+                  "# Notes and links adapted from UESP (CC BY-SA 2.5). Re-running the tool overwrites this file.\n")
 BOOK_HEADER = ("# Generated by tools/skyrim_pins.py from UESP's skill book pages: a pin per copy, at UESP's game\n"
                "# coordinates fitted to Bart's map, or at the place or city the copy is in (see the tool). Notes and\n"
                "# links adapted from UESP (CC BY-SA 2.5). Re-running the tool overwrites this file.\n")
@@ -1437,6 +1507,18 @@ def main(argv: list[str]) -> None:
         path.write_text(MARK_HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000),
                         encoding="utf-8")
         print(f"wrote {len(out)} Shadowmark pins to {path}")
+        imp = _importer()
+        page = imp.Data(Path(argv[1]), pages=False).text
+        for cat, checklist, entries, at, spot, skip in [
+                ("divine_shrines", "shrines", imp.shrine_entries(page("Skyrim:Shrines")), SHRINE_AT, SHRINE_SPOT,
+                 NO_SHRINE_PIN),
+                ("dragon_mounds", "dragon-mounds", imp.mound_entries(page("Skyrim:Dragon Mounds")), {}, MOUND_SPOT,
+                 set())]:
+            out = located_pins(mode / "checklists" / f"{checklist}.yaml", entries, at, spot, skip, named)
+            path = mode / "markers" / f"{cat}.yaml"
+            path.write_text(LOCATED_HEADER + yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=1000),
+                            encoding="utf-8")
+            print(f"wrote {len(out)} pins to {path}")
 
 
 if __name__ == "__main__":

@@ -28,6 +28,8 @@ categories:
   - {id: ships, name: Ships and shipwrecks, group: Places, colour: "#5a7fa8", tracked: false, icon: hook}
   - {id: docks, name: Docks and lighthouses, group: Places, colour: "#6fa0b8", tracked: false, icon: signpost}
   - {id: landmarks, name: Landmarks, group: Places, colour: "#7a9a7a", tracked: false, icon: flag}
+  - {id: divine_shrines, name: Shrines of the Divines, group: Places, colour: "#e0c060", tracked: false, icon: star}
+  - {id: dragon_mounds, name: Dragon mounds, group: Places, colour: "#8c4a3a", tracked: false, icon: bone}
   - {id: daedric_shrines, name: Daedric shrines, group: Places, colour: "#9b5fc0", tracked: false, icon: monolith}
   - {id: towers, name: Towers, group: Places, colour: "#9a8f7a", tracked: false, icon: flag}
   - {id: camps, name: Bandit and Forsworn camps, group: Places, colour: "#a0603a", tracked: false, icon: tent}
