@@ -18,6 +18,7 @@ categories:
   - {id: dwarven_ruins, name: Dwarven ruins, group: Places, colour: "#c08850", tracked: false, icon: cog}
   - {id: shadowmarks, name: Shadowmarks, group: Places, colour: "#9aa0a6", tracked: false, icon: carving}
   - {id: houses, name: Houses, group: Places, colour: "#d9b38c", tracked: false, icon: house}
+  - {id: settlements, name: "Towns, farms and settlements", group: Places, colour: "#c9a46a", tracked: false, icon: house}
   - {id: orc_strongholds, name: Orc strongholds, group: Places, colour: "#7a9a5a", tracked: false, icon: shield}
   - {id: giant_camps, name: Giant camps, group: Places, colour: "#b08a6a", tracked: false, icon: bone}
   - {id: dragon_lairs, name: Dragon lairs, group: Places, colour: "#c0504d", tracked: false, icon: bone}

@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,caves,landmarks,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,caves,landmarks,settlements,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
 quests_<quest line>.yaml (where each quest starts; see QUEST_STARTS) and unique_items.yaml
 (unique weapons and armour; see UNIQUE). Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
@@ -680,6 +680,81 @@ SOLSTHEIM_LANDMARKS = {
     "headwaters-of-harstrad": ("Skaal Village", (-570, 290)),  # southeast of Benkongerike
     "moesring-pass": ("Temple of Miraak", (-80, -90)),        # northwest of the Temple of Miraak
 }
+SETTLEMENTS = {  # from their pages' directions; Japhet's Folly is its own worldspace, off the map
+    "dragon-bridge": (1747, 1231),               # the town on the map
+    "thalmor-embassy": (2250, 600),              # northwest of Solitude, east of Ironback Hideout
+    "katlas-farm": (2300, 900),                  # southwest of Solitude, west of the East Empire Company Warehouse
+    "lylvieve-familys-house": (1680, 1200),      # in Dragon Bridge
+    "dragon-bridge-lumber-camp": (1800, 1270),   # in Dragon Bridge
+    "solitude-sawmill": (2200, 980),             # southwest of Solitude
+    "ironback-hideout": (1950, 620),             # west-northwest of Solitude
+    "stonehills": (3450, 1500),                  # east of Morthal, west of Dimhollow Crypt
+    "abandoned-shack": (2750, 1050),             # east-southeast of Solitude
+    "meekos-shack": (2450, 1450),                # west-northwest of Morthal and Fort Snowhawk
+    "dawnstar-sanctuary": (4120, 760),           # north of Dawnstar, on the shore (as the quests)
+    "nightgate-inn": (5050, 1900),               # west of Windhelm, east of Shrouded Grove
+    "loreius-farm": (4300, 2150),                # (as the quests)
+    "angas-mill": ("game", 102440, 30783),       # (as the quests)
+    "hall-of-the-vigilant": (4100, 1300),        # south-southwest of Dawnstar, northwest of Fort Dunstad
+    "whistling-mine": "Whistling Mine",
+    "karthwasten": (1220, 2000),                 # the town on the map
+    "kolskeggr-mine": "Kolskeggr Mine",
+    "left-hand-mine": "Left Hand Mine",
+    "old-hroldan-inn": (1550, 2750),             # east of Markarth, southwest of Rorikstead
+    "soljunds-sinkhole": "Soljund's Sinkhole",
+    "salvius-farm": (720, 2480),                 # east of Markarth, north of Left Hand Mine
+    "cliffside-retreat": (1550, 1700),           # south of Dragon Bridge, northeast of Liar's Retreat
+    "riverwood": (3975, 3500),                   # the town on the map
+    "rorikstead": (2090, 2570),                  # the town on the map
+    "high-hrothgar": "High Hrothgar",
+    "honningbrew-meadery": (4100, 2950),         # southeast of Whiterun, east of Pelagia Farm
+    "cowflop-farmhouse": (2040, 2620),           # in Rorikstead
+    "goldenhills-plantation": (2350, 2600),      # east of Rorikstead
+    "lemkils-farmhouse": (2140, 2620),           # in Rorikstead
+    "battle-born-farm": (4250, 2700),            # east of Whiterun, north of Chillfurrow Farm
+    "chillfurrow-farm": (4250, 2820),            # east of Whiterun
+    "pelagia-farm": (3900, 2950),                # south of Whiterun's stables (as the quests)
+    "crabbers-shanty": (2800, 1720),             # southwest of Morthal
+    "drelas-cottage": (3250, 2300),              # northwest of Dustman's Cairn
+    "lunds-hut": (2000, 2300),                   # northwest of Rorikstead, east of Bleakwind Bluff
+    "darkwater-crossing": (5900, 3100),          # south of Windhelm, west of Mistwatch
+    "kynesgrove": (5950, 2400),                  # (as the quests)
+    "brandy-mug-farm": (5720, 2120),             # by Windhelm's stables, west of the Windhelm camp
+    "hlaalu-farm": (5850, 2080),                 # northeast of Windhelm's stables
+    "hollyfrost-farm": (5960, 2100),             # east of Hlaalu Farm
+    "mixwater-mill": (5650, 2450),               # southwest of Windhelm, southeast of Gallows Rock
+    "riverside-shack": (5800, 2380),             # west-southwest of Kynesgrove
+    "traitors-post": (6450, 2100),               # east of Windhelm, north of the Sacellum of Boethiah
+    "helgen": (3880, 4060),                      # the town on the map
+    "dark-brotherhood-sanctuary": (2650, 4280),  # west of Falkreath (as the quests)
+    "corpselight-farm": ("Falkreath", 1),        # in Falkreath, behind Dead Man's Drink
+    "half-moon-mill": (2850, 3800),              # (as the quests)
+    "angis-camp": (3350, 4450),                  # (as the unique items)
+    "anises-cabin": (3700, 3600),                # west-southwest of Riverwood, south of Bleak Falls Barrow
+    "hunters-rest": (2750, 3800),                # northwest of Falkreath, west of Half-Moon Mill
+    "pinewatch": (3450, 4150),                   # (as the quests)
+    "ivarstead": (4950, 3790),                   # the town on the map
+    "shors-stone": (6445, 3795),                 # the town on the map
+    "black-briar-lodge": "Black-Briar Lodge",
+    "goldenglow-estate": (6400, 4420),           # west of Riften, southeast of Faldar's Tooth
+    "fellstar-farm": (4990, 3830),               # in Ivarstead
+    "merryfair-farm": (6550, 4300),              # west of Riften's stables, north of Lake Honrich
+    "sarethi-farm": (5500, 3780),                # east of Ivarstead, west of Shor's Stone
+    "snow-shod-farm": (6650, 4700),              # south of Riften, west of Nightingale Hall
+    "heartwood-mill": (6150, 4350),              # where the Treva meets Lake Honrich, west of Riften
+    "alchemists-shack": (4900, 4050),            # south of Ivarstead, east of Haemar's Shame
+    "frokis-shack": (5250, 4150),                # (as the quests)
+    "redwater-den": (6050, 4050),                # northwest of Riften, west of Autumnshade Clearing
+}
+SOLSTHEIM_SETTLEMENTS = {
+    "skaal-village": "Skaal Village",
+    "tel-mithryn-settlement": "Tel Mithryn",
+    "thirsk-mead-hall": "Thirsk Mead Hall",
+    "old-attius-farm": ("Raven Rock", (50, 110)),          # south-southeast of Raven Rock
+    "abandoned-lodge": ("Raven Rock", (300, -380)),        # north-northeast of Raven Rock, southwest of Frostmoon Crag
+    "hrodulfs-house": ("Kolbjorn Barrow", (270, 60)),      # southwest of Fort Frostmoth, southeast of Kolbjorn Barrow
+    "ramshackle-trading-post": ("Raven Rock", (430, -580)),  # (as the unique items)
+}
 SOLSTHEIM_CAMPS = {
     "bujolds-retreat": ("Thirsk Mead Hall", (420, -80)),  # east of Thirsk Mead Hall, south-southeast of Skaal Village
     "haknirs-shoal": ("Skaal Village", (-220, -290)),     # north-northwest of Skaal Village
@@ -1322,6 +1397,7 @@ def main(argv: list[str]) -> None:
             ("camps", "camps", CAMPS, SOLSTHEIM_CAMPS),
             ("caves", "caves", CAVES, SOLSTHEIM_CAVES),
             ("landmarks", "landmarks", LANDMARKS, SOLSTHEIM_LANDMARKS),
+            ("settlements", "settlements", SETTLEMENTS, SOLSTHEIM_SETTLEMENTS),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
