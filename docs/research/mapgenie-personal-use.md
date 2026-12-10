@@ -32,3 +32,15 @@ no tool for it exists.
 - The data is the owner's own copy, and its terms are between them and MapGenie. Cairn's repo and
   image carry none of it.
 - Credit the source on the map where it is shown, as the Detailed style does.
+
+## Checked 2026-12-10: automated fetching is refused
+
+The only request made was for https://mapgenie.io/robots.txt. Its header says that using any robot,
+crawler or other tool to scrape, harvest, extract or retrieve content from the site by automated
+means is prohibited without written permission from Ziff Davis (licensing@ziffdavis.com), and it
+names text and data mining, building data sets from the content, and AI uses among the prohibited
+uses. It also blocks a long list of AI agents by name.
+
+So, under the rule above, no tool is written to fetch MapGenie, for BG3 or any other game. The
+exception stays on the books for data the owner adds by hand, or if Ziff Davis gives written
+permission, in which case record it here. Nothing from MapGenie has been fetched.
