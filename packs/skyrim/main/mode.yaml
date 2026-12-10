@@ -26,6 +26,7 @@ categories:
   - {id: military_camps, name: Military camps, group: Places, colour: "#b85c5c", tracked: false, icon: tent}
   - {id: ships, name: Ships and shipwrecks, group: Places, colour: "#5a7fa8", tracked: false, icon: hook}
   - {id: docks, name: Docks and lighthouses, group: Places, colour: "#6fa0b8", tracked: false, icon: signpost}
+  - {id: landmarks, name: Landmarks, group: Places, colour: "#7a9a7a", tracked: false, icon: flag}
   - {id: daedric_shrines, name: Daedric shrines, group: Places, colour: "#9b5fc0", tracked: false, icon: monolith}
   - {id: towers, name: Towers, group: Places, colour: "#9a8f7a", tracked: false, icon: flag}
   - {id: camps, name: Bandit and Forsworn camps, group: Places, colour: "#a0603a", tracked: false, icon: tent}

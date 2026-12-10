@@ -76,7 +76,7 @@ QUESTLINES = [
 ]
 INDEXES += [page for _, _, page, _ in QUESTLINES]
 INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones", "Skyrim:Achievements",
-            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Military Camps", "Skyrim:Ships", "Skyrim:Other Places", "Skyrim:Daedric Shrines", "Skyrim:Towers", "Skyrim:Camps", "Skyrim:Caves", "Skyrim:Crimson Nirnroot",
+            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Military Camps", "Skyrim:Ships", "Skyrim:Other Places", "Skyrim:Daedric Shrines", "Skyrim:Towers", "Skyrim:Camps", "Skyrim:Caves", "Skyrim:Landmarks", "Skyrim:Crimson Nirnroot",
             "Skyrim:Unique Weapons", "Skyrim:Unique Armor",
             "Skyrim:Quest Items", "Skyrim:Shadowmarks (Thieves Guild)", "Skyrim:Black Book (book)",
             "Skyrim:Elder Scroll", "Skyrim:Lost to the Ages", "Skyrim:Houses", "Skyrim:Treasure Maps"]
@@ -208,7 +208,7 @@ class Data:
                            if any(want in heading for want in PLACE_SECTIONS[index]))
         out, top = [], None
         for depth, name in re.findall(r"^(?:</noinclude>)?(:+)\{\{Place Link\|([^}|]+)", text, flags=re.M):
-            title = f"Skyrim:{name.strip()}"
+            title = f"Skyrim:{name.replace(chr(0x200e), '').strip()}"  # Landmarks has a stray LTR mark
             if len(depth) == 1:
                 top = title
             out.append((title, top if len(depth) > 1 else None))
@@ -601,7 +601,8 @@ PLACE_LISTS = {"Skyrim:Dwarven Ruins": ("dwarven-ruins", "Dwarven ruins", 60, "d
                "Skyrim:Daedric Shrines": ("daedric-shrines", "Daedric shrines", 69, "daedric_shrines"),
                "Skyrim:Towers": ("towers", "Towers", 70, "towers"),
                "Skyrim:Camps": ("camps", "Bandit and Forsworn camps", 71, "camps"),
-               "Skyrim:Caves": ("caves", "Caves", 72, "caves")}
+               "Skyrim:Caves": ("caves", "Caves", 72, "caves"),
+               "Skyrim:Landmarks": ("landmarks", "Landmarks", 73, "landmarks")}
 # Places whose Place Summary gives no hold (region=None, or none at all), by where UESP's text puts them.
 PLACE_REGION = {"Skyrim:Last Vigil": "The Rift",           # "Northeast of Riften"
                 "Skyrim:Shrine of Nocturnal": "The Rift",  # the Ragged Flagon's cistern, beneath Riften
@@ -628,8 +629,10 @@ def dwarven_ruins(data: Data, index: str = "Skyrim:Dwarven Ruins") -> list[dict]
         if region not in HOLDS:
             region = "Other realms"
         where = plain(re.sub(r"</?br\s*/?>", "; ", template_field(summary, "location") or "")).replace(",;", ";")
-        if where and not re.search(r"\bof\b|;|\b(in|on|at|beneath|near|outside|through)\b", where, flags=re.I):
+        if where and not re.search(r"\bof\b|;|\b(in|on|at|beneath|near|outside|through|between)\b|most\b",
+                                   where, flags=re.I):
             where = "In " + where  # a mine's location is the settlement it's in: "Darkwater Crossing"
+        where = where[:1].upper() + where[1:]  # "between Shor's Stone and Snapleg Cave"
         if not where:
             where = plain(template_field(summary, "description") or "")
             where = where[:1].upper() + where[1:]
