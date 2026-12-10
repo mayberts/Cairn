@@ -1,0 +1,26 @@
+format: 1
+id: bg3
+name: Baldur's Gate 3
+platforms:
+  steam:
+    app_id: 1086940
+
+sources:
+  - name: Baldur's Gate 3 Wiki (bg3.wiki)
+    url: https://bg3.wiki/
+    licence: CC BY-SA 4.0 or CC BY-NC-SA 4.0
+
+# No maps: the game's map art belongs to Larian, and the wiki's maps are that artwork. A map
+# image you're allowed to use can be added under assets/ in your data volume.
+
+# The game's look in Cairn: near-black indigo with a tadpole-violet accent. Contrast checked: text on bg >= 15:1,
+# muted on panel >= 7:1, accent as text on panel >= 6.6:1, on_accent text on accent >= 6.6:1.
+theme:
+  bg: "#12111a"
+  panel: "#1b1a26"
+  panel_2: "#282737"
+  border: "#3b3a52"
+  text: "#ece8e0"
+  muted: "#a9a5b4"
+  accent: "#b690e8"
+  on_accent: "#1b1b1b"
