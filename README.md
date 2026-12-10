@@ -224,8 +224,10 @@ From some networks the wiki's image server answers with a Cloudflare browser che
 **Baldur's Gate 3 maps.** The four region maps are Larian's game textures, hosted by bg3.wiki, so the repo and image have none. This downloads them into your data volume (about 4 MB, under 20 seconds), for your own personal use; restart Cairn afterwards. It checks bg3.wiki's robots.txt first, waits between requests and stops at a bot check instead of working round it (then download the images from the wiki's file pages by hand into `packs/bg3/assets/bg3-wiki/`):
 
 ```bash
-uv run python tools/add_bg3_maps.py ./data/packs
+docker exec cairn python tools/add_bg3_maps.py /data/packs
 ```
+
+(Inside the container, `python tools/add_bg3_maps.py /data/packs`; it needs no extra packages. From a checkout instead, `uv run python tools/add_bg3_maps.py /path/to/cairn-data/packs`.) The tool is in images built after it was added, so pull the latest image first. Then restart Cairn.
 
 ## Development
 
