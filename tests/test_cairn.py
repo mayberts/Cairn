@@ -3555,3 +3555,56 @@ def test_skyrim_pack_has_the_collectibles():
                                 r"(\|quest:[A-Z0-9_]+:\d+)?", item.save or ""), item.key
         assert item.links and item.links[0].startswith("https://en.uesp.net/wiki/Skyrim:")
         assert "[[" not in (item.notes or "") and "{{" not in (item.notes or "")
+
+
+def test_bg3_wiki_importer_builds_the_achievements_checklist(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("import_bg3_wiki", REPO_PACKS.parent / "tools" / "import_bg3_wiki.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+
+    def row(name, desc, hidden=""):
+        return (f'<tr>\n<td><span><img src="x.jpg"></span>\n</td>\n<td><a href="/wiki/G">{name}</a>'
+                f'<span class="anchor" id="x"></span>\n</td>\n<td>{desc}\n</td>\n<td>{hidden}\n</td></tr>\n')
+    page = ('<script>{"wgRevisionId":123}</script><table class="wikitable sortable">\n<tbody><tr>\n<th>Icon\n</th>'
+            '<th>Name\n</th><th>Description\n</th><th>Hidden\n</th></tr>\n'
+            + row("Action Surge", "Make <a href=\"/wiki/X\">five</a> attacks.<sup class=\"reference\">[1]</sup>")
+            + row("A Grym Fate", "Kill the Golem &amp; win.", "Yes")
+            + row("Foehammer", "Finish Honour mode.", "Yes (GOG)") + "</tbody></table>")
+    assert tool.achievements(page) == [
+        {"name": "Action Surge", "notes": "Make five attacks.", "hidden": False},
+        {"name": "A Grym Fate", "notes": "Kill the Golem & win.", "hidden": True},
+        {"name": "Foehammer", "notes": "Finish Honour mode.", "hidden": False}]  # hidden on GOG only
+    with pytest.raises(SystemExit, match="no table"):
+        tool.achievements("<p>x</p>")
+    with pytest.raises(SystemExit, match="2 cells"):
+        tool.achievements('<table class="wikitable"><tr><th>a</th></tr><tr><td>1</td><td>2</td></tr></table>')
+
+    # Without a Steam schema the entries are ticked by hand; hidden ones are secret.
+    items = tool.achievements_checklist(page)["sections"][0]["items"]
+    assert items[1] == {"id": "a-grym-fate", "name": "A Grym Fate", "secret": True, "notes": "Kill the Golem & win.",
+                        "links": ["https://bg3.wiki/wiki/Achievements#A_Grym_Fate"]}
+    assert not any("steam" in i for i in items)
+    # With one, each takes its API name by display name, and an unknown name stops the run.
+    schema = {"game": {"availableGameStats": {"achievements": [
+        {"name": f"ACH_{n}", "displayName": n} for n in ("Action Surge", "A Grym Fate", "Foehammer")]}}}
+    items = tool.achievements_checklist(page, schema)["sections"][0]["items"]
+    assert [i["steam"] for i in items] == ["ACH_Action Surge", "ACH_A Grym Fate", "ACH_Foehammer"]
+    with pytest.raises(SystemExit, match="not in the Steam schema"):
+        tool.achievements_checklist(page, {"game": {"availableGameStats": {"achievements": []}}})
+
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "Achievements.html").write_text(page, encoding="utf-8")
+    tool.main([str(src), str(tmp_path / "packs")])
+    written = yaml.safe_load((tmp_path / "packs" / "bg3" / "main" / "checklists" / "achievements.yaml").read_text())
+    assert [i["id"] for i in written["sections"][0]["items"]] == ["action-surge", "a-grym-fate", "foehammer"]
+    assert "(rev 123)" in (tmp_path / "packs" / "bg3" / "main" / "checklists" / "achievements.yaml").read_text()
+
+
+def test_bg3_pack_has_the_wikis_54_achievements_and_no_steam_names_yet():
+    mode = load_game(REPO_PACKS / "bg3").modes["main"]
+    items = [i for i in mode.checklist_items().values() if i.checklist == "achievements"]
+    assert len(items) == 54 and sum(1 for i in items if i.secret) == 29
+    assert not any(i.steam for i in items)  # the wiki gives none: see tools/import_bg3_wiki.py --schema
+    assert all(i.links and i.links[0].startswith("https://bg3.wiki/wiki/") for i in items)
