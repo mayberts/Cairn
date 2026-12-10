@@ -3087,6 +3087,13 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                "|{{AL|C}}|'''{{Anchor|Rock Hill}}''' {{Map Link|x=-79774|y=78754|zoom=17}}\n|Hjaalmarch\n"
                "|{{Sort|3}}|Deserted\n|No\n|{{Sort|201}}|Opens during [[Skyrim:Diplomatic Immunity|Diplomatic Immunity]].\n"
                "|[[File:y.jpg|250px|thumb]]\n|}\n")
+    # Inns: one row per line, cells split by ||; only the table above ===Other===. Stables: a list.
+    _uesp_page(src, "Skyrim:Inns", "intro\n{| class=\"wikitable sortable\"\n!Region!!Name!!Location!!Innkeeper!!Services!!Details\n"
+               "|-\n|[[SR:Whiterun Hold|Whiterun Hold]]||[[SR:Test Inn|Test Inn]]||[[SR:Riverwood|Riverwood]]||[[SR:Ann|Ann]]"
+               "||Food, Lodging\n|-\n|[[Skyrim:Solstheim|Solstheim]]{{DB}}||[[Skyrim:Netch Inn|Netch Inn]]{{DB}}"
+               "||West of [[Skyrim:Raven Rock|Raven Rock]]{{DB}}||[[Skyrim:Bo|Bo]]||Food||The only one.\n|}\n"
+               "===Other===\n{|\n!x\n|-\n|[[SR:Tavern|Tavern]]||y\n|}\n")
+    _uesp_page(src, "Skyrim:Stables", "intro\n:{{Place Link|Rock Camp}}\n")
     # Landmarks: a name may carry a stray left-to-right mark; "Halfway between..." gets no "In".
     _uesp_page(src, "Skyrim:Landmarks", "=== Landmarks ===\n:{{Place Link|Mid Summit\u200e}}\n")
     _uesp_page(src / "pages", "Skyrim:Mid Summit", "{{Place Summary\n|region=The Reach\n"
@@ -3256,7 +3263,8 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
             ("towers", "The Reach", "stone-tower", "West of Markarth; East of a hill."),
             ("camps", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower."),
             ("caves", "Eastmarch", "town-mine", "In Darkwater Crossing."),
-            ("landmarks", "The Reach", "mid-summit", "Halfway between Markarth and Falkreath.")]:
+            ("landmarks", "The Reach", "mid-summit", "Halfway between Markarth and Falkreath."),
+            ("stables", "Whiterun Hold", "rock-camp", "West of Whiterun; North of a tower.")]:
         places = yaml.safe_load((out / f"{name}.yaml").read_text())
         assert places["markers"] == name.replace("-", "_") and places["group"] == "Places"
         assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in places["sections"]] == [
@@ -3273,6 +3281,14 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         {"id": "hjaalmarch", "name": "Hjaalmarch", "items": [{
             "id": "rock-hill", "name": "Dragon mound (Rock Hill)", "notes": "Opens during Diplomatic Immunity.",
             "links": ["https://en.uesp.net/wiki/Skyrim:Dragon_Mounds#Rock_Hill"]}]}]
+    inns = yaml.safe_load((out / "inns.yaml").read_text())
+    assert inns["markers"] == "inns" and inns["sections"] == [
+        {"id": "whiterun-hold", "name": "Whiterun Hold", "items": [{
+            "id": "test-inn", "name": "Test Inn", "notes": "In Riverwood. Innkeeper: Ann.",
+            "links": ["https://en.uesp.net/wiki/Skyrim:Test_Inn"]}]},
+        {"id": "solstheim", "name": "Solstheim", "items": [{
+            "id": "netch-inn", "name": "Netch Inn", "notes": "West of Raven Rock. Innkeeper: Bo. The only one.",
+            "links": ["https://en.uesp.net/wiki/Skyrim:Netch_Inn"]}]}]
     settlements = yaml.safe_load((out / "settlements.yaml").read_text())
     assert settlements["markers"] == "settlements"
     assert [(s["name"], [i["id"] for i in s["items"]]) for s in settlements["sections"]] == [
@@ -3423,7 +3439,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91 + 10 + 20 + 10 + 92 + 40 + 72 + 61 + 24
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91 + 10 + 20 + 10 + 92 + 40 + 72 + 61 + 24 + 18 + 6
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3468,6 +3484,8 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("settlements", "settlements", 71),
                                         ("shrines", "divine_shrines", 60),
                                         ("dragon-mounds", "dragon_mounds", 24),
+                                        ("inns", "inns", 18),
+                                        ("stables", "stables", 6),
                                         ("treasure-maps", "treasure_maps", 13),
                                         ("unique-weapons-and-armour", "unique_items", 84)]:
         pins = [m for m in mode.markers.values() if m.category == category]
@@ -3515,7 +3533,7 @@ def test_skyrim_pack_has_the_collectibles():
                                                                      "nordic-ruins", "forts", "mines",
                                                                      "military-camps", "ships", "docks-and-lighthouses",
                                                                      "daedric-shrines", "towers", "camps", "caves", "landmarks", "settlements",
-                                                                     "shrines", "dragon-mounds")]
+                                                                     "shrines", "dragon-mounds", "inns", "stables")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and

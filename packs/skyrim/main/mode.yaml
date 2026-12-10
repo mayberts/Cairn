@@ -34,6 +34,8 @@ categories:
   - {id: towers, name: Towers, group: Places, colour: "#9a8f7a", tracked: false, icon: flag}
   - {id: camps, name: Bandit and Forsworn camps, group: Places, colour: "#a0603a", tracked: false, icon: tent}
   - {id: caves, name: Caves, group: Places, colour: "#6a6a7a", tracked: false, icon: monolith}
+  - {id: inns, name: Inns, group: Places, colour: "#c8843c", tracked: false, icon: bottle}
+  - {id: stables, name: Stables, group: Places, colour: "#9c7a54", tracked: false, icon: horseshoe}
   # Quest start pins: where each quest is picked up (tools/skyrim_pins.py). Each quest line's checklist
   # owns its category.
   - {id: quests_main_quest, name: "Main quest", group: Quests, colour: "#e8c547", tracked: false, icon: star}

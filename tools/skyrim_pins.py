@@ -746,6 +746,34 @@ SETTLEMENTS = {  # from their pages' directions; Japhet's Folly is its own world
     "frokis-shack": (5250, 4150),                # (as the quests)
     "redwater-den": (6050, 4050),                # northwest of Riften, west of Autumnshade Clearing
 }
+INNS = {  # a town's inn just off its pin (clear of the SPREAD slots); the two roadside inns as the settlements
+    "four-shields-tavern": (1700, 1180),         # in Dragon Bridge
+    "the-winking-skeever": (2334, 734),          # in Solitude
+    "moorside-inn": (2864, 1512),                # in Morthal
+    "nightgate-inn": (5050, 1900),               # west of Windhelm, east of Shrouded Grove
+    "windpeak-inn": (4124, 797),                 # in Dawnstar
+    "the-frozen-hearth": (5491, 824),            # in Winterhold
+    "silver-blood-inn": (459, 2535),             # in Markarth
+    "old-hroldan-inn": (1550, 2750),             # east of Markarth, southwest of Rorikstead
+    "frostfruit-inn": (2090, 2520),              # in Rorikstead
+    "sleeping-giant-inn": (3930, 3460),          # in Riverwood
+    "the-bannered-mare": (3955, 2678),           # in Whiterun
+    "braidwood-inn": (5910, 2360),               # in Kynesgrove
+    "candlehearth-hall": (5862, 1936),           # in Windhelm
+    "new-gnisis-cornerclub": (5982, 1936),       # in Windhelm, by the docks' Grey Quarter
+    "dead-mans-drink": (3001, 4187),             # in Falkreath
+    "the-bee-and-barb": (6656, 4293),            # in Riften
+    "vilemyr-inn": (4910, 3750),                 # in Ivarstead
+}
+SOLSTHEIM_INNS = {"the-retching-netch": ("Raven Rock", (-50, -40))}
+STABLES = {  # outside each city's gate
+    "katlas-farm": (2300, 900),                  # southwest of Solitude, west of the East Empire Company Warehouse
+    "solitude-stables": (2350, 870),             # southwest of Solitude, by Katla's Farm
+    "markarth-stables": (640, 2610),             # outside Markarth, opposite the entrance
+    "whiterun-stables": (3950, 2860),            # outside Whiterun's gates, north of Pelagia Farm
+    "windhelm-stables": (5780, 2130),            # outside Windhelm, by Brandy-Mug Farm
+    "riften-stables": (6700, 4225),              # outside Riften's northern gate, east of Merryfair Farm
+}
 SOLSTHEIM_SETTLEMENTS = {
     "skaal-village": "Skaal Village",
     "tel-mithryn-settlement": "Tel Mithryn",
@@ -1468,6 +1496,8 @@ def main(argv: list[str]) -> None:
             ("caves", "caves", CAVES, SOLSTHEIM_CAVES),
             ("landmarks", "landmarks", LANDMARKS, SOLSTHEIM_LANDMARKS),
             ("settlements", "settlements", SETTLEMENTS, SOLSTHEIM_SETTLEMENTS),
+            ("inns", "inns", INNS, SOLSTHEIM_INNS),
+            ("stables", "stables", STABLES, {}),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
