@@ -3070,6 +3070,10 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
                "|location=West of [[Skyrim:Markarth|Markarth]]</br>East of a hill\n}}")
     _uesp_page(src, "Skyrim:Camps", "intro\n<onlyinclude>\n:{{Place Link|Rock Camp}}</onlyinclude>\n")
     _uesp_page(src, "Skyrim:Caves", "<noinclude>intro\n</noinclude>\n:{{Place Link|Town Mine}}\n")
+    # Settlements: only the wanted level-3 sections (not its Orc strongholds or estates).
+    _uesp_page(src, "Skyrim:Settlements", "<onlyinclude>\n===[[File:t.png|bottom]] Towns===\n:{{Place Link|Town Mine}}\n"
+               "===[[File:o.png|bottom]] Orc Strongholds===\n:{{Place Link|Plainhold}}\n"
+               "===[[File:s.png|bottom]] Shacks===\n:{{Place Link|Rock Camp}}</onlyinclude>\n")
     # Landmarks: a name may carry a stray left-to-right mark; "Halfway between..." gets no "In".
     _uesp_page(src, "Skyrim:Landmarks", "=== Landmarks ===\n:{{Place Link|Mid Summit\u200e}}\n")
     _uesp_page(src / "pages", "Skyrim:Mid Summit", "{{Place Summary\n|region=The Reach\n"
@@ -3244,6 +3248,10 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
         assert places["markers"] == name.replace("-", "_") and places["group"] == "Places"
         assert [(s["name"], [(i["id"], i["notes"]) for i in s["items"]]) for s in places["sections"]] == [
             (section, [(item, notes)])]
+    settlements = yaml.safe_load((out / "settlements.yaml").read_text())
+    assert settlements["markers"] == "settlements"
+    assert [(s["name"], [i["id"] for i in s["items"]]) for s in settlements["sections"]] == [
+        ("Whiterun Hold", ["rock-camp"]), ("Eastmarch", ["town-mine"])]
     docks = yaml.safe_load((out / "docks-and-lighthouses.yaml").read_text())
     assert docks["markers"] == "docks"
     assert [(s["name"], [i["id"] for i in s["items"]]) for s in docks["sections"]] == [
@@ -3390,7 +3398,7 @@ def test_skyrim_uesp_importer_builds_checklists(tmp_path):
 def test_skyrim_pack_has_the_collectibles():
     game = load_game(REPO_PACKS / "skyrim")
     items = game.modes["main"].checklist_items()
-    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91 + 10 + 20 + 10 + 92 + 40
+    assert len(items) == 90 + 14 + 24 + 258 + 54 + 19 + 75 + 22 + 44 + 12 + 18 + 104 + 7 + 3 + 13 + 5 + 9 + 4 + 12 + 11 + 46 + 32 + 26 + 19 + 15 + 6 + 91 + 10 + 20 + 10 + 92 + 40 + 72
     assert game.platforms["steam"]["app_id"] == 489830
     assert list(game.maps) == ["skyrim", "solstheim"]  # the mainland, then the Dragonborn island
     assets = REPO_PACKS / "skyrim" / "assets"
@@ -3432,6 +3440,7 @@ def test_skyrim_pack_has_the_collectibles():
                                         ("camps", "camps", 10),
                                         ("caves", "caves", 91),
                                         ("landmarks", "landmarks", 40),
+                                        ("settlements", "settlements", 71),
                                         ("treasure-maps", "treasure_maps", 13),
                                         ("unique-weapons-and-armour", "unique_items", 84)]:
         pins = [m for m in mode.markers.values() if m.category == category]
@@ -3478,7 +3487,7 @@ def test_skyrim_pack_has_the_collectibles():
                                                                      "orc-strongholds", "giant-camps", "dragon-lairs",
                                                                      "nordic-ruins", "forts", "mines",
                                                                      "military-camps", "ships", "docks-and-lighthouses",
-                                                                     "daedric-shrines", "towers", "camps", "caves", "landmarks")]
+                                                                     "daedric-shrines", "towers", "camps", "caves", "landmarks", "settlements")]
     quests = [i for i in items.values() if i.checklist.startswith("quests-")]
     assert {mode.checklists[i.checklist].group for i in quests} == {"Quests"}
     # A quest is done at any stage that finishes it. Those whose pages list no such stage, and
