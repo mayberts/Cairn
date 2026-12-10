@@ -10,8 +10,39 @@ sources:
     url: https://bg3.wiki/
     licence: CC BY-SA 4.0 or CC BY-NC-SA 4.0
 
-# No maps: the game's map art belongs to Larian, and the wiki's maps are that artwork. A map
-# image you're allowed to use can be added under assets/ in your data volume.
+# The maps are Larian's game textures (hosted by bg3.wiki as WebP), so no image is in this repo or
+# the Docker image: tools/add_bg3_maps.py downloads them into your own data volume, for your own
+# personal use (see docs/research/bg3-sources.md). Until you run it the maps are blank, and pins
+# still show. Each is an image map in the texture's own pixels.
+maps:
+  - id: wilderness
+    name: Wilderness (Act 1)
+    image:
+      url: bg3-wiki/Map_Wilderness_A_Terrain_Tex.webp
+      width: 1438
+      height: 1222
+      attribution: Map texture © Larian Studios, via bg3.wiki (your own copy)
+  - id: underdark
+    name: Underdark
+    image:
+      url: bg3-wiki/Map_Underdark_A_Terrain_Tex.webp
+      width: 896
+      height: 896
+      attribution: Map texture © Larian Studios, via bg3.wiki (your own copy)
+  - id: shadow-cursed-lands
+    name: Shadow-Cursed Lands (Act 2)
+    image:
+      url: bg3-wiki/Map_Shadow-Cursed_Lands_A_Terrain_Tex.webp
+      width: 1408
+      height: 1536
+      attribution: Map texture © Larian Studios, via bg3.wiki (your own copy)
+  - id: lower-city
+    name: Lower City (Act 3)
+    image:
+      url: bg3-wiki/Map_Lower_City_A_Terrain_Tex.webp
+      width: 1536
+      height: 1024
+      attribution: Map texture © Larian Studios, via bg3.wiki (your own copy)
 
 # The game's look in Cairn: near-black indigo with a tadpole-violet accent. Contrast checked: text on bg >= 15:1,
 # muted on panel >= 7:1, accent as text on panel >= 6.6:1, on_accent text on accent >= 6.6:1.
