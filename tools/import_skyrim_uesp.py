@@ -76,7 +76,7 @@ QUESTLINES = [
 ]
 INDEXES += [page for _, _, page, _ in QUESTLINES]
 INDEXES += ["Skyrim:Dragon Shouts", "Skyrim:Standing Stones", "Skyrim:All-Maker Stones", "Skyrim:Achievements",
-            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Military Camps", "Skyrim:Ships", "Skyrim:Other Places", "Skyrim:Crimson Nirnroot",
+            "Skyrim:Dwarven Ruins", "Skyrim:Orc Strongholds", "Skyrim:Giant Camps", "Skyrim:Dragon Lairs", "Skyrim:Nordic Ruins", "Skyrim:Military Forts", "Skyrim:Mines", "Skyrim:Military Camps", "Skyrim:Ships", "Skyrim:Other Places", "Skyrim:Daedric Shrines", "Skyrim:Towers", "Skyrim:Camps", "Skyrim:Crimson Nirnroot",
             "Skyrim:Unique Weapons", "Skyrim:Unique Armor",
             "Skyrim:Quest Items", "Skyrim:Shadowmarks (Thieves Guild)", "Skyrim:Black Book (book)",
             "Skyrim:Elder Scroll", "Skyrim:Lost to the Ages", "Skyrim:Houses", "Skyrim:Treasure Maps"]
@@ -597,7 +597,13 @@ PLACE_LISTS = {"Skyrim:Dwarven Ruins": ("dwarven-ruins", "Dwarven ruins", 60, "d
                "Skyrim:Mines": ("mines", "Mines", 65, "mines"),
                "Skyrim:Military Camps": ("military-camps", "Military camps", 66, "military_camps"),
                "Skyrim:Ships": ("ships", "Ships and shipwrecks", 67, "ships"),
-               "Skyrim:Other Places": ("docks-and-lighthouses", "Docks and lighthouses", 68, "docks")}
+               "Skyrim:Other Places": ("docks-and-lighthouses", "Docks and lighthouses", 68, "docks"),
+               "Skyrim:Daedric Shrines": ("daedric-shrines", "Daedric shrines", 69, "daedric_shrines"),
+               "Skyrim:Towers": ("towers", "Towers", 70, "towers"),
+               "Skyrim:Camps": ("camps", "Bandit and Forsworn camps", 71, "camps")}
+# Places whose Place Summary gives no hold (region=None, or none at all), by where UESP's text puts them.
+PLACE_REGION = {"Skyrim:Last Vigil": "The Rift",           # "Northeast of Riften"
+                "Skyrim:Shrine of Nocturnal": "The Rift"}  # the Ragged Flagon's cistern, beneath Riften
 # Lists of which only some sections are wanted (Other Places also has cellars and a library).
 PLACE_SECTIONS = {"Skyrim:Other Places": ["Docks", "Lighthouses"]}
 
@@ -616,10 +622,11 @@ def dwarven_ruins(data: Data, index: str = "Skyrim:Dwarven Ruins") -> list[dict]
             continue
         summary = (templates(data.page(title), "Place Summary") or [""])[0] + "\n|"
         region = re.sub(r"\s*\((region|hold)\)$", "", plain(template_field(summary, "region") or ""))
+        region = PLACE_REGION.get(title, region)
         if region not in HOLDS:
             region = "Other realms"
-        where = plain(re.sub(r"<br\s*/?>", "; ", template_field(summary, "location") or "")).replace(",;", ";")
-        if where and not re.search(r"\bof\b|;|\b(in|on|at|beneath|near|outside)\b", where, flags=re.I):
+        where = plain(re.sub(r"</?br\s*/?>", "; ", template_field(summary, "location") or "")).replace(",;", ";")
+        if where and not re.search(r"\bof\b|;|\b(in|on|at|beneath|near|outside|through)\b", where, flags=re.I):
             where = "In " + where  # a mine's location is the settlement it's in: "Darkwater Crossing"
         if not where:
             where = plain(template_field(summary, "description") or "")

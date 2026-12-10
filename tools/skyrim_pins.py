@@ -30,7 +30,7 @@ place, fanned out around it. Copies anywhere else (most dungeons, Blackreach, Ap
 a person) get no pin; the checklist entry's notes still list them.
 
 Writes packs/skyrim/main/markers/{dragon_priest_masks,stones_of_barenziah,word_walls,
-standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
+standing_stones,dwarven_ruins,dragon_claws,daedric_artifacts,black_books,elder_scrolls,aetherium,houses,orc_strongholds,giant_camps,dragon_lairs,nordic_ruins,forts,mines,military_camps,ships,docks,daedric_shrines,towers,camps,treasure_maps,nirnroot,stalhrim,skill_books,shadowmarks}.yaml
 quests_<quest line>.yaml (where each quest starts; see QUEST_STARTS) and unique_items.yaml
 (unique weapons and armour; see UNIQUE). Each pin's id is its checklist entry's, so ticking one ticks the
 other, except skill books' (above).
@@ -495,6 +495,56 @@ DOCKS = {
     "solitude-lighthouse": ("Solitude Lighthouse", 1),
 }
 SOLSTHEIM_DOCKS = {"northshore-landing": ("Castle Karstaag", (-200, 0))}  # west of Castle Karstaag
+
+# Daedric shrines, towers and camps, from their pages' directions (and their neighbours' pages)
+DAEDRIC_SHRINES = {
+    "statue-to-meridia": "Statue to Meridia",
+    "shrine-of-mehrunes-dagon": "Shrine of Mehrunes Dagon",
+    "shrine-of-azura": "Shrine of Azura",
+    "abandoned-house": ("Markarth", 2),          # in Markarth
+    "reachcliff-cave": "Reachcliff Cave",
+    "shrine-to-peryite": "Shrine to Peryite",
+    "sacellum-of-boethiah": "Sacellum of Boethiah",
+    "haemars-shame": "Haemar's Shame",
+    "giants-grove": (6800, 4050),                # through Fallowstone Cave: northeast of Riften
+    "shrine-of-nocturnal": ("Riften", 2),        # the Ragged Flagon's cistern, beneath Riften
+}
+TOWERS = {
+    "pinefrost-tower": (1520, 1080),             # northwest of Dragon Bridge, south of Rimerock Burrow
+    "widows-watch-ruins": (2000, 620),           # west-northwest of Solitude, northeast of Fort Hraggstad
+    "myrwatch": (3150, 1520),                    # east of Morthal, west of Stonehills
+    "snowpoint-beacon": (5000, 1350),            # southwest of Winterhold, east of Fort Fellhammer
+    "bleakwind-bluff": (1850, 2300),             # northwest of Rorikstead
+    "cradle-stone-tower": (1550, 3150),          # west of Bard's Leap Summit, east of Valthume
+    "dead-crone-rock": "Dead Crone Rock",
+    "sundered-towers": (1250, 2250),             # southeast of Karthwasten, northeast of Red Eagle Redoubt
+    "whitewatch-tower": (4200, 2400),            # north-northeast of Whiterun, south of Loreius Farm
+    "valtheim-towers": "Valtheim Towers",
+    "abandoned-prison": (5420, 2450),            # southwest of Windhelm, north-northwest of Fort Amol
+    "refugees-rest": (6450, 1950),               # east of Windhelm, northeast of the Sacellum of Boethiah
+    "falkreath-watchtower": (3080, 3980),        # north of Falkreath, northeast of Roadside Ruins
+    "bannermist-tower": (2650, 3900),            # northwest of Falkreath, south of Hunter's Rest
+    "peaks-shade-tower": (3300, 4280),           # east of Falkreath, southwest of Pinewatch
+    "south-skybound-watch": (3980, 3920),        # northeast of Helgen, west of Orphan Rock
+    "rift-watchtower": (5400, 3850),             # east of Ivarstead, southwest of Clearspring Tarn
+    "shors-watchtower": (6520, 3550),            # north-northeast of Shor's Stone, south of Cragslane Cavern
+    "stendarrs-beacon": (6980, 4480),            # southeast of Riften, south of Black-Briar Lodge
+    "nilheim": (5300, 3650),                     # east-northeast of Ivarstead, northwest of Sarethi Farm
+}
+CAMPS = {
+    "robbers-gorge": (2350, 1750),               # west-southwest of Morthal, east-northeast of Broken Tower Redoubt
+    "dragon-bridge-overlook": (1760, 1450),      # south of Dragon Bridge, north of Chillwind Depths
+    "druadach-redoubt": (1000, 1650),            # south of Mor Khazgur, northeast of Bthardamz
+    "karthspire": (1300, 2550),                  # east of Markarth, northwest of Old Hroldan Inn
+    "halted-stream-camp": "Halted Stream Camp",
+    "serpents-bluff-redoubt": (1850, 2800),      # southwest of Rorikstead, east of Old Hroldan Inn
+    "knifepoint-ridge": "Knifepoint Ridge",
+    "last-vigil": (7000, 3950),                  # northeast of Riften, southeast of Ruunvald Excavation
+}
+SOLSTHEIM_CAMPS = {
+    "bujolds-retreat": ("Thirsk Mead Hall", (420, -80)),  # east of Thirsk Mead Hall, south-southeast of Skaal Village
+    "haknirs-shoal": ("Skaal Village", (-220, -290)),     # north-northwest of Skaal Village
+}
 
 TREASURE = {  # where each map's chest is (the map itself is elsewhere: see the notes)
     "treasure-map-i": "Riverwood", "treasure-map-ii": "Valtheim Towers", "treasure-map-iii": "Solitude Lighthouse",
@@ -1128,6 +1178,9 @@ def main(argv: list[str]) -> None:
             ("military_camps", "military-camps", MILITARY_CAMPS, {}),
             ("ships", "ships", SHIPS, SOLSTHEIM_SHIPS),
             ("docks", "docks-and-lighthouses", DOCKS, SOLSTHEIM_DOCKS),
+            ("daedric_shrines", "daedric-shrines", DAEDRIC_SHRINES, {}),
+            ("towers", "towers", TOWERS, {}),
+            ("camps", "camps", CAMPS, SOLSTHEIM_CAMPS),
             ("treasure_maps", "treasure-maps", TREASURE, SOLSTHEIM_TREASURE)]:
         out = pins(mode / "checklists" / f"{checklist}.yaml", placed)
         if on_solstheim:
