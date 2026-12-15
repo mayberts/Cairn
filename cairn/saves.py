@@ -250,7 +250,10 @@ RDR2_STRONGBOX_NAMES = (
 # A model hash of 0 (no model name recorded) also counts: in the owner's save of December 2026, chests 35
 # and 52, both opened, kept only such an object, 1.6 m and 2.0 m from their pins, and no other pin had
 # one within 6 m but chest 83 (1.9 m, beside its strongbox), though 46 of the save's 152 objects have it.
-RDR2_STRONGBOXES = {joaat(n) for n in RDR2_STRONGBOX_NAMES} | {0}
+# Model 0xb66b137a (name not known) counts too: the owner's save of December 2026 has only two such objects
+# of 150, at chests 4 and 8 (2.3 m and 3.9 m from their pins), both opened.
+RDR2_UNNAMED_CHEST_MODELS = (0, 0xB66B137A)
+RDR2_STRONGBOXES = {joaat(n) for n in RDR2_STRONGBOX_NAMES} | set(RDR2_UNNAMED_CHEST_MODELS)
 # "opened:" facts name a cell of this many metres; each object also names the eight cells around
 # its own, so a pack's spot matches an object at least this far away (and at most about 2.8 times it).
 RDR2_OPENED_CELL = 5
