@@ -29,9 +29,15 @@ def load(path: str, key: bytes) -> dict[tuple[int, int], tuple[int, float]]:
             for stat, subject, value, as_float in saves.rdr2_stats(Path(path).read_bytes(), key)}
 
 
+def label(h: int) -> str:
+    """0x<hash>, with the name where one is known."""
+    name = saves.RDR2_STAT_NAMES.get(h)
+    return f"0x{h:08x}" + (f" {name}" if name else "")
+
+
 def show(stat: int, subject: int, value: int, as_float: float, before: int | None = None) -> str:
     was = "" if before is None else f"  was {before}"
-    return f"  stat 0x{stat:08x}  subject 0x{subject:08x}  {value:>12}  [{as_float:.4g}]{was}"
+    return f"  stat {label(stat)}  subject {label(subject)}  {value:>12}  [{as_float:.4g}]{was}"
 
 
 def main() -> None:

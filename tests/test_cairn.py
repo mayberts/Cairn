@@ -3745,6 +3745,7 @@ def test_rdr2_stats_dump_tool_lists_records_and_changes(tmp_path, monkeypatch, c
     mod.main()
     out = capsys.readouterr().out
     assert "1 stat records that aren't zero (of 3)" in out and "0x00000001" in out and "0x00000003" not in out
+    assert mod.label(saves.joaat("KILLS")) == "0x9752184e KILLS" and mod.label(1) == "0x00000001"
     monkeypatch.setattr("sys.argv", ["x", str(tmp_path / "a"), str(tmp_path / "b")])
     mod.main()
     out = capsys.readouterr().out
