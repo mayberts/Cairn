@@ -215,4 +215,4 @@ Its fields are named only by hashes (`0xF50C1B43` is the item, `0x02B6478E` the 
 - **What it shows.** The inventory holds the cards the player **has**: 2 in the 25.4% save and 8 in the 84% one. It was used to check the card hashes above. Cairn links card markers to the found state instead, which stays set after a card leaves the satchel. The reader still reports carried items as `item:<hash>`.
 - **Not linked.** Fairest Flowers #1 has no marker. The source's two duplicate entries turned out to be Famous Gunslingers #1 and Flora #10, so they are now linked like the rest.
 
-Stat records (`statId`, `Data`) are in the save too, unmapped.
+Stat records (`statId`, `Data`) are in the save too, unmapped. `tools/rdr2_stats_dump.py` prints them (or, given two saves, only the ones that changed) to find which stat is which challenge counter; the single-player challenges (README: Challenges, ticked by hand) are probably counters here, which is not yet confirmed.
