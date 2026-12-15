@@ -522,6 +522,14 @@ def _rdr2_stat_subjects(pso: "_Pso") -> set[int]:
     return subjects
 
 
+# Names found by hashing guesses against the stat records (owner's save, December 2026): stat names are
+# plain upper-case words, and the subjects of KILLS and SHOTS include the ammo types.
+RDR2_STAT_NAMES = {joaat(n): n for n in (
+    "ANIMAL_KILLS", "CAUGHT", "COLLECTED", "DEATHS", "DISARMS", "EATEN", "FISH_CAUGHT", "HEADSHOTS", "HITS",
+    "HITS_PEDS", "KILLS", "POINTS", "RANK", "ROBBED_CASH", "SHOTS", "SKINNED", "TIMES_HOGTIED", "TIMES_LASSOED",
+    "USED", "WEAPON_ACCURACY", "WINS", "AMMO_REVOLVER", "AMMO_PISTOL", "AMMO_SHOTGUN", "AMMO_REPEATER")}
+
+
 def rdr2_stats(data: bytes, key: bytes) -> list[tuple[int, int, int, float]]:
     """Every stat record in the save: (stat name hash, subject hash, value as an s32, the same four
     bytes as a float). Unmapped; tools/rdr2_stats_dump.py prints them to work out which is which."""
