@@ -3720,3 +3720,30 @@ def test_bg3_sharp_tiles_cover_the_image_grid_and_styles_are_local_and_default(t
     # The pack's zoom limits match the tool's pyramid depth.
     game = load_game(REPO_PACKS / "bg3")
     assert all(m.max_zoom == tool.MAX_ZOOM for m in game.maps.values())
+
+
+def test_rdr2_stats_dump_tool_lists_records_and_changes(tmp_path, monkeypatch, capsys):
+    import importlib.util
+    from cairn import saves
+    spec = importlib.util.spec_from_file_location("rdr2_stats_dump", REPO_PACKS.parent / "tools" / "rdr2_stats_dump.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    saves_by_name = {
+        "a": [(1, 2, 5, 0.0), (3, 4, 0, 0.0), (5, 6, 0, 0.0)],
+        "b": [(1, 2, 7, 0.0), (3, 4, 0, 0.0), (7, 8, 1, 0.0)],
+    }
+    monkeypatch.setattr(saves, "rdr2_key", lambda: b"k" * 32)
+    monkeypatch.setattr(saves, "rdr2_stats", lambda data, key: saves_by_name[data.decode()])
+    for name in saves_by_name:
+        (tmp_path / name).write_bytes(name.encode())
+    monkeypatch.setattr("sys.argv", ["x", str(tmp_path / "a")])
+    mod.main()
+    out = capsys.readouterr().out
+    assert "1 stat records that aren't zero (of 3)" in out and "0x00000001" in out and "0x00000003" not in out
+    monkeypatch.setattr("sys.argv", ["x", str(tmp_path / "a"), str(tmp_path / "b")])
+    mod.main()
+    out = capsys.readouterr().out
+    assert "3 stat records changed" in out and "was 5" in out and "0x00000007" in out and "0x00000003" not in out
+    monkeypatch.setattr("sys.argv", ["x"])
+    with pytest.raises(SystemExit):
+        mod.main()

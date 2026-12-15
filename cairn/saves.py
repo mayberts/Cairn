@@ -519,6 +519,25 @@ def _rdr2_stat_subjects(pso: "_Pso") -> set[int]:
     return subjects
 
 
+def rdr2_stats(data: bytes, key: bytes) -> list[tuple[int, int, int, float]]:
+    """Every stat record in the save: (stat name hash, subject hash, value as an s32, the same four
+    bytes as a float). Unmapped; tools/rdr2_stats_dump.py prints them to work out which is which."""
+    pso = _Pso(data, key)
+    out = []
+    try:
+        for name, (_size, fields) in pso.structs.items():
+            at = {f[0]: f[2] for f in fields}
+            if RDR2_STAT_KEY in at and RDR2_STAT_VALUE in at:
+                for start in pso.records(name):
+                    stat, subject = struct.unpack_from(">II", pso.p, start + at[RDR2_STAT_KEY])
+                    (value,) = struct.unpack_from(">i", pso.p, start + at[RDR2_STAT_VALUE])
+                    (as_float,) = struct.unpack_from(">f", pso.p, start + at[RDR2_STAT_VALUE])
+                    out.append((stat, subject, value, as_float))
+    except struct.error as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    return out
+
+
 def rdr2_objects(data: bytes, key: bytes) -> list[tuple[int, float, float, float]]:
     """(model name hash, x, y, z in world metres) for each world object the save keeps."""
     pso = _Pso(data, key)
