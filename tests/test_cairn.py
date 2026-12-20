@@ -3753,3 +3753,22 @@ def test_rdr2_stats_dump_tool_lists_records_and_changes(tmp_path, monkeypatch, c
     monkeypatch.setattr("sys.argv", ["x"])
     with pytest.raises(SystemExit):
         mod.main()
+
+
+def test_rdr2_poker_challenge_ticks_from_the_win_counter(monkeypatch):
+    """Gambler 1 ("Win 5 hands of poker") completed in the game when WINS for POKER_HAND reached 5 (the
+    owner's saves, December 2026), so a save with 5 or more wins gives its goal fact."""
+    from cairn import saves
+    wins, poker = saves.joaat("WINS"), saves.joaat("POKER_HAND")
+    other = saves.joaat("DOMINOES_HAND")
+    assert (wins, poker) == (0x8F334BA8, 0x9C570679) and other == 0x20C6FD84
+    for value, want in ((3, set()), (4, set()), (5, {"stat:poker_hand_wins:5"}), (9, {"stat:poker_hand_wins:5"})):
+        monkeypatch.setattr(saves, "rdr2_stats", lambda data, key, v=value: [(wins, poker, v, 0.0), (wins, other, 9, 0.0)])
+        assert saves.rdr2_stat_goals(b"", b"") == want
+    monkeypatch.setattr(saves, "rdr2_stats", lambda data, key: [(wins, other, 9, 0.0)])  # dominoes wins don't count
+    assert saves.rdr2_stat_goals(b"", b"") == set()
+    # The pack links the step to that fact, and the fact key is kept as written (not hashed).
+    item = next(i for s in load_game(REPO_PACKS / "rdr2").modes["story"].checklists["challenges"].sections
+                for i in s.items if i.id == "gambler-1")
+    assert item.save == "stat:poker_hand_wins:5" and saves.rdr2_fact_key(item.save) == item.save
+    assert "challenge goal reached" in saves.describe({"stat:poker_hand_wins:5"}, "SRDR30000")

@@ -5,7 +5,7 @@ Usage:
     uv run python tools/import_rdr2_challenges.py /tmp/challenges.json packs
 
 Writes packs/rdr2/story/checklists/challenges.yaml: nine sets of ten ranks, one entry
-per rank, ticked by hand (the save's challenge progress isn't mapped yet). Red Dead Wiki
+per rank, ticked by hand except the few the save's stat counters settle (STAT_STEPS). Red Dead Wiki
 text is licensed CC BY-SA (https://www.fandom.com/licensing); see docs/research/rdr2-completion.md.
 """
 
@@ -20,6 +20,10 @@ import yaml
 
 WIKI = "https://reddead.fandom.com/wiki/"
 PAGE = "Single-player_Challenges_in_Redemption_2"
+
+
+# Steps the save's stat counters settle (cairn/saves.py RDR2_STAT_GOALS); the rest are ticked by hand.
+STAT_STEPS = {"gambler-1": "stat:poker_hand_wins:5"}
 
 
 def clean(text: str) -> str:
@@ -65,6 +69,8 @@ def main(src: Path, packs: Path) -> None:
     for sec in sections:  # the set's own page, on each of its ranks
         for item in sec["items"]:
             item["links"] = list(sec["links"])
+            if item["id"] in STAT_STEPS:
+                item["save"] = STAT_STEPS[item["id"]]
     out = {
         "name": "Challenges",
         "group": "Side missions",
@@ -76,7 +82,7 @@ def main(src: Path, packs: Path) -> None:
         f'# "Single-player Challenges in Redemption 2" (revision {page["revid"]}), CC BY-SA:\n'
         f"# {WIKI}{PAGE}\n"
         "# This file is adapted from that page and shared under the same licence (CC BY-SA).\n"
-        "# Ticked by hand: the save's challenge progress isn't mapped yet.\n"
+        "# Ticked by hand, except the steps with a `save:` link, which a save's stat counters settle.\n"
         "# Re-running the importer overwrites this file.\n"
     )
     path = packs / "rdr2" / "story" / "checklists" / "challenges.yaml"

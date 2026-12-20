@@ -527,7 +527,13 @@ def _rdr2_stat_subjects(pso: "_Pso") -> set[int]:
 RDR2_STAT_NAMES = {joaat(n): n for n in (
     "ANIMAL_KILLS", "CAUGHT", "COLLECTED", "DEATHS", "DISARMS", "EATEN", "FISH_CAUGHT", "HEADSHOTS", "HITS",
     "HITS_PEDS", "KILLS", "POINTS", "RANK", "ROBBED_CASH", "SHOTS", "SKINNED", "TIMES_HOGTIED", "TIMES_LASSOED",
-    "USED", "WEAPON_ACCURACY", "WINS", "AMMO_REVOLVER", "AMMO_PISTOL", "AMMO_SHOTGUN", "AMMO_REPEATER")}
+    "USED", "WEAPON_ACCURACY", "WINS", "AMMO_REVOLVER", "AMMO_PISTOL", "AMMO_SHOTGUN", "AMMO_REPEATER",
+    "POKER_HAND", "DOMINOES_HAND", "DOMINOES_GAME")}
+
+# Challenge steps the save's stat counters settle: "stat:<name>:<goal>" is true once the stat for that
+# subject has reached the goal. Checked against the owner's saves (December 2026): "Win 5 hands of
+# poker" completed in the game when WINS for POKER_HAND went from 3 to 5, so it reads the lifetime counter.
+RDR2_STAT_GOALS = {"poker_hand_wins": ("WINS", "POKER_HAND", (5,))}
 
 
 def rdr2_stats(data: bytes, key: bytes) -> list[tuple[int, int, int, float]]:
@@ -607,6 +613,16 @@ def rdr2_compendium(data: bytes, key: bytes) -> set[int]:
     return found
 
 
+def rdr2_stat_goals(data: bytes, key: bytes) -> set[str]:
+    """"stat:<name>:<goal>" for each goal in RDR2_STAT_GOALS that the save's stat counters have reached."""
+    values = {(stat, subject): value for stat, subject, value, _ in rdr2_stats(data, key)}
+    facts = set()
+    for name, (stat, subject, goals) in RDR2_STAT_GOALS.items():
+        value = values.get((joaat(stat), joaat(subject)), 0)
+        facts |= {f"stat:{name}:{goal}" for goal in goals if value >= goal}
+    return facts
+
+
 def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     facts = {f"mission:0x{h:08x}" for h, state in rdr2_missions(data, key).items() if state >= RDR2_DONE}
     facts |= {f"item:0x{h:08x}" for h in rdr2_inventory(data, key)}
@@ -614,6 +630,7 @@ def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     facts |= {f"flag:0x{h:08x}" for h in rdr2_flags(data, key)}
     facts |= {f"compendium:0x{h:08x}" for h in rdr2_compendium(data, key)}
     facts |= rdr2_opened(data, key)
+    facts |= rdr2_stat_goals(data, key)
     return facts | {f"discovered:0x{h:08x}" for h in rdr2_discovered(data, key)}
 
 
@@ -622,7 +639,7 @@ def rdr2_fact_key(fact: str) -> str:
     "item:document_cig_card_gun_8", "found:bone_02"), or by hash ("found:0x91377ff2") where
     the name isn't known; the save stores only hashes."""
     kind, _, name = fact.partition(":")
-    if re.fullmatch(r"0x[0-9a-f]{8}", name) or kind == "opened":  # a hash whose name isn't known, or a place
+    if re.fullmatch(r"0x[0-9a-f]{8}", name) or kind in ("opened", "stat"):  # a hash whose name isn't known, a place, a stat goal
         return fact
     return f"{kind}:0x{joaat(name):08x}"
 
@@ -1104,7 +1121,9 @@ def describe(facts: set[str], name: str) -> str:
     hashed: dict[str, int] = {}
     for fact in facts:
         kind, _, number = fact.rpartition(":")
-        if fact.split(":", 1)[0] in STARDEW_KINDS or fact.split(":", 1)[0] in PHRASES:  # counted, not listed
+        if fact.startswith("stat:"):  # a challenge goal the save's counters have reached
+            hashed["stat"] = hashed.get("stat", 0) + 1
+        elif fact.split(":", 1)[0] in STARDEW_KINDS or fact.split(":", 1)[0] in PHRASES:  # counted, not listed
             kind = fact.split(":", 1)[0]
             hashed[kind] = hashed.get(kind, 0) + 1
         elif number.isdigit():
@@ -1130,7 +1149,7 @@ def describe(facts: set[str], name: str) -> str:
             parts.append(f"{n} {PHRASES[kind][n != 1]}")
             continue
         label = {"item": "carried item", "found": "collectable", "discovered": "discovered place",
-                 "compendium": "compendium entry"}.get(kind, kind)
+                 "compendium": "compendium entry", "stat": "challenge goal reached"}.get(kind, kind)
         plural = label[:-1] + "ies" if label.endswith("y") else label + "s"
         parts.append(f"{n} {label if n == 1 else plural}")
     file = f"File {name!r}" if name else "The browser sent no file name, so this"
