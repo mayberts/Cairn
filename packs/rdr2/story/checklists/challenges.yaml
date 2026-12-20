@@ -2,7 +2,7 @@
 # "Single-player Challenges in Redemption 2" (revision 476118), CC BY-SA:
 # https://reddead.fandom.com/wiki/Single-player_Challenges_in_Redemption_2
 # This file is adapted from that page and shared under the same licence (CC BY-SA).
-# Ticked by hand: the save's challenge progress isn't mapped yet.
+# Ticked by hand, except the steps with a `save:` link, which a save's stat counters settle.
 # Re-running the importer overwrites this file.
 name: Challenges
 group: Side missions
@@ -122,6 +122,7 @@ sections:
     notes: 'Reward: Gambler Holster.'
     links:
     - https://reddead.fandom.com/wiki/Gambler_Challenges
+    save: stat:poker_hand_wins:5
   - id: gambler-2
     name: 2. In Blackjack, double down and win the hand 5 times.
     notes: 'Reward: 25 Dead Eye XP, $5.00.'
