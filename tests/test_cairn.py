@@ -3772,3 +3772,33 @@ def test_rdr2_poker_challenge_ticks_from_the_win_counter(monkeypatch):
                 for i in s.items if i.id == "gambler-1")
     assert item.save == "stat:poker_hand_wins:5" and saves.rdr2_fact_key(item.save) == item.save
     assert "challenge goal reached" in saves.describe({"stat:poker_hand_wins:5"}, "SRDR30000")
+
+
+def test_rdr2_save_diff_tool_lists_changed_records_and_skips_noise(monkeypatch, capsys):
+    import importlib.util
+    from cairn import saves
+    spec = importlib.util.spec_from_file_location("rdr2_save_diff", REPO_PACKS.parent / "tools" / "rdr2_save_diff.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    def rec(a: int, b: int) -> bytes:
+        return a.to_bytes(4, "big") + b.to_bytes(4, "big")
+    fields = [(0x11111111, 0, 0, 0), (0x22222222, 0, 4, 0)]
+    stat_fields = [(saves.RDR2_STAT_KEY, 0, 0, 0), (saves.RDR2_STAT_VALUE, 0, 8, 0)]
+    before = {1: (fields, [rec(1, 5), rec(2, 7)]), 2: (fields, [rec(9, 9)]), 3: (stat_fields, [rec(0, 0)]),
+              4: (fields, [rec(i, 0) for i in range(30)])}
+    after = {1: (fields, [rec(1, 6), rec(2, 7)]), 2: (fields, [rec(9, 9)]), 3: (stat_fields, [rec(0, 1)]),
+             4: (fields, [rec(i, 1) for i in range(30)])}
+    lines = mod.diff(before, after)
+    text = "\n".join(lines)
+    assert "table 0x00000001: 2 -> 2 records" in text and "- 11111111@0=0x00000001 (1)  22222222@4=0x00000005 (5)" in text
+    assert "+ 11111111@0=0x00000001 (1)  22222222@4=0x00000006 (6)" in text
+    assert "table 0x00000002" not in text  # unchanged
+    assert "table 0x00000003" not in text  # the stat table has its own tool
+    assert "60 differ, not listed" in text  # noise is counted, not listed
+    assert "table 0x00000003" in "\n".join(mod.diff(before, after, every=True))
+    monkeypatch.setattr(saves, "rdr2_key", lambda: b"k" * 32)
+    monkeypatch.setattr(saves, "rdr2_struct_records", lambda data, key: {b"a": before, b"b": after}[data])
+    monkeypatch.setattr("sys.argv", ["x"])
+    with pytest.raises(SystemExit):
+        mod.main()

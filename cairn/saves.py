@@ -555,6 +555,24 @@ def rdr2_stats(data: bytes, key: bytes) -> list[tuple[int, int, int, float]]:
     return out
 
 
+def rdr2_struct_records(data: bytes, key: bytes) -> dict[int, tuple[list[tuple[int, int, int, int]], list[bytes]]]:
+    """{struct name hash: (fields, the raw bytes of each stored record)} for every struct the save has
+    data blocks of. Fields are (name hash, type, offset, ref) as the schema lists them. For
+    tools/rdr2_save_diff.py, which compares two saves to find where a game event is recorded."""
+    pso = _Pso(data, key)
+    out = {}
+    try:
+        for name, (size, fields) in pso.structs.items():
+            if size <= 0:
+                continue
+            records = [bytes(pso.p[start:start + size]) for start in pso.records(name)]
+            if records:
+                out[name] = (sorted(fields, key=lambda f: f[2]), records)
+    except (struct.error, IndexError) as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    return out
+
+
 def rdr2_objects(data: bytes, key: bytes) -> list[tuple[int, float, float, float]]:
     """(model name hash, x, y, z in world metres) for each world object the save keeps."""
     pso = _Pso(data, key)

@@ -143,6 +143,12 @@ To help map the single-player challenges, `tools/rdr2_stats_dump.py` prints the 
 docker cp SRDR30014 cairn:/tmp/ && docker cp SRDR30015 cairn:/tmp/ && docker exec cairn python tools/rdr2_stats_dump.py /tmp/SRDR30014 /tmp/SRDR30015
 ```
 
+To find where the game records an event that isn't a stat (a finished challenge step, say), `tools/rdr2_save_diff.py` compares two saves table by table and lists only the records that changed. Take a save, do one thing in the game, take another, and run it with the earlier save first. The output holds hashes and numbers only, so it is safe to share:
+
+```bash
+docker cp before/SRDR30002 cairn:/tmp/before && docker cp after/SRDR30006 cairn:/tmp/after && docker exec cairn python tools/rdr2_save_diff.py /tmp/before /tmp/after
+```
+
 The format is described in [docs/research/rdr2-save-format.md](docs/research/rdr2-save-format.md).
 
 **The Elder Scrolls V: Skyrim (PC).** Nothing to set up: upload a save (`.ess`) from `Documents\My Games\Skyrim Special Edition\Saves\` (the older Legendary Edition's saves, in `Documents\My Games\Skyrim\Saves\`, work too). Cairn ticks off skill books the save marks read (either copy of a book counts), Dragon Priest masks, dragon claws, Daedric artifacts, Black Books and Elder Scrolls held in any inventory (yours, a container's, a mannequin's; the Oghma Infinium and the Black Books also once read, as the Oghma vanishes then, the Skeleton Key once Blindsighted is done, as it goes back to Nocturnal, and an Elder Scroll once the quest that brings it is done, as it may have been sold), the first Aetherium Shard once Arkngthamz's is claimed and the rest once something is forged at the Aetherium Forge, and Stones of Barenziah whose gem the save shows taken from its spot, which still counts after you hand the stones to Vex. A quest ticks once the save has a stage done that finishes it (from UESP's journal tables); a few can't be told apart in the save (the civil war's fort sieges are one quest in the game, and each side shares its missions) or list no finishing stage, so those 31 are ticked by hand. The mask, stone and quest rules are worked out from UESP's notes on the format, not yet checked against a real save: if one doesn't tick (or ticks too soon), run `tools/skyrim_save_check.py` on the save (`docker cp "Save 12.ess" cairn:/tmp/s.ess && docker exec cairn python tools/skyrim_save_check.py /tmp/s.ess`) and share its output, which holds form ids and counts but no names. Saves up to 64 MB are accepted. See [docs/research/skyrim-sources.md](docs/research/skyrim-sources.md).
