@@ -5,7 +5,7 @@ Usage:
     uv run python tools/import_rdr2_challenges.py /tmp/challenges.json packs
 
 Writes packs/rdr2/story/checklists/challenges.yaml: nine sets of ten ranks, one entry
-per rank, ticked by hand except the few the save's stat counters settle (STAT_STEPS). Red Dead Wiki
+per rank, linked to the rank the save keeps for the set, or to a stat counter (STAT_STEPS). Red Dead Wiki
 text is licensed CC BY-SA (https://www.fandom.com/licensing); see docs/research/rdr2-completion.md.
 """
 
@@ -22,7 +22,8 @@ WIKI = "https://reddead.fandom.com/wiki/"
 PAGE = "Single-player_Challenges_in_Redemption_2"
 
 
-# Steps the save's stat counters settle (cairn/saves.py RDR2_STAT_GOALS); the rest are ticked by hand.
+# Steps a stat counter settles (cairn/saves.py RDR2_STAT_GOALS); the rest link to the rank the save
+# keeps for their set (rdr2_challenges).
 STAT_STEPS = {"gambler-1": "stat:poker_hand_wins:5"}
 
 
@@ -69,8 +70,8 @@ def main(src: Path, packs: Path) -> None:
     for sec in sections:  # the set's own page, on each of its ranks
         for item in sec["items"]:
             item["links"] = list(sec["links"])
-            if item["id"] in STAT_STEPS:
-                item["save"] = STAT_STEPS[item["id"]]
+            step = item["id"].rpartition("-")[2]
+            item["save"] = STAT_STEPS.get(item["id"], f"challenge:{sec['id']}:{step}")
     out = {
         "name": "Challenges",
         "group": "Side missions",
@@ -82,7 +83,7 @@ def main(src: Path, packs: Path) -> None:
         f'# "Single-player Challenges in Redemption 2" (revision {page["revid"]}), CC BY-SA:\n'
         f"# {WIKI}{PAGE}\n"
         "# This file is adapted from that page and shared under the same licence (CC BY-SA).\n"
-        "# Ticked by hand, except the steps with a `save:` link, which a save's stat counters settle.\n"
+        "# Ticked from saves: `save:` links each step to the rank the save keeps for its set.\n"
         "# Re-running the importer overwrites this file.\n"
     )
     path = packs / "rdr2" / "story" / "checklists" / "challenges.yaml"

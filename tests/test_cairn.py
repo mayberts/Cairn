@@ -1388,18 +1388,21 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
                    items: dict[str, int] | None = None, collectables: dict[str | int, int] | None = None,
                    flags: list[int] | None = None, discovered: list[int] | None = None,
                    compendium: dict[int, int] | None = None, gangs: dict[int, int] | None = None,
-                   stats: list[int] | None = None, objects: list[tuple[str, float, float]] | None = None) -> bytes:
+                   stats: list[int] | None = None, objects: list[tuple[str, float, float]] | None = None,
+                   challenges: dict[str, int] | None = None) -> bytes:
     """A minimal Red Dead Redemption 2 PC save in the real layout (docs/research/rdr2-save-format.md):
     {mission id: state}, where 2 and above means finished, {carried item: count}, and
     {collectable name or hash: state}, where 1 is found and 2 turned in. compendium is
     {entry hash: discovered flag} in a plants-style list; gangs {gang hash: kill count}; stats,
     subject hashes with a stat of 1 in the stats table; objects, (model, world x, y) of objects
-    kept in the world (an opened chest's strongbox)."""
+    kept in the world (an opened chest's strongbox); challenges, {the game's name for a set of
+    challenges: ranks completed}."""
     import struct
 
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-    from cairn.saves import (RDR2_COUNT, RDR2_DISCOVERED, RDR2_FLAG_KEY, RDR2_FLAG_VALUE, RDR2_INVENTORY_ITEM,
+    from cairn.saves import (RDR2_CHALLENGE, RDR2_CHALLENGE_NAME, RDR2_CHALLENGE_RANK, RDR2_COUNT, RDR2_DISCOVERED,
+                             RDR2_FLAG_KEY, RDR2_FLAG_VALUE, RDR2_INVENTORY_ITEM,
                              RDR2_ITEM, RDR2_KEY, RDR2_MISSIONS, RDR2_OBJECT_MODEL, RDR2_OBJECT_POS, RDR2_STATE,
                              joaat)
 
@@ -1423,6 +1426,7 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         (0x83125968, struct_def(12, [(0xD8D74974, 12, 0, 0, 0xD5A34B41), (0xB411FA7E, 5, 0, 8, 0)])),
         (0xB034FFFD, struct_def(128, [(0xCD0F138E, 5, 0, 0, 0), (RDR2_OBJECT_POS, 13, 0, 12, 0x30003),
                                       (RDR2_OBJECT_MODEL, 11, 0, 56, 0)])),
+        (RDR2_CHALLENGE, struct_def(12, [(RDR2_CHALLENGE_NAME, 11, 11, 0, 0), (RDR2_CHALLENGE_RANK, 6, 0, 8, 0)])),
     ]
     head = 12 + 8 * len(defs)
     index, body = b"", b""
@@ -1463,11 +1467,12 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         struct.pack_into(">fff", rec, 12, x, y, 40.0)
         struct.pack_into(">I", rec, 56, joaat(model))
         kept += bytes(rec)
+    ranks = b"".join(struct.pack(">I4xI", joaat(n), v) for n, v in (challenges or {}).items())
     more = tail + 40 + len(places)
-    psin = b"PSIN" + struct.pack(">I", more + len(plants) + len(gang_rows) + len(stat_rows) + len(kept)) \
+    psin = b"PSIN" + struct.pack(">I", more + len(plants) + len(gang_rows) + len(stat_rows) + len(kept) + len(ranks)) \
         + b"p" * 8 + bytes(holder_data) + records + carried + found + flagged + bytes(disc_holder) + places \
-        + plants + gang_rows + stat_rows + kept
-    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 176, 1, 0, 11) \
+        + plants + gang_rows + stat_rows + kept + ranks
+    pmap = b"PMAP" + struct.pack(">IIIH6x", 24 + 192, 1, 0, 12) \
         + struct.pack(">IIII", holder, 16, 0, 32) + struct.pack(">IIII", item, 48, 0, len(records)) \
         + struct.pack(">IIII", RDR2_INVENTORY_ITEM, 48 + len(records), 0, len(carried)) \
         + struct.pack(">IIII", 0x029A4C1D, 48 + len(records) + len(carried), 0, len(found)) \
@@ -1476,7 +1481,9 @@ def make_rdr2_save(key: bytes, missions: dict[str, int], title: str = "(Autosave
         + struct.pack(">IIII", 0x30BDF895, more, 0, len(plants)) \
         + struct.pack(">IIII", 0x4DB6CA74, more + len(plants), 0, len(gang_rows)) \
         + struct.pack(">IIII", 0x83125968, more + len(plants) + len(gang_rows), 0, len(stat_rows)) \
-        + struct.pack(">IIII", 0xB034FFFD, more + len(plants) + len(gang_rows) + len(stat_rows), 0, len(kept))
+        + struct.pack(">IIII", 0xB034FFFD, more + len(plants) + len(gang_rows) + len(stat_rows), 0, len(kept)) \
+        + struct.pack(">IIII", RDR2_CHALLENGE,
+                      more + len(plants) + len(gang_rows) + len(stat_rows) + len(kept), 0, len(ranks))
     plain = bytearray(b"RSAV" + struct.pack("<IIII", 3, 0xB0, 0, 0))
     plain += bytes(0xB0 - len(plain)) + b"CODE" + bytes(12) + psin + pmap + psch + b"ENDS" + bytes(12)
     plain += bytes(-len(plain) % 16)
@@ -3772,6 +3779,28 @@ def test_rdr2_poker_challenge_ticks_from_the_win_counter(monkeypatch):
                 for i in s.items if i.id == "gambler-1")
     assert item.save == "stat:poker_hand_wins:5" and saves.rdr2_fact_key(item.save) == item.save
     assert "challenge goal reached" in saves.describe({"stat:poker_hand_wins:5"}, "SRDR30000")
+
+
+def test_rdr2_challenge_steps_tick_from_the_rank_the_save_keeps(monkeypatch):
+    """A set of challenges is done in order, so rank n means steps 1 to n: a player with Master Hunter 5
+    complete and 6 half done has rank 5 in the save, and Bandit 1 complete and 2 half done has rank 1."""
+    from cairn import saves
+
+    key = bytes(range(128, 160))
+    monkeypatch.setenv("CAIRN_RDR2_SAVE_KEY", key.hex())
+    save = make_rdr2_save(key, {}, challenges={"sp_chal_hunt_root": 5, "sp_chal_band_root": 1, "sp_chal_gamb_root": 0,
+                                               "sp_chal_shot_root": 11, "sp_chal_unknown_root": 3})
+    facts = saves.read_facts("rdr2", save)
+    assert facts == {f"challenge:master-hunter:{n}" for n in range(1, 6)} | {"challenge:bandit:1"}  # 11 isn't a rank
+    assert "6 challenge steps" in saves.describe(facts, "SRDR30000")
+    # Every step in the pack is linked to its own rank, except the one a stat counter settles.
+    checklist = load_game(REPO_PACKS / "rdr2").modes["story"].checklists["challenges"]
+    links = {i.id: i.save for s in checklist.sections for i in s.items}
+    assert len(links) == 90 and {s.id for s in checklist.sections} == set(saves.RDR2_CHALLENGE_SETS)
+    for item, link in links.items():
+        name, _, rank = item.rpartition("-")
+        assert link == ("stat:poker_hand_wins:5" if item == "gambler-1" else f"challenge:{name}:{rank}")
+        assert saves.rdr2_fact_key(link) == link
 
 
 def test_rdr2_save_diff_tool_lists_changed_records_and_skips_noise(monkeypatch, capsys):
