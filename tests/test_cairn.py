@@ -1606,7 +1606,8 @@ def test_rdr2_collectable_markers_name_their_game_entries():
 
 def test_rdr2_legendary_fish_link_to_the_number_the_game_gives_them():
     """The game's fishing script pairs each legendary fish (PROVISION_FISH_*_LEGENDARY) with
-    LEGENDARY_FISH_NN when it is turned in; each pin's save fact is that numbered entry."""
+    LEGENDARY_FISH_NN when the fish enters the player's inventory; each pin's save fact is that
+    numbered entry."""
     import importlib.util
 
     from cairn import saves

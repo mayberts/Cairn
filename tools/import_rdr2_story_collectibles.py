@@ -230,10 +230,11 @@ LEGENDARY_PELT_HASHES = {
 }
 
 # Legendary fish: RDOMap's sp_legendaries icon names the species, and the game's fishing script maps
-# that species (PROVISION_FISH_<SPECIES>_LEGENDARY) to LEGENDARY_FISH_NN when the fish is handed in
-# (Halen84/RDR3-Decompiled-Scripts, fishing_core.c; func_244 and func_1056 of build 1491.50). The
-# channel catfish has no numbered entry. legendary_fishing_spot_NN is a separate record and is not
-# used. Read from the script only: not yet checked against a save with a legendary fish caught.
+# that species (PROVISION_FISH_<SPECIES>_LEGENDARY) to LEGENDARY_FISH_NN (func_244), which func_660
+# marks found as soon as the fish enters the player's inventory (func_916,
+# _COLLECTABLE_INCREMENT_NUM_FOUND; read from Halen84/RDR3-Decompiled-Scripts, fishing_core.c, build
+# 1491.50, not tested). The channel catfish has no numbered entry. legendary_fishing_spot_NN is a
+# separate record and is not used. Not yet checked against a save with a legendary fish caught.
 LEGENDARY_FISH_NUMBERS = {
     "catfish-bullhead": 1, "pickeral-chain": 2, "sturgeon-lake": 3, "bass-large-mouth": 4,
     "gar-long-nose": 5, "muskie": 6, "perch": 7, "pickeral-redfin": 8, "bass-rock": 9,
