@@ -536,6 +536,41 @@ RDR2_STAT_NAMES = {joaat(n): n for n in (
 RDR2_STAT_GOALS = {"poker_hand_wins": ("WINS", "POKER_HAND", (5,))}
 
 
+# The nine sets of single-player challenges: how many steps of each the player has completed. One
+# record per set (struct "CSaveChallengeLinear"): the set's name hash and its "rank". The steps of a
+# set are done in order, so rank n means steps 1 to n. Checked against the game's menu (December
+# 2026): rank 5 for Master Hunter with step 5 complete and 6 half done, 1 for Bandit with 2 half done.
+RDR2_CHALLENGE, RDR2_CHALLENGE_NAME, RDR2_CHALLENGE_RANK = 0xCC37DA5C, 0xE6E17F14, 0xE118B47E
+# Our name for each set (its section in the challenges checklist) -> the game's.
+RDR2_CHALLENGE_SETS = {
+    "bandit": "sp_chal_band_root", "explorer": "sp_chal_expl_root", "gambler": "sp_chal_gamb_root",
+    "herbalist": "sp_chal_herb_root", "horseman": "sp_chal_horse_root", "master-hunter": "sp_chal_hunt_root",
+    "sharpshooter": "sp_chal_shot_root", "survivalist": "sp_chal_surv_root", "weapons-expert": "sp_chal_weap_root",
+}
+RDR2_CHALLENGE_STEPS = 10
+
+
+def rdr2_challenges(data: bytes, key: bytes) -> set[str]:
+    """"challenge:<set>:<step>" for each challenge step the player has completed."""
+    pso = _Pso(data, key)
+    if RDR2_CHALLENGE not in pso.structs:
+        return set()
+    at = {f[0]: f[2] for f in pso.structs[RDR2_CHALLENGE][1]}
+    if RDR2_CHALLENGE_NAME not in at or RDR2_CHALLENGE_RANK not in at:
+        return set()
+    sets = {joaat(game): name for name, game in RDR2_CHALLENGE_SETS.items()}
+    facts: set[str] = set()
+    try:
+        for start in pso.records(RDR2_CHALLENGE):
+            (h,) = struct.unpack_from(">I", pso.p, start + at[RDR2_CHALLENGE_NAME])
+            (rank,) = struct.unpack_from(">I", pso.p, start + at[RDR2_CHALLENGE_RANK])
+            if h in sets and rank <= RDR2_CHALLENGE_STEPS:
+                facts |= {f"challenge:{sets[h]}:{n}" for n in range(1, rank + 1)}
+    except struct.error as e:
+        raise SaveError("the save file is damaged or incomplete") from e
+    return facts
+
+
 def rdr2_stats(data: bytes, key: bytes) -> list[tuple[int, int, int, float]]:
     """Every stat record in the save: (stat name hash, subject hash, value as an s32, the same four
     bytes as a float). Unmapped; tools/rdr2_stats_dump.py prints them to work out which is which."""
@@ -649,6 +684,7 @@ def rdr2_facts(data: bytes, key: bytes, name: str = "") -> set[str]:
     facts |= {f"compendium:0x{h:08x}" for h in rdr2_compendium(data, key)}
     facts |= rdr2_opened(data, key)
     facts |= rdr2_stat_goals(data, key)
+    facts |= rdr2_challenges(data, key)
     return facts | {f"discovered:0x{h:08x}" for h in rdr2_discovered(data, key)}
 
 
@@ -657,7 +693,7 @@ def rdr2_fact_key(fact: str) -> str:
     "item:document_cig_card_gun_8", "found:bone_02"), or by hash ("found:0x91377ff2") where
     the name isn't known; the save stores only hashes."""
     kind, _, name = fact.partition(":")
-    if re.fullmatch(r"0x[0-9a-f]{8}", name) or kind in ("opened", "stat"):  # a hash whose name isn't known, a place, a stat goal
+    if re.fullmatch(r"0x[0-9a-f]{8}", name) or kind in ("opened", "stat", "challenge"):  # a hash whose name isn't known, a place, a stat goal, a challenge step
         return fact
     return f"{kind}:0x{joaat(name):08x}"
 
@@ -1141,6 +1177,8 @@ def describe(facts: set[str], name: str) -> str:
         kind, _, number = fact.rpartition(":")
         if fact.startswith("stat:"):  # a challenge goal the save's counters have reached
             hashed["stat"] = hashed.get("stat", 0) + 1
+        elif fact.startswith("challenge:"):
+            hashed["challenge"] = hashed.get("challenge", 0) + 1
         elif fact.split(":", 1)[0] in STARDEW_KINDS or fact.split(":", 1)[0] in PHRASES:  # counted, not listed
             kind = fact.split(":", 1)[0]
             hashed[kind] = hashed.get(kind, 0) + 1
@@ -1167,7 +1205,8 @@ def describe(facts: set[str], name: str) -> str:
             parts.append(f"{n} {PHRASES[kind][n != 1]}")
             continue
         label = {"item": "carried item", "found": "collectable", "discovered": "discovered place",
-                 "compendium": "compendium entry", "stat": "challenge goal reached"}.get(kind, kind)
+                 "compendium": "compendium entry", "stat": "challenge goal reached",
+                 "challenge": "challenge step"}.get(kind, kind)
         plural = label[:-1] + "ies" if label.endswith("y") else label + "s"
         parts.append(f"{n} {label if n == 1 else plural}")
     file = f"File {name!r}" if name else "The browser sent no file name, so this"
