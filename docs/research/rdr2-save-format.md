@@ -91,7 +91,7 @@ Cairn reads all three arrays by their field names and reports `found:<hash>` for
 - **Orchids (130 of 187, by order).** Ten kinds have as many RDOMap markers as the game has entries, and these are linked in RDOMap's order. Ghost (11 vs 10), lady slipper (16 vs 15) and sparrow's egg (30 vs 25) are not linked: RDOMap lists extra spots, so its order can't be trusted for them.
 - **Legendary fish (14 of 15, by the game's number).** The game's fishing script (`fishing_core.c` in Halen84/RDR3-Decompiled-Scripts, facts only) maps each species' `PROVISION_FISH_<SPECIES>_LEGENDARY` to the numbered collectable `LEGENDARY_FISH_01`–`_14` (`func_244`), and `func_660` marks that number found as soon as the fish enters the player's inventory (`func_916`, `_COLLECTABLE_INCREMENT_NUM_FOUND`; handing the fish in is a separate turned-in count, `func_245`). Read from the script, not tested. `LEGENDARY_FISH_NUMBERS` in `tools/import_rdr2_story_collectibles.py` pairs each RDOMap fish pin with that number, and the pin's `save:` is `found:legendary_fish_NN`:
 
-  | Nº | Pin | Nº | Pin |
+  | No. | Pin | No. | Pin |
   | --- | --- | --- | --- |
   | 01 | `catfish-bullhead` | 08 | `pickeral-redfin` |
   | 02 | `pickeral-chain` | 09 | `bass-rock` |
