@@ -6,30 +6,35 @@
 - id: bass-large-mouth
   name: Legendary largemouth bass
   pos: [-116.0274, 64.3869]
+  save: found:legendary_fish_04
   notes: 'Lives in: San Luis River, Hennigan''s Stead, New Austin. Bait: Special river lure. Needs the
     legendary fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Largemouth_Bass']
 - id: bass-rock
   name: Legendary rock bass
   pos: [-86.0153, 71.2029]
+  save: found:legendary_fish_09
   notes: 'Lives in: Aurora Basin, Tall Trees, West Elizabeth. Bait: Special lake lure. Needs the legendary
     fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Rock_Bass']
 - id: bass-small-mouth
   name: Legendary smallmouth bass
   pos: [-70.2251, 74.1062]
+  save: found:legendary_fish_10
   notes: 'Lives in: Owanjila, Big Valley, West Elizabeth. Bait: Special lake lure. Needs the legendary
     fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Smallmouth_Bass']
 - id: bluegill
   name: Legendary bluegill
   pos: [-87.7154, 122.4391]
+  save: found:legendary_fish_13
   notes: 'Lives in: Flat Iron Lake, Scarlett Meadows, Lemoyne. Bait: Special lake lure. Needs the legendary
     fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Bluegill']
 - id: catfish-bullhead
   name: Legendary bullhead catfish
   pos: [-74.5103, 160.5558]
+  save: found:legendary_fish_01
   notes: 'Lives in: Sisika Penitentiary, Lemoyne. Bait: Special river lure. Needs the legendary fishing
     map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Bullhead_Catfish']
@@ -42,54 +47,63 @@
 - id: gar-long-nose
   name: Legendary longnose gar
   pos: [-74.4249, 146.0388]
+  save: found:legendary_fish_05
   notes: 'Lives in: Lakay, Bayou Nwa, Lemoyne. Bait: Special swamp lure. Needs the legendary fishing map
     and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Longnose_Gar']
 - id: muskie
   name: Legendary muskie
   pos: [-57.1132, 159.1351]
+  save: found:legendary_fish_06
   notes: 'Lives in: Van Horn Trading Post, Roanoke Ridge, New Hanover. Bait: Special river lure. Needs
     the legendary fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Muskie']
 - id: perch
   name: Legendary perch
   pos: [-49.0551, 147.9951]
+  save: found:legendary_fish_07
   notes: 'Lives in: Elysian Pool, Roanoke Ridge, New Hanover. Bait: Special lake lure. Needs the legendary
     fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Perch']
 - id: pickeral-chain
   name: Legendary chain pickerel
   pos: [-65.8312, 103.6835]
+  save: found:legendary_fish_02
   notes: 'Lives in: Dakota River, The Heartlands, New Hanover. Bait: Special river lure. Needs the legendary
     fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Chain_Pickerel']
 - id: pickeral-redfin
   name: Legendary redfin pickerel
   pos: [-101.3629, 82.9173]
+  save: found:legendary_fish_08
   notes: 'Lives in: Stillwater Creek, Hennigan''s Stead, New Austin. Bait: Special lake lure. Needs the
     legendary fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Redfin_Pickerel']
 - id: pike-northern
   name: Legendary northern pike
   pos: [-40.0732, 135.714]
+  save: found:legendary_fish_14
   notes: 'Lives in: O''Creagh''s Run, Grizzlies East, Ambarino. Bait: Special lake lure. Needs the legendary
     fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Northern_Pike']
 - id: salmon-sockeye
   name: Legendary sockeye salmon
   pos: [-38.9165, 84.4311]
+  save: found:legendary_fish_11
   notes: 'Lives in: Lake Isabella, Grizzlies West, Ambarino. Bait: Special lake lure. Needs the legendary
     fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Sockeye_Salmon']
 - id: sturgeon-lake
   name: Legendary lake sturgeon
   pos: [-87.6766, 144.5017]
+  save: found:legendary_fish_03
   notes: 'Lives in: Saint Denis, Bayou Nwa, Lemoyne. Bait: Special river lure. Needs the legendary fishing
     map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Lake_Sturgeon']
 - id: trout-steelhead
   name: Legendary steelhead trout
   pos: [-27.5746, 155.96]
+  save: found:legendary_fish_12
   notes: 'Lives in: Kamassa River, Roanoke Ridge, New Hanover. Bait: Special river lure. Needs the legendary
     fishing map and special lures from the stranger mission A Fisher of Fish.'
   links: ['https://reddead.fandom.com/wiki/Legendary_Steelhead_Trout']
