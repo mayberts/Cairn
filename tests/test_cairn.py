@@ -1633,6 +1633,24 @@ def test_rdr2_legendary_fish_link_to_the_number_the_game_gives_them():
     assert tool.LEGENDARY_FISH_NUMBERS == numbers
 
 
+def test_rdr2_legendary_fish_pins_tick_from_the_compendium():
+    """The game enters a caught fish in the compendium, so each legendary fish entry implies its pin,
+    the channel catfish (which has no numbered entry) included."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "import_rdr2_compendium", REPO_PACKS.parent / "tools" / "import_rdr2_compendium.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    mode = load_game(REPO_PACKS / "rdr2").modes["story"]
+    items = {i.id: i for s in mode.checklists["fish"].sections for i in s.items if i.id.startswith("legendary-")}
+    assert {i: item.implies for i, item in items.items()} == {
+        i: [f"marker:legendary_fish/{pin}"] for i, pin in tool.LEGENDARY_FISH_MARKERS.items()}
+    assert set(tool.LEGENDARY_FISH_MARKERS.values()) == {m.id for m in mode.markers.values() if m.category == "legendary_fish"}
+    names = {m.id: m.name for m in mode.markers.values() if m.category == "legendary_fish"}
+    assert all(items[i].name.lower() == names[pin].lower() for i, pin in tool.LEGENDARY_FISH_MARKERS.items())
+
+
 def test_rdr2_objects_near_tool_finds_objects_around_a_pin():
     import importlib.util
     spec = importlib.util.spec_from_file_location("rdr2_objects_near",
