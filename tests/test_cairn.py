@@ -1553,6 +1553,7 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
     c = TestClient(create_app(REPO_PACKS, tmp_path / "db.sqlite"))
     save = make_rdr2_save(key, {"wnt1": 5}, items={"consumable_coffee": 3}, collectables={
         "bone_02": 2, "bone_03": 0, "gator_egg_nest_12": 1, "gator_egg_nest_17": 1, "treasure_hunt_loot_09": 1, "rock_04_bgv": 1, "wilderness_chest_12": 1, "orchid_cigar_03": 1,  # chest 12's flag is never set by the game
+        "legendary_fish_07": 1, "legendary_fishing_spot_07": 1,  # the fish ticks its pin; the spot record is not used
         0x91377FF2: 1,  # Famous Gunslingers card 8, known only by hash
     }, flags=[0xD4DBE7F5, 0x12345678],  # a grave visited, and an unrelated flag
         discovered=[0xCB45F1D9, 0x12345678],  # a dreamcatcher, and some other place
@@ -1571,6 +1572,7 @@ def test_rdr2_save_import_ticks_collectables(tmp_path, monkeypatch):
         "marker:dinosaur_bones/bone-03",
         "marker:dreamcatchers/dreamcatcher-20",
         "marker:graves/grave-06",
+        "marker:legendary_fish/perch",
         "marker:orchids/cigar-03",
         "marker:rock_carvings/carving-05",
         "marker:wilderness_chests/chest-12",
@@ -1600,6 +1602,53 @@ def test_rdr2_collectable_markers_name_their_game_entries():
     gun1 = mode.markers["marker:cigarette_cards/famous-gunslingers-outlaws-01"]
     assert gun1.save == "found:0xd6931dd1" and "Valentine" in gun1.notes
     assert not any("unconfirmed" in m.id for m in by_cat["cigarette_cards"])
+
+
+def test_rdr2_legendary_fish_link_to_the_number_the_game_gives_them():
+    """The game's fishing script pairs each legendary fish (PROVISION_FISH_*_LEGENDARY) with
+    LEGENDARY_FISH_NN when the fish enters the player's inventory; each pin's save fact is that
+    numbered entry."""
+    import importlib.util
+
+    from cairn import saves
+
+    spec = importlib.util.spec_from_file_location(
+        "import_rdr2_story_collectibles", REPO_PACKS.parent / "tools" / "import_rdr2_story_collectibles.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    numbers = {
+        "catfish-bullhead": 1, "pickeral-chain": 2, "sturgeon-lake": 3, "bass-large-mouth": 4,
+        "gar-long-nose": 5, "muskie": 6, "perch": 7, "pickeral-redfin": 8, "bass-rock": 9,
+        "bass-small-mouth": 10, "salmon-sockeye": 11, "trout-steelhead": 12, "bluegill": 13,
+        "pike-northern": 14,
+    }
+    mode = load_game(REPO_PACKS / "rdr2").modes["story"]
+    for fish, n in numbers.items():
+        want = f"found:legendary_fish_{n:02d}"
+        assert mode.markers[f"marker:legendary_fish/{fish}"].save == want
+        assert tool.save_link("legendary_fish", fish) == want
+        assert saves.rdr2_fact_key(want) == f"found:0x{saves.joaat(f'legendary_fish_{n:02d}'):08x}"
+    assert mode.markers["marker:legendary_fish/catfish-channel"].save is None
+    assert tool.save_link("legendary_fish", "catfish-channel") is None
+    assert tool.LEGENDARY_FISH_NUMBERS == numbers
+
+
+def test_rdr2_legendary_fish_pins_tick_from_the_compendium():
+    """The game enters a caught fish in the compendium, so each legendary fish entry implies its pin,
+    the channel catfish (which has no numbered entry) included."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "import_rdr2_compendium", REPO_PACKS.parent / "tools" / "import_rdr2_compendium.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    mode = load_game(REPO_PACKS / "rdr2").modes["story"]
+    items = {i.id: i for s in mode.checklists["fish"].sections for i in s.items if i.id.startswith("legendary-")}
+    assert {i: item.implies for i, item in items.items()} == {
+        i: [f"marker:legendary_fish/{pin}"] for i, pin in tool.LEGENDARY_FISH_MARKERS.items()}
+    assert set(tool.LEGENDARY_FISH_MARKERS.values()) == {m.id for m in mode.markers.values() if m.category == "legendary_fish"}
+    names = {m.id: m.name for m in mode.markers.values() if m.category == "legendary_fish"}
+    assert all(items[i].name.lower() == names[pin].lower() for i, pin in tool.LEGENDARY_FISH_MARKERS.items())
 
 
 def test_rdr2_objects_near_tool_finds_objects_around_a_pin():

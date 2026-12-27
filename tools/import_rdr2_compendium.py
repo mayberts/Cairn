@@ -67,6 +67,19 @@ LEGENDARY_MARKERS = {
     "legendary-white-bison": "white-buffalo", "legendary-wolf": "wolf",
 }
 
+# The same for legendary fish: the game enters a fish in the compendium when it is caught
+# (COMPENDIUM_FISH_CAUGHT in its fishing script).
+LEGENDARY_FISH_MARKERS = {
+    "legendary-bluegill": "bluegill", "legendary-bullhead-catfish": "catfish-bullhead",
+    "legendary-chain-pickerel": "pickeral-chain", "legendary-channel-catfish": "catfish-channel",
+    "legendary-lake-sturgeon": "sturgeon-lake", "legendary-largemouth-bass": "bass-large-mouth",
+    "legendary-longnose-gar": "gar-long-nose", "legendary-muskie": "muskie",
+    "legendary-northern-pike": "pike-northern", "legendary-perch": "perch",
+    "legendary-redfin-pickerel": "pickeral-redfin", "legendary-rock-bass": "bass-rock",
+    "legendary-smallmouth-bass": "bass-small-mouth", "legendary-sockeye-salmon": "salmon-sockeye",
+    "legendary-steelhead-trout": "trout-steelhead",
+}
+
 
 def text_names(path: Path) -> dict[int, str]:
     names = {}
@@ -121,6 +134,8 @@ def main(save: Path, gxt: Path, packs: Path) -> None:
                 item["spoiler"] = SPOILERS[names[h]]
             if ident in LEGENDARY_MARKERS:
                 item["implies"] = [f"marker:legendary_animals/{LEGENDARY_MARKERS[ident]}"]
+            if ident in LEGENDARY_FISH_MARKERS:
+                item["implies"] = [f"marker:legendary_fish/{LEGENDARY_FISH_MARKERS[ident]}"]
             items.append(item)
         items.sort(key=lambda i: i["name"].lower())
         sections.append({"id": section, "name": title, "items": items})

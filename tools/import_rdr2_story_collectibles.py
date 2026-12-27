@@ -229,6 +229,20 @@ LEGENDARY_PELT_HASHES = {
     "Legendary White Bison Pelt": 0x78945008, "Legendary Wolf Pelt": 0x20EA9D25,
 }
 
+# Legendary fish: RDOMap's sp_legendaries icon names the species, and the game's fishing script maps
+# that species (PROVISION_FISH_<SPECIES>_LEGENDARY) to LEGENDARY_FISH_NN (func_244), which func_660
+# marks found when the fish is added to the player's inventory, under some conditions (func_916,
+# _COLLECTABLE_INCREMENT_NUM_FOUND; read from Halen84/RDR3-Decompiled-Scripts, fishing_core.c, build
+# 1491.50). The channel catfish has no numbered entry. legendary_fishing_spot_NN is a
+# separate record and is not used. One save agrees for number
+# 12, but has no number 14 for a northern pike that is in its compendium.
+LEGENDARY_FISH_NUMBERS = {
+    "catfish-bullhead": 1, "pickeral-chain": 2, "sturgeon-lake": 3, "bass-large-mouth": 4,
+    "gar-long-nose": 5, "muskie": 6, "perch": 7, "pickeral-redfin": 8, "bass-rock": 9,
+    "bass-small-mouth": 10, "salmon-sockeye": 11, "trout-steelhead": 12, "bluegill": 13,
+    "pike-northern": 14,
+}
+
 
 def save_link(category: str, marker_id: str) -> str | None:
     """The save fact for a marker, or None. Bones were checked one by one against the game's own
@@ -236,6 +250,8 @@ def save_link(category: str, marker_id: str) -> str | None:
     (see docs/research/rdr2-save-format.md for how far each is confirmed)."""
     if category == "legendary_animals" and marker_id in LEGENDARY_PELTS:
         return f"item:0x{LEGENDARY_PELT_HASHES[LEGENDARY_PELTS[marker_id]]:08x}"
+    if category == "legendary_fish" and marker_id in LEGENDARY_FISH_NUMBERS:
+        return f"found:legendary_fish_{LEGENDARY_FISH_NUMBERS[marker_id]:02d}"
     m = re.fullmatch(r"(.+)-(\d\d)", marker_id)
     if not m:
         return None
